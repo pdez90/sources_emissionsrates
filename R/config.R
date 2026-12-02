@@ -15,6 +15,7 @@ envpath   <- function(var, default) { v <- Sys.getenv(var); if (nzchar(v)) v els
 RAW_CCND  <- envpath("EMIS_RAW_CCND",  file.path(PROJECT, "ccnd_network"))
 RAW_BIRCH <- envpath("EMIS_RAW_BIRCH", file.path(PROJECT, "cdphe_birch_st_ADCO", "mtgoat"))
 RAW_DEN   <- envpath("EMIS_RAW_DEN",   file.path(PROJECT, "noaa_isd"))
+RAW_NATIVE <- envpath("EMIS_RAW_NATIVE", file.path(PROJECT, "ccnd_native_5min"))   # Onterris native 5-min files (2024, 2025)
 INTERIM   <- file.path(REPO, "data", "interim")             # cache (not committed)
 PROCESSED <- file.path(REPO, "data", "processed")           # compact inputs (committed)
 RESULTS   <- file.path(REPO, "results")
@@ -37,10 +38,21 @@ HITE_SPLIT <- list(HiteMain = 52/66, HiteNorth = 14/66)
 
 PPB_PER_UGM3     <- 1/1.19   # H2S at ~83.5 kPa, 15 C (ug/m3 = 1.19 x ppb)
 TPY_PER_GS       <- 31.536   # t/yr per g/s
-CCND_GAIN        <- 0.70     # CM4 enhancement gain vs Birch reference (Q4 2025); applied to all CCND sites
+CCND_GAIN        <- 0.70     # CM4 enhancement gain vs Birch reference (Q4 2025): applies to the original CCND H2S sensors
+# Instrument history (Onterris, Nov 2026): from Q1 2025, CM1, CM2, CM6, CM7, CM8 and CM10 measure H2S/SO2 with a Teledyne
+# T101 (the same analyzer model as the Birch reference) -> no gain correction there. CM3, CM4, CM5, CM9 keep the original
+# sensors (decommissioned 2026-01-01) -> CCND_GAIN. Exact installation dates are pending; 2025-01-01 is assumed.
+T101_SITES <- c("CM1", "CM2", "CM6", "CM7", "CM8", "CM10")
+T101_START <- as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST)
+GAIN_SCHEME <- envpath("EMIS_GAIN_SCHEME", "instrument")   # "instrument" (default) or "uniform" (0.70 everywhere; earlier runs)
+site_gain <- function(site, t, scheme = GAIN_SCHEME) {
+  if (site == "BIRCH") return(rep(1, length(t)))
+  if (scheme == "uniform") return(rep(CCND_GAIN, length(t)))
+  ifelse(site %in% T101_SITES & t >= T101_START, 1, CCND_GAIN)
+}
 CM8_SPEED_SCALE  <- 1/0.37   # CM8 5-min vector-mean speed -> Birch-equivalent (Q4 2025)
 BIRCH_CLOCK_CUT  <- as.POSIXct("2025-10-24 01:45:26", tz = TZ_MST)   # Birch H2S stamps before this are 6 h early
 TRANSPORT_MIN_WS <- 0.8      # m/s (regional wind); below = stagnation
 
-src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","birch_io","wind","validate","detect","invert")) {
+src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","ccnd_native","birch_io","wind","validate","detect","invert")) {
   p <- file.path(REPO, "R", paste0(f, ".R")); if (file.exists(p)) source(p) }

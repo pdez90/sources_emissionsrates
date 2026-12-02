@@ -11,6 +11,18 @@
     "cm4_boot_hi": [
       0.821525,
       0.1
+    ],
+    "cm4_native5_deming_slope": [
+      0.744707,
+      0.1
+    ],
+    "native_zero_share_2024_median": [
+      0.91185,
+      0.1
+    ],
+    "native_zero_share_2025_median": [
+      0.418818,
+      0.1
     ]
   },
   "detect_q4_2025": {
@@ -37,15 +49,19 @@
   },
   "invert_q4_2025": {
     "hite_split_transport": [
+      22.656866,
+      0.1
+    ],
+    "hite_split_transport_uniformgain": [
       28.923259,
       0.1
     ],
     "hite_split_all": [
-      16.419864,
+      15.215586,
       0.1
     ],
     "refinery_transport": [
-      12.97128,
+      11.834902,
       0.1
     ],
     "hite_event_coverage": [
@@ -55,15 +71,23 @@
   },
   "invert_2024_2025": {
     "hite_2025_transport": [
-      28.044484,
+      20.668877,
       0.1
     ],
     "hite_2025_all": [
-      22.021961,
+      15.875691,
       0.1
     ],
     "refinery_2025_transport": [
-      10.462613,
+      8.042401,
+      0.1
+    ],
+    "hite_2025_transport_uniformgain": [
+      28.044484,
+      0.1
+    ],
+    "hite_2025_transport_t101_sites": [
+      19.161979,
       0.1
     ],
     "hite_2024_transport": [
@@ -71,7 +95,17 @@
       0.1
     ],
     "hite_q4_cm8wind_transport": [
-      30.473386,
+      22.153001,
+      0.1
+    ]
+  },
+  "invert_native5": {
+    "hite_2025_transport": [
+      21.445755,
+      0.1
+    ],
+    "refinery_2025_transport": [
+      8.157136,
       0.1
     ]
   }

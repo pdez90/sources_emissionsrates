@@ -17,17 +17,19 @@ for (g in names(geoms)) {
   FP <- footprints(sites, U, V, hr, parts = list(Hite = geoms[[g]], Suncor = list(Suncor = 1), P66 = list(P66 = 1)))
   for (regime in c("transport", "all")) {
     base <- (if (regime == "transport") trans else allh) & mH
-    r <- ratio_by_site(enh, FP, "Hite", base, day); q9 <- r$q[setdiff(names(r$q), "CM9")]; ci <- boot_site_median(r$daily[setdiff(names(r$daily), "CM9")])
+    r <- ratio_by_site(enh, FP, "Hite", base, day, tt); q9 <- r$q[setdiff(names(r$q), "CM9")]; ci <- boot_site_median(r$daily[setdiff(names(r$daily), "CM9")])
     add(part = "A_Q4_2025_birchwind", target = "Hite", geometry = g, regime = regime, site_median = median(q9), ci_lo = ci[1], ci_hi = ci[3],
         spread_log = site_spread(r$q), birch = unname(r$q["BIRCH"]), cm9 = unname(r$q["CM9"]))
     if (g == "split") fwrite(data.table(site = names(r$q), Q_tpy = r$q), file.path(RESULTS, sprintf("q4_2025_hite_by_site_%s.csv", regime)))
   }
   if (g == "split") {
-    for (gn in c(0.64, 0.83, 1.0)) { r <- ratio_by_site(enh, FP, "Hite", trans & mH, day, gain = gn)
-      add(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = paste0("transport_gain", gn), site_median = median(r$q[setdiff(names(r$q), "CM9")])) }
-    for (dm in c(1, 1e9)) { r <- ratio_by_site(enh, FP, "Hite", trans & mH, day, dom = dm)     # weaker / no dominance filter
+    for (gn in c(0.64, 0.83, 1.0)) { CCND_GAIN <<- gn; r <- ratio_by_site(enh, FP, "Hite", trans & mH, day, tt); CCND_GAIN <<- 0.70   # original-sensor gain only
+      add(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = paste0("transport_origgain", gn), site_median = median(r$q[setdiff(names(r$q), "CM9")])) }
+    r <- ratio_by_site(enh, FP, "Hite", trans & mH, day, tt, scheme = "uniform")
+    add(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = "transport_uniformgain0.7", site_median = median(r$q[setdiff(names(r$q), "CM9")]))
+    for (dm in c(1, 1e9)) { r <- ratio_by_site(enh, FP, "Hite", trans & mH, day, tt, dom = dm)     # weaker / no dominance filter
       add(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = paste0("transport_dom", format(dm)), site_median = median(r$q[setdiff(names(r$q), "CM9")])) }
-    for (tg in c("Refinery", "Suncor")) { r <- ratio_by_site(enh, FP, tg, trans & mR, day); ci <- boot_site_median(r$daily[setdiff(names(r$daily), "CM9")])
+    for (tg in c("Refinery", "Suncor")) { r <- ratio_by_site(enh, FP, tg, trans & mR, day, tt); ci <- boot_site_median(r$daily[setdiff(names(r$daily), "CM9")])
       add(part = "A_Q4_2025_birchwind", target = tg, geometry = "point", regime = "transport", site_median = median(r$q[setdiff(names(r$q), "CM9")]), ci_lo = ci[1], ci_hi = ci[3]) }
   }
 }
@@ -54,16 +56,31 @@ periods <- list("2024" = t2 < as.POSIXct("2025-01-01", tz = TZ_MST), "2025" = t2
 for (pn in names(periods)) for (regime in c("transport", "all")) {
   base <- periods[[pn]] & !is.na(sp2) & (if (regime == "transport") sp2 >= TRANSPORT_MIN_WS else TRUE)
   for (tg in c("Hite", "Refinery", "Suncor")) {
-    r <- ratio_by_site(enh2, FP2, tg, base, day2, site_mask = cm8q1); ci <- boot_site_median(r$daily, nb = 300)
-    add(part = "B_cm8wind", target = tg, geometry = if (tg == "Hite") "split" else "point", regime = regime, period = pn, site_median = median(r$q), ci_lo = ci[1], ci_hi = ci[3], site_min = min(r$q), site_max = max(r$q))
+    r <- ratio_by_site(enh2, FP2, tg, base, day2, t2, site_mask = cm8q1); ci <- boot_site_median(r$daily, nb = 300)
+    ru <- ratio_by_site(enh2, FP2, tg, base, day2, t2, site_mask = cm8q1, scheme = "uniform")
+    qt <- r$q[intersect(names(r$q), T101_SITES)]; qr <- r$q[setdiff(names(r$q), T101_SITES)]
+    add(part = "B_cm8wind", target = tg, geometry = if (tg == "Hite") "split" else "point", regime = regime, period = pn, site_median = median(r$q), ci_lo = ci[1], ci_hi = ci[3], site_min = min(r$q), site_max = max(r$q),
+        median_uniformgain = median(ru$q), median_t101_sites = if (pn != "2024") median(qt) else NA, median_orig_sensor_sites = if (pn != "2024") median(qr) else NA)
     if (pn == "2025" && regime == "transport") fwrite(data.table(site = names(r$q), Q_tpy = r$q), file.path(RESULTS, sprintf("2025_%s_by_site_transport.csv", tg)))
   }
-  nn <- binned_nnls(enh2, FP2, base, wind_from(U2, V2), sp2, hr2, site_mask = cm8q1)
+  nn <- binned_nnls(enh2, FP2, base, wind_from(U2, V2), sp2, hr2, t2, site_mask = cm8q1)
   add(part = "B_cm8wind", target = "NNLS", regime = regime, period = pn, hite = nn[["Hite"]], suncor = nn[["Suncor"]], p66 = nn[["P66"]])
+}
+# ---------------- Part C: native 5-min H2S (Onterris), CM8-scaled wind smoothed 15 min ----------------
+if (file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))) {
+  N <- load_native(); i3 <- match(as.numeric(t2), as.numeric(N$t))
+  W3 <- regional_wind(P, t2, smooth = 3); U3 <- W3$U; V3 <- W3$V; sp3 <- sqrt(U3^2 + V3^2)
+  enh3 <- enhancement(N$h2s[i3, ]); FP3 <- footprints(sites2, U3, V3, hr2)
+  for (pn in c("2025", "Q4_2025")) {
+    base <- periods[[pn]] & !is.na(sp3) & sp3 >= TRANSPORT_MIN_WS
+    for (tg in c("Hite", "Refinery")) { r <- ratio_by_site(enh3, FP3, tg, base, day2, t2, site_mask = cm8q1); ci <- boot_site_median(r$daily, nb = 300)
+      add(part = "C_native5min", target = tg, geometry = if (tg == "Hite") "split" else "point", regime = "transport", period = pn, site_median = median(r$q), ci_lo = ci[1], ci_hi = ci[3], site_min = min(r$q), site_max = max(r$q)) }
+  }
 }
 R <- rbindlist(rows, fill = TRUE); fwrite(R, file.path(RESULTS, "estimates.csv"))
 pick <- function(...) { k <- list(...); r <- R; for (n in names(k)) r <- r[r[[n]] == k[[n]]]; r$site_median[1] }
 record("invert_q4_2025", hite_split_transport = pick(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = "transport"),
+       hite_split_transport_uniformgain = pick(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = "transport_uniformgain0.7"),
        hite_split_all = pick(part = "A_Q4_2025_birchwind", target = "Hite", geometry = "split", regime = "all"),
        spread_split = R[part == "A_Q4_2025_birchwind" & geometry == "split" & regime == "transport", spread_log][1],
        spread_north = R[part == "A_Q4_2025_birchwind" & geometry == "north" & regime == "transport", spread_log][1],
@@ -72,5 +89,11 @@ record("invert_2024_2025", hite_2025_transport = pick(part = "B_cm8wind", target
        hite_2025_all = pick(part = "B_cm8wind", target = "Hite", regime = "all", period = "2025"),
        refinery_2025_transport = pick(part = "B_cm8wind", target = "Refinery", regime = "transport", period = "2025"),
        hite_2024_transport = pick(part = "B_cm8wind", target = "Hite", regime = "transport", period = "2024"),
-       hite_q4_cm8wind_transport = pick(part = "B_cm8wind", target = "Hite", regime = "transport", period = "Q4_2025"))
+       hite_q4_cm8wind_transport = pick(part = "B_cm8wind", target = "Hite", regime = "transport", period = "Q4_2025"),
+       hite_2025_transport_uniformgain = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_uniformgain],
+       refinery_2025_transport_uniformgain = R[part == "B_cm8wind" & target == "Refinery" & regime == "transport" & period == "2025", median_uniformgain],
+       hite_2025_transport_t101_sites = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_t101_sites],
+       hite_2025_transport_orig_sensor_sites = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_orig_sensor_sites])
+if ("C_native5min" %in% R$part) record("invert_native5", hite_2025_transport = pick(part = "C_native5min", target = "Hite", period = "2025"),
+       refinery_2025_transport = pick(part = "C_native5min", target = "Refinery", period = "2025"), hite_q4_transport = pick(part = "C_native5min", target = "Hite", period = "Q4_2025"))
 cat("wrote", file.path(RESULTS, "estimates.csv"), "\n")

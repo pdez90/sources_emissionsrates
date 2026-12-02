@@ -6,3 +6,5 @@ data/raw/
 .DS_Store
 *.xlsx
 *.zip
+# Onterris native 5-min data were shared on request: not published here until Onterris agrees
+data/processed/ccnd_native_5min.csv.gz

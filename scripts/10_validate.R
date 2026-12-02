@@ -18,3 +18,14 @@ if (file.exists(file.path(INTERIM, "birch", "hydrogen_sulfide_2025Q4.rds"))) {  
   cc <- clock_check(b5$t, r1h, b1h, b5); cat("Birch H2S vs own S-sector wind lag (min, r): raw", cc$raw, " fixed", cc$fixed, "\n")
   record("validation", clock_lag_raw_min = cc$raw[1], clock_lag_fixed_min = cc$fixed[1])
 }
+# ---- native 5-min data (Onterris) ----
+if (file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))) {
+  N <- load_native(); NC <- native_check(P, N); wcsv(NC, file.path(RESULTS, "validation_native_vs_published.csv")); print(NC, digits = 3)
+  record("validation", native_reproduces_published_frac = min(NC$frac_within_0.02[NC$n > 1000]), native_negatives = sum(NC$native_negatives))
+  Z <- native_zero_share(N); wcsv(Z, file.path(RESULTS, "native_h2s_zero_share.csv"))
+  record("validation", native_zero_share_2024_median = median(Z[year == "2024", zeros]), native_zero_share_2025_median = median(Z[year == "2025", zeros]))
+  cat("share of exact zeros in native 5-min H2S, median over sites: 2024", round(median(Z[year == "2024", zeros]), 2), " 2025", round(median(Z[year == "2025", zeros]), 2), "\n")
+  bf <- pmax(b5$h2s, 0); L <- best_lag(b5$t, bf, N$t, N$h2s[, "CM4"], seq(-30, 30, 5))[1]
+  G5 <- gain_fit(b5$t, bf, N$t, N$h2s[, "CM4"], lag = L); cat("CM4 native 5-min gain vs Birch (lag", L, "min):", round(unlist(G5), 3), "\n")
+  do.call(record, c(list("validation"), setNames(G5, paste0("cm4_native5_", names(G5)))))
+}
