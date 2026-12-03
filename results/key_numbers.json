@@ -77,5 +77,34 @@
     "hite_2025_transport": 21.445755,
     "refinery_2025_transport": 8.157136,
     "hite_q4_transport": 25.252012
+  },
+  "descriptive": {
+    "mobile_seconds_in_box": 235507,
+    "mobile_days_in_box": 199,
+    "ccnd_h2s_2025_network_mean": 2.217425,
+    "ccnd_h2s_2025_network_p99": 21.096679
+  },
+  "mobile_compare": {
+    "passes": 938,
+    "h2s_pairs": 719,
+    "h2s_spearman": -0.194375,
+    "h2s_mobile_median": 0.470175,
+    "h2s_ccnd_median": 0
+  },
+  "multipollutant_2025": {
+    "hite_so2": 4.421419,
+    "refinery_so2": 5.019602,
+    "hite_no2": 87.853873,
+    "refinery_no2": 49.09274,
+    "refinery_benz": 2.608975,
+    "hite_h2s": 15.434029,
+    "refinery_h2s": 7.328349,
+    "highways_h2s": 145.408581,
+    "h2s_null_median": 6.864884,
+    "h2s_null_max": 13.543136,
+    "highways_co_t_per_km": 26.030853,
+    "hite_h2s_nnls": 8.452082,
+    "refinery_benz_plume": 1.076686,
+    "refinery_benz_tac2024": 2.075637
   }
 }

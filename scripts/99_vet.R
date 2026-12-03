@@ -46,6 +46,15 @@ check("instrument-specific gain lowers 2025 Hite vs uniform 0.70", yr$hite_2025_
 if (!is.null(K$invert_native5)) check("native 5-min inversion within 25% of the 1-h primary (2025 Hite)", abs(K$invert_native5$hite_2025_transport/yr$hite_2025_transport - 1) < 0.25,
       sprintf("%.1f vs %.1f", K$invert_native5$hite_2025_transport, yr$hite_2025_transport))
 check("CM8-scaled wind reproduces Birch-wind Q4 Hite within 30%", abs(yr$hite_q4_cm8wind_transport/q4$hite_split_transport - 1) < 0.3, sprintf("%.1f vs %.1f", yr$hite_q4_cm8wind_transport, q4$hite_split_transport))
+mp <- K$multipollutant_2025
+if (!is.null(mp)) {
+  check("null-source test: Hite H2S ratio estimate >= 2x the median null-point estimate", mp$hite_h2s >= 2*mp$h2s_null_median, sprintf("%.1f vs null %.1f", mp$hite_h2s, mp$h2s_null_median))
+  check("highway CO per km of carriageway plausible (5-100 t/km/yr)", mp$highways_co_t_per_km > 5 && mp$highways_co_t_per_km < 100, sprintf("%.1f", mp$highways_co_t_per_km))
+  check("refinery benzene from plume chemistry within 3x of CDPHE TAC 2024", mp$refinery_benz_plume/mp$refinery_benz_tac2024 > 1/3 && mp$refinery_benz_plume/mp$refinery_benz_tac2024 < 3,
+        sprintf("%.2f vs %.2f", mp$refinery_benz_plume, mp$refinery_benz_tac2024))
+}
+if (file.exists(file.path(RESULTS, "descriptive_ccnd_by_site_year.csv"))) { D <- fread(file.path(RESULTS, "descriptive_ccnd_by_site_year.csv"))
+  check("descriptive: 9 species summarised", uniqueN(D$species) == 9, uniqueN(D$species)) }
 # 5 regression against expected values
 for (sec in names(EXP)) for (k in names(EXP[[sec]])) {
   e <- EXP[[sec]][[k]]; got <- K[[sec]][[k]]

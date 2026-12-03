@@ -37,3 +37,20 @@
 ## NOAA ISD, Denver International Airport (USAF 725650, WBAN 03017)
 - Standard ISD fixed-width files, 2024–2025, FM-15 reports.
 - The 2025 file ends 2025-08-26, when it was downloaded.
+
+## CDPHE mobile laboratories (CAT / EMU vans)
+- `mobile.RData`, data frame `df_out`: 2,555,285 rows at 1 Hz, Feb 2023 to Jun 2025; `date` is a fixed-MST wall clock.
+- Species used: H2S, benzene, toluene, xylenes, trimethylbenzene, HCN (ppb). H2S reads in 0.5-1 ppb steps.
+- Not committed (CDPHE data shared for this project). Step 41 pairs passes within 300 m of each fixed site.
+
+## TIGER roads
+- `all_colorado_roads.RData` (sf; LINEARID, FULLNAME, RTTYP, MTFCC). Step 06 keeps S1100 (primary) and S1200
+  (secondary) lines inside lon -105.00 to -104.86, lat 39.76 to 39.87 and samples them every 150 m ->
+  `data/processed/road_points.csv` (committed). Divided highways appear as two lines.
+
+## Bottom-up inventories
+- NEI 2020 point inventory (FF10), Adams County (08001) rows: Suncor Energy - Denver Refinery, Phillips 66 Pipeline -
+  Denver Terminal, Metro Wastewater Reclamation Dist/Trigen, Sinclair - Denver Products Terminal. Short tons x 0.90718.
+- CDPHE HB22-1244 toxic air contaminant report CY2024 (`TAC_Rpt_Data_2024__1-1-2026.xlsx`), AIRS 001-0003 (Suncor),
+  001-0015 (P66), 001-0097 (Hite and ENGIE cogeneration). Pounds x 0.000453592.
+- Summary: `data/reference/bottomup_inventory.csv` (step 07).

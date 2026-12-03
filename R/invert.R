@@ -9,7 +9,7 @@ PARTS <- list(Hite = HITE_SPLIT, Suncor = list(Suncor = 1), P66 = list(P66 = 1))
 footprints <- function(sites, U, V, hr, parts = PARTS)
   setNames(lapply(sites, function(s) lapply(parts, function(p) footprint(s, U, V, hr, p))), sites)
 target_split <- function(F, target) {
-  if (target == "Refinery") return(list(pt = F$Suncor + F$P66, oth = F$Hite))
+  if (target == "Refinery") return(list(pt = F$Suncor + F$P66, oth = Reduce(`+`, F[setdiff(names(F), c("Suncor", "P66"))])))
   list(pt = F[[target]], oth = Reduce(`+`, F[setdiff(names(F), target)]))
 }
 ratio_by_site <- function(enh, FP, target, base, day, tt, gain = NULL, dom = 0.3, site_mask = NULL, scheme = GAIN_SCHEME) {

@@ -16,6 +16,8 @@ RAW_CCND  <- envpath("EMIS_RAW_CCND",  file.path(PROJECT, "ccnd_network"))
 RAW_BIRCH <- envpath("EMIS_RAW_BIRCH", file.path(PROJECT, "cdphe_birch_st_ADCO", "mtgoat"))
 RAW_DEN   <- envpath("EMIS_RAW_DEN",   file.path(PROJECT, "noaa_isd"))
 RAW_NATIVE <- envpath("EMIS_RAW_NATIVE", file.path(PROJECT, "ccnd_native_5min"))   # Onterris native 5-min files (2024, 2025)
+RAW_MOBILE <- envpath("EMIS_RAW_MOBILE", file.path(dirname(dirname(PROJECT)), "Suncor", "mobile.RData"))   # CDPHE mobile labs (1 Hz, df_out)
+RAW_ROADS  <- envpath("EMIS_RAW_ROADS",  file.path(dirname(dirname(PROJECT)), "Suncor", "all_colorado_roads.RData"))  # TIGER roads (sf)
 INTERIM   <- file.path(REPO, "data", "interim")             # cache (not committed)
 PROCESSED <- file.path(REPO, "data", "processed")           # compact inputs (committed)
 RESULTS   <- file.path(REPO, "results")
@@ -54,5 +56,5 @@ CM8_SPEED_SCALE  <- 1/0.37   # CM8 5-min vector-mean speed -> Birch-equivalent (
 BIRCH_CLOCK_CUT  <- as.POSIXct("2025-10-24 01:45:26", tz = TZ_MST)   # Birch H2S stamps before this are 6 h early
 TRANSPORT_MIN_WS <- 0.8      # m/s (regional wind); below = stagnation
 
-src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","ccnd_native","birch_io","wind","validate","detect","invert")) {
+src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","ccnd_native","birch_io","wind","validate","detect","invert","multipollutant")) {
   p <- file.path(REPO, "R", paste0(f, ".R")); if (file.exists(p)) source(p) }

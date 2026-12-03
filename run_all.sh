@@ -10,8 +10,13 @@ if [[ "${1:-}" != "--from-processed" ]]; then
   $RS scripts/03_build_birch.R         # ~4 min: MT GOAT 1-s zips -> data/processed/birch_1min.csv.gz
   $RS scripts/04_build_den.R           # DEN hourly wind -> data/processed/den_hourly.csv.gz
   $RS scripts/05_build_native.R        # Onterris native 5-min CCND (2024-2025) -> data/processed/ccnd_native_5min.csv.gz
+  $RS scripts/07_build_bottomup.R      # NEI 2020 + CDPHE TAC 2024 -> data/reference/bottomup_inventory.csv (skips if absent)
+  $RS scripts/06_build_roads.R         # TIGER highways/arterials -> data/processed/road_points.csv (skips if roads file absent)
 fi
 $RS scripts/10_validate.R              # Birch vs CCND: clock, timing, gain, wind QA
 $RS scripts/20_detect_q4_2025.R        # network plume detection + attribution (Q4 2025)
 $RS scripts/30_invert.R                # emission estimates (Hite, refinery)
+$RS scripts/40_descriptive.R           # descriptive statistics: CCND (all species), Birch, mobile labs
+$RS scripts/41_mobile_compare.R        # mobile passes vs fixed sites (skips without the mobile file)
+$RS scripts/42_multipollutant.R        # all-species emission estimates: Hite, refinery, highways; null-source test; inventories
 $RS scripts/99_vet.R                   # checks; exits non-zero on failure

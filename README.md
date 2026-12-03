@@ -34,8 +34,11 @@ R/                    library (sourced by every script)
   validate.R          Birch vs CCND: timing, gain/offset (Deming + day bootstrap), wind comparison
   detect.R            network plume detection, geometry likelihood, chemistry likelihood ratio
   invert.R            zeros-retained ratio estimator, binned NNLS, plume-conditioned estimator, bootstrap
+  multipollutant.R    species table, highway line sources, descriptive statistics, mobile-lab passes, multi-source NNLS,
+                      plume-chemistry emission ratios
   results.R           key_numbers.json, CSV writer
-scripts/              01-05 build data, 10 validate, 20 detect, 30 invert, 99 vet
+scripts/              01-07 build data, 10 validate, 20 detect, 30 invert (H2S), 40 descriptive statistics,
+                      41 mobile vs fixed sites, 42 all-species emission estimates, 99 vet
 data/processed/       compact inputs (committed); every timestamp is fixed MST (UTC-7), interval end
   ccnd_5min_h2s.csv.gz    t_mst, quarter, h2s_CM1..CM10 (ppb, as published: trailing 1-h means, floored at 0)
   ccnd_5min_wind.csv.gz   u_, v_, ws_CM1..CM10 (m/s; u,v = vector towards)
@@ -44,6 +47,9 @@ data/processed/       compact inputs (committed); every timestamp is fixed MST (
                           shared by Onterris on request. Without it the native checks and Part C are skipped)
   birch_1min.csv.gz       Birch H2S (ppb, clock-fixed, QC-filtered, negatives kept), u, v, ws (m/s), 2025-10 .. 2026-06
   den_hourly.csv.gz       Denver Intl. Airport hourly wind
+  road_points.csv         TIGER interstates/US highways (S1100) and arterials (S1200) in the study box, sampled every 150 m
+data/reference/
+  bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair (metric t/yr; step 07)
 results/              outputs (CSV + key_numbers.json)
 tests/expected.json   regression targets for 99_vet.R
 ```
@@ -56,8 +62,12 @@ tests/expected.json   regression targets for 99_vet.R
 | MT GOAT Birch Street zips (`MTGOAT_AdamsCountyBirchStreetBeta_YYYYQ#.zip`) | `../cdphe_birch_st_ADCO/mtgoat/` | CDPHE air toxics repository, HB21-1189 stationary monitoring |
 | NOAA ISD DEN (`725650-03017-YYYY`) | `../noaa_isd/` | NOAA NCEI ISD |
 | CCND native 5-min (`2024 Historical Data.xlsx`, `2025 Historical Data.xlsx`) | `../ccnd_native_5min/` | Onterris, on request (Nov 2026) |
+| CDPHE mobile labs, 1 Hz (`mobile.RData`, data frame `df_out`) | `../../Suncor/` | CDPHE (CAT/EMU vans), 2023-02 to 2025-06 |
+| TIGER roads (`all_colorado_roads.RData`, sf) | `../../Suncor/` | US Census TIGER/Line |
+| NEI 2020 point file (FF10) and CDPHE TAC CY2024 workbook | `EMIS_RAW_NEI`; `docs/` | EPA; CDPHE HB22-1244 |
 
-Override these locations with `EMIS_RAW_CCND`, `EMIS_RAW_BIRCH`, `EMIS_RAW_DEN` and `EMIS_RAW_NATIVE`.
+Override these locations with `EMIS_RAW_CCND`, `EMIS_RAW_BIRCH`, `EMIS_RAW_DEN`, `EMIS_RAW_NATIVE`, `EMIS_RAW_MOBILE`, `EMIS_RAW_ROADS`, `EMIS_RAW_NEI` and `EMIS_RAW_TAC`.
+Steps 40-42 run from the committed files; the mobile parts of 40-41 are skipped if the mobile file is absent.
 
 ## Method summary
 
@@ -109,6 +119,35 @@ Notes:
 - The area-split geometry (main 79% / north 21%) fits better than north-only (site spread 0.27 vs 0.67).
 - CM9 sees a broad NNW sector that is not explained by Hite.
 
+## Other pollutants and the mobile labs (added 2026-12-02; exploratory)
+
+CCND also reports SO2, NO2, CO, tVOC and (2025, six sites) benzene, toluene, ethylbenzene and xylenes. Only H2S has a
+reference check (Birch); the other species are used as published.
+
+- **Descriptive statistics** (`results/descriptive_*.csv`). 2025 network means: H2S 2.2 ppb (p99 21), SO2 0.47 ppb
+  (40% zeros), NO2 15.9 ppb, CO 0.14 ppm, tVOC 0.05 ppm, benzene 0.57, toluene 0.67, ethylbenzene 1.17, xylenes 2.98 ppb.
+  Benzene-toluene and ethylbenzene-xylene correlate (Spearman 0.68); H2S correlates weakly with everything (<= 0.24).
+- **Mobile vs fixed sites** (`results/mobile_vs_ccnd_*.csv`; 938 passes within 300 m of a site, 2023-2025). Pass-level
+  agreement is poor for every species (Spearman -0.19 to 0.17). Mobile H2S reads in 0.5-1 ppb steps with a drifting
+  offset; at these low concentrations neither record resolves short-term variation. CCND xylenes are 4-7x the mobile values
+  at the same places and times (median 0.94 vs 0.21 ppb; mean 2.0 vs 0.27) and ethylbenzene exceeds benzene, so the CCND xylene/ethylbenzene
+  channels look biased high. Benzene and toluene medians agree within ~1.7x.
+- **Emission rates of other species** (`results/multipollutant_*.csv`; 2025, transport). Three estimators:
+  zeros-retained ratio, joint NNLS with a highway line source, and plume chemistry (Q_X = Q_H2S x dX/dH2S in attributed
+  Q4 2025 plumes). A **null-source test** (fictitious points >= 2 km from any facility) gives ratio estimates of
+  5-14 t/yr for H2S and similar or larger values for every other species. Only Hite H2S (15-21 t/yr) clears that floor
+  (2.2x); refinery H2S (7-8 t/yr) does not, and neither do the Hite or refinery ratio estimates for any other species.
+  The NNLS assigns nearly all non-H2S enhancement to the highways.
+- **Plume chemistry** is the only source-specific estimate for the other species. For Hite it gives tVOC 18 t/yr
+  (isobutylene-equivalent; NEI 2020 VOC 16), CO 22 (NEI 39), NO2 10 (NEI NOx 62), toluene 1.0 (TAC 0.43). For the
+  refinery it gives benzene 1.1 (TAC 2.1), toluene 0.8 (TAC 2.9) and xylenes 3.1 (TAC 2.2), but SO2 0.9, NO2 16 and
+  CO 70 against NEI 208, 596 and 504: ground sites do not see the hot, buoyant stack emissions, so these are the
+  ground-level (fugitive) part co-emitted with H2S. CO, benzene and NO2 were also used to attribute the plumes, so their
+  ratios are partly circular.
+- **Highways**: CO 26 t per km of carriageway per year (TIGER S1100 lines in the box, 186 km), within the range expected
+  from traffic volumes, but the same estimator also assigns 145 t/yr of H2S to the highways, so the highway terms absorb
+  any spatially widespread enhancement and are upper bounds.
+
 ## Main caveats
 
 - The original-sensor gain (0.70) comes from one collocated sensor (CM4) over one quarter.
@@ -119,6 +158,9 @@ Notes:
 - The rolling-percentile background can absorb part of broad plumes.
 - Suncor and P66 lie in nearly the same direction from most sites.
 - 2024 is heavily censored (91% of 5-min H2S values are zero) and is not pooled with 2025. It is a lower bound at best.
+- Null-source test: the ratio estimator assigns 5-14 t/yr of H2S to fictitious sources. Hite clears that floor; the
+  refinery H2S estimate does not, so it should be presented as an upper bound. With the highway term in the dominance
+  filter, 2025 Hite drops from 21 to 15 t/yr and the joint NNLS Hite from 12 to 8.5 t/yr.
 
 ## Provenance
 
