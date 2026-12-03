@@ -138,10 +138,10 @@ reference check (Birch); the other species are used as published.
   5-14 t/yr for H2S and similar or larger values for every other species. Only Hite H2S (15-21 t/yr) clears that floor
   (2.2x); refinery H2S (7-8 t/yr) does not, and neither do the Hite or refinery ratio estimates for any other species.
   The NNLS assigns nearly all non-H2S enhancement to the highways.
-- **Plume chemistry** is the only source-specific estimate for the other species. For Hite it gives tVOC 18 t/yr
-  (isobutylene-equivalent; NEI 2020 VOC 16), CO 22 (NEI 39), NO2 10 (NEI NOx 62), toluene 1.0 (TAC 0.43). For the
-  refinery it gives benzene 1.1 (TAC 2.1), toluene 0.8 (TAC 2.9) and xylenes 3.1 (TAC 2.2), but SO2 0.9, NO2 16 and
-  CO 70 against NEI 208, 596 and 504: ground sites do not see the hot, buoyant stack emissions, so these are the
+- **Plume chemistry** is the only source-specific estimate for the other species. In Q4 2025 (step 42) it gives, for Hite, tVOC 20 t/yr
+  (isobutylene-equivalent; NEI 2020 VOC 16), CO 24 (NEI 39), NO2 12 (NEI NOx 62), toluene 1.1 (TAC 0.43). For the
+  refinery it gives benzene 1.2 (TAC 2.1), toluene 0.9 (TAC 2.9) and xylenes 3.5 (TAC 2.2), but SO2 1.0, NO2 18 and
+  CO 78 against NEI 208, 596 and 504: ground sites do not see the hot, buoyant stack emissions, so these are the
   ground-level (fugitive) part co-emitted with H2S. CO, benzene and NO2 were also used to attribute the plumes, so their
   ratios are partly circular.
 - **Plume chemistry over all of 2025** (step 43; `results/plume_chemistry_2025*.csv`). Detection over 2025 with the
