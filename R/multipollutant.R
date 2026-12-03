@@ -126,13 +126,31 @@ nnls_multi <- function(enh, FP, base, wf, sp, hr, tt, gain, site_mask = NULL, mi
   fit <- nnls::nnls(as.matrix(G[, src, with = FALSE])*w, G$o*w)
   setNames(fit$x*TPY_PER_GS, src)
 }
-# Q4 2025 plume chemistry: emission ratio dX/dH2S (ppb/ppb, H2S gain-corrected) over attributed event-sites in transport
-plume_ratios <- function(EV, SR, cls, nb = 500, seed = 1) {
-  evc <- EV[final == cls & regime == "transport"]$ev; d <- SR[ev %in% evc & is.finite(dh2s) & dh2s > 0]
-  d[, g := mapply(function(s, t) site_gain(s, t), site, tpeak)]; d[, h := dh2s/g]
-  cols <- c(so2 = "dso2", no2 = "dno2", co = "dco", tvoc = "dtvoc", benz = "dbenz", tol = "dtol", xyl = "dxyl"); set.seed(seed)
-  rbindlist(lapply(names(cols), function(k) { x <- d[is.finite(get(cols[[k]]))]; if (nrow(x) < 5) return(NULL)
-    f <- SPECIES_INFO[sp == k]$to_ppb; r <- sum(x[[cols[[k]]]])*f/sum(x$h)
-    evs <- unique(x$ev); b <- replicate(nb, { e <- sample(evs, length(evs), TRUE); y <- x[data.table(ev = e), on = "ev", allow.cartesian = TRUE]; sum(y[[cols[[k]]]])*f/sum(y$h) })
-    data.table(source = cls, species = k, n_event_sites = nrow(x), n_events = length(evs), ratio_ppb_per_ppb = r, lo = unname(quantile(b, .025)), hi = unname(quantile(b, .975))) }))
+# plume chemistry: emission ratio dX/dH2S (ppb/ppb) over the event-sites of events attributed to `cls`, transport only.
+# dX and dH2S are means over the same 35-min window around the site peak (mh2s; older outputs fall back to the peak
+# dh2s); H2S is divided by the instrument gain.  ratio = sum(dX)/sum(dH2S) (enhancement-weighted); CI = event bootstrap.
+# attr = "final" (geometry + chemistry) or "geom_attrib" (geometry only: no circularity for CO, benzene, NO2).
+plume_ratios <- function(EV, SR, cls, attr = "final", nb = 500, seed = 1, by = NULL) {
+  evc <- EV[get(attr) == cls & regime == "transport"]$ev; h0 <- if ("mh2s" %in% names(SR)) "mh2s" else "dh2s"
+  d <- SR[ev %in% evc & is.finite(get(h0)) & get(h0) > 0]
+  d[, g := mapply(function(s, t) site_gain(s, t), site, tpeak)]; d[, h := get(h0)/g]
+  if (!is.null(by)) d <- merge(d, EV[, c("ev", by), with = FALSE], by = "ev")
+  cols <- c(so2 = "dso2", no2 = "dno2", co = "dco", tvoc = "dtvoc", benz = "dbenz", tol = "dtol", ebz = "debz", xyl = "dxyl"); set.seed(seed)
+  one <- function(x, k) { f <- SPECIES_INFO[sp == k]$to_ppb; cn <- cols[[k]]; r <- sum(x[[cn]])*f/sum(x$h); evs <- unique(x$ev)
+    b <- replicate(nb, { e <- sample(evs, length(evs), TRUE); y <- x[data.table(ev = e), on = "ev", allow.cartesian = TRUE]; sum(y[[cn]])*f/sum(y$h) })
+    data.table(source = cls, attribution = attr, species = k, n_event_sites = nrow(x), n_events = length(evs), ratio_ppb_per_ppb = r,
+               lo = unname(quantile(b, .025)), hi = unname(quantile(b, .975)), median_site_ratio = median(x[[cn]]*f/x$h)) }
+  grp <- if (is.null(by)) list(all = d) else split(d, by = by)
+  rbindlist(lapply(names(grp), function(gn) rbindlist(lapply(intersect(names(cols), sub("^d", "", names(d))), function(k) {
+    x <- grp[[gn]][is.finite(get(cols[[k]]))]; if (length(unique(x$ev)) < 5) return(NULL); o <- one(x, k); if (!is.null(by)) o[, group := gn]; o }))))
+}
+# per-site masks from co-pollutant enhancement (traffic screen): TRUE = keep.  A 5-min step is dropped when the NO2
+# enhancement exceeds the site's `q` quantile while H2S is not enhanced (> 1 ppb), i.e. a combustion/traffic plume
+# without H2S, or when CO is enhanced > co_ppm.
+traffic_mask <- function(EN, EH, q = 0.9, co_ppm = 0.1) {
+  setNames(lapply(colnames(EH), function(s) {
+    keep <- rep(TRUE, nrow(EH))
+    if (!is.null(EN$no2) && s %in% colnames(EN$no2)) { x <- EN$no2[, s]; thr <- quantile(x, q, na.rm = TRUE); keep <- keep & !(is.finite(x) & x > thr & !(is.finite(EH[, s]) & EH[, s] > 1)) }
+    if (!is.null(EN$co) && s %in% colnames(EN$co)) { x <- EN$co[, s]; keep <- keep & !(is.finite(x) & x > co_ppm) }
+    keep }), colnames(EH))
 }

@@ -55,6 +55,12 @@ if (!is.null(mp)) {
 }
 if (file.exists(file.path(RESULTS, "descriptive_ccnd_by_site_year.csv"))) { D <- fread(file.path(RESULTS, "descriptive_ccnd_by_site_year.csv"))
   check("descriptive: 9 species summarised", uniqueN(D$species) == 9, uniqueN(D$species)) }
+pc <- K$plume_chemistry_2025
+if (!is.null(pc)) {
+  check("2025 plume chemistry: >= 40 Hite and >= 15 refinery transport events (geometry only)", pc$n_hite_geom_transport >= 40 && pc$n_refinery_geom_transport >= 15,
+        paste(pc$n_hite_geom_transport, pc$n_refinery_geom_transport))
+  check("traffic screen changes 2025 Hite H2S by < 10%", abs(pc$hite_traffic/K$invert_2024_2025$hite_2025_transport - 1) < 0.1, sprintf("%.1f", pc$hite_traffic))
+}
 # 5 regression against expected values
 for (sec in names(EXP)) for (k in names(EXP[[sec]])) {
   e <- EXP[[sec]][[k]]; got <- K[[sec]][[k]]

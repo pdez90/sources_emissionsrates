@@ -35,10 +35,10 @@ R/                    library (sourced by every script)
   detect.R            network plume detection, geometry likelihood, chemistry likelihood ratio
   invert.R            zeros-retained ratio estimator, binned NNLS, plume-conditioned estimator, bootstrap
   multipollutant.R    species table, highway line sources, descriptive statistics, mobile-lab passes, multi-source NNLS,
-                      plume-chemistry emission ratios
+                      plume-chemistry emission ratios, traffic screen
   results.R           key_numbers.json, CSV writer
 scripts/              01-07 build data, 10 validate, 20 detect, 30 invert (H2S), 40 descriptive statistics,
-                      41 mobile vs fixed sites, 42 all-species emission estimates, 99 vet
+                      41 mobile vs fixed sites, 42 all-species emission estimates, 43 2025 plume chemistry, 99 vet
 data/processed/       compact inputs (committed); every timestamp is fixed MST (UTC-7), interval end
   ccnd_5min_h2s.csv.gz    t_mst, quarter, h2s_CM1..CM10 (ppb, as published: trailing 1-h means, floored at 0)
   ccnd_5min_wind.csv.gz   u_, v_, ws_CM1..CM10 (m/s; u,v = vector towards)
@@ -144,6 +144,23 @@ reference check (Birch); the other species are used as published.
   CO 70 against NEI 208, 596 and 504: ground sites do not see the hot, buoyant stack emissions, so these are the
   ground-level (fugitive) part co-emitted with H2S. CO, benzene and NO2 were also used to attribute the plumes, so their
   ratios are partly circular.
+- **Plume chemistry over all of 2025** (step 43; `results/plume_chemistry_2025*.csv`). Detection over 2025 with the
+  CM8-scaled wind finds 1,048 events: 63 Hite and 33 refinery transport events (geometry + chemistry), or 58 and 22 by
+  geometry alone, which avoids circularity for CO, benzene and NO2. Q1 has almost none (CM8 masked). The two
+  attributions agree within a factor of 1.6. With Q_H2S from step 30 (Hite 20.7, refinery 8.0 t/yr), geometry-only:
+  Hite tVOC 40 [24-57] (isobutylene-eq; NEI VOC 16), toluene 1.4 [1.0-1.9] (TAC 0.43), benzene 0.8, SO2 3.7, NO2 20
+  (NEI NOx 62); refinery benzene 0.9 [0.6-1.2] (TAC 2.1), toluene 1.4 [0.6-2.5] (TAC 2.9), xylenes 4.8 (TAC 2.2,
+  NEI 6.1), SO2 2.1, NO2 19, CO 74 (NEI 208, 596, 504). Hite CO/H2S varies 3x between quarters (3.6-11.8), so the Hite
+  CO estimate (120-140 t/yr) is not reliable; traffic near Hite likely contributes.
+- **Inverse check.** If the CDPHE TAC 2024 refinery benzene and toluene are right, the measured ratios imply refinery
+  H2S of 17-19 t/yr (NEI: 12-14), well above the 8 t/yr inverted from H2S and the 2.3 t/yr reported. For Hite, TAC
+  toluene and NEI VOC imply 6-8 t/yr, below the 21 t/yr inverted. Either the inventories are off for these species or
+  the CCND BTEX/tVOC channels are biased; none of them has a reference check.
+- **Suncor vs P66** cannot be separated by chemistry with the fixed sites: only 7 refinery event-sites (6 Suncor, 1 P66)
+  had wind pointing at one facility and clearly away from the other.
+- **Traffic screen** (drop 5-min steps with an NO2 or CO plume but no H2S; 11% of transport steps): 2025 Hite H2S
+  20.7 -> 20.1, refinery 8.0 -> 8.0, null-point median 8.2 -> 6.4. The refinery estimate still does not clear the
+  null test. One null point 2.5 km NNW of Hite gets 19 t/yr, consistent with the unexplained NNW signal at CM9.
 - **Highways**: CO 26 t per km of carriageway per year (TIGER S1100 lines in the box, 186 km), within the range expected
   from traffic volumes, but the same estimator also assigns 145 t/yr of H2S to the highways, so the highway terms absorb
   any spatially widespread enhancement and are upper bounds.

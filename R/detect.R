@@ -5,7 +5,7 @@
 # silent ones, plus an 'other' class (p = 0.15).  The chemistry likelihood ratio (refinery vs Hite) is trained on
 # geometry-clear site plumes.
 CAND <- c("HiteMain", "HiteNorth", "Suncor", "P66")
-SPECIES <- c("so2", "no2", "co", "tvoc", "benz", "tol", "xyl")
+SPECIES <- c("so2", "no2", "co", "tvoc", "benz", "tol", "ebz", "xyl")
 phit <- function(dA, d) 0.85*exp(-dA^2/(2*20^2))*min(1, 2000/d) + 0.03
 panel_q4 <- function(P, b5, start = "2025-10-01 00:05:00", end = "2026-01-01 00:00:00") {
   tt <- seq(as.POSIXct(start, tz = TZ_MST), as.POSIXct(end, tz = TZ_MST), by = 300); i <- match(as.numeric(tt), as.numeric(P$t))
@@ -43,8 +43,9 @@ detect_events <- function(tt, X, U, V, min_ppb = 2, min_len = 3, pad_min = 45) {
       for (c in CAND) { p <- phit(abs(angdiff(w, brg[[s]][[c]]["bearing"])), brg[[s]][[c]]["dist"]); L[c] <- L[c] + log(if (!is.null(hit[[s]])) p else 1 - p) }
       Lo <- Lo + log(if (!is.null(hit[[s]])) 0.15 else 0.85)
       if (!is.null(hit[[s]])) {
-        r <- list(ev = e, site = s, tpeak = tt[ti], dh2s = hit[[s]][2], wfrom = w, wspd = ws[ti])
-        for (sp in SPECIES) if (!is.null(E[[sp]]) && s %in% colnames(E[[sp]])) { j <- max(1, ti - 3):min(n, ti + 3); x <- E[[sp]][j, s]
+        j <- max(1, ti - 3):min(n, ti + 3)
+        r <- list(ev = e, site = s, tpeak = tt[ti], dh2s = hit[[s]][2], mh2s = mean(eh[j, s], na.rm = TRUE), wfrom = w, wspd = ws[ti])
+        for (sp in SPECIES) if (!is.null(E[[sp]]) && s %in% colnames(E[[sp]])) { x <- E[[sp]][j, s]
           r[[paste0("d", sp)]] <- if (any(is.finite(x))) mean(x, na.rm = TRUE) else NA_real_ }
         for (c in CAND) r[[paste0("dang_", c)]] <- abs(angdiff(w, brg[[s]][[c]]["bearing"]))
         srows[[length(srows) + 1]] <- as.data.table(r)

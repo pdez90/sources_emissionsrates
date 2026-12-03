@@ -104,7 +104,24 @@
     "h2s_null_max": 13.543136,
     "highways_co_t_per_km": 26.030853,
     "hite_h2s_nnls": 8.452082,
-    "refinery_benz_plume": 1.076686,
+    "refinery_benz_plume": 1.209735,
     "refinery_benz_tac2024": 2.075637
+  },
+  "plume_chemistry_2025": {
+    "n_events": 1048,
+    "n_hite_final": 63,
+    "n_refinery_final": 33,
+    "n_hite_geom_transport": 58,
+    "n_refinery_geom_transport": 22,
+    "hite_tvoc": 40.357521,
+    "hite_co": 136.941793,
+    "hite_so2": 3.736773,
+    "refinery_benz": 0.881384,
+    "refinery_tol": 1.388367,
+    "null_median_none": 8.23517,
+    "null_median_traffic": 6.412867,
+    "hite_traffic": 20.114733,
+    "refinery_traffic": 8.029977,
+    "refinery_h2s_implied_by_tac_benz": 18.93964
   }
 }
