@@ -61,6 +61,10 @@ if (!is.null(pc)) {
         paste(pc$n_hite_geom_transport, pc$n_refinery_geom_transport))
   check("traffic screen changes 2025 Hite H2S by < 10%", abs(pc$hite_traffic/K$invert_2024_2025$hite_2025_transport - 1) < 0.1, sprintf("%.1f", pc$hite_traffic))
 }
+us <- K$unknown_source_2025
+if (!is.null(us)) { d <- bearing(SOURCES$HitePoint, c(us$peak_lat_no_cm6_cm9, us$peak_lon_no_cm6_cm9))["dist"]
+  check("unknown-source scan: best extra source within 1.5 km of Hite (same peak with and without CM6/CM9)", d < 1500 &&
+        us$peak_lat_all == us$peak_lat_no_cm6_cm9 && us$peak_lon_all == us$peak_lon_no_cm6_cm9, sprintf("%.0f m", d)) }
 # 5 regression against expected values
 for (sec in names(EXP)) for (k in names(EXP[[sec]])) {
   e <- EXP[[sec]][[k]]; got <- K[[sec]][[k]]

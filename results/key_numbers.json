@@ -123,5 +123,12 @@
     "hite_traffic": 20.114733,
     "refinery_traffic": 8.029977,
     "refinery_h2s_implied_by_tac_benz": 18.93964
+  },
+  "unknown_source_2025": {
+    "peak_lat_all": 39.81,
+    "peak_lon_all": -104.962,
+    "peak_lat_no_cm6_cm9": 39.81,
+    "peak_lon_no_cm6_cm9": -104.962,
+    "peak_q_no_cm6_cm9": 10.66298
   }
 }

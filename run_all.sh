@@ -20,4 +20,5 @@ $RS scripts/40_descriptive.R           # descriptive statistics: CCND (all speci
 $RS scripts/41_mobile_compare.R        # mobile passes vs fixed sites (skips without the mobile file)
 $RS scripts/42_multipollutant.R        # all-species emission estimates: Hite, refinery, highways; null-source test; inventories
 $RS scripts/43_plume_chemistry_2025.R  # 2025 plume detection + co-pollutant/H2S ratios, Suncor vs P66, traffic screen
+$RS scripts/44_unknown_source_scan.R  # ~8 min: residual roses + grid scan for sources not in the model
 $RS scripts/99_vet.R                   # checks; exits non-zero on failure

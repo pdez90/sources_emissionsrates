@@ -38,7 +38,7 @@ R/                    library (sourced by every script)
                       plume-chemistry emission ratios, traffic screen
   results.R           key_numbers.json, CSV writer
 scripts/              01-07 build data, 10 validate, 20 detect, 30 invert (H2S), 40 descriptive statistics,
-                      41 mobile vs fixed sites, 42 all-species emission estimates, 43 2025 plume chemistry, 99 vet
+                      41 mobile vs fixed sites, 42 all-species emission estimates, 43 2025 plume chemistry, 44 unknown-source scan, 99 vet
 data/processed/       compact inputs (committed); every timestamp is fixed MST (UTC-7), interval end
   ccnd_5min_h2s.csv.gz    t_mst, quarter, h2s_CM1..CM10 (ppb, as published: trailing 1-h means, floored at 0)
   ccnd_5min_wind.csv.gz   u_, v_, ws_CM1..CM10 (m/s; u,v = vector towards)
@@ -161,6 +161,17 @@ reference check (Birch); the other species are used as published.
 - **Traffic screen** (drop 5-min steps with an NO2 or CO plume but no H2S; 11% of transport steps): 2025 Hite H2S
   20.7 -> 20.1, refinery 8.0 -> 8.0, null-point median 8.2 -> 6.4. The refinery estimate still does not clear the
   null test. One null point 2.5 km NNW of Hite gets 19 t/yr, consistent with the unexplained NNW signal at CM9.
+- **Search for unmodelled H2S sources** (step 44; `results/unknown_source_*.csv`). After subtracting Hite (20.7),
+  Suncor (6.2) and P66 (1.8) t/yr, the south and south-west sites (CM2, CM6, CM9) all keep excess H2S with wind from
+  330-360 deg, and CM8 with wind from 230-240 deg. A grid scan (a trial source at every node of a ~550 m grid, fitted to
+  all sites' residuals) peaks at 39.810, -104.962, 550 m due west of the modelled Hite centre, at about 12 t/yr. The
+  peak is the same with all sites, without CM9, and without CM6 and CM9. A weaker ridge runs 2-3 km NNW from there
+  (39.825-39.835, -104.969 to -104.975; 19-27 t/yr), along the line the southern sites look down, so its distance is
+  poorly constrained. This fits the west side of the Hite site: Metro's own odor study names the Delgany interceptor
+  system on the plant's north-west corner (I-70 siphon, 1977; interceptor, 1979) as an H2S source and an odor-control
+  facility for the Delgany and South Thornton interceptors was bid at 6450 York St in 2023. Interceptor and headworks
+  emissions on the west edge are therefore the leading explanation; if they are added to the plant, the Hite site total
+  could be ~30 t/yr rather than 21. Confirming this needs Metro's site layout and the odor-control start-up date.
 - **Highways**: CO 26 t per km of carriageway per year (TIGER S1100 lines in the box, 186 km), within the range expected
   from traffic volumes, but the same estimator also assigns 145 t/yr of H2S to the highways, so the highway terms absorb
   any spatially widespread enhancement and are upper bounds.
