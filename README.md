@@ -176,6 +176,23 @@ reference check (Birch); the other species are used as published.
   from traffic volumes, but the same estimator also assigns 145 t/yr of H2S to the highways, so the highway terms absorb
   any spatially widespread enhancement and are upper bounds.
 
+## Interactive explorer (Shiny app, private)
+
+`shiny_app/` is an R Shiny app for exploring the data and results: a site map, time series (published 1-h, 5-min and
+native 5-min, with Birch and the regional wind), diurnal/weekday/monthly patterns and pollution roses, a plume browser
+(each detected event with its upwind lines, all-site H2S, source probabilities and co-pollutants), the emission
+estimates and checks, the unknown-source scan, plume chemistry against inventories, and the CDPHE mobile labs
+(200 m means, single drives against the CCND sites, pass-by-pass comparison).
+
+```
+Rscript shiny_app/prep_app_data.R        # after run_all.sh; writes shiny_app/data/*.rds (~20 MB)
+Rscript -e 'shiny::runApp("shiny_app")'
+```
+
+Needs the R packages shiny, bslib, plotly, DT and data.table. `shiny_app/data/` is git-ignored because it holds the
+Onterris native 5-min data and the CDPHE 1-Hz mobile record: keep the app local (or on a password-protected server)
+until the data owners agree to publication.
+
 ## Main caveats
 
 - The original-sensor gain (0.70) comes from one collocated sensor (CM4) over one quarter.

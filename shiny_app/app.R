@@ -1,0 +1,389 @@
+# North Denver H2S explorer: CCND community network, CDPHE Birch Street, CDPHE mobile labs, and the emission
+# estimates from the sources_emissionsrates pipeline.  Data: shiny_app/data/*.rds (built by prep_app_data.R).
+# PRIVATE: the data folder holds Onterris native 5-min data and CDPHE 1-Hz mobile data. Run locally.
+library(shiny); library(bslib); library(plotly); library(DT); library(data.table)
+
+TZ <- "Etc/GMT+7"                                     # fixed MST, as in the pipeline
+DATA <- if (dir.exists("data")) "data" else file.path("shiny_app", "data")
+ld <- function(f) { p <- file.path(DATA, f); if (file.exists(p)) readRDS(p) else NULL }
+META <- ld("meta.rds"); H <- ld("ccnd_hourly.rds"); H5 <- ld("ccnd_h2s_5min.rds"); WR <- ld("wind_regional.rds")
+N5 <- ld("ccnd_native5.rds"); B1 <- ld("birch_1min.rds"); EV <- ld("events.rds"); RES <- ld("results.rds")
+MOB <- ld("mobile_1hz.rds"); MOBS <- ld("mobile_summary.rds")
+if (is.null(META)) stop("No app data. Run: Rscript shiny_app/prep_app_data.R")
+
+SITES <- META$sites; SRC <- META$sources; SPI <- META$species; CCND <- setdiff(SITES$site, "BIRCH")
+SP_CHOICES <- setNames(SPI$sp, paste0(SPI$label, " (", SPI$unit, ")"))
+MOB_SP <- c("H2S" = "h2s", "Benzene" = "benz", "Toluene" = "tol", "Xylenes" = "xyl", "Trimethylbenzene" = "tmb", "HCN" = "hcn")
+SITE_COL <- setNames(c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6761d", "#666666", "#1f78b4", "#b2df8a", "#000000"), SITES$site)
+CENTER <- list(lat = 39.812, lon = -104.94)
+fmt <- function(t) format(t, "%Y-%m-%d %H:%M:%S", tz = TZ)
+unit_of <- function(k) SPI[sp == k]$unit
+label_of <- function(k) { x <- SPI[sp == k]$label; if (length(x)) x else names(MOB_SP)[MOB_SP == k] }
+T101 <- c("CM1", "CM2", "CM6", "CM7", "CM8", "CM10")
+CM8_BAD <- as.POSIXct(c("2025-02-20 00:00", "2025-03-04 00:00"), tz = TZ)      # CM8 analyzer start-up anomaly (H2S hidden)
+CM8_MASK <- TRUE
+gain_vec <- function(s, t) if (s %in% T101) ifelse(t >= META$t101_start, 1, META$gain) else rep(META$gain, length(t))
+wind_from <- function(u, v) (atan2(-u, -v)*180/pi) %% 360
+dest <- function(lat, lon, brg, d) list(lat = lat + d*cos(brg*pi/180)/110540, lon = lon + d*sin(brg*pi/180)/(111320*cos(lat*pi/180)))
+
+# long table (t, site, value) of a CCND series between t0 and t1
+ccnd_series <- function(k, sites, t0, t1, res = "hourly", gain = FALSE) {
+  if (res == "native5" && !is.null(N5) && !is.null(N5[[k]])) { tt <- N5$t; M <- N5[[k]] }
+  else if (res == "5min" && k == "h2s") { tt <- H5$t; M <- H5$h2s }
+  else { if (is.null(H[[k]])) return(NULL); tt <- H$t; M <- H[[k]] }
+  i <- which(tt >= t0 & tt <= t1); sites <- intersect(sites, colnames(M)); if (!length(i) || !length(sites)) return(NULL)
+  d <- rbindlist(lapply(sites, function(s) { v <- M[i, s]; if (gain && k == "h2s") v <- v/gain_vec(s, tt[i]); data.table(t = tt[i], site = s, value = v) }))
+  d <- d[is.finite(value)]
+  if (k == "h2s" && CM8_MASK) d <- d[!(site == "CM8" & t >= CM8_BAD[1] & t <= CM8_BAD[2])]
+  d
+}
+aggregate_ts <- function(d, by) {
+  if (by == "none") return(d)
+  sec <- c(hour = 3600, day = 86400)[[by]]
+  d[, tb := as.POSIXct(floor((as.numeric(t) + 7*3600)/sec)*sec - 7*3600, origin = "1970-01-01", tz = TZ)][, .(value = mean(value)), by = .(t = tb, site)]
+}
+regional_wind <- function(t0, t1) { i <- which(WR$t >= t0 & WR$t <= t1); data.table(t = WR$t[i], u = WR$u[i], v = WR$v[i])[, `:=`(ws = sqrt(u^2 + v^2), wd = wind_from(u, v))][] }
+base_map <- function(p, zoom = 12, center = CENTER) layout(p, mapbox = list(style = "open-street-map", zoom = zoom, center = center), margin = list(l = 0, r = 0, t = 0, b = 0), legend = list(x = 0.01, y = 0.99))
+add_sources <- function(p) add_trace(p, data = SRC, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~source, textposition = "top right",
+  marker = list(size = 13, color = "black", symbol = "circle"), name = "Sources", hoverinfo = "text", inherit = FALSE)
+note <- function(...) div(class = "text-muted small", ...)
+dr_default <- c(as.Date("2025-01-01"), as.Date("2025-12-31"))
+DT_ <- function(d, n = 10, ...) datatable(d, rownames = FALSE, options = list(pageLength = n, scrollX = TRUE, dom = "tip"), ...)
+sig <- function(d) { d <- copy(d); for (j in names(d)) if (is.numeric(d[[j]])) set(d, j = j, value = signif(d[[j]], 3)); d }
+
+# ============================== UI ==============================
+ui <- page_navbar(
+  title = "North Denver H2S explorer", theme = bs_theme(version = 5, bootswatch = "flatly"), fillable = FALSE,
+  nav_panel("Map",
+    layout_sidebar(sidebar = sidebar(width = 300,
+        selectInput("m_sp", "Pollutant", SP_CHOICES, "h2s"),
+        dateRangeInput("m_dr", "Period", dr_default[1], dr_default[2], min = "2021-08-16", max = "2026-06-30"),
+        radioButtons("m_stat", "Statistic", c("Mean" = "mean", "95th percentile" = "p95", "Share of hours > 0" = "nz"), "mean"),
+        checkboxInput("m_gain", "Correct H2S for sensor gain", TRUE),
+        checkboxInput("m_mob", "Overlay mobile 200 m grid means", FALSE),
+        note("CCND values are the published 1-h means. Gain correction divides the original sensors by 0.70 (from the",
+             " CM4-Birch collocation); T101 sites from 2025 are not corrected. Birch is shown for H2S from Oct 2025.")),
+      card(full_screen = TRUE, card_header("Sites and sources"), plotlyOutput("m_map", height = "560px")),
+      card(card_header("Site statistics"), DTOutput("m_tab")))),
+  nav_panel("Time series",
+    layout_sidebar(sidebar = sidebar(width = 300,
+        selectInput("t_sp", "Pollutant", SP_CHOICES, "h2s"),
+        selectizeInput("t_sites", "Sites", CCND, c("CM4", "CM8", "CM10"), multiple = TRUE),
+        dateRangeInput("t_dr", "Period", as.Date("2025-10-01"), as.Date("2025-10-31"), min = "2021-08-16", max = "2026-06-30"),
+        radioButtons("t_src", "CCND data", c("Published 1-h means" = "hourly", "Published 5-min steps (H2S)" = "5min", "Native 5-min (Onterris; 2024-25)" = "native5"), "hourly"),
+        radioButtons("t_agg", "Average to", c("Automatic" = "auto", "None" = "none", "Hour" = "hour", "Day" = "day"), "auto"),
+        checkboxInput("t_gain", "Correct H2S for sensor gain", FALSE),
+        checkboxInput("t_birch", "Add Birch Street (H2S, 1-min, Oct 2025 on)", TRUE),
+        note("Automatic averaging: none up to 14 days, hourly up to 120 days, daily beyond. The lower panel is the",
+             " regional transport wind (CM8 x 1/0.37): direction the wind blows from, coloured by speed.")),
+      card(full_screen = TRUE, plotlyOutput("t_plot", height = "620px")))),
+  nav_panel("Patterns",
+    layout_sidebar(sidebar = sidebar(width = 300,
+        selectInput("p_sp", "Pollutant", SP_CHOICES, "h2s"),
+        selectizeInput("p_sites", "Sites", CCND, c("CM2", "CM4", "CM8", "CM9"), multiple = TRUE),
+        dateRangeInput("p_dr", "Period", dr_default[1], dr_default[2], min = "2021-08-16", max = "2025-12-31"),
+        checkboxInput("p_gain", "Correct H2S for sensor gain", TRUE),
+        radioButtons("p_rose", "Wind rose statistic", c("Mean concentration" = "mean", "Chance of exceeding site 90th percentile (CPF)" = "cpf"), "mean"),
+        sliderInput("p_ws", "Minimum wind speed for roses (m/s)", 0, 3, 0.8, 0.1),
+        note("Roses use the regional wind; a lobe points toward the direction the polluted air came from.")),
+      navset_card_tab(full_screen = TRUE,
+        nav_panel("Diurnal", plotlyOutput("p_diurnal", height = "460px")),
+        nav_panel("Weekday", plotlyOutput("p_week", height = "460px")),
+        nav_panel("Monthly", plotlyOutput("p_month", height = "460px")),
+        nav_panel("Hour x month", plotlyOutput("p_heat", height = "460px")),
+        nav_panel("Pollution roses", plotlyOutput("p_rose_plot", height = "560px"))))),
+  nav_panel("Plumes",
+    layout_sidebar(sidebar = sidebar(width = 300,
+        radioButtons("e_set", "Event set", c("2025, CCND (CM8 wind)" = "2025", "Q4 2025, CCND + Birch (Birch wind)" = "q4_2025"), "2025"),
+        checkboxGroupInput("e_cls", "Attribution", c("Hite", "Refinery", "ambiguous", "other/local", "stagnation"), c("Hite", "Refinery")),
+        sliderInput("e_min", "Minimum peak H2S enhancement (ppb)", 0, 30, 2, 1),
+        sliderInput("e_nsites", "Minimum sites", 1, 10, 1, 1),
+        radioButtons("e_ts", "H2S shown", c("Published 5-min steps" = "5min", "Native 5-min (Onterris)" = "native5"), "5min"),
+        note("Select a row to see the plume. Lines on the map run upwind from each site that saw the plume, along the",
+             " regional wind at its peak; where they converge is where the air came from. 'final' combines geometry and",
+             " chemistry; 'geom_attrib' is geometry alone.")),
+      card(card_header("Detected network events"), DTOutput("e_tab")),
+      layout_columns(col_widths = c(6, 6),
+        card(full_screen = TRUE, card_header("Where it came from"), plotlyOutput("e_map", height = "480px")),
+        card(full_screen = TRUE, card_header("H2S at every site (+/- 3 h)"), plotlyOutput("e_ts_plot", height = "480px"))),
+      layout_columns(col_widths = c(4, 8),
+        card(card_header("Source probability"), plotlyOutput("e_post", height = "300px")),
+        card(card_header("Sites that saw it: co-pollutants (enhancement over the 35 min around the peak)"), DTOutput("e_sites"))))),
+  nav_panel("Sources & emissions",
+    navset_card_tab(
+      nav_panel("H2S emission rates",
+        layout_columns(col_widths = c(6, 6),
+          card(card_header("Estimates (t/yr)"), DTOutput("s_est")),
+          card(card_header("Checks"), DTOutput("s_checks"))),
+        note("Zeros-retained ratio: total observed enhancement / total modelled footprint over every downwind period,",
+             " median over sites, day-block bootstrap range. Null points are fictitious sources with no known emissions;",
+             " an estimate that does not clearly exceed them is not distinguishable from background.")),
+      nav_panel("Where else? (source scan)",
+        layout_sidebar(sidebar = sidebar(width = 280,
+            radioButtons("s_set", "Sites used", c("All" = "all", "Without CM9" = "no_cm9", "Without CM6 and CM9" = "no_cm6_cm9"), "no_cm6_cm9"),
+            selectInput("s_rose_site", "Residual rose for site", CCND, "CM9"),
+            note("After removing modelled Hite, Suncor and P66, a trial source is placed at every grid node; colour =",
+                 " how much it improves the fit (1 = best). Peak: 550 m west of the modelled Hite centre, the plant's",
+                 " west edge where Metro's Delgany interceptor enters.")),
+          layout_columns(col_widths = c(8, 4),
+            plotlyOutput("s_scan", height = "560px"), plotlyOutput("s_rose", height = "560px")))),
+      nav_panel("Other pollutants",
+        layout_sidebar(sidebar = sidebar(width = 280,
+            radioButtons("s_attr", "Plume attribution", c("Geometry only" = "geom_attrib", "Geometry + chemistry" = "final"), "geom_attrib"),
+            note("Plume chemistry: emission ratio to H2S in attributed 2025 plumes x the H2S rate. Inventories: CDPHE",
+                 " toxic air contaminants CY2024 (TAC) and NEI 2020. Refinery SO2/NO2/CO come from hot stacks the",
+                 " ground monitors do not see. tVOC is isobutylene-equivalent. CCND xylenes look biased high.")),
+          plotlyOutput("s_chem", height = "430px"), DTOutput("s_chem_tab"))))),
+  nav_panel("Mobile labs",
+    navset_card_tab(
+      nav_panel("Map of averages",
+        layout_sidebar(sidebar = sidebar(width = 280, selectInput("mo_gsp", "Pollutant", MOB_SP[1:4], "h2s"),
+            note("Mean of all 1-Hz readings in each 200 m cell, Feb 2023 - Jun 2025, cells with >= 60 s.")),
+          plotlyOutput("mo_grid", height = "600px"))),
+      nav_panel("One drive",
+        layout_sidebar(sidebar = sidebar(width = 300,
+            selectInput("mo_day", "Day", NULL), selectInput("mo_sp", "Pollutant", MOB_SP, "h2s"),
+            sliderInput("mo_smooth", "Smooth mobile readings (s)", 1, 120, 30, 1),
+            note("Track inside the study area, coloured by the mobile reading (every 2nd second). Circles are the CCND",
+                 " sites, coloured by their published 1-h mean over the drive (same colour scale), where measured.")),
+          layout_columns(col_widths = c(7, 5),
+            plotlyOutput("mo_map", height = "560px"), plotlyOutput("mo_ts", height = "560px")))),
+      nav_panel("Mobile vs fixed sites",
+        layout_sidebar(sidebar = sidebar(width = 280, selectInput("mo_csp", "Pollutant", MOB_SP[1:4], "h2s"),
+            radioButtons("mo_fix", "Fixed-site value", c("CCND published 1-h" = "ccnd1h", "CCND native 5-min" = "native5"), "ccnd1h"),
+            note("Each point is one mobile pass within 300 m of a site (>= 30 s), against the fixed site at the same time.")),
+          layout_columns(col_widths = c(7, 5), plotlyOutput("mo_scatter", height = "500px"), DTOutput("mo_cmp")))))),
+  nav_panel("About",
+    card(card_body(
+      h4("What this is"),
+      p("An explorer for the data and results behind the analysis of hydrogen sulfide (H2S) emissions from Metro Water",
+        " Recovery's Robert W. Hite Treatment Facility and the Suncor / Phillips 66 refinery complex in north Denver and",
+        " Commerce City. Code: github.com/pdez90/sources_emissionsrates."),
+      h4("Data"),
+      tags$ul(
+        tags$li("CCND community network (CM1-CM10; Onterris/Montrose): published 1-h means of H2S, SO2, NO2, CO, tVOC and",
+                " (2025, six sites) BTEX; native 5-min values for 2024-2025 shared by Onterris on request."),
+        tags$li("CDPHE MT GOAT Birch Street: Teledyne T101 H2S at 1 s (shown as 1-min), Oct 2025 - Jun 2026."),
+        tags$li("CDPHE mobile laboratories: 1 Hz, Feb 2023 - Jun 2025, inside the study area."),
+        tags$li("Wind: CCND CM8 vane, speed scaled by 1/0.37 to match Birch (regional transport wind)."),
+        tags$li("Map backgrounds are OpenStreetMap tiles and need an internet connection.")),
+      h4("Important caveats"),
+      tags$ul(
+        tags$li("Six CCND sites switched to Teledyne T101 analyzers in 2025; the others kept the original sensors, which",
+                " read about 0.72 x the true plume enhancement at CM4. Install dates are assumed (1 Jan 2025)."),
+        tags$li("Only H2S has a reference check. Other CCND species are shown as published."),
+        tags$li("2024 H2S is heavily censored (91% of native 5-min values are zero)."),
+        tags$li("CM8 read implausibly high H2S on 20 Feb - 3 Mar 2025 (start-up issue); it is excluded from estimates.")),
+      h4("Private data"),
+      p("This app contains the Onterris native 5-min data and CDPHE 1-Hz mobile data, which are not public.",
+        " Do not deploy it publicly without the data owners' agreement."))))
+)
+
+# ============================== server ==============================
+server <- function(input, output, session) {
+  # ---------- Map ----------
+  site_stats <- reactive({
+    k <- input$m_sp; t0 <- as.POSIXct(paste(input$m_dr[1], "00:00"), tz = TZ); t1 <- as.POSIXct(paste(input$m_dr[2], "23:59"), tz = TZ)
+    d <- ccnd_series(k, CCND, t0, t1, "hourly", input$m_gain)
+    if (k == "h2s" && !is.null(B1)) { b <- B1[t >= t0 & t <= t1 & is.finite(h2s)]                       # Birch: hourly means, like CCND
+      if (nrow(b)) d <- rbind(d, b[, .(value = mean(h2s), n = .N), by = .(t = as.POSIXct(ceiling(as.numeric(t)/3600)*3600, origin = "1970-01-01", tz = TZ))][n >= 45, .(t, site = "BIRCH", value)]) }
+    if (is.null(d) || !nrow(d)) return(NULL)
+    s <- d[, .(n_hours = .N, mean = mean(value), p95 = unname(quantile(value, .95)), nz = mean(value > 0)), by = site]
+    s[, value := get(input$m_stat)]; merge(SITES, s, by = "site")
+  })
+  output$m_map <- renderPlotly({
+    s <- site_stats(); validate(need(!is.null(s), "No data for this pollutant and period."))
+    lab <- c(mean = "mean", p95 = "95th pct", nz = "share > 0")[[input$m_stat]]; u <- if (input$m_stat == "nz") "" else unit_of(input$m_sp)
+    p <- plot_ly()
+    if (input$m_mob && !is.null(MOBS$grid) && input$m_sp %in% names(MOBS$grid)) {
+      g <- MOBS$grid[is.finite(get(input$m_sp))]; g[, v := get(input$m_sp)]; hi <- quantile(g$v, 0.98)
+      p <- add_trace(p, data = g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, name = "Mobile 200 m mean",
+        marker = list(size = 7, opacity = 0.6, color = ~pmin(v, hi), colorscale = "YlOrRd", showscale = FALSE),
+        text = ~sprintf("mobile mean %.2f (%d days)", v, days), hoverinfo = "text")
+    }
+    p <- add_trace(p, data = s, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+      marker = list(size = 22, color = ~value, colorscale = "Viridis", showscale = TRUE, colorbar = list(title = paste(lab, u))),
+      hovertext = ~sprintf("%s<br>%s<br>%s: %.3g %s<br>%d hours", site, instrument, lab, value, u, n_hours), hoverinfo = "text", name = "Monitors")
+    base_map(add_sources(p), 12.3)
+  })
+  output$m_tab <- renderDT({ s <- site_stats(); req(s); DT_(sig(s[, .(site, instrument, n_hours, mean, p95, share_above_zero = nz)]), 11) })
+
+  # ---------- Time series ----------
+  output$t_plot <- renderPlotly({
+    req(length(input$t_sites) > 0 || input$t_birch)
+    k <- input$t_sp; t0 <- as.POSIXct(paste(input$t_dr[1], "00:00"), tz = TZ); t1 <- as.POSIXct(paste(input$t_dr[2], "23:59"), tz = TZ)
+    days <- as.numeric(difftime(t1, t0, units = "days")); agg <- if (input$t_agg == "auto") (if (days <= 14) "none" else if (days <= 120) "hour" else "day") else input$t_agg
+    d <- ccnd_series(k, input$t_sites, t0, t1, input$t_src, input$t_gain)
+    if (k == "h2s" && input$t_birch && !is.null(B1)) { b <- B1[t >= t0 & t <= t1 & is.finite(h2s), .(t, site = "BIRCH", value = h2s)]; if (nrow(b)) d <- rbind(d, b) }
+    validate(need(!is.null(d) && nrow(d) > 0, "No data for this selection (native 5-min covers 2024-2025 for H2S, SO2, NO2, CO)."))
+    d <- aggregate_ts(d, agg); d[, ts := fmt(t)]; setorder(d, site, t)
+    p1 <- plot_ly(d, x = ~ts, y = ~value, color = ~site, colors = SITE_COL[unique(d$site)], type = "scattergl", mode = "lines", line = list(width = 1.2)) |>
+      layout(yaxis = list(title = paste(label_of(k), unit_of(k))), xaxis = list(type = "date"))
+    w <- regional_wind(t0, t1); w <- w[is.finite(wd)]; if (nrow(w) > 20000) w <- w[seq(1, .N, by = ceiling(.N/20000))]
+    p2 <- plot_ly(w, x = ~fmt(t), y = ~wd, type = "scattergl", mode = "markers", marker = list(size = 3, color = ~pmin(ws, 6), colorscale = "Blues", showscale = FALSE),
+      name = "wind from", showlegend = FALSE, text = ~sprintf("%.0f deg, %.1f m/s", wd, ws), hoverinfo = "text") |>
+      layout(xaxis = list(type = "date"), yaxis = list(title = "Wind from (deg)", tickvals = c(0, 90, 180, 270, 360), ticktext = c("N", "E", "S", "W", "N")))
+    subplot(p1, p2, nrows = 2, shareX = TRUE, heights = c(0.72, 0.28), titleY = TRUE) |> layout(xaxis = list(title = "", type = "date"), xaxis2 = list(type = "date"), hovermode = "x unified",
+      title = list(text = sprintf("Averaging: %s", c(none = "none", hour = "hourly", day = "daily")[[agg]]), font = list(size = 12), x = 0.01))
+  })
+
+  # ---------- Patterns ----------
+  pat_data <- reactive({
+    req(length(input$p_sites) > 0)
+    t0 <- as.POSIXct(paste(input$p_dr[1], "00:00"), tz = TZ); t1 <- as.POSIXct(paste(input$p_dr[2], "23:59"), tz = TZ)
+    d <- ccnd_series(input$p_sp, input$p_sites, t0, t1, "hourly", input$p_gain); validate(need(!is.null(d) && nrow(d) > 0, "No data for this selection."))
+    lt <- d$t - 1800                                                   # centre of the averaging hour
+    d[, `:=`(hour = as.integer(format(lt, "%H", tz = TZ)), wday = factor(format(lt, "%a", tz = TZ), levels = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")),
+             month = as.integer(format(lt, "%m", tz = TZ)))][]
+  })
+  ylab <- reactive(paste(label_of(input$p_sp), unit_of(input$p_sp)))
+  line_by <- function(d, x, xt) plot_ly(d, x = as.formula(paste0("~", x)), y = ~value, color = ~site, colors = SITE_COL[unique(d$site)], type = "scatter", mode = "lines+markers") |>
+    layout(xaxis = list(title = xt), yaxis = list(title = ylab()))
+  output$p_diurnal <- renderPlotly(line_by(pat_data()[, .(value = mean(value)), keyby = .(site, hour)], "hour", "Hour (MST, hour centre)"))
+  output$p_week <- renderPlotly(line_by(pat_data()[, .(value = mean(value)), keyby = .(site, wday)], "wday", ""))
+  output$p_month <- renderPlotly(line_by(pat_data()[, .(value = mean(value)), keyby = .(site, month)], "month", "Month"))
+  output$p_heat <- renderPlotly({ d <- pat_data()[, .(value = mean(value)), keyby = .(month, hour)]
+    plot_ly(d, x = ~hour, y = ~month, z = ~value, type = "heatmap", colorscale = "Viridis", colorbar = list(title = unit_of(input$p_sp))) |>
+      layout(xaxis = list(title = "Hour (MST)"), yaxis = list(title = "Month", dtick = 1), title = list(text = "Mean over the selected sites", font = list(size = 12))) })
+  output$p_rose_plot <- renderPlotly({
+    d <- copy(pat_data()); w <- regional_wind(min(d$t) - 3600, max(d$t)); d <- merge(d, w[, .(t, ws, wd)], by = "t")[is.finite(wd) & ws >= input$p_ws]
+    validate(need(nrow(d) > 50, "Too few hours with wind."))
+    d[, sector := (round(wd/10) %% 36)*10]
+    if (input$p_rose == "cpf") { d[, thr := quantile(value, 0.9), by = site]; r <- d[, .(val = mean(value > thr), n = .N), keyby = .(site, sector)] }
+    else r <- d[, .(val = mean(value), n = .N), keyby = .(site, sector)]
+    r <- r[n >= 10]; ss <- unique(r$site); p <- plot_ly()
+    for (s in ss) p <- add_trace(p, data = r[site == s], type = "barpolar", r = ~val, theta = ~sector, name = s, marker = list(color = SITE_COL[[s]], opacity = 0.7),
+      text = ~sprintf("%s %d deg: %.3g (n=%d)", site, sector, val, n), hoverinfo = "text")
+    layout(p, polar = list(angularaxis = list(rotation = 90, direction = "clockwise", tickvals = c(0, 90, 180, 270), ticktext = c("N", "E", "S", "W"))),
+      title = list(text = if (input$p_rose == "cpf") "Chance of a high reading (> site 90th percentile) by wind direction" else paste("Mean", ylab(), "by wind direction"), font = list(size = 12)))
+  })
+
+  # ---------- Plumes ----------
+  ev_tab <- reactive({ e <- EV[[input$e_set]]$events; req(e)
+    e[final %in% input$e_cls & maxdh2s >= input$e_min & nsites >= input$e_nsites][order(-maxdh2s)] })
+  output$e_tab <- renderDT({
+    e <- ev_tab()[, .(event = ev, start = fmt(t0), end = fmt(t1), sites, n_sites = nsites, peak_ppb = maxdh2s, wind_ms = wspd, p_Hite, p_Refinery = p_Ref, p_other,
+      geometry = geom_attrib, final, regime)]
+    DT_(sig(e), 8, selection = list(mode = "single", selected = 1))
+  })
+  sel_ev <- reactive({ i <- input$e_tab_rows_selected; e <- ev_tab(); req(length(i) == 1, nrow(e) >= i); e[i] })
+  sel_sites <- reactive({ e <- sel_ev(); EV[[input$e_set]]$sites[ev == e$ev] })
+  output$e_map <- renderPlotly({
+    s <- merge(sel_sites(), SITES, by = "site"); req(nrow(s) > 0)
+    ln <- rbindlist(lapply(seq_len(nrow(s)), function(j) { d <- dest(s$lat[j], s$lon[j], s$wfrom[j], 4000)
+      data.table(site = s$site[j], lat = c(s$lat[j], d$lat, NA), lon = c(s$lon[j], d$lon, NA)) }))
+    silent <- SITES[!site %in% s$site]
+    p <- plot_ly() |>
+      add_trace(data = ln, type = "scattermapbox", mode = "lines", lat = ~lat, lon = ~lon, line = list(width = 3, color = "#d62728"), name = "Upwind from site", hoverinfo = "none") |>
+      add_trace(data = silent, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 10, color = "grey"), name = "Did not see it",
+        text = ~site, hoverinfo = "text") |>
+      add_trace(data = s, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+        marker = list(size = ~pmin(10 + 2*dh2s, 40), color = "#d62728"), name = "Saw the plume",
+        hovertext = ~sprintf("%s peak +%.1f ppb at %s<br>wind from %.0f deg, %.1f m/s", site, dh2s, fmt(tpeak), wfrom, wspd), hoverinfo = "text")
+    base_map(add_sources(p), 12.2)
+  })
+  output$e_ts_plot <- renderPlotly({
+    e <- sel_ev(); t0 <- e$t0 - 3*3600; t1 <- e$t1 + 3*3600
+    d <- ccnd_series("h2s", CCND, t0, t1, input$e_ts, FALSE); validate(need(!is.null(d), "No H2S data (native 5-min only for 2024-2025)."))
+    if (!is.null(B1)) { b <- B1[t >= t0 & t <= t1 & is.finite(h2s), .(t, site = "BIRCH", value = h2s)]; if (nrow(b)) d <- rbind(d, b) }
+    saw <- sel_sites()$site; d[, ts := fmt(t)]; d[, w := ifelse(site %in% saw, 2.5, 1)]
+    p <- plot_ly()
+    for (s in unique(d$site)) p <- add_trace(p, data = d[site == s], x = ~ts, y = ~value, type = "scatter", mode = "lines", name = s,
+      line = list(color = SITE_COL[[s]], width = if (s %in% saw) 2.5 else 0.8, dash = if (s %in% saw) "solid" else "dot"))
+    layout(p, yaxis = list(title = "H2S (ppb)"), xaxis = list(title = "", type = "date"),
+      shapes = list(list(type = "rect", xref = "x", yref = "paper", x0 = fmt(e$t0), x1 = fmt(e$t1), y0 = 0, y1 = 1, fillcolor = "rgba(214,39,40,0.08)", line = list(width = 0))))
+  })
+  output$e_post <- renderPlotly({ e <- sel_ev()
+    d <- data.table(source = c("Hite main", "Hite north", "Suncor", "P66", "Other"), p = c(e$p_HiteMain, e$p_HiteNorth, e$p_Suncor, e$p_P66, e$p_other))
+    plot_ly(d, x = ~p, y = ~reorder(source, p), type = "bar", orientation = "h", marker = list(color = "#2c7fb8")) |>
+      layout(xaxis = list(title = "Probability from wind geometry", range = c(0, 1)), yaxis = list(title = ""),
+        title = list(text = sprintf("final: %s (chem. log-LR %.1f)", e$final, e$chem_llr), font = list(size = 12))) })
+  output$e_sites <- renderDT({ s <- sel_sites()
+    cols <- intersect(c("site", "tpeak", "dh2s", "wfrom", "wspd", "dso2", "dno2", "dco", "dtvoc", "dbenz", "dtol", "dxyl", "dang_HiteMain", "dang_Suncor", "dang_P66"), names(s))
+    s <- s[, ..cols]; s[, tpeak := fmt(tpeak)]
+    setnames(s, cols, sub("^dang_", "angle to ", sub("^d(so2|no2|co|tvoc|benz|tol|xyl|h2s)$", "+\\1", cols))); DT_(sig(s), 10) })
+
+  # ---------- Sources & emissions ----------
+  output$s_est <- renderDT({ e <- RES$estimates; req(e)
+    pick <- function(pa, tg, rg, pe = NA, ge = NA) { x <- e[part == pa & target == tg & regime == rg]; if (!is.na(pe)) x <- x[period == pe]; if (!is.na(ge)) x <- x[geometry == ge]; x[1] }
+    rows <- list(
+      list("2025, transport (primary)", pick("B_cm8wind", "Hite", "transport", "2025"), pick("B_cm8wind", "Refinery", "transport", "2025")),
+      list("2025, all hours", pick("B_cm8wind", "Hite", "all", "2025"), pick("B_cm8wind", "Refinery", "all", "2025")),
+      list("2025, native 5-min", pick("C_native5min", "Hite", "transport", "2025"), pick("C_native5min", "Refinery", "transport", "2025")),
+      list("Q4 2025, Birch wind", pick("A_Q4_2025_birchwind", "Hite", "transport", ge = "split"), pick("A_Q4_2025_birchwind", "Refinery", "transport")),
+      list("2024 (heavily censored)", pick("B_cm8wind", "Hite", "transport", "2024"), pick("B_cm8wind", "Refinery", "transport", "2024")))
+    f <- function(x) if (is.null(x) || is.na(x$site_median)) "" else if (is.na(x$ci_lo)) sprintf("%.1f", x$site_median) else sprintf("%.1f (%.1f-%.1f)", x$site_median, x$ci_lo, x$ci_hi)
+    d <- rbindlist(lapply(rows, function(r) data.table(estimate = r[[1]], Hite = f(r[[2]]), `Suncor + P66` = f(r[[3]]))))
+    d <- rbind(d, data.table(estimate = "Reported, CDPHE TAC 2024", Hite = "1.9 (cogeneration only)", `Suncor + P66` = "2.3 (Suncor)"))
+    DT_(d, 10) })
+  output$s_checks <- renderDT({ ts <- RES$traffic; mp <- RES$key$multipollutant_2025; pc <- RES$key$plume_chemistry_2025
+    d <- data.table(check = character(), value = character())
+    if (!is.null(ts)) { nl <- ts[screen == "none" & grepl("^Null", source)]
+      d <- rbind(d, data.table(check = c("Null points (fictitious sources), H2S t/yr", "Hite after traffic screen", "Refinery after traffic screen"),
+        value = c(paste(sprintf("%s %.1f", nl$source, nl$tpy), collapse = ", "), sprintf("%.1f", ts[screen == "traffic" & source == "Hite"]$tpy), sprintf("%.1f", ts[screen == "traffic" & source == "Refinery"]$tpy)))) }
+    if (!is.null(pc)) d <- rbind(d, data.table(check = "Refinery H2S implied by TAC benzene + plume ratio", value = sprintf("%.1f t/yr", pc$refinery_h2s_implied_by_tac_benz)))
+    if (!is.null(RES$key$invert_2024_2025)) { k <- RES$key$invert_2024_2025
+      d <- rbind(d, data.table(check = "2025 Hite: T101 sites vs original-sensor sites", value = sprintf("%.1f vs %.1f", k$hite_2025_transport_t101_sites, k$hite_2025_transport_orig_sensor_sites))) }
+    DT_(d, 10) })
+  output$s_scan <- renderPlotly({ g <- RES$scan; req(g); g <- g[set == input$s_set & dSSE_rel > 0.1]
+    p <- plot_ly(g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 11, color = ~dSSE_rel, colorscale = "YlOrRd", opacity = 0.75,
+      showscale = TRUE, colorbar = list(title = "fit gain")), text = ~sprintf("%.3f, %.3f<br>fit gain %.2f<br>extra source %.1f t/yr", lat, lon, dSSE_rel, Q_tpy), hoverinfo = "text", name = "Scan")
+    p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+      marker = list(size = 9, color = "#1f78b4"), name = "Monitors", hoverinfo = "text", inherit = FALSE)
+    base_map(add_sources(p), 11.3, list(lat = 39.82, lon = -104.95)) })
+  output$s_rose <- renderPlotly({ r <- RES$roses; req(r); r <- r[site == input$s_rose_site & n >= 100]
+    plot_ly(r, type = "barpolar", r = ~pmax(resid, 0), theta = ~sector, marker = list(color = "#d62728", opacity = 0.75), text = ~sprintf("%d deg: obs %.2f, unexplained %.2f ppb (n=%d)", sector, obs, resid, n), hoverinfo = "text") |>
+      layout(polar = list(angularaxis = list(rotation = 90, direction = "clockwise", tickvals = c(0, 90, 180, 270), ticktext = c("N", "E", "S", "W"))),
+        title = list(text = paste(input$s_rose_site, ": H2S not explained by Hite + refinery (ppb)"), font = list(size = 12))) })
+  chem <- reactive({ pc <- RES$plume_chem; req(pc); pc[attribution == input$s_attr] })
+  output$s_chem <- renderPlotly({ d <- chem()[species != "co" | source == "Refinery"]
+    long <- rbind(d[, .(source, species, what = "Measured (plume chemistry)", v = tpy, lo = tpy_lo, hi = tpy_hi)],
+                  d[is.finite(`CDPHE TAC 2024`), .(source, species, what = "CDPHE TAC 2024", v = `CDPHE TAC 2024`, lo = NA, hi = NA)],
+                  d[is.finite(`NEI 2020`), .(source, species, what = "NEI 2020", v = `NEI 2020`, lo = NA, hi = NA)])
+    long <- long[v > 1e-3]; long[, x := paste(source, species)]
+    plot_ly(long, x = ~x, y = ~v, color = ~what, colors = c("#d95f02", "#7570b3", "#1b9e77"), type = "bar",
+      error_y = ~list(type = "data", symmetric = FALSE, array = hi - v, arrayminus = v - lo)) |>
+      layout(yaxis = list(title = "t/yr", type = "log"), xaxis = list(title = ""), barmode = "group") })
+  output$s_chem_tab <- renderDT({ d <- chem()[, .(source, species, events = n_events, ratio_to_H2S = ratio_ppb_per_ppb, t_per_yr = tpy, low = tpy_lo, high = tpy_hi,
+    TAC_2024 = `CDPHE TAC 2024`, NEI_2020 = `NEI 2020`, H2S_implied_by_TAC = implied_h2s_from_TAC)]; DT_(sig(d), 16) })
+
+  # ---------- Mobile ----------
+  observe({ if (!is.null(MOB)) { dd <- sort(unique(MOB$day), decreasing = TRUE); updateSelectInput(session, "mo_day", choices = as.character(dd), selected = as.character(dd[1])) } })
+  output$mo_grid <- renderPlotly({ g <- MOBS$grid; validate(need(!is.null(g), "Mobile data not loaded.")); k <- input$mo_gsp; g <- g[is.finite(get(k))]; g[, v := get(k)]
+    hi <- quantile(g$v, 0.98); lo <- quantile(g$v, 0.02)
+    p <- plot_ly(g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = ~pmin(pmax(v, lo), hi), colorscale = "YlOrRd", opacity = 0.8,
+      showscale = TRUE, colorbar = list(title = "ppb")), text = ~sprintf("%.2f ppb<br>%d s, %d days", v, n_seconds, days), hoverinfo = "text", name = "200 m cells")
+    p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+      marker = list(size = 9, color = "#1f78b4"), name = "Monitors", hoverinfo = "text", inherit = FALSE)
+    base_map(add_sources(p), 11.8) })
+  drive <- reactive({ req(MOB, input$mo_day); d <- MOB[day == as.Date(input$mo_day)]; k <- input$mo_sp; d <- d[is.finite(get(k))][order(t)]
+    validate(need(nrow(d) > 0, "No readings of this pollutant on this day.")); d[, raw := get(k)]
+    n <- max(1, if (is.null(input$mo_smooth)) 30 else input$mo_smooth); d[, v := if (n > 1) frollmean(raw, n, align = "center", na.rm = TRUE) else raw]; d[is.na(v), v := raw]; d })
+  output$mo_map <- renderPlotly({ d <- drive(); k <- input$mo_sp; dd <- d[seq(1, .N, by = 2)]
+    rng <- quantile(d$v, c(0.02, 0.98)); p <- plot_ly(dd, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon,
+      marker = list(size = 6, color = ~pmin(pmax(v, rng[1]), rng[2]), colorscale = "YlOrRd", cmin = rng[1], cmax = rng[2], showscale = TRUE, colorbar = list(title = "ppb")),
+      text = ~sprintf("%s<br>%.2f ppb", fmt(t), v), hoverinfo = "text", name = "Mobile")
+    if (k %in% names(H)) { t0 <- min(d$t); t1 <- max(d$t) + 3600; c <- ccnd_series(k, CCND, t0, t1, "hourly", FALSE)
+      if (!is.null(c) && nrow(c)) { c <- merge(c[, .(v = mean(value)), by = site], SITES, by = "site")
+        p <- add_trace(p, data = c, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "top center", inherit = FALSE,
+          marker = list(size = 20, color = ~pmin(pmax(v, rng[1]), rng[2]), colorscale = "YlOrRd", cmin = rng[1], cmax = rng[2], line = list(color = "black", width = 2)),
+          hovertext = ~sprintf("%s: CCND mean %.2f ppb during drive", site, v), hoverinfo = "text", name = "CCND during drive") } }
+    base_map(add_sources(p), 12) })
+  output$mo_ts <- renderPlotly({ d <- drive(); d[, ts := fmt(t)]
+    w <- regional_wind(min(d$t) - 1800, max(d$t)); ttl <- if (nrow(w)) sprintf("Wind from %.0f deg, %.1f m/s (mean)", wind_from(mean(w$u, na.rm = TRUE), mean(w$v, na.rm = TRUE)), mean(w$ws, na.rm = TRUE)) else ""
+    plot_ly(d, x = ~ts, y = ~raw, type = "scattergl", mode = "lines", line = list(width = 0.6, color = "#fdbb84"), name = "1 Hz") |>
+      add_trace(y = ~v, line = list(width = 1.6, color = "#d95f02"), name = "smoothed") |>
+      layout(yaxis = list(title = paste(label_of(input$mo_sp), "(ppb)")), xaxis = list(title = "", type = "date"), title = list(text = ttl, font = list(size = 12))) })
+  cmp <- reactive({ ps <- MOBS$passes; validate(need(!is.null(ps), "Mobile passes not loaded.")); k <- input$mo_csp; f <- paste0(input$mo_fix, "_", k)
+    validate(need(f %in% names(ps), "No fixed-site values for this pollutant / source."))
+    ps <- ps[is.finite(get(k)) & is.finite(get(f))]; ps[, `:=`(mob = get(k), fix = get(f))]; validate(need(nrow(ps) > 3, "Too few paired passes.")); ps })
+  output$mo_scatter <- renderPlotly({ d <- cmp(); mx <- max(c(d$mob, d$fix))
+    plot_ly(d, x = ~fix, y = ~mob, color = ~site, colors = SITE_COL[unique(d$site)], type = "scatter", mode = "markers", text = ~sprintf("%s %s<br>%d s", site, t0, n), hoverinfo = "text+x+y") |>
+      add_trace(x = c(0, mx), y = c(0, mx), type = "scatter", mode = "lines", line = list(color = "grey", dash = "dash"), name = "1:1", inherit = FALSE) |>
+      layout(xaxis = list(title = "Fixed site (ppb)"), yaxis = list(title = "Mobile pass mean (ppb)")) })
+  output$mo_cmp <- renderDT({ d <- cmp()
+    s <- d[, .(passes = .N, mobile_median = median(mob), fixed_median = median(fix), spearman = if (.N > 4) cor(mob, fix, method = "spearman") else NA_real_), by = site]
+    s <- rbind(s, d[, .(site = "All", passes = .N, mobile_median = median(mob), fixed_median = median(fix), spearman = cor(mob, fix, method = "spearman"))]); DT_(sig(s), 12) })
+}
+
+shinyApp(ui, server)

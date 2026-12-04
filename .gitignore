@@ -12,3 +12,6 @@ data/processed/ccnd_native_5min.csv.gz
 # derived from the CDPHE mobile-lab record (shared for this project; not public): pass-level and gridded values
 results/mobile_passes.csv
 results/mobile_grid200m_means.csv
+
+# Shiny app data: built locally by shiny_app/prep_app_data.R; contains private Onterris and CDPHE mobile data
+shiny_app/data/
