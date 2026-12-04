@@ -48,8 +48,15 @@ aggregate_ts <- function(d, by) {
 }
 regional_wind <- function(t0, t1) { i <- which(WR$t >= t0 & WR$t <= t1); data.table(t = WR$t[i], u = WR$u[i], v = WR$v[i])[, `:=`(ws = sqrt(u^2 + v^2), wd = wind_from(u, v))][] }
 base_map <- function(p, zoom = 12, center = CENTER) layout(p, mapbox = list(style = "open-street-map", zoom = zoom, center = center), margin = list(l = 0, r = 0, t = 0, b = 0), legend = list(x = 0.01, y = 0.99))
-add_sources <- function(p) add_trace(p, data = SRC, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~source, textposition = "top right",
-  marker = list(size = 13, color = "black", symbol = "circle"), name = "Sources", hoverinfo = "text", inherit = FALSE)
+SRC[, where := c("Centroid of the plant's main area (OpenStreetMap outline, 52 ha)", "Centroid of the plant's north area (OpenStreetMap outline, 14 ha)",
+                  "Point near the refinery centre (about 180 m from its NEI 2020 coordinate)", "Point at the terminal (within 40 m of its NEI 2020 coordinate)")]
+# sources drawn as rings (black disc, white centre) so they stand apart from the filled monitor circles
+add_sources <- function(p) p |>
+  add_trace(data = SRC, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~source,
+    marker = list(size = 18, color = "black"), name = "Emission sources (rings)", hovertext = ~paste0(source, "<br>", where), hoverinfo = "text", inherit = FALSE) |>
+  add_trace(data = SRC, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = "white"),
+    showlegend = FALSE, hoverinfo = "none", inherit = FALSE)
+intro <- function(...) div(class = "mb-3", style = "max-width: 1100px;", p(...))
 note <- function(...) div(class = "text-muted small", ...)
 dr_default <- c(as.Date("2025-01-01"), as.Date("2025-12-31"))
 DT_ <- function(d, n = 10, ...) datatable(d, rownames = FALSE, options = list(pageLength = n, scrollX = TRUE, dom = "tip"), ...)
@@ -67,6 +74,13 @@ ui <- page_navbar(
         if (!is.null(MOBS$grid)) checkboxInput("m_mob", "Overlay mobile 200 m grid means", FALSE),
         note("CCND values are the published 1-h means. Gain correction divides the original sensors by 0.70 (from the",
              " CM4-Birch collocation); T101 sites from 2025 are not corrected. Birch is shown for H2S from Oct 2025.")),
+      intro("This map shows the ten CCND community monitors (CM1 to CM10), the CDPHE reference monitor at Birch Street, and the",
+        " four emission sources in the model, drawn as black rings: the main and north areas of Metro Water Recovery's Robert W.",
+        " Hite Treatment Facility, the Suncor refinery and the Phillips 66 terminal. Each monitor takes the colour of the statistic",
+        " you choose for the selected pollutant and period, and the table below lists the same values. The gain correction divides",
+        " readings from the original low-cost sensors by 0.70, because a side-by-side comparison with the Birch Street analyzer",
+        " showed that they capture about 70% of a plume. Hover over a monitor or source to see its name, and over a source to see",
+        " where its location comes from."),
       card(full_screen = TRUE, card_header("Sites and sources"), plotlyOutput("m_map", height = "560px")),
       card(card_header("Site statistics"), DTOutput("m_tab")))),
   nav_panel("Time series",
@@ -80,6 +94,11 @@ ui <- page_navbar(
         checkboxInput("t_birch", "Add Birch Street (H2S, 1-min, Oct 2025 on)", TRUE),
         note("Automatic averaging: none up to 14 days, hourly up to 120 days, daily beyond. The lower panel is the",
              " regional transport wind (CM8 x 1/0.37): direction the wind blows from, coloured by speed.")),
+      intro("Plot any pollutant at any set of monitors over time. Short periods show every value; longer periods are averaged",
+        " to hourly or daily means so that the chart stays readable. The lower panel shows the direction the regional wind blew",
+        " from, shaded by speed, so you can see where the air came from when concentrations rose. A spike at CM8 with wind from",
+        " the southwest, for example, points back toward Hite. Birch Street, a reference-grade analyzer, adds an independent",
+        " check from October 2025 onward."),
       card(full_screen = TRUE, plotlyOutput("t_plot", height = "620px")))),
   nav_panel("Patterns",
     layout_sidebar(sidebar = sidebar(width = 300,
@@ -90,6 +109,11 @@ ui <- page_navbar(
         radioButtons("p_rose", "Wind rose statistic", c("Mean concentration" = "mean", "Chance of exceeding site 90th percentile (CPF)" = "cpf"), "mean"),
         sliderInput("p_ws", "Minimum wind speed for roses (m/s)", 0, 3, 0.8, 0.1),
         note("Roses use the regional wind; a lobe points toward the direction the polluted air came from.")),
+      intro("These charts show how concentrations change with the time of day, the day of the week, the month and the wind",
+        " direction. H2S at most monitors peaks overnight and in the early morning, when calm, stable air keeps odors near the",
+        " ground, and falls in the afternoon as the air mixes. A pollution rose gives the average concentration for each wind",
+        " direction, so a long petal points toward the direction the polluted air came from. The CPF option shows instead how",
+        " often a monitor exceeds its own 90th percentile from each direction, which picks out strong, occasional plumes."),
       navset_card_tab(full_screen = TRUE,
         nav_panel("Diurnal", plotlyOutput("p_diurnal", height = "460px")),
         nav_panel("Weekday", plotlyOutput("p_week", height = "460px")),
@@ -106,6 +130,13 @@ ui <- page_navbar(
         note("Select a row to see the plume. Lines on the map run upwind from each site that saw the plume, along the",
              " regional wind at its peak; where they converge is where the air came from. 'final' combines geometry and",
              " chemistry; 'geom_attrib' is geometry alone.")),
+      intro("The pipeline searches the network for plumes: periods when H2S rises well above its recent background at a monitor",
+        " for at least 15 minutes. Plumes seen at several monitors within 45 minutes are merged into one event. The wind at each",
+        " monitor that saw the plume, and at each downwind monitor that stayed clean, sets the probability that the event came",
+        " from each source; plume chemistry, such as the extra benzene, CO and NO2 that refinery plumes carry, adds supporting",
+        " evidence. Choose an event in the table to see where it came from. Red lines on the map run upwind from each monitor",
+        " that saw the plume, and the source lies where they meet. Events in calm air are labelled stagnation, because the wind",
+        " cannot point to a source."),
       card(card_header("Detected network events"), DTOutput("e_tab")),
       layout_columns(col_widths = c(6, 6),
         card(full_screen = TRUE, card_header("Where it came from"), plotlyOutput("e_map", height = "480px")),
@@ -116,6 +147,12 @@ ui <- page_navbar(
   nav_panel("Sources & emissions",
     navset_card_tab(
       nav_panel("H2S emission rates",
+        intro("The model estimates each source's H2S emissions by comparing what the monitors measured with what a Gaussian",
+          " plume model predicts for a known emission rate. It uses every period when a monitor sat downwind of the source,",
+          " including the many periods without a plume, so that a few large plumes do not inflate the result. Hite emits about",
+          " 21 tonnes a year in 2025, roughly 11 times the only H2S reported for the site. The refinery complex comes to about",
+          " 8 tonnes a year, but fictitious sources placed where nothing is known to emit receive 5 to 19 tonnes a year from the",
+          " same method, so the refinery figure is best read as an upper bound."),
         layout_columns(col_widths = c(6, 6),
           card(card_header("Estimates (t/yr)"), DTOutput("s_est")),
           card(card_header("Checks"), DTOutput("s_checks"))),
@@ -129,6 +166,11 @@ ui <- page_navbar(
             note("After removing modelled Hite, Suncor and P66, a trial source is placed at every grid node; colour =",
                  " how much it improves the fit (1 = best). Peak: 550 m west of the modelled Hite centre, the plant's",
                  " west edge where Metro's Delgany interceptor enters.")),
+          intro("After the model removes the expected contributions of Hite, Suncor and Phillips 66, some H2S remains unexplained.",
+            " The scan places a trial source at each point of a grid and measures how much it improves the fit at all monitors;",
+            " brighter points fit better. The best location lies about 550 m west of the modelled Hite centre, at the plant's west",
+            " edge, where Metro's Delgany interceptor sewer enters and where Metro has named H2S as an odor source. The rose on the",
+            " right shows the unexplained H2S at one monitor for each wind direction."),
           layout_columns(col_widths = c(8, 4),
             plotlyOutput("s_scan", height = "560px"), plotlyOutput("s_rose", height = "560px")))),
       nav_panel("Other pollutants",
@@ -137,11 +179,22 @@ ui <- page_navbar(
             note("Plume chemistry: emission ratio to H2S in attributed 2025 plumes x the H2S rate. Inventories: CDPHE",
                  " toxic air contaminants CY2024 (TAC) and NEI 2020. Refinery SO2/NO2/CO come from hot stacks the",
                  " ground monitors do not see. tVOC is isobutylene-equivalent. CCND xylenes look biased high.")),
+          intro("The fixed monitors cannot separate the facilities' CO, NO2 and BTEX from the heavy highway traffic around them.",
+            " Plume chemistry avoids this problem: it measures how much of each pollutant arrives together with H2S inside plumes",
+            " attributed to Hite or the refinery, then multiplies that ratio by the source's H2S emission rate. The chart compares",
+            " the results with the CDPHE toxic air contaminant inventory for 2024 (TAC) and EPA's 2020 National Emissions Inventory",
+            " (NEI). Refinery benzene and toluene fall within about a factor of two of the inventories. Refinery SO2, NO2 and CO fall",
+            " far below them, because those come from hot stacks whose plumes rise over the monitors. The chart leaves out Hite CO,",
+            " whose ratio to H2S changes threefold between seasons."),
           plotlyOutput("s_chem", height = "430px"), DTOutput("s_chem_tab"))))),
   if (is.null(MOB)) nav_panel("Mobile labs",
     card(card_header("CDPHE mobile laboratories: summary"),
-      note("The 1-Hz mobile record is not public, so this version shows summaries only. Pass comparison: mobile passes",
-           " within 300 m of a fixed site (>= 30 s) against the site at the same time."),
+      intro("CDPHE's mobile laboratories drove through the area on about 200 days between February 2023 and June 2025,",
+        " measuring H2S, BTEX and other gases every second. The second-by-second record is not public, so this version shows",
+        " summaries. The first table compares each pass within 300 m of a monitor with the monitor's reading at the same time.",
+        " The two do not track each other pass by pass, mainly because concentrations sit close to the instruments' detection",
+        " limits. CCND xylenes also read several times higher than the mobile labs, which suggests that the CCND xylene channel",
+        " reads high."),
       h5("Mobile vs fixed sites, all passes"), DTOutput("mo_pub_cmp"), h5("By site"), DTOutput("mo_pub_site"),
       h5("Mobile readings inside the study area, by year"), DTOutput("mo_pub_desc"))) else
   nav_panel("Mobile labs",
@@ -149,6 +202,9 @@ ui <- page_navbar(
       nav_panel("Map of averages",
         layout_sidebar(sidebar = sidebar(width = 280, selectInput("mo_gsp", "Pollutant", MOB_SP[1:4], "h2s"),
             note("Mean of all 1-Hz readings in each 200 m cell, Feb 2023 - Jun 2025, cells with >= 60 s.")),
+          intro("CDPHE's mobile laboratories drove through the area on about 200 days between February 2023 and June 2025,",
+            " measuring H2S, BTEX and other gases every second. This map averages all readings inside each 200 m cell, which",
+            " shows where concentrations stay higher along the roads the vans drove."),
           plotlyOutput("mo_grid", height = "600px"))),
       nav_panel("One drive",
         layout_sidebar(sidebar = sidebar(width = 300,
@@ -156,12 +212,18 @@ ui <- page_navbar(
             sliderInput("mo_smooth", "Smooth mobile readings (s)", 1, 120, 30, 1),
             note("Track inside the study area, coloured by the mobile reading (every 2nd second). Circles are the CCND",
                  " sites, coloured by their published 1-h mean over the drive (same colour scale), where measured.")),
+          intro("Pick a day to see the route a mobile lab drove and what it measured. The large circles show what the CCND",
+            " monitors recorded over the same hours, on the same colour scale, so you can compare the two directly. Mobile H2S",
+            " readings are noisy at these low concentrations; the slider averages them over the number of seconds you choose."),
           layout_columns(col_widths = c(7, 5),
             plotlyOutput("mo_map", height = "560px"), plotlyOutput("mo_ts", height = "560px")))),
       nav_panel("Mobile vs fixed sites",
         layout_sidebar(sidebar = sidebar(width = 280, selectInput("mo_csp", "Pollutant", MOB_SP[1:4], "h2s"),
             radioButtons("mo_fix", "Fixed-site value", c("CCND published 1-h" = "ccnd1h", "CCND native 5-min" = "native5"), "ccnd1h"),
             note("Each point is one mobile pass within 300 m of a site (>= 30 s), against the fixed site at the same time.")),
+          intro("Each point compares one mobile pass within 300 m of a monitor with the monitor's reading at the same time.",
+            " If the instruments agreed, the points would lie along the dashed line. They do not track each other pass by pass,",
+            " mainly because concentrations sit close to the detection limits of both instruments."),
           layout_columns(col_widths = c(7, 5), plotlyOutput("mo_scatter", height = "500px"), DTOutput("mo_cmp")))))),
   nav_panel("About",
     card(card_body(
@@ -177,6 +239,11 @@ ui <- page_navbar(
         tags$li("CDPHE mobile laboratories: 1 Hz, Feb 2023 - Jun 2025, inside the study area."),
         tags$li("Wind: CCND CM8 vane, speed scaled by 1/0.37 to match Birch (regional transport wind)."),
         tags$li("Map backgrounds are OpenStreetMap tiles and need an internet connection.")),
+      h4("Where the source locations come from"),
+      p("The source locations are not taken from EPA's Toxics Release Inventory (TRI). The two Hite points are the centres of",
+        " the plant's main (52 ha) and north (14 ha) areas as outlined in OpenStreetMap; the model splits Hite's emissions",
+        " between them in proportion to area. Suncor and Phillips 66 are single points near the centre of each facility, within",
+        " about 180 m and 40 m of the coordinates listed for them in EPA's 2020 National Emissions Inventory."),
       h4("Important caveats"),
       tags$ul(
         tags$li("Six CCND sites switched to Teledyne T101 analyzers in 2025; the others kept the original sensors, which",
@@ -212,7 +279,7 @@ server <- function(input, output, session) {
         marker = list(size = 7, opacity = 0.6, color = ~pmin(v, hi), colorscale = "YlOrRd", showscale = FALSE),
         text = ~sprintf("mobile mean %.2f (%d days)", v, days), hoverinfo = "text")
     }
-    p <- add_trace(p, data = s, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+    p <- add_trace(p, data = s, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site,
       marker = list(size = 22, color = ~value, colorscale = "Viridis", showscale = TRUE, colorbar = list(title = paste(lab, u))),
       hovertext = ~sprintf("%s<br>%s<br>%s: %.3g %s<br>%d hours", site, instrument, lab, value, u, n_hours), hoverinfo = "text", name = "Monitors")
     base_map(add_sources(p), 12.3)
@@ -288,7 +355,7 @@ server <- function(input, output, session) {
       add_trace(data = ln, type = "scattermapbox", mode = "lines", lat = ~lat, lon = ~lon, line = list(width = 3, color = "#d62728"), name = "Upwind from site", hoverinfo = "none") |>
       add_trace(data = silent, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 10, color = "grey"), name = "Did not see it",
         text = ~site, hoverinfo = "text") |>
-      add_trace(data = s, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+      add_trace(data = s, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site,
         marker = list(size = ~pmin(10 + 2*dh2s, 40), color = "#d62728"), name = "Saw the plume",
         hovertext = ~sprintf("%s peak +%.1f ppb at %s<br>wind from %.0f deg, %.1f m/s", site, dh2s, fmt(tpeak), wfrom, wspd), hoverinfo = "text")
     base_map(add_sources(p), 12.2)
@@ -339,7 +406,7 @@ server <- function(input, output, session) {
   output$s_scan <- renderPlotly({ g <- RES$scan; req(g); g <- g[set == input$s_set & dSSE_rel > 0.1]
     p <- plot_ly(g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 11, color = ~dSSE_rel, colorscale = "YlOrRd", opacity = 0.75,
       showscale = TRUE, colorbar = list(title = "fit gain")), text = ~sprintf("%.3f, %.3f<br>fit gain %.2f<br>extra source %.1f t/yr", lat, lon, dSSE_rel, Q_tpy), hoverinfo = "text", name = "Scan")
-    p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+    p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site,
       marker = list(size = 9, color = "#1f78b4"), name = "Monitors", hoverinfo = "text", inherit = FALSE)
     base_map(add_sources(p), 11.3, list(lat = 39.82, lon = -104.95)) })
   output$s_rose <- renderPlotly({ r <- RES$roses; req(r); r <- r[site == input$s_rose_site & n >= 100]
@@ -364,7 +431,7 @@ server <- function(input, output, session) {
     hi <- quantile(g$v, 0.98); lo <- quantile(g$v, 0.02)
     p <- plot_ly(g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = ~pmin(pmax(v, lo), hi), colorscale = "YlOrRd", opacity = 0.8,
       showscale = TRUE, colorbar = list(title = "ppb")), text = ~sprintf("%.2f ppb<br>%d s, %d days", v, n_seconds, days), hoverinfo = "text", name = "200 m cells")
-    p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "bottom center",
+    p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site,
       marker = list(size = 9, color = "#1f78b4"), name = "Monitors", hoverinfo = "text", inherit = FALSE)
     base_map(add_sources(p), 11.8) })
   drive <- reactive({ req(MOB, input$mo_day); d <- MOB[day == as.Date(input$mo_day)]; k <- input$mo_sp; d <- d[is.finite(get(k))][order(t)]
@@ -376,7 +443,7 @@ server <- function(input, output, session) {
       text = ~sprintf("%s<br>%.2f ppb", fmt(t), v), hoverinfo = "text", name = "Mobile")
     if (k %in% names(H)) { t0 <- min(d$t); t1 <- max(d$t) + 3600; c <- ccnd_series(k, CCND, t0, t1, "hourly", FALSE)
       if (!is.null(c) && nrow(c)) { c <- merge(c[, .(v = mean(value)), by = site], SITES, by = "site")
-        p <- add_trace(p, data = c, type = "scattermapbox", mode = "markers+text", lat = ~lat, lon = ~lon, text = ~site, textposition = "top center", inherit = FALSE,
+        p <- add_trace(p, data = c, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site, inherit = FALSE,
           marker = list(size = 20, color = ~pmin(pmax(v, rng[1]), rng[2]), colorscale = "YlOrRd", cmin = rng[1], cmax = rng[2], line = list(color = "black", width = 2)),
           hovertext = ~sprintf("%s: CCND mean %.2f ppb during drive", site, v), hoverinfo = "text", name = "CCND during drive") } }
     base_map(add_sources(p), 12) })
