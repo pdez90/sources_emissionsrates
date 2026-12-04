@@ -4,12 +4,16 @@
 library(shiny); library(bslib); library(plotly); library(DT); library(data.table)
 
 TZ <- "Etc/GMT+7"                                     # fixed MST, as in the pipeline
-DATA <- if (dir.exists("data")) "data" else file.path("shiny_app", "data")
+# private build (data/, git-ignored) if present, otherwise the public build (public_data/, committed)
+DATA <- Find(function(d) file.exists(file.path(d, "meta.rds")), c("data", file.path("shiny_app", "data"), "public_data", file.path("shiny_app", "public_data")))
 ld <- function(f) { p <- file.path(DATA, f); if (file.exists(p)) readRDS(p) else NULL }
 META <- ld("meta.rds"); H <- ld("ccnd_hourly.rds"); H5 <- ld("ccnd_h2s_5min.rds"); WR <- ld("wind_regional.rds")
 N5 <- ld("ccnd_native5.rds"); B1 <- ld("birch_1min.rds"); EV <- ld("events.rds"); RES <- ld("results.rds")
 MOB <- ld("mobile_1hz.rds"); MOBS <- ld("mobile_summary.rds")
 if (is.null(META)) stop("No app data. Run: Rscript shiny_app/prep_app_data.R")
+PRIVATE <- !is.null(N5) || !is.null(MOB)
+TS_SRC <- c("Published 1-h means" = "hourly", "Published 5-min steps (H2S)" = "5min"); if (!is.null(N5)) TS_SRC <- c(TS_SRC, "Native 5-min (Onterris; 2024-25)" = "native5")
+EV_SRC <- c("Published 5-min steps" = "5min"); if (!is.null(N5)) EV_SRC <- c(EV_SRC, "Native 5-min (Onterris)" = "native5")
 
 SITES <- META$sites; SRC <- META$sources; SPI <- META$species; CCND <- setdiff(SITES$site, "BIRCH")
 SP_CHOICES <- setNames(SPI$sp, paste0(SPI$label, " (", SPI$unit, ")"))
@@ -60,7 +64,7 @@ ui <- page_navbar(
         dateRangeInput("m_dr", "Period", dr_default[1], dr_default[2], min = "2021-08-16", max = "2026-06-30"),
         radioButtons("m_stat", "Statistic", c("Mean" = "mean", "95th percentile" = "p95", "Share of hours > 0" = "nz"), "mean"),
         checkboxInput("m_gain", "Correct H2S for sensor gain", TRUE),
-        checkboxInput("m_mob", "Overlay mobile 200 m grid means", FALSE),
+        if (!is.null(MOBS$grid)) checkboxInput("m_mob", "Overlay mobile 200 m grid means", FALSE),
         note("CCND values are the published 1-h means. Gain correction divides the original sensors by 0.70 (from the",
              " CM4-Birch collocation); T101 sites from 2025 are not corrected. Birch is shown for H2S from Oct 2025.")),
       card(full_screen = TRUE, card_header("Sites and sources"), plotlyOutput("m_map", height = "560px")),
@@ -70,7 +74,7 @@ ui <- page_navbar(
         selectInput("t_sp", "Pollutant", SP_CHOICES, "h2s"),
         selectizeInput("t_sites", "Sites", CCND, c("CM4", "CM8", "CM10"), multiple = TRUE),
         dateRangeInput("t_dr", "Period", as.Date("2025-10-01"), as.Date("2025-10-31"), min = "2021-08-16", max = "2026-06-30"),
-        radioButtons("t_src", "CCND data", c("Published 1-h means" = "hourly", "Published 5-min steps (H2S)" = "5min", "Native 5-min (Onterris; 2024-25)" = "native5"), "hourly"),
+        radioButtons("t_src", "CCND data", TS_SRC, "hourly"),
         radioButtons("t_agg", "Average to", c("Automatic" = "auto", "None" = "none", "Hour" = "hour", "Day" = "day"), "auto"),
         checkboxInput("t_gain", "Correct H2S for sensor gain", FALSE),
         checkboxInput("t_birch", "Add Birch Street (H2S, 1-min, Oct 2025 on)", TRUE),
@@ -98,7 +102,7 @@ ui <- page_navbar(
         checkboxGroupInput("e_cls", "Attribution", c("Hite", "Refinery", "ambiguous", "other/local", "stagnation"), c("Hite", "Refinery")),
         sliderInput("e_min", "Minimum peak H2S enhancement (ppb)", 0, 30, 2, 1),
         sliderInput("e_nsites", "Minimum sites", 1, 10, 1, 1),
-        radioButtons("e_ts", "H2S shown", c("Published 5-min steps" = "5min", "Native 5-min (Onterris)" = "native5"), "5min"),
+        radioButtons("e_ts", "H2S shown", EV_SRC, "5min"),
         note("Select a row to see the plume. Lines on the map run upwind from each site that saw the plume, along the",
              " regional wind at its peak; where they converge is where the air came from. 'final' combines geometry and",
              " chemistry; 'geom_attrib' is geometry alone.")),
@@ -134,6 +138,12 @@ ui <- page_navbar(
                  " toxic air contaminants CY2024 (TAC) and NEI 2020. Refinery SO2/NO2/CO come from hot stacks the",
                  " ground monitors do not see. tVOC is isobutylene-equivalent. CCND xylenes look biased high.")),
           plotlyOutput("s_chem", height = "430px"), DTOutput("s_chem_tab"))))),
+  if (is.null(MOB)) nav_panel("Mobile labs",
+    card(card_header("CDPHE mobile laboratories: summary"),
+      note("The 1-Hz mobile record is not public, so this version shows summaries only. Pass comparison: mobile passes",
+           " within 300 m of a fixed site (>= 30 s) against the site at the same time."),
+      h5("Mobile vs fixed sites, all passes"), DTOutput("mo_pub_cmp"), h5("By site"), DTOutput("mo_pub_site"),
+      h5("Mobile readings inside the study area, by year"), DTOutput("mo_pub_desc"))) else
   nav_panel("Mobile labs",
     navset_card_tab(
       nav_panel("Map of averages",
@@ -174,9 +184,10 @@ ui <- page_navbar(
         tags$li("Only H2S has a reference check. Other CCND species are shown as published."),
         tags$li("2024 H2S is heavily censored (91% of native 5-min values are zero)."),
         tags$li("CM8 read implausibly high H2S on 20 Feb - 3 Mar 2025 (start-up issue); it is excluded from estimates.")),
-      h4("Private data"),
-      p("This app contains the Onterris native 5-min data and CDPHE 1-Hz mobile data, which are not public.",
-        " Do not deploy it publicly without the data owners' agreement."))))
+      if (PRIVATE) h4("Private data"),
+      if (PRIVATE) p("This build contains the Onterris native 5-min data and CDPHE 1-Hz mobile data, which are not public.",
+        " Do not deploy it publicly without the data owners' agreement.")
+      else p(class = "text-muted", "Public build: the Onterris native 5-min data and the CDPHE 1-Hz mobile record are not included."))))
 )
 
 # ============================== server ==============================
@@ -195,7 +206,7 @@ server <- function(input, output, session) {
     s <- site_stats(); validate(need(!is.null(s), "No data for this pollutant and period."))
     lab <- c(mean = "mean", p95 = "95th pct", nz = "share > 0")[[input$m_stat]]; u <- if (input$m_stat == "nz") "" else unit_of(input$m_sp)
     p <- plot_ly()
-    if (input$m_mob && !is.null(MOBS$grid) && input$m_sp %in% names(MOBS$grid)) {
+    if (isTRUE(input$m_mob) && !is.null(MOBS$grid) && input$m_sp %in% names(MOBS$grid)) {
       g <- MOBS$grid[is.finite(get(input$m_sp))]; g[, v := get(input$m_sp)]; hi <- quantile(g$v, 0.98)
       p <- add_trace(p, data = g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, name = "Mobile 200 m mean",
         marker = list(size = 7, opacity = 0.6, color = ~pmin(v, hi), colorscale = "YlOrRd", showscale = FALSE),
@@ -381,6 +392,9 @@ server <- function(input, output, session) {
     plot_ly(d, x = ~fix, y = ~mob, color = ~site, colors = SITE_COL[unique(d$site)], type = "scatter", mode = "markers", text = ~sprintf("%s %s<br>%d s", site, t0, n), hoverinfo = "text+x+y") |>
       add_trace(x = c(0, mx), y = c(0, mx), type = "scatter", mode = "lines", line = list(color = "grey", dash = "dash"), name = "1:1", inherit = FALSE) |>
       layout(xaxis = list(title = "Fixed site (ppb)"), yaxis = list(title = "Mobile pass mean (ppb)")) })
+  output$mo_pub_cmp <- renderDT({ d <- RES$mobile_cmp; req(d); DT_(sig(d), 10) })
+  output$mo_pub_site <- renderDT({ d <- RES$mobile_site; req(d); DT_(sig(d), 10) })
+  output$mo_pub_desc <- renderDT({ d <- RES$desc_mobile; req(d); DT_(sig(d), 20) })
   output$mo_cmp <- renderDT({ d <- cmp()
     s <- d[, .(passes = .N, mobile_median = median(mob), fixed_median = median(fix), spearman = if (.N > 4) cor(mob, fix, method = "spearman") else NA_real_), by = site]
     s <- rbind(s, d[, .(site = "All", passes = .N, mobile_median = median(mob), fixed_median = median(fix), spearman = cor(mob, fix, method = "spearman"))]); DT_(sig(s), 12) })

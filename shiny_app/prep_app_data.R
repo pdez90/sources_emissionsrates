@@ -1,7 +1,7 @@
 # Builds the data for the Shiny app (shiny_app/data/*.rds) from the pipeline outputs.
 # Run from the repo root after run_all.sh:  Rscript shiny_app/prep_app_data.R
-# shiny_app/data/ is git-ignored: it contains the Onterris native 5-min data and the CDPHE 1-Hz mobile record, which
-# are not public. Keep the app private (run it locally) unless those owners agree to publication.
+# shiny_app/data/ (full, git-ignored) holds the Onterris native 5-min data and the CDPHE 1-Hz mobile record, which are
+# not public. shiny_app/public_data/ (committed) leaves them out; the app uses data/ when present, else public_data/.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), ".."))
 source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(REPO, "shiny_app", "data"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
@@ -49,4 +49,9 @@ if (file.exists(RAW_MOBILE)) {
   M[, day := as.Date(format(t, "%Y-%m-%d", tz = TZ_MST))]; sv(M, "mobile_1hz.rds")
   sv(list(passes = rd("mobile_passes.csv"), grid = rd("mobile_grid200m_means.csv")), "mobile_summary.rds")
 } else message("mobile file not found (EMIS_RAW_MOBILE): mobile pages will be empty")
-cat("done ->", OUT, "\n")
+# public build (committed; used by the deployed app): everything except the Onterris native 5-min data and the
+# CDPHE mobile record (1 Hz, passes, 200 m grid). Summary tables of the mobile comparison stay in results.rds.
+PUB <- file.path(REPO, "shiny_app", "public_data"); dir.create(PUB, showWarnings = FALSE)
+for (f in c("meta.rds", "ccnd_hourly.rds", "ccnd_h2s_5min.rds", "wind_regional.rds", "birch_1min.rds", "events.rds", "results.rds"))
+  file.copy(file.path(OUT, f), file.path(PUB, f), overwrite = TRUE)
+cat("done ->", OUT, "(private) and", PUB, "(public)\n")

@@ -189,9 +189,13 @@ Rscript shiny_app/prep_app_data.R        # after run_all.sh; writes shiny_app/da
 Rscript -e 'shiny::runApp("shiny_app")'
 ```
 
-Needs the R packages shiny, bslib, plotly, DT and data.table. `shiny_app/data/` is git-ignored because it holds the
-Onterris native 5-min data and the CDPHE 1-Hz mobile record: keep the app local (or on a password-protected server)
-until the data owners agree to publication.
+Needs the R packages shiny, bslib, plotly, DT and data.table. The prep script writes two builds:
+`shiny_app/data/` (git-ignored; adds the Onterris native 5-min data and the CDPHE 1-Hz mobile record) and
+`shiny_app/public_data/` (committed; everything else, with the mobile comparison as summary tables). The app uses
+`data/` when it exists and `public_data/` otherwise, so a local run shows everything and the deployed copy
+(Posit Connect Cloud, from this repo; `shiny_app/manifest.json` lists only `app.R` and `public_data/`) shows the
+public build. Rebuild the manifest after adding R packages:
+`Rscript -e 'rsconnect::writeManifest("shiny_app", appFiles = c("app.R", file.path("public_data", list.files("shiny_app/public_data"))))'`
 
 ## Main caveats
 
