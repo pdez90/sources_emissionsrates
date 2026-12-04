@@ -16,8 +16,14 @@ TS_SRC <- c("Published 1-h means" = "hourly", "Published 5-min steps (H2S)" = "5
 EV_SRC <- c("Published 5-min steps" = "5min"); if (!is.null(N5)) EV_SRC <- c(EV_SRC, "Native 5-min (Onterris)" = "native5")
 
 SITES <- META$sites; SRC <- META$sources; SPI <- META$species; CCND <- setdiff(SITES$site, "BIRCH")
-SP_CHOICES <- setNames(SPI$sp, paste0(SPI$label, " (", SPI$unit, ")"))
-MOB_SP <- c("H2S" = "h2s", "Benzene" = "benz", "Toluene" = "tol", "Xylenes" = "xyl", "Trimethylbenzene" = "tmb", "HCN" = "hcn")
+FULL <- c(h2s = "Hydrogen sulfide (H2S)", so2 = "Sulfur dioxide (SO2)", no2 = "Nitrogen dioxide (NO2)", co = "Carbon monoxide (CO)",
+          tvoc = "Total volatile organic compounds (tVOC)", benz = "Benzene", tol = "Toluene", ebz = "Ethylbenzene", xyl = "Xylenes",
+          tmb = "Trimethylbenzene", hcn = "Hydrogen cyanide (HCN)")
+SPI <- copy(SPI)[, label := FULL[sp]]
+full_name <- function(k) ifelse(k %in% names(FULL), FULL[k], k)
+SP_CHOICES <- setNames(SPI$sp, paste0(SPI$label, ", ", SPI$unit))
+MOB_SP <- setNames(c("h2s", "benz", "tol", "xyl", "tmb", "hcn"), FULL[c("h2s", "benz", "tol", "xyl", "tmb", "hcn")])
+FAC <- tryCatch(META$facilities, error = function(e) NULL)
 SITE_COL <- setNames(c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6761d", "#666666", "#1f78b4", "#b2df8a", "#000000"), SITES$site)
 CENTER <- list(lat = 39.812, lon = -104.94)
 fmt <- function(t) format(t, "%Y-%m-%d %H:%M:%S", tz = TZ)
@@ -51,11 +57,25 @@ base_map <- function(p, zoom = 12, center = CENTER) layout(p, mapbox = list(styl
 SRC[, where := c("Centroid of the plant's main area (OpenStreetMap outline, 52 ha)", "Centroid of the plant's north area (OpenStreetMap outline, 14 ha)",
                   "Point near the refinery centre (about 180 m from its NEI 2020 coordinate)", "Point at the terminal (within 40 m of its NEI 2020 coordinate)")]
 # sources drawn as rings (black disc, white centre) so they stand apart from the filled monitor circles
-add_sources <- function(p) p |>
-  add_trace(data = SRC, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~source,
-    marker = list(size = 18, color = "black"), name = "Emission sources (rings)", hovertext = ~paste0(source, "<br>", where), hoverinfo = "text", inherit = FALSE) |>
-  add_trace(data = SRC, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = "white"),
-    showlegend = FALSE, hoverinfo = "none", inherit = FALSE)
+SRC_COL <- c("#b2182b", "#f4a582", "#2166ac", "#7b3294")
+add_sources <- function(p) {                          # each modelled source: a coloured ring with its own legend entry
+  for (j in seq_len(nrow(SRC))) p <- p |>
+    add_trace(data = SRC[j], type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 20, color = SRC_COL[j]),
+      name = SRC$source[j], legendgroup = "src", hovertext = ~paste0("<b>", source, "</b> (modelled source)<br>", where), hoverinfo = "text", inherit = FALSE) |>
+    add_trace(data = SRC[j], type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = "white"),
+      showlegend = FALSE, hoverinfo = "none", inherit = FALSE)
+  p
+}
+# other permitted facilities in the study box: EPA TRI (all chemicals) and CDPHE TAC 2024 H2S reporters
+add_facilities <- function(p) {
+  if (is.null(FAC)) return(p)
+  tri <- FAC[source_list == "EPA TRI 2021-2023"]; h <- FAC[source_list != "EPA TRI 2021-2023"]
+  p |> add_trace(data = tri, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 7, color = "#636363", opacity = 0.8),
+      name = "TRI facility (any chemical)", hovertext = ~sprintf("<b>%s</b><br>EPA TRI, %s<br>largest yearly release, all chemicals: %s lb", name, tri_years,
+        format(round(tri_releases_lb_max), big.mark = ",")), hoverinfo = "text", inherit = FALSE) |>
+    add_trace(data = h, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 12, color = "#ff7f00"),
+      name = "Reports H2S to CDPHE (TAC 2024)", hovertext = ~sprintf("<b>%s</b><br>H2S reported to CDPHE for 2024: %.2f t/yr", name, tac_h2s_tpy), hoverinfo = "text", inherit = FALSE)
+}
 intro <- function(...) div(class = "mb-3", style = "max-width: 1100px;", p(...))
 note <- function(...) div(class = "text-muted small", ...)
 dr_default <- c(as.Date("2025-01-01"), as.Date("2025-12-31"))
@@ -71,16 +91,18 @@ ui <- page_navbar(
         dateRangeInput("m_dr", "Period", dr_default[1], dr_default[2], min = "2021-08-16", max = "2026-06-30"),
         radioButtons("m_stat", "Statistic", c("Mean" = "mean", "95th percentile" = "p95", "Share of hours > 0" = "nz"), "mean"),
         checkboxInput("m_gain", "Correct H2S for sensor gain", TRUE),
+        checkboxInput("m_fac", "Show other permitted facilities (EPA TRI, CDPHE H2S reports)", TRUE),
         if (!is.null(MOBS$grid)) checkboxInput("m_mob", "Overlay mobile 200 m grid means", FALSE),
         note("CCND values are the published 1-h means. Gain correction divides the original sensors by 0.70 (from the",
              " CM4-Birch collocation); T101 sites from 2025 are not corrected. Birch is shown for H2S from Oct 2025.")),
       intro("This map shows the ten CCND community monitors (CM1 to CM10), the CDPHE reference monitor at Birch Street, and the",
-        " four emission sources in the model, drawn as black rings: the main and north areas of Metro Water Recovery's Robert W.",
-        " Hite Treatment Facility, the Suncor refinery and the Phillips 66 terminal. Each monitor takes the colour of the statistic",
+        " four emission sources in the model, drawn as coloured rings and named in the legend: the main and north areas of Metro",
+        " Water Recovery's Robert W. Hite Treatment Facility, the Suncor refinery and the Phillips 66 terminal. Grey points mark",
+        " other facilities in EPA's Toxics Release Inventory (TRI) and orange points mark facilities that reported H2S to CDPHE",
+        " for 2024; the About page explains why the model uses only four sources. Each monitor takes the colour of the statistic",
         " you choose for the selected pollutant and period, and the table below lists the same values. The gain correction divides",
         " readings from the original low-cost sensors by 0.70, because a side-by-side comparison with the Birch Street analyzer",
-        " showed that they capture about 70% of a plume. Hover over a monitor or source to see its name, and over a source to see",
-        " where its location comes from."),
+        " showed that they capture about 70% of a plume. Hover over any point to see its name."),
       card(full_screen = TRUE, card_header("Sites and sources"), plotlyOutput("m_map", height = "560px")),
       card(card_header("Site statistics"), DTOutput("m_tab")))),
   nav_panel("Time series",
@@ -179,7 +201,13 @@ ui <- page_navbar(
             note("Plume chemistry: emission ratio to H2S in attributed 2025 plumes x the H2S rate. Inventories: CDPHE",
                  " toxic air contaminants CY2024 (TAC) and NEI 2020. Refinery SO2/NO2/CO come from hot stacks the",
                  " ground monitors do not see. tVOC is isobutylene-equivalent. CCND xylenes look biased high.")),
-          intro("The fixed monitors cannot separate the facilities' CO, NO2 and BTEX from the heavy highway traffic around them.",
+          intro("H2S anchors every emission estimate in this study for three reasons. It is the pollutant the study set out to",
+            " quantify; it is the only pollutant with a reference-grade check (the Birch Street analyzer), which corrects the",
+            " sensor readings; and few things besides the wastewater plant and the refinery emit it, so a rise in H2S downwind of a",
+            " source can be credited to that source. Carbon monoxide, nitrogen dioxide and the BTEX compounds (benzene, toluene,",
+            " ethylbenzene and xylenes) also come from the highways that surround the monitors. When the model estimates those",
+            " pollutants directly, it assigns as much to fictitious sources as to the real ones."),
+          intro("The fixed monitors therefore cannot separate the facilities' CO, NO2 and BTEX from the highway traffic around them.",
             " Plume chemistry avoids this problem: it measures how much of each pollutant arrives together with H2S inside plumes",
             " attributed to Hite or the refinery, then multiplies that ratio by the source's H2S emission rate. The chart compares",
             " the results with the CDPHE toxic air contaminant inventory for 2024 (TAC) and EPA's 2020 National Emissions Inventory",
@@ -239,11 +267,27 @@ ui <- page_navbar(
         tags$li("CDPHE mobile laboratories: 1 Hz, Feb 2023 - Jun 2025, inside the study area."),
         tags$li("Wind: CCND CM8 vane, speed scaled by 1/0.37 to match Birch (regional transport wind)."),
         tags$li("Map backgrounds are OpenStreetMap tiles and need an internet connection.")),
+      h4("Pollutants"),
+      p("Hydrogen sulfide (H2S), sulfur dioxide (SO2), nitrogen dioxide (NO2), carbon monoxide (CO), total volatile organic",
+        " compounds (tVOC), benzene, toluene, ethylbenzene and xylenes (together, BTEX) at the CCND monitors; H2S, benzene,",
+        " toluene, xylenes, trimethylbenzene and hydrogen cyanide (HCN) in the mobile laboratories."),
+      h4("Why the model uses these four sources"),
+      p("The study set out to quantify H2S from the Hite wastewater plant, which earlier mobile and fixed-site measurements",
+        " pointed to, and from the Suncor refinery, the largest industrial facility next to the monitors and one of",
+        " only a few that report H2S. The Phillips 66 terminal sits beside the refinery and is, like Suncor, a facility covered",
+        " by Colorado's community air toxics monitoring law (HB21-1189), so the model includes it to keep its emissions from being",
+        " credited to the refinery. The TRI table used here gives each of the 35 TRI facilities in the study area its total",
+        " releases across all chemicals; most are metal finishers, concrete plants and chemical distributors with no known H2S",
+        " emissions. CDPHE's 2024",
+        " air toxics report, which does list chemicals, names five facilities in the area with H2S: Suncor (2.3 t/yr), the",
+        " cogeneration plant at Hite (1.9 t/yr), the Trumbull asphalt plant (5.4 t/yr), the Denver roofing plant (3.9 t/yr) and",
+        " United Asphalts (less than 0.01 t/yr). The two asphalt and roofing plants lie about 3.5 km west of Hite and are not yet",
+        " in the model; adding them is the next step, because together they report more H2S than Suncor."),
       h4("Where the source locations come from"),
-      p("The source locations are not taken from EPA's Toxics Release Inventory (TRI). The two Hite points are the centres of",
-        " the plant's main (52 ha) and north (14 ha) areas as outlined in OpenStreetMap; the model splits Hite's emissions",
-        " between them in proportion to area. Suncor and Phillips 66 are single points near the centre of each facility, within",
-        " about 180 m and 40 m of the coordinates listed for them in EPA's 2020 National Emissions Inventory."),
+      p("The two Hite points are the centres of the plant's main (52 ha) and north (14 ha) areas as outlined in OpenStreetMap;",
+        " the model splits Hite's emissions between them in proportion to area. Hite does not report to EPA's Toxics Release",
+        " Inventory, because publicly owned treatment works are outside it. The Suncor and Phillips 66 points are the facility",
+        " coordinates listed in TRI."),
       h4("Important caveats"),
       tags$ul(
         tags$li("Six CCND sites switched to Teledyne T101 analyzers in 2025; the others kept the original sensors, which",
@@ -282,6 +326,7 @@ server <- function(input, output, session) {
     p <- add_trace(p, data = s, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site,
       marker = list(size = 22, color = ~value, colorscale = "Viridis", showscale = TRUE, colorbar = list(title = paste(lab, u))),
       hovertext = ~sprintf("%s<br>%s<br>%s: %.3g %s<br>%d hours", site, instrument, lab, value, u, n_hours), hoverinfo = "text", name = "Monitors")
+    if (isTRUE(input$m_fac)) p <- add_facilities(p)
     base_map(add_sources(p), 12.3)
   })
   output$m_tab <- renderDT({ s <- site_stats(); req(s); DT_(sig(s[, .(site, instrument, n_hours, mean, p95, share_above_zero = nz)]), 11) })
@@ -408,7 +453,7 @@ server <- function(input, output, session) {
       showscale = TRUE, colorbar = list(title = "fit gain")), text = ~sprintf("%.3f, %.3f<br>fit gain %.2f<br>extra source %.1f t/yr", lat, lon, dSSE_rel, Q_tpy), hoverinfo = "text", name = "Scan")
     p <- add_trace(p, data = SITES, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, text = ~site,
       marker = list(size = 9, color = "#1f78b4"), name = "Monitors", hoverinfo = "text", inherit = FALSE)
-    base_map(add_sources(p), 11.3, list(lat = 39.82, lon = -104.95)) })
+    base_map(add_sources(add_facilities(p)), 11.3, list(lat = 39.82, lon = -104.95)) })
   output$s_rose <- renderPlotly({ r <- RES$roses; req(r); r <- r[site == input$s_rose_site & n >= 100]
     plot_ly(r, type = "barpolar", r = ~pmax(resid, 0), theta = ~sector, marker = list(color = "#d62728", opacity = 0.75), text = ~sprintf("%d deg: obs %.2f, unexplained %.2f ppb (n=%d)", sector, obs, resid, n), hoverinfo = "text") |>
       layout(polar = list(angularaxis = list(rotation = 90, direction = "clockwise", tickvals = c(0, 90, 180, 270), ticktext = c("N", "E", "S", "W"))),
@@ -418,11 +463,15 @@ server <- function(input, output, session) {
     long <- rbind(d[, .(source, species, what = "Measured (plume chemistry)", v = tpy, lo = tpy_lo, hi = tpy_hi)],
                   d[is.finite(`CDPHE TAC 2024`), .(source, species, what = "CDPHE TAC 2024", v = `CDPHE TAC 2024`, lo = NA, hi = NA)],
                   d[is.finite(`NEI 2020`), .(source, species, what = "NEI 2020", v = `NEI 2020`, lo = NA, hi = NA)])
-    long <- long[v > 1e-3]; long[, x := paste(source, species)]
-    plot_ly(long, x = ~x, y = ~v, color = ~what, colors = c("#d95f02", "#7570b3", "#1b9e77"), type = "bar",
-      error_y = ~list(type = "data", symmetric = FALSE, array = hi - v, arrayminus = v - lo)) |>
-      layout(yaxis = list(title = "t/yr", type = "log"), xaxis = list(title = ""), barmode = "group") })
-  output$s_chem_tab <- renderDT({ d <- chem()[, .(source, species, events = n_events, ratio_to_H2S = ratio_ppb_per_ppb, t_per_yr = tpy, low = tpy_lo, high = tpy_hi,
+    long <- long[v > 1e-3]; long[, x := paste(source, full_name(species), sep = ": ")]
+    xs <- unique(long$x); m <- long[what == "Measured (plume chemistry)"]
+    plot_ly() |>
+      add_trace(data = m, x = ~x, y = ~v, type = "bar", name = "Measured (plume chemistry)", marker = list(color = "#7570b3"),
+        error_y = list(type = "data", symmetric = FALSE, array = m$hi - m$v, arrayminus = m$v - m$lo, color = "#333333")) |>
+      add_trace(data = long[what == "CDPHE TAC 2024"], x = ~x, y = ~v, type = "bar", name = "CDPHE TAC 2024", marker = list(color = "#d95f02")) |>
+      add_trace(data = long[what == "NEI 2020"], x = ~x, y = ~v, type = "bar", name = "NEI 2020", marker = list(color = "#1b9e77")) |>
+      layout(yaxis = list(title = "t/yr", type = "log"), xaxis = list(title = "", categoryorder = "array", categoryarray = xs), barmode = "group") })
+  output$s_chem_tab <- renderDT({ d <- chem()[, .(source, species = full_name(species), events = n_events, ratio_to_H2S = ratio_ppb_per_ppb, t_per_yr = tpy, low = tpy_lo, high = tpy_hi,
     TAC_2024 = `CDPHE TAC 2024`, NEI_2020 = `NEI 2020`, H2S_implied_by_TAC = implied_h2s_from_TAC)]; DT_(sig(d), 16) })
 
   # ---------- Mobile ----------
@@ -459,9 +508,9 @@ server <- function(input, output, session) {
     plot_ly(d, x = ~fix, y = ~mob, color = ~site, colors = SITE_COL[unique(d$site)], type = "scatter", mode = "markers", text = ~sprintf("%s %s<br>%d s", site, t0, n), hoverinfo = "text+x+y") |>
       add_trace(x = c(0, mx), y = c(0, mx), type = "scatter", mode = "lines", line = list(color = "grey", dash = "dash"), name = "1:1", inherit = FALSE) |>
       layout(xaxis = list(title = "Fixed site (ppb)"), yaxis = list(title = "Mobile pass mean (ppb)")) })
-  output$mo_pub_cmp <- renderDT({ d <- RES$mobile_cmp; req(d); DT_(sig(d), 10) })
-  output$mo_pub_site <- renderDT({ d <- RES$mobile_site; req(d); DT_(sig(d), 10) })
-  output$mo_pub_desc <- renderDT({ d <- RES$desc_mobile; req(d); DT_(sig(d), 20) })
+  output$mo_pub_cmp <- renderDT({ d <- copy(RES$mobile_cmp); req(d); d[, species := full_name(species)]; DT_(sig(d), 10) })
+  output$mo_pub_site <- renderDT({ d <- copy(RES$mobile_site); req(d); d[, species := full_name(species)]; DT_(sig(d), 10) })
+  output$mo_pub_desc <- renderDT({ d <- copy(RES$desc_mobile); req(d); d[, species := full_name(species)]; DT_(sig(d), 20) })
   output$mo_cmp <- renderDT({ d <- cmp()
     s <- d[, .(passes = .N, mobile_median = median(mob), fixed_median = median(fix), spearman = if (.N > 4) cor(mob, fix, method = "spearman") else NA_real_), by = site]
     s <- rbind(s, d[, .(site = "All", passes = .N, mobile_median = median(mob), fixed_median = median(fix), spearman = cor(mob, fix, method = "spearman"))]); DT_(sig(s), 12) })

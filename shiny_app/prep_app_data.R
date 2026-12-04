@@ -14,7 +14,8 @@ st[, instrument := fifelse(site == "BIRCH", "Teledyne T101 (CDPHE reference)", f
 st[, decommissioned := site %in% c("CM3", "CM4", "CM5", "CM9")]
 src <- data.table(source = c("Hite (main)", "Hite (north)", "Suncor refinery", "Phillips 66 terminal"),
   lat = c(SOURCES$HiteMain[1], SOURCES$HiteNorth[1], SOURCES$Suncor[1], SOURCES$P66[1]), lon = c(SOURCES$HiteMain[2], SOURCES$HiteNorth[2], SOURCES$Suncor[2], SOURCES$P66[2]))
-sv(list(sites = st, sources = src, species = SPECIES_INFO, gain = CCND_GAIN, t101_start = T101_START), "meta.rds")
+fac <- if (file.exists(file.path(REPO, "data", "reference", "facilities_nearby.csv"))) fread(file.path(REPO, "data", "reference", "facilities_nearby.csv")) else NULL
+sv(list(sites = st, sources = src, species = SPECIES_INFO, gain = CCND_GAIN, t101_start = T101_START, facilities = fac), "meta.rds")
 # ---- CCND published: hourly values (the 1-h means on the hour) for all species; 5-min for H2S ----
 hh <- which(as.integer(format(P$t, "%M", tz = TZ_MST)) == 0)
 H <- list(t = P$t[hh]); for (k in SPECIES_INFO$sp) if (!is.null(P[[k]])) H[[k]] <- round(P[[k]][hh, , drop = FALSE], 4)

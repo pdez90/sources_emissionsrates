@@ -50,6 +50,7 @@ data/processed/       compact inputs (committed); every timestamp is fixed MST (
   road_points.csv         TIGER interstates/US highways (S1100) and arterials (S1200) in the study box, sampled every 150 m
 data/reference/
   bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair (metric t/yr; step 07)
+  facilities_nearby.csv   EPA TRI facilities (2021-2023, all chemicals) and CDPHE TAC 2024 H2S reporters in the study box (step 08)
 results/              outputs (CSV + key_numbers.json)
 tests/expected.json   regression targets for 99_vet.R
 ```
@@ -196,6 +197,15 @@ Needs the R packages shiny, bslib, plotly, DT and data.table. The prep script wr
 (Posit Connect Cloud, from this repo; `shiny_app/manifest.json` lists only `app.R` and `public_data/`) shows the
 public build. Rebuild the manifest after adding R packages:
 `Rscript -e 'rsconnect::writeManifest("shiny_app", appFiles = c("app.R", file.path("public_data", list.files("shiny_app/public_data"))))'`
+
+## Other H2S emitters (added 2026-12-04)
+
+The model has four sources: the Hite main and north areas, Suncor and P66. CDPHE's TAC report for 2024 lists two more
+H2S emitters in the study box that are not yet modelled: the Trumbull asphalt plant (5.4 t/yr; 39.7916, -104.9898)
+and the Denver roofing plant (3.9 t/yr; 39.7914, -104.9954), about 3.5 km west of Hite. Together they report more H2S
+than Suncor (2.3 t/yr). They lie west of the network (bearing ~260-290 deg from CM2 and CM9), so they do not explain the
+NNW residual at the southern sites, but they belong in the source set. The Suncor and P66 coordinates are their EPA TRI
+facility coordinates; Hite (a publicly owned treatment works) is not in TRI.
 
 ## Main caveats
 

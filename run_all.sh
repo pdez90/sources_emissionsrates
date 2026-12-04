@@ -11,6 +11,7 @@ if [[ "${1:-}" != "--from-processed" ]]; then
   $RS scripts/04_build_den.R           # DEN hourly wind -> data/processed/den_hourly.csv.gz
   $RS scripts/05_build_native.R        # Onterris native 5-min CCND (2024-2025) -> data/processed/ccnd_native_5min.csv.gz
   $RS scripts/07_build_bottomup.R      # NEI 2020 + CDPHE TAC 2024 -> data/reference/bottomup_inventory.csv (skips if absent)
+  $RS scripts/08_build_facilities.R    # EPA TRI + CDPHE TAC 2024 H2S reporters in the study box -> data/reference/facilities_nearby.csv
   $RS scripts/06_build_roads.R         # TIGER highways/arterials -> data/processed/road_points.csv (skips if roads file absent)
 fi
 $RS scripts/10_validate.R              # Birch vs CCND: clock, timing, gain, wind QA
