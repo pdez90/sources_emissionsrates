@@ -12,8 +12,11 @@ P <- load_panel(gases = TRUE)
 st <- data.table(site = names(ALL_SITES), lat = sapply(ALL_SITES, `[`, 1), lon = sapply(ALL_SITES, `[`, 2))
 st[, instrument := fifelse(site == "BIRCH", "Teledyne T101 (CDPHE reference)", fifelse(site %in% T101_SITES, "Teledyne T101 from 2025 (original sensor before)", "Original low-cost sensor"))]
 st[, decommissioned := site %in% c("CM3", "CM4", "CM5", "CM9")]
-src <- data.table(source = c("Hite (main)", "Hite (north)", "Suncor refinery", "Phillips 66 terminal"),
-  lat = c(SOURCES$HiteMain[1], SOURCES$HiteNorth[1], SOURCES$Suncor[1], SOURCES$P66[1]), lon = c(SOURCES$HiteMain[2], SOURCES$HiteNorth[2], SOURCES$Suncor[2], SOURCES$P66[2]))
+sk <- c("HiteMain", "HiteNorth", "Suncor", "P66", "Trumbull", "DenverRoofing")
+src <- data.table(src_id = sk, source = c("Hite (main)", "Hite (north)", "Suncor refinery", "Phillips 66 terminal", "Trumbull asphalt plant (Owens Corning)",
+  "Denver roofing plant (Owens Corning)"), lat = sapply(SOURCES[sk], `[`, 1), lon = sapply(SOURCES[sk], `[`, 2),
+  where = c("Centre of the plant's main area (OpenStreetMap outline, 52 ha)", "Centre of the plant's north area (OpenStreetMap outline, 14 ha)",
+            "EPA TRI facility coordinate", "EPA TRI facility coordinate", "EPA NEI 2020 facility coordinate", "EPA NEI 2020 facility coordinate"))
 fac <- if (file.exists(file.path(REPO, "data", "reference", "facilities_nearby.csv"))) fread(file.path(REPO, "data", "reference", "facilities_nearby.csv")) else NULL
 sv(list(sites = st, sources = src, species = SPECIES_INFO, gain = CCND_GAIN, t101_start = T101_START, facilities = fac), "meta.rds")
 # ---- CCND published: hourly values (the 1-h means on the hour) for all species; 5-min for H2S ----

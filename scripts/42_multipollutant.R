@@ -35,7 +35,7 @@ for (k in SPECIES_INFO$sp) { if (is.null(P[[k]])) next
       base <- if (regime == "transport") base_tr else base_all
       if (st == "ground" && regime == "transport") for (nm in names(NULLS)) { r <- ratio_by_site(enh, FPn[[nm]], "Null", base, day, t2, gain = gn, site_mask = cm8q1)
         if (length(r$q)) rows[[length(rows) + 1]] <- data.table(species = k, method = "ratio_null", heights = st, regime = regime, source = nm, n_sites = length(r$q), tpy = mass_rate(median(r$q), info$mw)) }
-      for (tg in c("Hite", "Refinery", "Highways")) {
+      for (tg in c("Hite", "Refinery", "Highways", if (k == "h2s") "Asphalt")) {
         r <- ratio_by_site(enh, F, tg, base, day, t2, gain = gn, site_mask = cm8q1); if (!length(r$q)) next
         ci <- if (regime == "transport") boot_site_median(r$daily, nb = 300) else c(NA, NA, NA)
         rows[[length(rows) + 1]] <- data.table(species = k, method = "ratio", heights = st, regime = regime, source = tg, n_sites = length(r$q),

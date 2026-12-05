@@ -14,7 +14,7 @@ mH <- event_mask(c("Refinery", "other/local")); mR <- event_mask(c("Hite", "othe
 trans <- !is.na(sp) & sp >= TRANSPORT_MIN_WS; allh <- !is.na(sp)
 geoms <- list(split = HITE_SPLIT, main = list(HiteMain = 1), north = list(HiteNorth = 1), point = list(HitePoint = 1))
 for (g in names(geoms)) {
-  FP <- footprints(sites, U, V, hr, parts = list(Hite = geoms[[g]], Suncor = list(Suncor = 1), P66 = list(P66 = 1)))
+  FP <- footprints(sites, U, V, hr, parts = list(Hite = geoms[[g]], Suncor = list(Suncor = 1), P66 = list(P66 = 1), Asphalt = ASPHALT_SPLIT))
   for (regime in c("transport", "all")) {
     base <- (if (regime == "transport") trans else allh) & mH
     r <- ratio_by_site(enh, FP, "Hite", base, day, tt); q9 <- r$q[setdiff(names(r$q), "CM9")]; ci <- boot_site_median(r$daily[setdiff(names(r$daily), "CM9")])
@@ -55,7 +55,7 @@ cm8q1 <- list(CM8 = !(t2 >= as.POSIXct("2025-01-01", tz = TZ_MST) & t2 < as.POSI
 periods <- list("2024" = t2 < as.POSIXct("2025-01-01", tz = TZ_MST), "2025" = t2 >= as.POSIXct("2025-01-01", tz = TZ_MST), "Q4_2025" = t2 >= as.POSIXct("2025-10-01", tz = TZ_MST))
 for (pn in names(periods)) for (regime in c("transport", "all")) {
   base <- periods[[pn]] & !is.na(sp2) & (if (regime == "transport") sp2 >= TRANSPORT_MIN_WS else TRUE)
-  for (tg in c("Hite", "Refinery", "Suncor")) {
+  for (tg in c("Hite", "Refinery", "Suncor", "Asphalt")) {
     r <- ratio_by_site(enh2, FP2, tg, base, day2, t2, site_mask = cm8q1); ci <- boot_site_median(r$daily, nb = 300)
     ru <- ratio_by_site(enh2, FP2, tg, base, day2, t2, site_mask = cm8q1, scheme = "uniform")
     qt <- r$q[intersect(names(r$q), T101_SITES)]; qr <- r$q[setdiff(names(r$q), T101_SITES)]
@@ -64,7 +64,7 @@ for (pn in names(periods)) for (regime in c("transport", "all")) {
     if (pn == "2025" && regime == "transport") fwrite(data.table(site = names(r$q), Q_tpy = r$q), file.path(RESULTS, sprintf("2025_%s_by_site_transport.csv", tg)))
   }
   nn <- binned_nnls(enh2, FP2, base, wind_from(U2, V2), sp2, hr2, t2, site_mask = cm8q1)
-  add(part = "B_cm8wind", target = "NNLS", regime = regime, period = pn, hite = nn[["Hite"]], suncor = nn[["Suncor"]], p66 = nn[["P66"]])
+  add(part = "B_cm8wind", target = "NNLS", regime = regime, period = pn, hite = nn[["Hite"]], suncor = nn[["Suncor"]], p66 = nn[["P66"]], asphalt = nn[["Asphalt"]])
 }
 # ---------------- Part C: native 5-min H2S (Onterris), CM8-scaled wind smoothed 15 min ----------------
 if (file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))) {
@@ -93,7 +93,9 @@ record("invert_2024_2025", hite_2025_transport = pick(part = "B_cm8wind", target
        hite_2025_transport_uniformgain = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_uniformgain],
        refinery_2025_transport_uniformgain = R[part == "B_cm8wind" & target == "Refinery" & regime == "transport" & period == "2025", median_uniformgain],
        hite_2025_transport_t101_sites = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_t101_sites],
-       hite_2025_transport_orig_sensor_sites = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_orig_sensor_sites])
+       hite_2025_transport_orig_sensor_sites = R[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025", median_orig_sensor_sites],
+       asphalt_2025_transport = pick(part = "B_cm8wind", target = "Asphalt", regime = "transport", period = "2025"),
+       suncor_2025_transport = pick(part = "B_cm8wind", target = "Suncor", regime = "transport", period = "2025"))
 if ("C_native5min" %in% R$part) record("invert_native5", hite_2025_transport = pick(part = "C_native5min", target = "Hite", period = "2025"),
        refinery_2025_transport = pick(part = "C_native5min", target = "Refinery", period = "2025"), hite_q4_transport = pick(part = "C_native5min", target = "Hite", period = "Q4_2025"))
 cat("wrote", file.path(RESULTS, "estimates.csv"), "\n")

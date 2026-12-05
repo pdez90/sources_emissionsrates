@@ -1,112 +1,116 @@
 {
-  "validation": {
-    "cm4_deming_slope": [
-      0.719882,
-      0.1
-    ],
-    "cm4_boot_lo": [
-      0.634218,
-      0.1
-    ],
-    "cm4_boot_hi": [
-      0.821525,
-      0.1
-    ],
-    "cm4_native5_deming_slope": [
-      0.744707,
-      0.1
-    ],
-    "native_zero_share_2024_median": [
-      0.91185,
-      0.1
-    ],
-    "native_zero_share_2025_median": [
-      0.418818,
-      0.1
-    ]
-  },
-  "detect_q4_2025": {
-    "n_events": [
-      290,
-      0.15
-    ],
-    "n_multisite": [
-      210,
-      0.15
-    ],
-    "n_Hite": [
-      30,
-      0.15
-    ],
-    "n_Refinery": [
-      17,
-      0.15
-    ],
-    "n_stagnation": [
-      131,
-      0.15
-    ]
-  },
-  "invert_q4_2025": {
-    "hite_split_transport": [
-      22.656866,
-      0.1
-    ],
-    "hite_split_transport_uniformgain": [
-      28.923259,
-      0.1
-    ],
-    "hite_split_all": [
-      15.215586,
-      0.1
-    ],
-    "refinery_transport": [
-      11.834902,
-      0.1
-    ],
-    "hite_event_coverage": [
-      0.091413,
-      0.1
-    ]
-  },
-  "invert_2024_2025": {
-    "hite_2025_transport": [
-      20.668877,
-      0.1
-    ],
-    "hite_2025_all": [
-      15.875691,
-      0.1
-    ],
-    "refinery_2025_transport": [
-      8.042401,
-      0.1
-    ],
-    "hite_2025_transport_uniformgain": [
-      28.044484,
-      0.1
-    ],
-    "hite_2025_transport_t101_sites": [
-      19.161979,
-      0.1
-    ],
-    "hite_2024_transport": [
-      5.676175,
-      0.1
-    ],
-    "hite_q4_cm8wind_transport": [
-      22.153001,
-      0.1
-    ]
-  },
-  "invert_native5": {
-    "hite_2025_transport": [
-      21.445755,
-      0.1
-    ],
-    "refinery_2025_transport": [
-      8.157136,
-      0.1
-    ]
-  }
+ "validation": {
+  "cm4_deming_slope": [
+   0.719882,
+   0.1
+  ],
+  "cm4_boot_lo": [
+   0.634218,
+   0.1
+  ],
+  "cm4_boot_hi": [
+   0.821525,
+   0.1
+  ],
+  "cm4_native5_deming_slope": [
+   0.744707,
+   0.1
+  ],
+  "native_zero_share_2024_median": [
+   0.91185,
+   0.1
+  ],
+  "native_zero_share_2025_median": [
+   0.418818,
+   0.1
+  ]
+ },
+ "detect_q4_2025": {
+  "n_events": [
+   290,
+   0.15
+  ],
+  "n_multisite": [
+   210,
+   0.15
+  ],
+  "n_Hite": [
+   30,
+   0.15
+  ],
+  "n_Refinery": [
+   17,
+   0.15
+  ],
+  "n_stagnation": [
+   131,
+   0.15
+  ]
+ },
+ "invert_q4_2025": {
+  "hite_split_transport": [
+   18.541933,
+   0.1
+  ],
+  "hite_split_transport_uniformgain": [
+   26.488476,
+   0.1
+  ],
+  "hite_split_all": [
+   12.687916,
+   0.1
+  ],
+  "refinery_transport": [
+   12.848001,
+   0.1
+  ],
+  "hite_event_coverage": [
+   0.091413,
+   0.1
+  ]
+ },
+ "invert_2024_2025": {
+  "hite_2025_transport": [
+   20.668877,
+   0.1
+  ],
+  "hite_2025_all": [
+   14.01185,
+   0.1
+  ],
+  "refinery_2025_transport": [
+   8.364877,
+   0.1
+  ],
+  "hite_2025_transport_uniformgain": [
+   26.177314,
+   0.1
+  ],
+  "hite_2025_transport_t101_sites": [
+   16.547941,
+   0.1
+  ],
+  "hite_2024_transport": [
+   5.190989,
+   0.1
+  ],
+  "hite_q4_cm8wind_transport": [
+   20.91309,
+   0.1
+  ],
+  "asphalt_2025_transport": [
+   31.505393,
+   0.15
+  ]
+ },
+ "invert_native5": {
+  "hite_2025_transport": [
+   21.445755,
+   0.1
+  ],
+  "refinery_2025_transport": [
+   8.673991,
+   0.1
+  ]
+ }
 }

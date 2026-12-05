@@ -5,7 +5,7 @@
 # binned NNLS: joint Hite/Suncor/P66 fit on sums in (wind direction 10 deg x speed class x day/night x site) bins.
 # plume-conditioned (Patel et al. 2026): per-plume centerline Q from the peak enhancement; biased high when emissions
 #   or detections are intermittent (selection on concentration).
-PARTS <- list(Hite = HITE_SPLIT, Suncor = list(Suncor = 1), P66 = list(P66 = 1))
+PARTS <- list(Hite = HITE_SPLIT, Suncor = list(Suncor = 1), P66 = list(P66 = 1), Asphalt = ASPHALT_SPLIT)
 footprints <- function(sites, U, V, hr, parts = PARTS)
   setNames(lapply(sites, function(s) lapply(parts, function(p) footprint(s, U, V, hr, p))), sites)
 target_split <- function(F, target) {
@@ -42,12 +42,12 @@ binned_nnls <- function(enh, FP, base, wf, sp, hr, tt, site_mask = NULL, scheme 
   db <- wf %/% 10; sb <- findInterval(sp, c(1.5, 3)); nb <- as.integer(hr < 7 | hr >= 19); G <- list()
   for (s in names(FP)) {
     F <- FP[[s]]; m <- base & is.finite(enh[, s]) & is.finite(F$Hite); if (!is.null(site_mask[[s]])) m <- m & site_mask[[s]]
-    d <- data.table(o = enh[m, s]/site_gain(s, tt[m], scheme), H = F$Hite[m], S = F$Suncor[m], P = F$P66[m], b = db[m], s_ = sb[m], n = nb[m])
-    G[[s]] <- d[, .(o = sum(o), H = sum(H), S = sum(S), P = sum(P), c = .N), by = .(b, s_, n)]
+    src <- names(F); d <- data.table(o = enh[m, s]/site_gain(s, tt[m], scheme), b = db[m], s_ = sb[m], n = nb[m]); for (k in src) d[[k]] <- F[[k]][m]
+    G[[s]] <- d[, c(list(c = .N), lapply(.SD, sum)), by = .(b, s_, n), .SDcols = c("o", src)]
   }
-  G <- rbindlist(G)[c >= 12]; w <- 1/sqrt(G$c)
-  fit <- nnls::nnls(cbind(G$H, G$S, G$P)*w, G$o*w)
-  setNames(fit$x*TPY_PER_GS, c("Hite", "Suncor", "P66"))
+  G <- rbindlist(G)[c >= 12]; w <- 1/sqrt(G$c); src <- setdiff(names(G), c("b", "s_", "n", "c", "o"))
+  fit <- nnls::nnls(as.matrix(G[, src, with = FALSE])*w, G$o*w)
+  setNames(fit$x*TPY_PER_GS, src)
 }
 plume_conditioned <- function(EV, SR, b1, target = "Hite", max_ang = 30, min_ws = 0.8, scheme = GAIN_SCHEME) {
   cands <- if (target == "Hite") c("HiteMain", "HiteNorth") else c("Suncor", "P66")

@@ -53,7 +53,7 @@ tm <- traffic_mask(EN, EH); both <- lapply(setNames(sites2, sites2), function(s)
 cat(sprintf("traffic screen drops %.0f%% of transport steps (median over sites)\n", 100*median(sapply(sites2, function(s) mean(!tm[[s]][base])))))
 rows <- list()
 for (scr in c("none", "traffic")) { mk <- if (scr == "none") cm8q1 else both
-  for (tg in c("Hite", "Refinery", "Suncor")) { r <- ratio_by_site(EH, FP, tg, base, day, tt, site_mask = mk); ci <- boot_site_median(r$daily, nb = 300)
+  for (tg in c("Hite", "Refinery", "Suncor", "Asphalt")) { r <- ratio_by_site(EH, FP, tg, base, day, tt, site_mask = mk); ci <- boot_site_median(r$daily, nb = 300)
     rows[[length(rows) + 1]] <- data.table(screen = scr, source = tg, tpy = median(r$q), lo = ci[1], hi = ci[3]) }
   for (j in seq_along(NULLS)) { r <- ratio_by_site(EH, FPn[[j]], "Null", base, day, tt, site_mask = mk)
     rows[[length(rows) + 1]] <- data.table(screen = scr, source = names(NULLS)[j], tpy = median(r$q)) } }

@@ -35,8 +35,12 @@ ALL_SITES <- c(SITES, list(BIRCH = BIRCH))
 # sources: lat, lon, release height (m). Hite polygons from OSM ways 851439381 (main, 52 ha) and 1482663200 (north, 14 ha)
 SOURCES <- list(HiteMain  = c(39.8069,  -104.9549,  3),  HiteNorth = c(39.8140, -104.9561, 3),
                 HitePoint = c(39.8100,  -104.9556,  3),  Suncor    = c(39.803333, -104.945556, 20),
-                P66       = c(39.79668, -104.94236, 5))
+                P66       = c(39.79668, -104.94236, 5),
+                # Owens Corning asphalt plants ~3.5 km W of Hite: CDPHE TAC 2024 H2S 5.44 (Trumbull) and 3.86 t/yr (Denver
+                # roofing); NEI 2020 coordinates, stack heights 24 m and 14 m
+                Trumbull  = c(39.79130, -104.98950, 24), DenverRoofing = c(39.79137, -104.99530, 14))
 HITE_SPLIT <- list(HiteMain = 52/66, HiteNorth = 14/66)
+ASPHALT_SPLIT <- list(Trumbull = 5.44/9.30, DenverRoofing = 3.86/9.30)     # split by reported H2S
 
 PPB_PER_UGM3     <- 1/1.19   # H2S at ~83.5 kPa, 15 C (ug/m3 = 1.19 x ppb)
 TPY_PER_GS       <- 31.536   # t/yr per g/s

@@ -55,28 +55,30 @@
     "plumecond_Refinery_mean": 127.809221,
     "plumecond_Refinery_boot_lo": 32.645887,
     "plumecond_Refinery_boot_hi": 270.113474,
-    "hite_split_transport": 22.656866,
-    "hite_split_transport_uniformgain": 28.923259,
-    "hite_split_all": 15.215586,
-    "spread_split": 0.26659,
-    "spread_north": 0.67073,
-    "refinery_transport": 11.834902
+    "hite_split_transport": 18.541933,
+    "hite_split_transport_uniformgain": 26.488476,
+    "hite_split_all": 12.687916,
+    "spread_split": 0.323013,
+    "spread_north": 0.729471,
+    "refinery_transport": 12.848001
   },
   "invert_2024_2025": {
     "hite_2025_transport": 20.668877,
-    "hite_2025_all": 15.875691,
-    "refinery_2025_transport": 8.042401,
-    "hite_2024_transport": 5.676175,
-    "hite_q4_cm8wind_transport": 22.153001,
-    "hite_2025_transport_uniformgain": 28.044484,
-    "refinery_2025_transport_uniformgain": 10.462613,
-    "hite_2025_transport_t101_sites": 19.161979,
-    "hite_2025_transport_orig_sensor_sites": 32.544057
+    "hite_2025_all": 14.01185,
+    "refinery_2025_transport": 8.364877,
+    "hite_2024_transport": 5.190989,
+    "hite_q4_cm8wind_transport": 20.91309,
+    "hite_2025_transport_uniformgain": 26.177314,
+    "refinery_2025_transport_uniformgain": 9.97383,
+    "hite_2025_transport_t101_sites": 16.547941,
+    "hite_2025_transport_orig_sensor_sites": 43.623944,
+    "asphalt_2025_transport": 31.505393,
+    "suncor_2025_transport": 5.338683
   },
   "invert_native5": {
     "hite_2025_transport": 21.445755,
-    "refinery_2025_transport": 8.157136,
-    "hite_q4_transport": 25.252012
+    "refinery_2025_transport": 8.673991,
+    "hite_q4_transport": 29.595906
   },
   "descriptive": {
     "mobile_seconds_in_box": 235507,
@@ -92,19 +94,19 @@
     "h2s_ccnd_median": 0
   },
   "multipollutant_2025": {
-    "hite_so2": 4.421419,
-    "refinery_so2": 5.019602,
-    "hite_no2": 87.853873,
-    "refinery_no2": 49.09274,
-    "refinery_benz": 2.608975,
-    "hite_h2s": 15.434029,
-    "refinery_h2s": 7.328349,
-    "highways_h2s": 145.408581,
+    "hite_so2": 4.386833,
+    "refinery_so2": 5.00253,
+    "hite_no2": 83.16509,
+    "refinery_no2": 49.169723,
+    "refinery_benz": 2.692815,
+    "hite_h2s": 14.706144,
+    "refinery_h2s": 7.464815,
+    "highways_h2s": 141.819579,
     "h2s_null_median": 6.864884,
     "h2s_null_max": 13.543136,
-    "highways_co_t_per_km": 26.030853,
-    "hite_h2s_nnls": 8.452082,
-    "refinery_benz_plume": 1.209735,
+    "highways_co_t_per_km": 26.068893,
+    "hite_h2s_nnls": 8.240835,
+    "refinery_benz_plume": 1.232263,
     "refinery_benz_tac2024": 2.075637
   },
   "plume_chemistry_2025": {
@@ -116,12 +118,12 @@
     "hite_tvoc": 40.357521,
     "hite_co": 136.941793,
     "hite_so2": 3.736773,
-    "refinery_benz": 0.881384,
-    "refinery_tol": 1.388367,
+    "refinery_benz": 0.916725,
+    "refinery_tol": 1.444036,
     "null_median_none": 8.23517,
     "null_median_traffic": 6.412867,
     "hite_traffic": 20.114733,
-    "refinery_traffic": 8.029977,
+    "refinery_traffic": 7.797077,
     "refinery_h2s_implied_by_tac_benz": 18.93964
   },
   "unknown_source_2025": {
@@ -129,6 +131,6 @@
     "peak_lon_all": -104.962,
     "peak_lat_no_cm6_cm9": 39.81,
     "peak_lon_no_cm6_cm9": -104.962,
-    "peak_q_no_cm6_cm9": 10.66298
+    "peak_q_no_cm6_cm9": 9.260251
   }
 }
