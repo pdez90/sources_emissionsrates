@@ -4,7 +4,7 @@
 # site with data: p_hit(dA, d) = 0.85 exp(-dA^2 / 2*20^2) min(1, 2 km/d) + 0.03 for enhanced sites, 1 - p_hit for
 # silent ones, plus an 'other' class (p = 0.15).  The chemistry likelihood ratio (refinery vs Hite) is trained on
 # geometry-clear site plumes.
-CAND <- c("HiteMain", "HiteNorth", "Suncor", "P66")
+CAND <- c("HiteMain", "HiteNorth", "Suncor")          # P66 reports no H2S (NEI 2020, CDPHE TAC 2024): not a candidate
 SPECIES <- c("so2", "no2", "co", "tvoc", "benz", "tol", "ebz", "xyl")
 phit <- function(dA, d) 0.85*exp(-dA^2/(2*20^2))*min(1, 2000/d) + 0.03
 panel_q4 <- function(P, b5, start = "2025-10-01 00:05:00", end = "2026-01-01 00:00:00") {
@@ -58,12 +58,12 @@ detect_events <- function(tt, X, U, V, min_ppb = 2, min_len = 3, pad_min = 45) {
     rows[[length(rows) + 1]] <- R
   }
   EV <- rbindlist(rows); SR <- rbindlist(srows, fill = TRUE)
-  EV[, `:=`(p_Hite = p_HiteMain + p_HiteNorth, p_Ref = p_Suncor + p_P66)]
+  EV[, `:=`(p_Hite = p_HiteMain + p_HiteNorth, p_Ref = p_Suncor)]
   EV[, geom_attrib := fifelse(p_Hite > 0.8, "Hite", fifelse(p_Ref > 0.8, "Refinery", fifelse(p_other > 0.5, "other/local", "ambiguous")))]
   list(EV = EV, SR = SR, sig = sig)
 }
 chemistry <- function(EV, SR) {
-  SR <- copy(SR); SR[, aH := pmin(dang_HiteMain, dang_HiteNorth)][, aR := pmin(dang_Suncor, dang_P66)]
+  SR <- copy(SR); SR[, aH := pmin(dang_HiteMain, dang_HiteNorth)][, aR := dang_Suncor]
   SR[, geo := fifelse(aH < 15 & aR > 30, "Hite-only", fifelse(aR < 15 & aH > 30, "Refinery-only", "other"))]
   for (sp in SPECIES) if (paste0("d", sp) %in% names(SR)) SR[[paste0("r_", sp)]] <- SR[[paste0("d", sp)]]/SR$dh2s
   tr <- SR[wspd >= TRANSPORT_MIN_WS & geo %in% c("Hite-only", "Refinery-only")][, co_b := as.numeric(!is.na(dco) & dco > 0.05)]

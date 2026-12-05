@@ -2,7 +2,6 @@
 #  (A) Network plume detection over 2025 (CCND only, CM8-scaled regional wind; CM8 H2S in Q1 2025 masked), attribution
 #      by geometry + chemistry ("final") and by geometry alone (no circularity).  Emission ratio dX/dH2S per source and
 #      Q_X = Q_H2S (2025 transport, step 30) x ratio x MW_X/34.08, against NEI 2020 / CDPHE TAC 2024.
-#  (D1) Suncor vs P66 fingerprints from refinery event-sites whose wind points at one and not the other.
 #  (D2) Traffic screen: rerun the 2025 H2S ratio estimator (and the null-source test) dropping 5-min steps with an NO2
 #      or CO plume but no H2S.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
@@ -22,7 +21,7 @@ PR[, q_h2s := qh[source]][, mw := SPECIES_INFO$mw[match(species, SPECIES_INFO$sp
 PR[, tpy := q_h2s*ratio_ppb_per_ppb*mw/34.08][, tpy_lo := q_h2s*lo*mw/34.08][, tpy_hi := q_h2s*hi*mw/34.08]
 PR[, circular := attribution == "final" & species %in% c("co", "benz", "no2")]
 BU <- fread(file.path(REPO, "data", "reference", "bottomup_inventory.csv"))
-BU <- rbind(BU[source == "Hite"], BU[source %in% c("Suncor", "P66"), .(source = "Refinery", tpy = sum(tpy)), by = .(sp, inventory)], fill = TRUE)
+BU <- rbind(BU[source == "Hite"], BU[source == "Suncor", .(source = "Refinery", tpy = sum(tpy)), by = .(sp, inventory)], fill = TRUE)
 BUw <- dcast(BU, source + sp ~ inventory, value.var = "tpy"); setnames(BUw, "sp", "species"); PR <- merge(PR, BUw, all.x = TRUE, by = c("source", "species"))
 # inverse cross-check: the H2S rate implied by an inventory value of species X and the measured ratio
 PR[, implied_h2s_from_TAC := `CDPHE TAC 2024`/(ratio_ppb_per_ppb*mw/34.08)][, implied_h2s_from_NEI := `NEI 2020`/(ratio_ppb_per_ppb*mw/34.08)]
@@ -32,15 +31,6 @@ options(width = 220); print(PR[, .(source, attribution, species, n_events, ratio
   TAC = signif(`CDPHE TAC 2024`, 3), NEI = signif(`NEI 2020`, 3))][order(source, species, attribution)])
 PQ <- rbind(plume_ratios(EV, SR, "Hite", "geom_attrib", nb = 200, by = "quarter"), plume_ratios(EV, SR, "Refinery", "geom_attrib", nb = 200, by = "quarter"))
 wcsv(PQ, file.path(RESULTS, "plume_chemistry_2025_by_quarter.csv")); print(dcast(PQ, source + species ~ group, value.var = "ratio_ppb_per_ppb"), digits = 2)
-# ---- (D1) Suncor vs P66 ----
-ref <- EV[final == "Refinery" | geom_attrib == "Refinery"]$ev; h0 <- "mh2s"
-S2 <- SR[ev %in% ref & wspd >= TRANSPORT_MIN_WS & is.finite(get(h0)) & get(h0) > 0]
-S2[, which_ := fifelse(dang_Suncor < 15 & dang_P66 > 25, "Suncor", fifelse(dang_P66 < 15 & dang_Suncor > 25, "P66", NA_character_))]
-S2[, g := mapply(function(s, t) site_gain(s, t), site, tpeak)][, h := mh2s/g]
-fp <- S2[!is.na(which_), c(list(n = .N, sites = paste(sort(unique(site)), collapse = ","), mean_dh2s = mean(h)),
-  lapply(setNames(c("dso2", "dno2", "dco", "dtvoc", "dbenz", "dtol", "debz", "dxyl"), c("so2", "no2", "co", "tvoc", "benz", "tol", "ebz", "xyl")),
-         function(cn) { ok <- is.finite(get(cn)); if (sum(ok) < 3) NA_real_ else sum(get(cn)[ok])*SPECIES_INFO[sp == sub("^d", "", cn)]$to_ppb/sum(h[ok]) })), by = which_]
-wcsv(fp, file.path(RESULTS, "suncor_vs_p66_fingerprints_2025.csv")); print(fp, digits = 3)
 # ---- (D2) traffic screen on the H2S ratio estimator ----
 sites2 <- setdiff(SITE_LIST, c("CM6", "CM9")); U <- W$U; V <- W$V; sp2 <- sqrt(U^2 + V^2); hr <- mst_hour(tt); day <- day_of(tt)
 EH <- enhancement(P$h2s[i, sites2]); EN <- list(no2 = enhancement(P$no2[i, sites2]), co = enhancement(P$co[i, sites2]))

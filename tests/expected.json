@@ -35,11 +35,11 @@
    0.15
   ],
   "n_Hite": [
-   30,
+   34,
    0.15
   ],
   "n_Refinery": [
-   17,
+   11,
    0.15
   ],
   "n_stagnation": [
@@ -49,45 +49,45 @@
  },
  "invert_q4_2025": {
   "hite_split_transport": [
-   18.541933,
+   18.704339,
    0.1
   ],
   "hite_split_transport_uniformgain": [
-   26.488476,
+   26.720484,
    0.1
   ],
   "hite_split_all": [
-   12.687916,
+   12.724213,
    0.1
   ],
   "refinery_transport": [
-   12.848001,
+   10.127891,
    0.1
   ],
   "hite_event_coverage": [
-   0.091413,
+   0.09486,
    0.1
   ]
  },
  "invert_2024_2025": {
   "hite_2025_transport": [
-   20.668877,
+   20.682839,
    0.1
   ],
   "hite_2025_all": [
-   14.01185,
+   14.011786,
    0.1
   ],
   "refinery_2025_transport": [
-   8.364877,
+   7.317759,
    0.1
   ],
   "hite_2025_transport_uniformgain": [
-   26.177314,
+   26.17682,
    0.1
   ],
   "hite_2025_transport_t101_sites": [
-   16.547941,
+   16.547249,
    0.1
   ],
   "hite_2024_transport": [
@@ -95,11 +95,11 @@
    0.1
   ],
   "hite_q4_cm8wind_transport": [
-   20.91309,
+   20.910912,
    0.1
   ],
   "asphalt_2025_transport": [
-   31.505393,
+   19.103964,
    0.15
   ]
  },
@@ -109,7 +109,7 @@
    0.1
   ],
   "refinery_2025_transport": [
-   8.673991,
+   8.16032,
    0.1
   ]
  }

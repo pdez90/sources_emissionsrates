@@ -1,6 +1,6 @@
 # sources_emissionsrates
 
-Source attribution and emission-rate estimates for hydrogen sulfide (H2S) in Commerce City / north Denver, Colorado. The study area covers the Metro Water Recovery **Robert W. Hite Treatment Facility** and the **Suncor** and **Phillips 66** refinery complex. The estimates come from two networks:
+Source attribution and emission-rate estimates for hydrogen sulfide (H2S) in Commerce City / north Denver, Colorado. The study area covers the Metro Water Recovery **Robert W. Hite Treatment Facility**, the **Suncor** refinery and two Owens Corning asphalt plants (the facilities in the area that report H2S). The estimates come from two networks:
 
 - the Suncor-funded Commerce City–North Denver (**CCND**) community sensor network, 10 sites;
 - the CDPHE **MT GOAT Adams County Birch Street** reference site (Teledyne T101, 1 Hz H2S);
@@ -49,7 +49,7 @@ data/processed/       compact inputs (committed); every timestamp is fixed MST (
   den_hourly.csv.gz       Denver Intl. Airport hourly wind
   road_points.csv         TIGER interstates/US highways (S1100) and arterials (S1200) in the study box, sampled every 150 m
 data/reference/
-  bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair (metric t/yr; step 07)
+  bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair and the two asphalt plants (metric t/yr; step 07)
   facilities_nearby.csv   EPA TRI facilities (2021-2023, all chemicals) and CDPHE TAC 2024 H2S reporters in the study box (step 08)
 results/              outputs (CSV + key_numbers.json)
 tests/expected.json   regression targets for 99_vet.R
@@ -101,26 +101,26 @@ Steps 40-42 run from the committed files; the mobile parts of 40-41 are skipped 
    - *Sensitivities:* geometry (Hite main and north polygons, point), the gain scheme and the original-sensor gain, the dominance filter, regime, a joint binned NNLS, and the native 5-min H2S with a 15-min wind (Part C).
    - *Plume-conditioned* (Patel et al. 2026 centerline): reported as an **upper bound**. Only about 9% of Hite-downwind transport time contains a detected Hite plume, so selecting on plumes biases this estimate high, and it is unstable (heavy tail).
 
-## Key results (t/yr; preliminary; updated 2026-12-04 with the two asphalt plants as sources)
+## Key results (t/yr; preliminary; updated 2026-12-04: H2S sources are the facilities that report H2S)
 
-| Estimate | Hite WWTP | Suncor + P66 | Asphalt plants |
+| Estimate | Hite WWTP | Suncor refinery | Asphalt plants |
 |---|---|---|---|
-| 2025, zeros-retained, transport (CM8-scaled wind) | **21** (18–23) | **8.4** (7.0–9.4) | 32 (21–48) |
-| 2025, all hours | 14 | 5.5 | 26 |
-| 2025, joint binned NNLS, transport | 12 | 6.8 | 22 |
-| 2025, native 5-min H2S (sensitivity) | 21 (19–24) | 8.7 | |
-| Q4 2025, zeros-retained, transport (Birch wind) | 19 (15–25) | 13 (9–16) | |
-| Q4 2025, plume-conditioned per-event median (upper bound; unstable) | ~130 | ~26 | |
-| 2024 (diagnostic only; 91% of 5-min values are zero) | 5 | 1.6 | 8 |
-| Before the asphalt plants were added (2025, transport) | 21 | 8.0 | |
-| Reported (CDPHE HB22-1244 TAC, CY2024) | 1.9 (ENGIE cogeneration only) | Suncor 2.3 | 9.3 (5.4 + 3.9) |
+| 2025, zeros-retained, transport (CM8-scaled wind) | **21** (18–23) | **7.3** (6.3–9.0) | 19 (13–26) |
+| 2025, all hours | 14 | 7.2 | 11 |
+| 2025, joint binned NNLS, transport | 12 | 3.9 | 22 |
+| 2025, native 5-min H2S (sensitivity) | 21 (19–24) | 8.2 | |
+| Q4 2025, zeros-retained, transport (Birch wind) | 19 (15–25) | 10 (9–17) | |
+| Q4 2025, plume-conditioned per-event median (upper bound; unstable) | ~140 | ~20 | |
+| 2024 (diagnostic only; 91% of 5-min values are zero) | 5 | 1.8 | 3 |
+| Earlier source set (Hite, Suncor + P66, no asphalt plants), 2025 transport | 21 | 8.0 | |
+| Reported (CDPHE HB22-1244 TAC, CY2024) | 1.9 (ENGIE cogeneration only) | 2.3 | 9.3 (5.4 + 3.9) |
 
 Notes:
 
 - For 2025 Hite, T101 sites alone give 17 t/yr and the original-sensor sites alone give 44 t/yr.
-- The asphalt plants are 3.5-5 km from the monitors and their ratio estimate (32) is above the null-point range
-  (5-19) but loosely constrained; a least-squares trial source at their location explains little of the residual.
-- The area-split geometry (main 79% / north 21%) fits better than north-only (site spread 0.27 vs 0.67).
+- The asphalt plants are 3.5-5 km from the monitors; their ratio estimate (19) equals the largest null-point value
+  (5-19), so the measurements do not constrain how much they emit.
+- The area-split geometry (main 79% / north 21%) fits better than north-only (site spread 0.32 vs 0.73).
 - CM9 sees a broad NNW sector that is not explained by Hite.
 
 ## Other pollutants and the mobile labs (added 2026-12-02; exploratory)
@@ -140,33 +140,31 @@ reference check (Birch); the other species are used as published.
   zeros-retained ratio, joint NNLS with a highway line source, and plume chemistry (Q_X = Q_H2S x dX/dH2S in attributed
   Q4 2025 plumes). A **null-source test** (fictitious points >= 2 km from any facility) gives ratio estimates of
   5-14 t/yr for H2S and similar or larger values for every other species. Only Hite H2S (15-21 t/yr) clears that floor
-  (2.2x); refinery H2S (7-8 t/yr) does not, and neither do the Hite or refinery ratio estimates for any other species.
+  (2.1x); Suncor H2S (6-7 t/yr) does not, and neither do the Hite or refinery ratio estimates for any other species.
   The NNLS assigns nearly all non-H2S enhancement to the highways.
 - **Plume chemistry** is the only source-specific estimate for the other species. In Q4 2025 (step 42) it gives, for Hite, tVOC 20 t/yr
-  (isobutylene-equivalent; NEI 2020 VOC 16), CO 24 (NEI 39), NO2 12 (NEI NOx 62), toluene 1.1 (TAC 0.43). For the
-  refinery it gives benzene 1.2 (TAC 2.1), toluene 0.9 (TAC 2.9) and xylenes 3.5 (TAC 2.2), but SO2 1.0, NO2 18 and
-  CO 78 against NEI 208, 596 and 504: ground sites do not see the hot, buoyant stack emissions, so these are the
+  (isobutylene-equivalent; NEI 2020 VOC 16), CO 23 (NEI 39), NO2 11 (NEI NOx 62), toluene 1.5 (TAC 0.43). For Suncor
+  (11 events) it gives benzene 0.9 (TAC 1.8), toluene 0.8 (TAC 2.4) and xylenes 2.6 (TAC 1.9), but SO2 0.7, NO2 13 and
+  CO 67 against NEI 208, 571 and 438: ground sites do not see the hot, buoyant stack emissions, so these are the
   ground-level (fugitive) part co-emitted with H2S. CO, benzene and NO2 were also used to attribute the plumes, so their
   ratios are partly circular.
 - **Plume chemistry over all of 2025** (step 43; `results/plume_chemistry_2025*.csv`). Detection over 2025 with the
-  CM8-scaled wind finds 1,048 events: 63 Hite and 33 refinery transport events (geometry + chemistry), or 58 and 22 by
+  CM8-scaled wind finds 1,048 events: 68 Hite and 16 Suncor transport events (geometry + chemistry), or 65 and 8 by
   geometry alone, which avoids circularity for CO, benzene and NO2. Q1 has almost none (CM8 masked). The two
-  attributions agree within a factor of 1.6. With Q_H2S from step 30 (Hite 20.7, refinery 8.4 t/yr), geometry-only:
-  Hite tVOC 40 [24-57] (isobutylene-eq; NEI VOC 16), toluene 1.4 [1.0-1.9] (TAC 0.43), benzene 0.8, SO2 3.7, NO2 20
-  (NEI NOx 62); refinery benzene 0.9 [0.6-1.2] (TAC 2.1), toluene 1.4 [0.6-2.5] (TAC 2.9), xylenes 4.8 (TAC 2.2,
-  NEI 6.1), SO2 2.1, NO2 19, CO 74 (NEI 208, 596, 504). Hite CO/H2S varies 3x between quarters (3.6-11.8), so the Hite
+  attributions agree within a factor of 1.6. With Q_H2S from step 30 (Hite 20.7, Suncor 7.3 t/yr), geometry-only:
+  Hite tVOC 40 [26-60] (isobutylene-eq; NEI VOC 16), toluene 1.4 [1.0-1.9] (TAC 0.43), benzene 0.9, SO2 3.6, NO2 20
+  (NEI NOx 62); Suncor (8 events) benzene 0.9 [0.7-1.3] (TAC 1.8), toluene 1.5 [0.4-3.9] (TAC 2.4), xylenes 2.7
+  (TAC 1.9), SO2 1.0, NO2 23, CO 71 (NEI 208, 571, 438). Hite CO/H2S varies 3x between quarters (3.6-11.8), so the Hite
   CO estimate (120-140 t/yr) is not reliable; traffic near Hite likely contributes.
-- **Inverse check.** If the CDPHE TAC 2024 refinery benzene and toluene are right, the measured ratios imply refinery
-  H2S of 17-19 t/yr (NEI: 12-14), well above the 8 t/yr inverted from H2S and the 2.3 t/yr reported. For Hite, TAC
+- **Inverse check.** If Suncor's CDPHE TAC 2024 benzene and toluene are right, the measured ratios imply Suncor H2S of
+  12-14 t/yr, above the 7 t/yr inverted from H2S and the 2.3 t/yr reported. For Hite, TAC
   toluene and NEI VOC imply 6-8 t/yr, below the 21 t/yr inverted. Either the inventories are off for these species or
   the CCND BTEX/tVOC channels are biased; none of them has a reference check.
-- **Suncor vs P66** cannot be separated by chemistry with the fixed sites: only 7 refinery event-sites (6 Suncor, 1 P66)
-  had wind pointing at one facility and clearly away from the other.
 - **Traffic screen** (drop 5-min steps with an NO2 or CO plume but no H2S; 11% of transport steps): 2025 Hite H2S
-  20.7 -> 20.1, refinery 8.4 -> 7.8, null-point median 8.2 -> 6.4. The refinery estimate still does not clear the
+  20.7 -> 20.1, Suncor 7.3 -> 7.5, null-point median 8.2 -> 6.4. The refinery estimate still does not clear the
   null test. One null point 2.5 km NNW of Hite gets 19 t/yr, consistent with the unexplained NNW signal at CM9.
 - **Search for unmodelled H2S sources** (step 44; `results/unknown_source_*.csv`). After subtracting Hite (20.7),
-  Suncor (5.3), P66 (3.0) and the asphalt plants (32) t/yr, the south and south-west sites (CM2, CM6, CM9) all keep excess H2S with wind from
+  Suncor (7.3) and the asphalt plants (19) t/yr, the south and south-west sites (CM2, CM6, CM9) all keep excess H2S with wind from
   330-360 deg, and CM8 with wind from 230-240 deg. A grid scan (a trial source at every node of a ~550 m grid, fitted to
   all sites' residuals) peaks at 39.810, -104.962, 550 m due west of the modelled Hite centre, at about 9-12 t/yr. The
   peak is the same with all sites, without CM9, and without CM6 and CM9. A weaker ridge runs 2-3 km NNW from there
@@ -203,18 +201,27 @@ public build. Rebuild the manifest after adding R packages:
 
 ## Source selection (updated 2026-12-04)
 
-A facility is modelled as an H2S source when an inventory reports H2S from it, or when it is too close to one to be
-separated. In the study box (222 NEI 2020 facilities, 35 TRI facilities), the NEI lists H2S only for Suncor (2.2 t/yr);
-CDPHE's TAC report for 2024 lists Suncor (2.3), the ENGIE cogeneration plant at Hite (1.9), the Owens Corning Trumbull
-asphalt plant (5.4; NEI SO2 24) and Denver roofing plant (3.9; NEI SO2 3.4), and United Asphalts (<0.01). Metro's 2025
-APEN for a planned gas-treatment unit lists ~108 t/yr of H2S in the biogas it would treat; no inventory covers process
-H2S from the wastewater plant itself. The model therefore has six source points: Hite main and north areas, Suncor, P66
-and the two asphalt plants (`ASPHALT_SPLIT`, by reported H2S; NEI coordinates and stack heights 24 and 14 m). P66
-reports no H2S; it stays because it is ~800 m from Suncor in nearly the same direction from most monitors and reports
-BTEX, and it is grouped with Suncor as the refinery complex. `data/reference/bottomup_inventory.csv` (step 07) holds the
-inventory values. The plume detection (step 20) still attributes events only to Hite or the refinery; asphalt-plant
-plumes fall in "other/local". The Suncor and P66 coordinates are their EPA TRI facility coordinates; Hite (a publicly
-owned treatment works) is not in TRI.
+A facility is modelled as an H2S source only when an emission inventory reports H2S from it. In the study box (222 NEI
+2020 facilities, 35 TRI facilities), the NEI lists H2S only for Suncor (2.2 t/yr); CDPHE's TAC report for 2024 lists
+Suncor (2.3), the ENGIE cogeneration plant at Hite (1.9), the Owens Corning Trumbull asphalt plant (5.4; NEI SO2 24) and
+Denver roofing plant (3.9; NEI SO2 3.4), and United Asphalts (<0.01). Metro's 2025 APEN for a planned gas-treatment unit
+lists ~108 t/yr of H2S in the biogas it would treat; no inventory covers process H2S from the wastewater plant itself.
+
+| Facility | H2S reported (t/yr) | Decision |
+|---|---|---|
+| Hite (Metro Water Recovery) | 1.9 (TAC, cogeneration) | Modelled: study target; process H2S not inventoried |
+| Suncor refinery | 2.3 (TAC), 2.2 (NEI) | Modelled |
+| Trumbull asphalt plant (Owens Corning) | 5.4 (TAC) | Modelled |
+| Denver roofing plant (Owens Corning) | 3.9 (TAC) | Modelled |
+| Phillips 66 terminal | none | Not modelled (reports BTEX and VOC, no H2S) |
+| United Asphalts | <0.01 (TAC) | Not modelled (negligible) |
+
+The model has five source points: Hite main and north areas, Suncor, and the two asphalt plants (`ASPHALT_SPLIT`, by
+reported H2S; NEI coordinates and stack heights 24 and 14 m). "Refinery" in the outputs is Suncor alone, and the
+inventory comparisons for the refinery use Suncor's inventory. The plume detection (step 20) attributes events to Hite
+or Suncor; asphalt-plant plumes fall in "other/local". `data/reference/bottomup_inventory.csv` (step 07) holds the
+inventory values. The Suncor coordinate is its EPA TRI facility coordinate; Hite (a publicly owned treatment works) is
+not in TRI.
 
 ## Main caveats
 
@@ -224,7 +231,7 @@ owned treatment works) is not in TRI.
 - The original-sensor sites (44 t/yr) and the T101 sites (17 t/yr) still disagree for 2025 Hite. The far original-sensor sites (CM3, CM5) may also see other sources, or their gain may differ from CM4's.
 - The regional-wind assumption is weakest at night and in stagnation.
 - The rolling-percentile background can absorb part of broad plumes.
-- Suncor and P66 lie in nearly the same direction from most sites.
+- P66 (no reported H2S) lies in nearly the same direction as Suncor from most sites, so any H2S it emits is counted in the Suncor estimate.
 - 2024 is heavily censored (91% of 5-min H2S values are zero) and is not pooled with 2025. It is a lower bound at best.
 - Null-source test: the ratio estimator assigns 5-14 t/yr of H2S to fictitious sources. Hite clears that floor; the
   refinery H2S estimate does not, so it should be presented as an upper bound. With the highway term in the dominance

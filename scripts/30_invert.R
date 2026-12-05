@@ -1,4 +1,4 @@
-# Step 30: emission estimates for Hite and the refinery complex (Suncor + P66).
+# Step 30: H2S emission estimates for Hite, the Suncor refinery ("Refinery") and the Owens Corning asphalt plants.
 # Part A: Q4 2025 with Birch wind and event masks (CCND + Birch).  Part B: 2024-2025 with CM8-scaled regional wind (CCND).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 P <- load_panel(gases = TRUE); b1 <- birch_load_1min(); b5 <- birch_five_min(b1)
@@ -14,7 +14,7 @@ mH <- event_mask(c("Refinery", "other/local")); mR <- event_mask(c("Hite", "othe
 trans <- !is.na(sp) & sp >= TRANSPORT_MIN_WS; allh <- !is.na(sp)
 geoms <- list(split = HITE_SPLIT, main = list(HiteMain = 1), north = list(HiteNorth = 1), point = list(HitePoint = 1))
 for (g in names(geoms)) {
-  FP <- footprints(sites, U, V, hr, parts = list(Hite = geoms[[g]], Suncor = list(Suncor = 1), P66 = list(P66 = 1), Asphalt = ASPHALT_SPLIT))
+  FP <- footprints(sites, U, V, hr, parts = list(Hite = geoms[[g]], Suncor = list(Suncor = 1), Asphalt = ASPHALT_SPLIT))
   for (regime in c("transport", "all")) {
     base <- (if (regime == "transport") trans else allh) & mH
     r <- ratio_by_site(enh, FP, "Hite", base, day, tt); q9 <- r$q[setdiff(names(r$q), "CM9")]; ci <- boot_site_median(r$daily[setdiff(names(r$daily), "CM9")])
@@ -64,7 +64,7 @@ for (pn in names(periods)) for (regime in c("transport", "all")) {
     if (pn == "2025" && regime == "transport") fwrite(data.table(site = names(r$q), Q_tpy = r$q), file.path(RESULTS, sprintf("2025_%s_by_site_transport.csv", tg)))
   }
   nn <- binned_nnls(enh2, FP2, base, wind_from(U2, V2), sp2, hr2, t2, site_mask = cm8q1)
-  add(part = "B_cm8wind", target = "NNLS", regime = regime, period = pn, hite = nn[["Hite"]], suncor = nn[["Suncor"]], p66 = nn[["P66"]], asphalt = nn[["Asphalt"]])
+  add(part = "B_cm8wind", target = "NNLS", regime = regime, period = pn, hite = nn[["Hite"]], suncor = nn[["Suncor"]], asphalt = nn[["Asphalt"]])
 }
 # ---------------- Part C: native 5-min H2S (Onterris), CM8-scaled wind smoothed 15 min ----------------
 if (file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))) {

@@ -2,14 +2,16 @@
 # zeros-retained ratio (primary): Q = sum(obs) / sum(pred per unit Q) over every time the site is downwind of the target
 #   source (pred > 0.05 ppb per g/s) and the target dominates the modelled footprint (others < dom x target), including
 #   downwind times with no detected plume.  Optionally masks times inside events attributed to other sources.
-# binned NNLS: joint Hite/Suncor/P66 fit on sums in (wind direction 10 deg x speed class x day/night x site) bins.
+# binned NNLS: joint fit over all modelled sources (Hite, Suncor, asphalt plants) on sums in (wind direction 10 deg x speed class x day/night x site) bins.
 # plume-conditioned (Patel et al. 2026): per-plume centerline Q from the peak enhancement; biased high when emissions
 #   or detections are intermittent (selection on concentration).
-PARTS <- list(Hite = HITE_SPLIT, Suncor = list(Suncor = 1), P66 = list(P66 = 1), Asphalt = ASPHALT_SPLIT)
+# H2S sources: facilities that report H2S to an inventory (NEI 2020 or CDPHE TAC 2024), plus Hite (the study target).
+# Phillips 66 reports no H2S and is not an H2S source here; "Refinery" is Suncor alone.
+PARTS <- list(Hite = HITE_SPLIT, Suncor = list(Suncor = 1), Asphalt = ASPHALT_SPLIT)
 footprints <- function(sites, U, V, hr, parts = PARTS)
   setNames(lapply(sites, function(s) lapply(parts, function(p) footprint(s, U, V, hr, p))), sites)
 target_split <- function(F, target) {
-  if (target == "Refinery") return(list(pt = F$Suncor + F$P66, oth = Reduce(`+`, F[setdiff(names(F), c("Suncor", "P66"))])))
+  if (target == "Refinery") { rf <- intersect(c("Suncor", "P66"), names(F)); return(list(pt = Reduce(`+`, F[rf]), oth = Reduce(`+`, F[setdiff(names(F), rf)]))) }
   list(pt = F[[target]], oth = Reduce(`+`, F[setdiff(names(F), target)]))
 }
 ratio_by_site <- function(enh, FP, target, base, day, tt, gain = NULL, dom = 0.3, site_mask = NULL, scheme = GAIN_SCHEME) {
@@ -50,7 +52,7 @@ binned_nnls <- function(enh, FP, base, wf, sp, hr, tt, site_mask = NULL, scheme 
   setNames(fit$x*TPY_PER_GS, src)
 }
 plume_conditioned <- function(EV, SR, b1, target = "Hite", max_ang = 30, min_ws = 0.8, scheme = GAIN_SCHEME) {
-  cands <- if (target == "Hite") c("HiteMain", "HiteNorth") else c("Suncor", "P66")
+  cands <- if (target == "Hite") c("HiteMain", "HiteNorth") else intersect(c("Suncor", "P66"), sub("^dang_", "", grep("^dang_", names(SR), value = TRUE)))
   b1 <- b1[order(t)]; tg <- seq(min(b1$t), max(b1$t), by = 60); h <- series_at(b1$t, b1$h2s, tg)
   e1 <- h - { y <- h; L <- length(y); cs <- c(0, cumsum(!is.na(y)))
               q <- as.numeric(caTools::runquantile(y, 120, 0.1, endrule = "quantile", align = "center")); lo <- pmax(1, seq_len(L) - 60); hi <- pmin(L, seq_len(L) + 59)

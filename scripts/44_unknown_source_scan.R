@@ -1,6 +1,6 @@
 # Step 44: search for H2S sources not in the model (the NNW signal at CM9 and the NNW null point).
 #  (1) Residual roses: 2025 transport, per site, H2S enhancement (gain-corrected) minus the modelled contribution of
-#      Hite (20.7 t/yr, area split), Suncor (6.2) and P66 (1.8), by 10-deg wind sector.
+#      Hite (area split), Suncor and the asphalt plants (step 30 estimates), by 10-deg wind sector.
 #  (2) Grid scan: a ground-level point source at every node of a ~550 m grid; for each node the least-squares rate
 #      fitted to the residuals of all sites (Q = sum r f / sum f^2, kept if > 0) and the improvement in fit it buys
 #      (dSSE = (sum r f)^2 / sum f^2).  The dSSE maximum marks where an extra source best explains what the known
@@ -16,9 +16,9 @@ EH[tt < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA
 qH <- K$invert_2024_2025$hite_2025_transport; est <- fread(file.path(RESULTS, "estimates.csv"))
 qS <- est[part == "B_cm8wind" & target == "Suncor" & regime == "transport" & period == "2025"]$site_median
 qR <- K$invert_2024_2025$refinery_2025_transport; qP <- max(qR - qS, 0); qA <- K$invert_2024_2025$asphalt_2025_transport
-R <- EH; for (s in sites) { pred <- (footprint(s, U, V, hr, HITE_SPLIT)*qH + footprint(s, U, V, hr, list(Suncor = 1))*qS + footprint(s, U, V, hr, list(P66 = 1))*qP + footprint(s, U, V, hr, ASPHALT_SPLIT)*qA)/TPY_PER_GS
+R <- EH; for (s in sites) { pred <- (footprint(s, U, V, hr, HITE_SPLIT)*qH + footprint(s, U, V, hr, list(Suncor = 1))*qS + footprint(s, U, V, hr, ASPHALT_SPLIT)*qA)/TPY_PER_GS
   R[, s] <- EH[, s] - pred; R[!base, s] <- NA }
-cat(sprintf("known sources: Hite %.1f, Suncor %.1f, P66 %.1f, asphalt plants %.1f t/yr\n", qH, qS, qP, qA))
+cat(sprintf("known sources: Hite %.1f, Suncor %.1f, asphalt plants %.1f t/yr\n", qH, qS, qA))
 rose <- rbindlist(lapply(sites, function(s) data.table(site = s, sector = (wf %/% 10)*10, obs = EH[, s], resid = R[, s])[is.finite(resid), .(n = .N, obs = mean(obs), resid = mean(resid)), keyby = .(site, sector)]))
 wcsv(rose, file.path(RESULTS, "unknown_source_residual_roses_2025.csv"))
 top <- rose[n >= 200][order(-resid)][, head(.SD, 3), by = site]; print(top[order(site)], digits = 2)

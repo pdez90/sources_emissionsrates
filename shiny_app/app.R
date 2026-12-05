@@ -96,8 +96,8 @@ ui <- page_navbar(
              " CM4-Birch collocation); T101 sites from 2025 are not corrected. Birch is shown for H2S from Oct 2025.")),
       intro("This map shows the ten CCND community monitors (CM1 to CM10), the CDPHE reference monitor at Birch Street, and the",
         " emission sources in the model, drawn as coloured rings and named in the legend: the main and north areas of Metro Water",
-        " Recovery's Robert W. Hite Treatment Facility, the Suncor refinery, the Phillips 66 terminal and two Owens Corning",
-        " asphalt plants west of Hite. Grey points mark other facilities in EPA's Toxics Release Inventory (TRI) and orange points",
+        " Recovery's Robert W. Hite Treatment Facility, the Suncor refinery and two Owens Corning asphalt plants west of",
+        " Hite. Grey points mark other facilities in EPA's Toxics Release Inventory (TRI) and orange points",
         " mark facilities that reported H2S to CDPHE for 2024; the 'Why these sources' tab under Sources & emissions explains the",
         " choice. Each monitor takes the colour of the statistic",
         " you choose for the selected pollutant and period, and the table below lists the same values. The gain correction divides",
@@ -169,31 +169,30 @@ ui <- page_navbar(
   nav_panel("Sources & emissions",
     navset_card_tab(
       nav_panel("Why these sources",
-        intro("The model treats a facility as an H2S source when an emission inventory reports H2S from it, or when it sits so",
-          " close to such a facility that the monitors cannot tell the two apart. The table lists what each modelled facility",
-          " reports to CDPHE's air toxics inventory for 2024 (TAC) and to EPA's 2020 National Emissions Inventory (NEI)."),
+        intro("The model treats a facility as an H2S source only when an emission inventory reports H2S from it. The table lists",
+          " what each candidate facility reports to CDPHE's air toxics inventory for 2024 (TAC) and to EPA's 2020 National",
+          " Emissions Inventory (NEI), and whether the model includes it."),
         intro("Hite's cogeneration plant reports 1.9 t/yr of H2S, and Metro's 2025 air permit notice for a planned gas-treatment",
           " unit lists about 108 t/yr of H2S in the biogas it would treat. No inventory covers H2S from the wastewater process",
           " itself, such as open tanks and incoming sewers, which is why this study measures it. Suncor reports 2.3 t/yr to CDPHE",
           " and 2.2 t/yr to the NEI. The two Owens Corning asphalt plants about 3.5 km west of Hite report 5.4 and 3.9 t/yr of",
           " H2S to CDPHE, more than Suncor, along with 24 and 3.4 t/yr of SO2 in the NEI, so the model includes them."),
-        intro("Phillips 66 reports no H2S to either inventory. The model keeps it because it lies about 800 m from Suncor, in",
-          " nearly the same direction from most monitors, and because it reports benzene, toluene and xylenes that matter for",
-          " the plume-chemistry results; in the H2S results it is grouped with Suncor as the refinery complex. No other facility",
-          " in the study area reports H2S: the NEI lists H2S only for Suncor, and CDPHE's 2024 report adds only United Asphalts,",
-          " at less than 0.01 t/yr. Most of the 35 TRI facilities nearby are metal finishers, concrete plants and chemical",
+        intro("The model leaves out the Phillips 66 terminal, which reports no H2S to either inventory, even though it sits",
+          " about 800 m from Suncor and reports benzene, toluene and xylenes. It also leaves out United Asphalts, which reports",
+          " less than 0.01 t/yr. No other facility in the study area reports H2S: of the 222 NEI facilities there, the NEI lists",
+          " H2S only for Suncor, and most of the 35 TRI facilities nearby are metal finishers, concrete plants and chemical",
           " distributors."),
-        card(card_header("Reported emissions of the modelled facilities (t/yr)"), DTOutput("s_inv"))),
+        h5("Reported emissions of candidate facilities (t/yr) and the model's decision"), DTOutput("s_inv")),
       nav_panel("H2S emission rates",
         intro("The model estimates each source's H2S emissions by comparing what the monitors measured with what a Gaussian",
           " plume model predicts for a known emission rate. It uses every period when a monitor sat downwind of the source,",
           " including the many periods without a plume, so that a few large plumes do not inflate the result. Hite emits about",
-          " 21 tonnes a year in 2025, roughly 11 times the only H2S reported for the site. The refinery complex comes to about",
-          " 8 tonnes a year, but fictitious sources placed where nothing is known to emit receive 5 to 19 tonnes a year from the",
-          " same method, so the refinery figure is best read as an upper bound. The two asphalt plants come to about 32 tonnes a",
-          " year by this method and 22 by a joint fit of all sources, two to three times the 9.3 they report. They sit 3.5 to 5 km",
-          " from the monitors, at the edge of what the method can resolve, so these figures say that the plants are real sources",
-          " rather than how much they emit."),
+          " 21 tonnes a year in 2025, roughly 11 times the only H2S reported for the site. The Suncor refinery comes to about",
+          " 7 tonnes a year, but fictitious sources placed where nothing is known to emit receive 5 to 19 tonnes a year from the",
+          " same method, so the refinery figure is best read as an upper bound. The two asphalt plants come to about 19 tonnes a",
+          " year by this method and 22 by a joint fit of all sources, about twice the 9.3 they report. They sit 3.5 to 5 km from",
+          " the monitors, at the edge of what the method can resolve, and the ratio figure matches the largest fictitious-source",
+          " value, so the measurements cannot pin down how much they emit."),
         layout_columns(col_widths = c(6, 6),
           card(card_header("Estimates (t/yr)"), DTOutput("s_est")),
           card(card_header("Checks"), DTOutput("s_checks"))),
@@ -204,10 +203,10 @@ ui <- page_navbar(
         layout_sidebar(sidebar = sidebar(width = 280,
             radioButtons("s_set", "Sites used", c("All" = "all", "Without CM9" = "no_cm9", "Without CM6 and CM9" = "no_cm6_cm9"), "no_cm6_cm9"),
             selectInput("s_rose_site", "Residual rose for site", CCND, "CM9"),
-            note("After removing modelled Hite, Suncor and P66, a trial source is placed at every grid node; colour =",
+            note("After removing modelled Hite, Suncor and the asphalt plants, a trial source is placed at every grid node; colour =",
                  " how much it improves the fit (1 = best). Peak: 550 m west of the modelled Hite centre, the plant's",
                  " west edge where Metro's Delgany interceptor enters.")),
-          intro("After the model removes the expected contributions of Hite, Suncor, Phillips 66 and the asphalt plants, some H2S remains unexplained.",
+          intro("After the model removes the expected contributions of Hite, Suncor and the asphalt plants, some H2S remains unexplained.",
             " The scan places a trial source at each point of a grid and measures how much it improves the fit at all monitors;",
             " brighter points fit better. The best location lies about 550 m west of the modelled Hite centre, at the plant's west",
             " edge, where Metro's Delgany interceptor sewer enters and where Metro has named H2S as an odor source. The rose on the",
@@ -276,7 +275,7 @@ ui <- page_navbar(
     card(card_body(
       h4("What this is"),
       p("An explorer for the data and results behind the analysis of hydrogen sulfide (H2S) emissions from Metro Water",
-        " Recovery's Robert W. Hite Treatment Facility and the Suncor / Phillips 66 refinery complex in north Denver and",
+        " Recovery's Robert W. Hite Treatment Facility, the Suncor refinery and other H2S emitters in north Denver and",
         " Commerce City. Code: github.com/pdez90/sources_emissionsrates."),
       h4("Data"),
       tags$ul(
@@ -293,9 +292,8 @@ ui <- page_navbar(
       h4("Why the model uses these sources"),
       p("The study set out to quantify H2S from the Hite wastewater plant, which earlier mobile and fixed-site measurements",
         " pointed to, and from the Suncor refinery, the largest industrial facility next to the monitors and one of",
-        " only a few that report H2S. The Phillips 66 terminal sits beside the refinery and is, like Suncor, a facility covered",
-        " by Colorado's community air toxics monitoring law (HB21-1189), so the model includes it to keep its emissions from being",
-        " credited to the refinery. The TRI table used here gives each of the 35 TRI facilities in the study area its total",
+        " only a few that report H2S. The model includes only facilities that report H2S to an emission inventory, so it leaves",
+        " out the Phillips 66 terminal beside the refinery, which reports none. The TRI table used here gives each of the 35 TRI facilities in the study area its total",
         " releases across all chemicals; most are metal finishers, concrete plants and chemical distributors with no known H2S",
         " emissions. CDPHE's 2024",
         " air toxics report, which does list chemicals, names five facilities in the area with H2S: Suncor (2.3 t/yr), the",
@@ -306,8 +304,8 @@ ui <- page_navbar(
       h4("Where the source locations come from"),
       p("The two Hite points are the centres of the plant's main (52 ha) and north (14 ha) areas as outlined in OpenStreetMap;",
         " the model splits Hite's emissions between them in proportion to area. Hite does not report to EPA's Toxics Release",
-        " Inventory, because publicly owned treatment works are outside it. The Suncor and Phillips 66 points are the facility",
-        " coordinates listed in TRI, and the asphalt plants are at their NEI 2020 coordinates."),
+        " Inventory, because publicly owned treatment works are outside it. The Suncor point is its TRI facility coordinate,",
+        " and the asphalt plants are at their NEI 2020 coordinates."),
       h4("Important caveats"),
       tags$ul(
         tags$li("Six CCND sites switched to Teledyne T101 analyzers in 2025; the others kept the original sensors, which",
@@ -437,7 +435,7 @@ server <- function(input, output, session) {
       shapes = list(list(type = "rect", xref = "x", yref = "paper", x0 = fmt(e$t0), x1 = fmt(e$t1), y0 = 0, y1 = 1, fillcolor = "rgba(214,39,40,0.08)", line = list(width = 0))))
   })
   output$e_post <- renderPlotly({ e <- sel_ev()
-    d <- data.table(source = c("Hite main", "Hite north", "Suncor", "P66", "Other"), p = c(e$p_HiteMain, e$p_HiteNorth, e$p_Suncor, e$p_P66, e$p_other))
+    d <- data.table(source = c("Hite main", "Hite north", "Suncor", "Other"), p = c(e$p_HiteMain, e$p_HiteNorth, e$p_Suncor, e$p_other))
     plot_ly(d, x = ~p, y = ~reorder(source, p), type = "bar", orientation = "h", marker = list(color = "#2c7fb8")) |>
       layout(xaxis = list(title = "Probability from wind geometry", range = c(0, 1)), yaxis = list(title = ""),
         title = list(text = sprintf("final: %s (chem. log-LR %.1f)", e$final, e$chem_llr), font = list(size = 12))) })
@@ -456,8 +454,8 @@ server <- function(input, output, session) {
       list("Q4 2025, Birch wind", pick("A_Q4_2025_birchwind", "Hite", "transport", ge = "split"), pick("A_Q4_2025_birchwind", "Refinery", "transport")),
       list("2024 (heavily censored)", pick("B_cm8wind", "Hite", "transport", "2024"), pick("B_cm8wind", "Refinery", "transport", "2024")))
     f <- function(x) if (is.null(x) || is.na(x$site_median)) "" else if (is.na(x$ci_lo)) sprintf("%.1f", x$site_median) else sprintf("%.1f (%.1f-%.1f)", x$site_median, x$ci_lo, x$ci_hi)
-    d <- rbindlist(lapply(rows, function(r) data.table(estimate = r[[1]], Hite = f(r[[2]]), `Suncor + P66` = f(r[[3]]), `Asphalt plants` = if (length(r) > 3) f(r[[4]]) else "")))
-    d <- rbind(d, data.table(estimate = "Reported, CDPHE TAC 2024", Hite = "1.9 (cogeneration only)", `Suncor + P66` = "2.3 (Suncor)", `Asphalt plants` = "9.3"))
+    d <- rbindlist(lapply(rows, function(r) data.table(estimate = r[[1]], Hite = f(r[[2]]), `Suncor refinery` = f(r[[3]]), `Asphalt plants` = if (length(r) > 3) f(r[[4]]) else "")))
+    d <- rbind(d, data.table(estimate = "Reported, CDPHE TAC 2024", Hite = "1.9 (cogeneration only)", `Suncor refinery` = "2.3", `Asphalt plants` = "9.3"))
     DT_(d, 10) })
   output$s_inv <- renderDT({ b <- RES$bottomup; req(b)
     lab <- c(Hite = "Hite (Metro Water Recovery; includes ENGIE cogeneration)", Suncor = "Suncor refinery", P66 = "Phillips 66 terminal",
@@ -467,15 +465,23 @@ server <- function(input, output, session) {
     w <- dcast(b, source ~ col, value.var = "tpy", fun.aggregate = sum)
     keep <- c("source", "Hydrogen sulfide (H2S) TAC", "Hydrogen sulfide (H2S) NEI", "Sulfur dioxide (SO2) NEI", "Nitrogen oxides as NO2 (NOx), NEI",
               "Carbon monoxide (CO) NEI", "Volatile organic compounds (VOC), NEI", "Benzene TAC", "Toluene TAC", "Xylenes TAC")
-    w <- w[, intersect(keep, names(w)), with = FALSE]; w[, source := lab[source]]; w <- w[match(lab, source)][!is.na(source)]
-    for (j in names(w)[-1]) set(w, i = which(w[[j]] == 0), j = j, value = NA)
-    setnames(w, "source", "facility"); DT_(sig(w), 10) })
+    w <- w[, intersect(keep, names(w)), with = FALSE]
+    ua <- if (!is.null(FAC)) FAC[grepl("United Asphalts", name)]$tac_h2s_tpy else numeric(0)
+    if (length(ua)) w <- rbind(w, data.table(source = "UnitedAsphalts", `Hydrogen sulfide (H2S) TAC` = ua[1]), fill = TRUE)
+    lab <- c(lab, UnitedAsphalts = "United Asphalts")
+    dec <- c(Hite = "Modelled: the study target; the cogeneration plant reports H2S, and process H2S is not inventoried",
+             Suncor = "Modelled: reports H2S to both inventories", Trumbull = "Modelled: reports 5.4 t/yr of H2S",
+             DenverRoofing = "Modelled: reports 3.9 t/yr of H2S", P66 = "Not modelled: reports no H2S",
+             UnitedAsphalts = "Not modelled: reports less than 0.01 t/yr of H2S")
+    w[, decision := dec[source]]; w[, source := lab[source]]; w <- w[match(lab, source)][!is.na(source)]
+    for (j in setdiff(names(w), c("source", "decision"))) set(w, i = which(w[[j]] == 0), j = j, value = NA)
+    setcolorder(w, c("source", "decision")); setnames(w, "source", "facility"); DT_(sig(w), 10) })
   output$s_checks <- renderDT({ ts <- RES$traffic; mp <- RES$key$multipollutant_2025; pc <- RES$key$plume_chemistry_2025
     d <- data.table(check = character(), value = character())
     if (!is.null(ts)) { nl <- ts[screen == "none" & grepl("^Null", source)]
       d <- rbind(d, data.table(check = c("Null points (fictitious sources), H2S t/yr", "Hite after traffic screen", "Refinery after traffic screen"),
         value = c(paste(sprintf("%s %.1f", nl$source, nl$tpy), collapse = ", "), sprintf("%.1f", ts[screen == "traffic" & source == "Hite"]$tpy), sprintf("%.1f", ts[screen == "traffic" & source == "Refinery"]$tpy)))) }
-    if (!is.null(pc)) d <- rbind(d, data.table(check = "Refinery H2S implied by TAC benzene + plume ratio", value = sprintf("%.1f t/yr", pc$refinery_h2s_implied_by_tac_benz)))
+    if (!is.null(pc)) d <- rbind(d, data.table(check = "Suncor H2S implied by its TAC benzene + plume ratio", value = sprintf("%.1f t/yr", pc$refinery_h2s_implied_by_tac_benz)))
     if (!is.null(RES$key$invert_2024_2025)) { k <- RES$key$invert_2024_2025
       d <- rbind(d, data.table(check = "2025 Hite: T101 sites vs original-sensor sites", value = sprintf("%.1f vs %.1f", k$hite_2025_transport_t101_sites, k$hite_2025_transport_orig_sensor_sites))) }
     DT_(d, 10) })

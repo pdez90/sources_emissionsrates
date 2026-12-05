@@ -1,10 +1,10 @@
-# Step 42: emission rates of every CCND species from Hite, the refinery complex (Suncor + P66) and the highways.
+# Step 42: emission rates of every CCND species from Hite, the Suncor refinery and the highways (P66 is not modelled: it reports no H2S).
 # 2025, CM8-scaled regional wind, transport hours (>= 0.8 m/s), CM6/CM9 excluded and CM8 Q1 2025 masked (as for H2S).
 #   (1) zeros-retained ratio per target (dominance filter 0.3; others now include the highway line source);
-#   (2) joint binned NNLS over Hite, Suncor, P66 and Highways;
+#   (2) joint binned NNLS over Hite, Suncor, the asphalt plants and Highways;
 #   (3) plume chemistry: Q_X = Q_H2S x (dX/dH2S in attributed Q4 2025 transport plumes) x MW_X/34.08.
 # Non-H2S species are used as published (gain 1; no reference check).  NO2 is a lower bound on NOx (NO not measured).
-# All sources are ground-level (H = 3 m; highways 1 m); a stack-height sensitivity (Hite 12 m, Suncor/P66 30 m) is
+# All sources are ground-level (H = 3 m; highways 1 m); a stack-height sensitivity (Hite 12 m, Suncor 30 m) is
 # run for SO2, NO2 and CO.  Mass rates in metric t/yr; tVOC as isobutylene-equivalent.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 P <- load_panel(gases = TRUE); RP <- road_points(); HW <- RP[group == "Highways"]
@@ -16,9 +16,9 @@ build_fp <- function() { F <- footprints(sites, U, V, hr)
   for (s in sites) { d <- sapply(seq_len(nrow(HW)), function(k) bearing(ALL_SITES[[s]], c(HW$lat[k], HW$lon[k]))["dist"])
     F[[s]]$Highways <- footprint_points(s, U, V, hr, HW[d <= 6000][, w := 1/nrow(HW)]) }; F }
 FP <- build_fp(); cat("footprints done\n")
-SOURCES0 <- SOURCES; for (k in c("HiteMain", "HiteNorth")) SOURCES[[k]][3] <- 12; for (k in c("Suncor", "P66")) SOURCES[[k]][3] <- 30
+SOURCES0 <- SOURCES; for (k in c("HiteMain", "HiteNorth")) SOURCES[[k]][3] <- 12; SOURCES[["Suncor"]][3] <- 30
 FPst <- footprints(sites, U, V, hr); for (s in sites) FPst[[s]]$Highways <- FP[[s]]$Highways; SOURCES <- SOURCES0
-# null-source test: fictitious ground-level points >= 2 km from Hite, Suncor and P66 (no known large source); the ratio
+# null-source test: fictitious ground-level points >= 2 km from Hite and Suncor (no known large source); the ratio
 # estimate for a null point measures how much unrelated enhancement the estimator attributes to any upwind location
 NULLS <- list(NullN = c(39.830, -104.930, 3), NullE = c(39.810, -104.900, 3), NullSE = c(39.785, -104.905, 3), NullNW = c(39.835, -104.965, 3))
 SOURCES <- c(SOURCES0, NULLS); FPn <- list()
@@ -61,7 +61,7 @@ PR[, used_in_attribution := species %in% c("co", "benz", "no2")]
 wcsv(PR, file.path(RESULTS, "multipollutant_plume_ratios_q4_2025.csv"))
 # comparison with inventories
 BU <- fread(file.path(REPO, "data", "reference", "bottomup_inventory.csv"))
-BU <- rbind(BU[source %in% c("Hite", "Suncor", "P66")], BU[source %in% c("Suncor", "P66"), .(source = "Refinery", tpy = sum(tpy)), by = .(sp, inventory)], fill = TRUE)
+BU <- rbind(BU[source %in% c("Hite", "Suncor")], BU[source == "Suncor", .(source = "Refinery", tpy = sum(tpy)), by = .(sp, inventory)], fill = TRUE)
 BUw <- dcast(BU, source + sp ~ inventory, value.var = "tpy"); setnames(BUw, c("sp"), c("species"))
 td <- R[method == "ratio" & heights == "ground" & regime == "transport", .(source, species, ratio_tpy = tpy, ratio_lo = lo, ratio_hi = hi)]
 td <- merge(td, R[method == "nnls" & heights == "ground", .(source, species, nnls_tpy = tpy)], all = TRUE, by = c("source", "species"))
