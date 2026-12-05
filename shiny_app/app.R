@@ -178,9 +178,13 @@ ui <- page_navbar(
         card(card_header("Source probability"), plotlyOutput("e_post", height = "300px")),
         card(card_header("Sites that saw it: co-pollutants (enhancement over the 35 min around the peak)"), DTOutput("e_sites"))),
       intro("The animation below replays the selected event at 5-minute steps, from an hour before it starts to an hour after",
-        " it ends. Each circle is a monitor, sized and coloured by its H2S reading. The row of black dots near the centre shows",
-        " the regional wind: the dots grow toward the direction the wind blew and the row lengthens with wind speed, so a plume",
-        " should light up the monitors the dots point toward. Press Play, or drag the slider to step through it."),
+        " it ends. The black and yellow marker is the suspected source: the source the event is attributed to, or, for events",
+        " the attribution leaves open, the most likely location from the map further down. The grey fan shows which way air from",
+        " that source travelled at each step, widening with distance as a plume does. Each monitor is coloured by its H2S",
+        " reading and grows as it comes to sit directly downwind of the suspected source, so a monitor that turns red while",
+        " large supports the attribution, and one that turns red while small points elsewhere. The wind comes from the CCND",
+        " CM8 vane with its speed scaled to match Birch Street (the Birch Street anemometer for the Q4 2025 event set). Press",
+        " Play, or drag the slider to step through it."),
       card(full_screen = TRUE, card_header("Plume animation"), plotlyOutput("e_anim", height = "560px")),
       intro("The network can narrow down where an event came from even without a model of the emissions. Each monitor that saw",
         " the plume says the source lies somewhere upwind of it, in a wedge along the wind direction at its peak; each monitor",
@@ -502,30 +506,75 @@ server <- function(input, output, session) {
   })
   sel_ev <- reactive({ i <- input$e_tab_rows_selected; e <- ev_tab(); req(length(i) == 1, nrow(e) >= i); e[i] })
   sel_sites <- reactive({ e <- sel_ev(); EV[[input$e_set]]$sites[ev == e$ev] })
+  # suspected source of the selected event: the attributed source (Hite or Suncor), otherwise the most likely cell of
+  # the wind-geometry locator
+  suspect <- reactive({ e <- sel_ev()
+    cand <- c(HiteMain = "Hite (main)", HiteNorth = "Hite (north)", Suncor = "Suncor refinery")
+    pc <- sapply(names(cand), function(k) { v <- e[[paste0("p_", k)]]; if (is.null(v) || !is.finite(v)) 0 else v })
+    if (e$final %in% c("Hite", "Refinery")) { k <- names(which.max(if (e$final == "Hite") pc[1:2] else pc[3]))
+      sr <- SRC[src_id == k]; return(list(lat = sr$lat, lon = sr$lon, name = cand[[k]], how = sprintf("attributed to %s", e$final))) }
+    b <- loc()$G[1]; list(lat = b$lat, lon = b$lon, name = "most likely location (wind geometry)", how = sprintf("event classed %s", e$final)) })
+  # wind for the animation: Birch Street for the Q4 2025 event set (as in its detection), else the regional CM8 wind
+  anim_wind <- function(steps) {
+    if (input$e_set == "q4_2025" && !is.null(B1)) {
+      b <- B1[t > min(steps) - 900 & t <= max(steps) & is.finite(ws) & is.finite(wd)]
+      if (nrow(b)) { b[, `:=`(u = -ws*sin(wd*pi/180), v = -ws*cos(wd*pi/180), tb = as.POSIXct(ceiling(as.numeric(t)/300)*300, origin = "1970-01-01", tz = TZ))]
+        a <- b[, .(u = mean(u), v = mean(v)), by = tb]; a <- a[match(as.numeric(steps), as.numeric(tb))]
+        return(data.table(t = steps, u = a$u, v = a$v, src = "Birch Street anemometer")) } }
+    w <- regional_wind(min(steps) - 900, max(steps)); w <- w[match(as.numeric(steps), as.numeric(t))]
+    data.table(t = steps, u = w$u, v = w$v, src = "CCND CM8 vane, speed x 1/0.37")
+  }
   output$e_anim <- renderPlotly({
-    e <- sel_ev(); t0 <- e$t0 - 3600; t1 <- e$t1 + 3600
+    e <- sel_ev(); sus <- suspect(); t0 <- e$t0 - 3600; t1 <- e$t1 + 3600
     d <- ccnd_series("h2s", CCND, t0, t1, if (input$e_ts == "native5") "native5" else "5min", FALSE)
     validate(need(!is.null(d) && nrow(d) > 0, "No H2S data for this event."))
     if (!is.null(B1)) { b <- B1[t > t0 - 300 & t <= t1 & is.finite(h2s)]
       if (nrow(b)) d <- rbind(d, b[, .(value = mean(h2s)), by = .(t = as.POSIXct(ceiling(as.numeric(t)/300)*300, origin = "1970-01-01", tz = TZ))][, .(t, site = "BIRCH", value)]) }
     steps <- sort(unique(d$t)); if (length(steps) > 90) steps <- steps[seq(1, length(steps), by = ceiling(length(steps)/90))]
+    W <- anim_wind(steps); W[, `:=`(wd = wind_from(u, v), ws = sqrt(u^2 + v^2), frame = format(t, "%m-%d %H:%M", tz = TZ))]
     d <- merge(d[t %in% steps], SITES[, .(site, lat, lon)], by = "site"); d[, frame := format(t, "%m-%d %H:%M", tz = TZ)]
+    # how directly each monitor sits downwind of the suspected source (1 = on the plume centreline, close by)
+    d <- merge(d, W[, .(frame, wd)], by = "frame")
+    dx <- (sus$lon - d$lon)*111320*cos(d$lat*pi/180); dy <- (sus$lat - d$lat)*110540
+    brg <- (atan2(dx, dy)*180/pi) %% 360; dist <- pmax(sqrt(dx^2 + dy^2), 200)
+    d[, down := ifelse(is.finite(wd), exp(-(((wd - brg + 180) %% 360) - 180)^2/(2*20^2))*pmin(1, 1500/dist), 0)]
     cmax <- max(5, quantile(d$value, 0.98, na.rm = TRUE))
-    w <- regional_wind(min(steps) - 900, max(steps)); w <- w[match(as.numeric(steps), as.numeric(t))]
-    c0 <- list(lat = 39.812, lon = -104.935)
-    # wind arrow drawn as a row of dots growing toward the downwind tip (lines cannot be animated on these maps)
-    wl <- rbindlist(lapply(seq_along(steps), function(j) { fr <- format(steps[j], "%m-%d %H:%M", tz = TZ)
-      if (!is.finite(w$wd[j])) return(data.table(frame = fr, lat = c0$lat, lon = c0$lon, sz = 1, txt = "no wind data"))
-      L <- 400 + 500*min(w$ws[j], 4); k <- seq(0, 1, length.out = 7); tip <- dest(c0$lat, c0$lon, (w$wd[j] + 180) %% 360, L*k)
-      data.table(frame = fr, lat = tip$lat, lon = tip$lon, sz = seq(4, 14, length.out = 7), txt = sprintf("wind from %.0f deg, %.1f m/s", w$wd[j], w$ws[j])) }))
+    # animated map markers keep their first-frame colour, so monitors are split into concentration classes, one trace each
+    brk <- c(-Inf, 1, 3, 6, 10, 20, Inf); lab <- c("< 1 ppb", "1-3 ppb", "3-6 ppb", "6-10 ppb", "10-20 ppb", "> 20 ppb")
+    ramp <- c("#ffffcc", "#fed976", "#feb24c", "#fd8d3c", "#e31a1c", "#800026")
+    d[, cls := cut(value, brk, labels = FALSE)]
+    # modelled plume from the suspected source: a fan of points along the downwind direction, widening with distance
+    fan <- rbindlist(lapply(seq_len(nrow(W)), function(j) {
+      if (!is.finite(W$wd[j])) return(data.table(frame = W$frame[j], lat = sus$lat, lon = sus$lon, op = 0.05, txt = "no wind data"))
+      xs <- seq(200, 4000, by = 300); sy <- 0.16*xs*(1 + 0.0004*xs)^-0.5; k <- c(-1.5, -0.75, 0, 0.75, 1.5)
+      g <- CJ(x = xs, k = k); g[, y := k*sy[match(x, xs)]]
+      dirn <- (W$wd[j] + 180) %% 360; r <- sqrt(g$x^2 + g$y^2); a <- dirn + atan2(g$y, g$x)*180/pi
+      p <- dest(sus$lat, sus$lon, a, r)
+      data.table(frame = W$frame[j], lat = p$lat, lon = p$lon, op = exp(-g$k^2/2),
+                 txt = sprintf("modelled plume from %s<br>wind from %.0f deg at %.1f m/s (%s)", sus$name, W$wd[j], W$ws[j], W$src[j])) }))
     p <- plot_ly() |>
-      add_trace(data = d, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, frame = ~frame,
-        marker = list(size = ~pmin(10 + 2.2*pmax(value, 0), 45), color = ~value, cmin = 0, cmax = cmax, colorscale = "YlOrRd",
-                      showscale = TRUE, colorbar = list(title = "H2S ppb")), text = ~sprintf("%s: %.1f ppb", site, value), hoverinfo = "text", name = "Monitors")
-    p <- add_trace(p, data = wl, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, frame = ~frame,
-        marker = list(size = ~sz, color = "black"), text = ~txt, hoverinfo = "text", name = "Wind (dots grow downwind)")
+      add_trace(data = fan, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, frame = ~frame,
+        marker = list(size = 9, color = "rgba(120,120,120,0.35)"), text = ~txt, hoverinfo = "text", name = "Plume direction from suspected source") |>
+      identity()
+    frames <- unique(d$frame)
+    for (k in seq_along(lab)) {                       # every class needs a row in every frame (an invisible one if empty)
+      dk <- d[cls == k]; miss <- setdiff(frames, dk$frame)
+      if (length(miss)) dk <- rbind(dk, data.table(frame = miss, site = "", lat = SITES$lat[1], lon = SITES$lon[1], value = NA_real_, down = -1), fill = TRUE)
+      dk[, sz := ifelse(down < 0, 0, 8 + 34*down)]; setorder(dk, frame)
+      p <- add_trace(p, data = dk, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, frame = ~frame,
+        marker = list(size = ~sz, color = ramp[k]), showlegend = FALSE,
+        text = ~ifelse(is.na(value), "", sprintf("%s: %.1f ppb<br>downwind of suspected source: %.0f%%", site, value, 100*down)), hoverinfo = "text")
+    }
+    for (k in seq_along(lab)) p <- add_trace(p, data = data.table(lat = 0, lon = 0), type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon,
+      marker = list(size = 12, color = ramp[k]), name = paste("Monitor H2S", lab[k]), hoverinfo = "none", inherit = FALSE)   # legend entries
+    p <- p |>
+      add_trace(data = data.table(lat = sus$lat, lon = sus$lon), type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon,
+        marker = list(size = 30, color = "rgba(0,0,0,0.85)"), text = sprintf("Suspected source: %s (%s)", sus$name, sus$how), hoverinfo = "text",
+        name = paste("Suspected source:", sus$name), inherit = FALSE) |>
+      identity()
     base_map(add_sources(p), 12.0, list(lat = 39.808, lon = -104.945)) |>
-      animation_opts(frame = 350, transition = 0, redraw = TRUE) |> animation_slider(currentvalue = list(prefix = "MST ", font = list(size = 13)))
+      animation_opts(frame = 350, transition = 0, redraw = TRUE) |>
+      animation_slider(currentvalue = list(prefix = "MST ", font = list(size = 13)))
   })
   phit <- function(dA, d) 0.85*exp(-dA^2/(2*20^2))*pmin(1, 2000/d) + 0.03
   loc <- reactive({
