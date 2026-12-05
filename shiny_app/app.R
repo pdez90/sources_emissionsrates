@@ -53,16 +53,27 @@ aggregate_ts <- function(d, by) {
   d[, tb := as.POSIXct(floor((as.numeric(t) + 7*3600)/sec)*sec - 7*3600, origin = "1970-01-01", tz = TZ)][, .(value = mean(value)), by = .(t = tb, site)]
 }
 regional_wind <- function(t0, t1) { i <- which(WR$t >= t0 & WR$t <= t1); data.table(t = WR$t[i], u = WR$u[i], v = WR$v[i])[, `:=`(ws = sqrt(u^2 + v^2), wd = wind_from(u, v))][] }
-base_map <- function(p, zoom = 12, center = CENTER) layout(p, mapbox = list(style = "open-street-map", zoom = zoom, center = center), margin = list(l = 0, r = 0, t = 0, b = 0), legend = list(x = 0.01, y = 0.99))
+# maps drawn while off screen can stay blank until redrawn: nudge each map once after it renders
+base_map <- function(p, zoom = 12, center = CENTER) layout(p, mapbox = list(style = "open-street-map", zoom = zoom, center = center), margin = list(l = 0, r = 0, t = 0, b = 0), legend = list(x = 0.01, y = 0.99)) |>
+  htmlwidgets::onRender("function(el) { setTimeout(function() { if (el.layout && el.layout.mapbox) Plotly.relayout(el, {'mapbox.zoom': el.layout.mapbox.zoom}); }, 1500); }")
 # sources drawn as rings (black disc, white centre) so they stand apart from the filled monitor circles
 SRC_COL <- c("#b2182b", "#f4a582", "#2166ac", "#7b3294", "#1a9850", "#a6d96a")[seq_len(nrow(SRC))]
 if (!"where" %in% names(SRC)) SRC[, where := ""]
+SRC <- copy(SRC)
+if (!is.null(RES$bottomup) && "src_id" %in% names(SRC)) {        # add each source's reported H2S to its hover text
+  fac_of <- c(HiteMain = "Hite", HiteNorth = "Hite", Suncor = "Suncor", Trumbull = "Trumbull", DenverRoofing = "DenverRoofing")
+  h_rep <- RES$bottomup[sp == "h2s" & inventory == "CDPHE TAC 2024"]; v_rep <- h_rep$tpy[match(fac_of[SRC$src_id], h_rep$source)]
+  SRC[, where := paste0(where, ifelse(is.na(v_rep), "", sprintf("<br>H2S reported to CDPHE for 2024: %.1f t/yr%s", v_rep,
+    ifelse(src_id %in% c("HiteMain", "HiteNorth"), " (whole site, cogeneration plant)", ""))))]
+}
 add_sources <- function(p) {                          # each modelled source: a coloured ring with its own legend entry
   for (j in seq_len(nrow(SRC))) p <- p |>
     add_trace(data = SRC[j], type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 20, color = SRC_COL[j]),
-      name = SRC$source[j], legendgroup = "src", hovertext = ~paste0("<b>", source, "</b> (modelled source)<br>", where), hoverinfo = "text", inherit = FALSE) |>
+      name = SRC$source[j], legendgroup = "src", hovertext = ~paste0("<b>", source, "</b> (modelled source)<br>", where), hoverinfo = "text",
+      hoverlabel = list(bgcolor = SRC_COL[j]), inherit = FALSE) |>
     add_trace(data = SRC[j], type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = "white"),
-      showlegend = FALSE, hoverinfo = "none", inherit = FALSE)
+      showlegend = FALSE, legendgroup = "src", hovertext = ~paste0("<b>", source, "</b> (modelled source)<br>", where), hoverinfo = "text",
+      hoverlabel = list(bgcolor = SRC_COL[j]), inherit = FALSE)
   p
 }
 # other permitted facilities in the study box: EPA TRI (all chemicals) and CDPHE TAC 2024 H2S reporters
@@ -165,7 +176,21 @@ ui <- page_navbar(
         card(full_screen = TRUE, card_header("H2S at every site (+/- 3 h)"), plotlyOutput("e_ts_plot", height = "480px"))),
       layout_columns(col_widths = c(4, 8),
         card(card_header("Source probability"), plotlyOutput("e_post", height = "300px")),
-        card(card_header("Sites that saw it: co-pollutants (enhancement over the 35 min around the peak)"), DTOutput("e_sites"))))),
+        card(card_header("Sites that saw it: co-pollutants (enhancement over the 35 min around the peak)"), DTOutput("e_sites"))),
+      intro("The animation below replays the selected event at 5-minute steps, from an hour before it starts to an hour after",
+        " it ends. Each circle is a monitor, sized and coloured by its H2S reading. The row of black dots near the centre shows",
+        " the regional wind: the dots grow toward the direction the wind blew and the row lengthens with wind speed, so a plume",
+        " should light up the monitors the dots point toward. Press Play, or drag the slider to step through it."),
+      card(full_screen = TRUE, card_header("Plume animation"), plotlyOutput("e_anim", height = "560px")),
+      intro("The network can narrow down where an event came from even without a model of the emissions. Each monitor that saw",
+        " the plume says the source lies somewhere upwind of it, in a wedge along the wind direction at its peak; each monitor",
+        " that sat downwind of a location but stayed clean says the source is probably not there. Combining these clues for every",
+        " monitor gives the map below: the brighter a cell, the better a source there explains which monitors saw the plume and",
+        " which did not. The highlighted cells hold 90% of the probability. The table lists how far the most likely cell lies",
+        " from each modelled source."),
+      layout_columns(col_widths = c(8, 4),
+        card(full_screen = TRUE, card_header("Where could this event have come from?"), plotlyOutput("e_loc", height = "520px")),
+        card(card_header("Most likely location"), DTOutput("e_loc_tab"))))),
   nav_panel("Sources & emissions",
     navset_card_tab(
       nav_panel("Why these sources",
@@ -271,15 +296,83 @@ ui <- page_navbar(
             " If the instruments agreed, the points would lie along the dashed line. They do not track each other pass by pass,",
             " mainly because concentrations sit close to the detection limits of both instruments."),
           layout_columns(col_widths = c(7, 5), plotlyOutput("mo_scatter", height = "500px"), DTOutput("mo_cmp")))))),
+  nav_panel("How the model works", withMathJax(card(card_body(style = "max-width: 1100px;",
+      h4("The forward model: a Gaussian plume"),
+      p("The model treats each source as a steady point release and asks how much of it reaches each monitor. Downwind of a",
+        " source, the plume spreads sideways and vertically, and the concentration across it follows a bell-shaped (Gaussian)",
+        " profile. For a source emitting \\(Q\\) grams per second at height \\(H\\), with wind speed \\(u\\), the",
+        " concentration at a monitor a distance \\(x\\) downwind, \\(y\\) off the plume centreline and at height \\(z\\) is"),
+      p("$$C(x,y,z) = \\frac{Q}{2\\pi\\, u\\, \\sigma_y(x)\\, \\sigma_z(x)}\\,
+          \\exp\\!\\left(-\\frac{y^2}{2\\sigma_y^2}\\right)
+          \\left[\\exp\\!\\left(-\\frac{(z-H)^2}{2\\sigma_z^2}\\right) + \\exp\\!\\left(-\\frac{(z+H)^2}{2\\sigma_z^2}\\right)\\right]$$"),
+      p("The second exponential inside the bracket reflects the plume off the ground. The widths \\(\\sigma_y\\) and",
+        " \\(\\sigma_z\\) grow with distance, and how fast they grow depends on how turbulent the air is (the Pasquill class,",
+        " below). The monitors sit about 3 m above ground (\\(z = 3\\) m), the Hite sources are treated as ground-level releases",
+        " (\\(H = 3\\) m), Suncor as a 20 m release and the asphalt plants at their reported stack heights (24 m and 14 m).",
+        " The wind is the regional transport wind from the CM8 vane, with its speed scaled by 1/0.37 to match the Birch Street",
+        " anemometer, and speeds below 0.5 m/s are raised to 0.5 m/s. Hite's emissions are split between its main (79%) and",
+        " north (21%) areas in proportion to their size."),
+      p("For each monitor and each 5-minute step, the model computes the footprint \\(f_{s,t}\\): the concentration, in ppb,",
+        " that one gram per second from a source would produce there at that moment. A source upwind and close by gives a large",
+        " footprint; a source the wind blows away from gives zero."),
+      h4("Pasquill stability classes"),
+      p("Pasquill classes describe how vigorously the lower atmosphere mixes. Class A is very unstable (strong sunshine, light",
+        " wind, large rising eddies that spread a plume quickly); class D is neutral (overcast or windy); classes E and F are",
+        " stable (clear nights with light wind, when the air near the ground barely mixes and a plume stays narrow and",
+        " concentrated). The model assigns a class from the wind speed and the time of day, a simplified version of Turner's",
+        " scheme that does not use cloud cover:"),
+      tags$table(class = "table table-sm", style = "max-width: 700px;",
+        tags$thead(tags$tr(tags$th("Conditions"), tags$th("Wind speed"), tags$th("Class used"))),
+        tags$tbody(
+          tags$tr(tags$td("Daytime (09:00-16:59 MST)"), tags$td("below 2 m/s"), tags$td("A-B (unstable)")),
+          tags$tr(tags$td("Daytime"), tags$td("2 to 5 m/s"), tags$td("C (slightly unstable)")),
+          tags$tr(tags$td("Daytime"), tags$td("5 m/s or more"), tags$td("D (neutral)")),
+          tags$tr(tags$td("Evening, night and early morning (17:00-08:59)"), tags$td("below 3 m/s"), tags$td("E-F (stable)")),
+          tags$tr(tags$td("Evening, night and early morning"), tags$td("3 m/s or more"), tags$td("D (neutral)")))),
+      p("Because the monitors sit in a built-up area, the plume widths follow Briggs' urban formulas, with \\(x\\) in metres:"),
+      tags$table(class = "table table-sm", style = "max-width: 700px;",
+        tags$thead(tags$tr(tags$th("Class"), tags$th("\\(\\sigma_y\\) (m)"), tags$th("\\(\\sigma_z\\) (m)"))),
+        tags$tbody(
+          tags$tr(tags$td("A-B"), tags$td("\\(0.32x(1+0.0004x)^{-1/2}\\)"), tags$td("\\(0.24x(1+0.001x)^{1/2}\\)")),
+          tags$tr(tags$td("C"), tags$td("\\(0.22x(1+0.0004x)^{-1/2}\\)"), tags$td("\\(0.20x\\)")),
+          tags$tr(tags$td("D"), tags$td("\\(0.16x(1+0.0004x)^{-1/2}\\)"), tags$td("\\(0.14x(1+0.0003x)^{-1/2}\\)")),
+          tags$tr(tags$td("E-F"), tags$td("\\(0.11x(1+0.0004x)^{-1/2}\\)"), tags$td("\\(0.08x(1+0.0015x)^{-1/2}\\)")))),
+      h4("The inverse step: from concentrations to emission rates"),
+      p("The forward model predicts concentrations from a known emission rate; the study runs it backwards. Each monitor's H2S",
+        " enhancement \\(c_{s,t}\\) is its reading minus its own background (the 10th percentile over the surrounding 6 hours),",
+        " divided by the sensor gain (0.70 for the original low-cost sensors, 1 for the Teledyne analyzers). For a target source,",
+        " the emission rate at monitor \\(s\\) is"),
+      p("$$\\hat{Q}_s = \\frac{\\sum_{t \\in D_s} c_{s,t}}{\\sum_{t \\in D_s} f_{s,t}}$$"),
+      p("where \\(D_s\\) is every 5-minute step when the monitor sat downwind of the target and the target dominated the",
+        " modelled footprint (all other sources together less than 30% of it), with wind of at least 0.8 m/s. The sum keeps the",
+        " many downwind periods when no plume arrived, as zeros, so that a few large plumes cannot inflate the estimate; fitting",
+        " only the plumes biases the rate several-fold high. The reported rate is the median of \\(\\hat{Q}_s\\) over monitors,",
+        " and its range comes from resampling whole days (a day-block bootstrap). A second estimator fits all sources at once by",
+        " non-negative least squares on sums binned by wind direction, wind speed and day or night."),
+      h4("Checks on the method"),
+      tags$ul(
+        tags$li("Fictitious sources placed where nothing is known to emit receive 5 to 19 t/yr from the same estimator. A real",
+                " source must clearly exceed that range to count as detected; Hite does, Suncor and the asphalt plants do not."),
+        tags$li("Birch Street, a reference-grade analyzer next to CM4, fixes the sensor gain, the timing and the wind speed."),
+        tags$li("The native 5-minute data, a different wind source (Birch) and a screen that drops traffic plumes all give",
+                " Hite estimates within about 10% of the primary one.")),
+      h4("How the network narrows down sources"),
+      p("The ten community monitors and Birch Street, spread around the facilities, act like a set of direction finders. When a plume passes, each monitor that",
+        " sees it fixes a wedge of possible source locations upwind of it, and each monitor that sits downwind of a location",
+        " but stays clean argues against that location. The Plumes page combines these clues for each event into a map of",
+        " likely source locations; the same idea, applied to the H2S left over after the modelled sources are removed, points to",
+        " the west edge of the Hite plant (the 'Where else?' tab). Monitors on opposite sides of a source, such as CM2 and CM9 to the",
+        " south and CM4 and Birch Street to the north-east, give the sharpest fixes; a source seen only from one side, like the area",
+        " north-northwest of Hite, can be located in direction but not in distance."))))),
   nav_panel("About",
     card(card_body(
       h4("What this is"),
       p("An explorer for the data and results behind the analysis of hydrogen sulfide (H2S) emissions from Metro Water",
         " Recovery's Robert W. Hite Treatment Facility, the Suncor refinery and other H2S emitters in north Denver and",
-        " Commerce City. Code: github.com/pdez90/sources_emissionsrates."),
+        " Commerce City. Code: ", tags$a(href = "https://github.com/pdez90/sources_emissionsrates", "github.com/pdez90/sources_emissionsrates", target = "_blank"), "."),
       h4("Data"),
       tags$ul(
-        tags$li("CCND community network (CM1-CM10; Onterris/Montrose): published 1-h means of H2S, SO2, NO2, CO, tVOC and",
+        tags$li("CCND community network (CM1-CM10; Onterris/Montrose; ", tags$a(href = "https://www.ccnd-air.com/", "www.ccnd-air.com", target = "_blank"), "): published 1-h means of H2S, SO2, NO2, CO, tVOC and",
                 " (2025, six sites) BTEX; native 5-min values for 2024-2025 shared by Onterris on request."),
         tags$li("CDPHE MT GOAT Birch Street: Teledyne T101 H2S at 1 s (shown as 1-min), Oct 2025 - Jun 2026."),
         tags$li("CDPHE mobile laboratories: 1 Hz, Feb 2023 - Jun 2025, inside the study area."),
@@ -409,6 +502,60 @@ server <- function(input, output, session) {
   })
   sel_ev <- reactive({ i <- input$e_tab_rows_selected; e <- ev_tab(); req(length(i) == 1, nrow(e) >= i); e[i] })
   sel_sites <- reactive({ e <- sel_ev(); EV[[input$e_set]]$sites[ev == e$ev] })
+  output$e_anim <- renderPlotly({
+    e <- sel_ev(); t0 <- e$t0 - 3600; t1 <- e$t1 + 3600
+    d <- ccnd_series("h2s", CCND, t0, t1, if (input$e_ts == "native5") "native5" else "5min", FALSE)
+    validate(need(!is.null(d) && nrow(d) > 0, "No H2S data for this event."))
+    if (!is.null(B1)) { b <- B1[t > t0 - 300 & t <= t1 & is.finite(h2s)]
+      if (nrow(b)) d <- rbind(d, b[, .(value = mean(h2s)), by = .(t = as.POSIXct(ceiling(as.numeric(t)/300)*300, origin = "1970-01-01", tz = TZ))][, .(t, site = "BIRCH", value)]) }
+    steps <- sort(unique(d$t)); if (length(steps) > 90) steps <- steps[seq(1, length(steps), by = ceiling(length(steps)/90))]
+    d <- merge(d[t %in% steps], SITES[, .(site, lat, lon)], by = "site"); d[, frame := format(t, "%m-%d %H:%M", tz = TZ)]
+    cmax <- max(5, quantile(d$value, 0.98, na.rm = TRUE))
+    w <- regional_wind(min(steps) - 900, max(steps)); w <- w[match(as.numeric(steps), as.numeric(t))]
+    c0 <- list(lat = 39.812, lon = -104.935)
+    # wind arrow drawn as a row of dots growing toward the downwind tip (lines cannot be animated on these maps)
+    wl <- rbindlist(lapply(seq_along(steps), function(j) { fr <- format(steps[j], "%m-%d %H:%M", tz = TZ)
+      if (!is.finite(w$wd[j])) return(data.table(frame = fr, lat = c0$lat, lon = c0$lon, sz = 1, txt = "no wind data"))
+      L <- 400 + 500*min(w$ws[j], 4); k <- seq(0, 1, length.out = 7); tip <- dest(c0$lat, c0$lon, (w$wd[j] + 180) %% 360, L*k)
+      data.table(frame = fr, lat = tip$lat, lon = tip$lon, sz = seq(4, 14, length.out = 7), txt = sprintf("wind from %.0f deg, %.1f m/s", w$wd[j], w$ws[j])) }))
+    p <- plot_ly() |>
+      add_trace(data = d, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, frame = ~frame,
+        marker = list(size = ~pmin(10 + 2.2*pmax(value, 0), 45), color = ~value, cmin = 0, cmax = cmax, colorscale = "YlOrRd",
+                      showscale = TRUE, colorbar = list(title = "H2S ppb")), text = ~sprintf("%s: %.1f ppb", site, value), hoverinfo = "text", name = "Monitors")
+    p <- add_trace(p, data = wl, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, frame = ~frame,
+        marker = list(size = ~sz, color = "black"), text = ~txt, hoverinfo = "text", name = "Wind (dots grow downwind)")
+    base_map(add_sources(p), 12.0, list(lat = 39.808, lon = -104.945)) |>
+      animation_opts(frame = 350, transition = 0, redraw = TRUE) |> animation_slider(currentvalue = list(prefix = "MST ", font = list(size = 13)))
+  })
+  phit <- function(dA, d) 0.85*exp(-dA^2/(2*20^2))*pmin(1, 2000/d) + 0.03
+  loc <- reactive({
+    e <- sel_ev(); s <- sel_sites(); tc <- e$t0 + (e$t1 - e$t0)/2
+    G <- CJ(lat = seq(39.765, 39.865, by = 0.002), lon = seq(-105.02, -104.865, by = 0.0025))
+    wc <- regional_wind(tc - 1800, tc + 1800); wd_c <- if (nrow(wc)) wind_from(mean(wc$u, na.rm = TRUE), mean(wc$v, na.rm = TRUE)) else NA
+    ws <- c(t0 = e$t0 - 2700, t1 = e$t1 + 2700); had <- colSums(is.finite(H5$h2s[H5$t >= ws[1] & H5$t <= ws[2], , drop = FALSE])) > 0
+    seen <- unique(s$site); cand <- c(names(had)[had], if (input$e_set == "q4_2025") "BIRCH")
+    ll <- numeric(nrow(G))
+    for (st in union(seen, cand)) { si <- SITES[site == st]; if (!nrow(si)) next
+      dx <- (G$lon - si$lon)*111320*cos(si$lat*pi/180); dy <- (G$lat - si$lat)*110540
+      brg <- (atan2(dx, dy)*180/pi) %% 360; dist <- pmax(sqrt(dx^2 + dy^2), 100)
+      if (st %in% seen) { w <- s[site == st][which.max(dh2s)]$wfrom; ll <- ll + log(phit(abs(((brg - w + 180) %% 360) - 180), dist)) }
+      else if (is.finite(wd_c)) ll <- ll + log(1 - phit(abs(((brg - wd_c + 180) %% 360) - 180), dist)) }
+    G[, post := exp(ll - max(ll))][, post := post/sum(post)]
+    setorder(G, -post); G[, cum := cumsum(post)]; G[, keep := cum <= 0.9 | seq_len(.N) == 1]
+    list(G = G, seen = seen, silent = setdiff(cand, seen))
+  })
+  output$e_loc <- renderPlotly({ L <- loc(); g <- L$G[keep == TRUE]
+    p <- plot_ly(g, type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 9, color = ~post, colorscale = "YlOrRd", opacity = 0.65,
+      showscale = FALSE), text = ~sprintf("%.3f, %.3f<br>share of probability %.2f%%", lat, lon, 100*post), hoverinfo = "text", name = "Likely source area (90%)") |>
+      add_trace(data = SITES[site %in% L$seen], type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 14, color = "#d62728"),
+        text = ~site, hoverinfo = "text", name = "Saw the plume", inherit = FALSE) |>
+      add_trace(data = SITES[site %in% L$silent], type = "scattermapbox", mode = "markers", lat = ~lat, lon = ~lon, marker = list(size = 11, color = "grey"),
+        text = ~site, hoverinfo = "text", name = "Stayed clean", inherit = FALSE)
+    base_map(add_sources(p), 11.8, list(lat = 39.812, lon = -104.945)) })
+  output$e_loc_tab <- renderDT({ L <- loc(); b <- L$G[1]
+    d <- SRC[, .(source, distance_km = round(sqrt(((lon - b$lon)*111320*cos(lat*pi/180))^2 + ((lat - b$lat)*110540)^2)/1000, 2))][order(distance_km)]
+    d <- rbind(data.table(source = sprintf("Most likely cell: %.3f, %.3f", b$lat, b$lon), distance_km = NA), d)
+    DT_(d, 10) })
   output$e_map <- renderPlotly({
     s <- merge(sel_sites(), SITES, by = "site"); req(nrow(s) > 0)
     ln <- rbindlist(lapply(seq_len(nrow(s)), function(j) { d <- dest(s$lat[j], s$lon[j], s$wfrom[j], 4000)
