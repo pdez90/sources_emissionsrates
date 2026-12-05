@@ -118,8 +118,11 @@ Steps 40-42 run from the committed files; the mobile parts of 40-41 are skipped 
 Notes:
 
 - For 2025 Hite, T101 sites alone give 17 t/yr and the original-sensor sites alone give 44 t/yr.
-- The asphalt plants are 3.5-5 km from the monitors; their ratio estimate (19) equals the largest null-point value
-  (5-19), so the measurements do not constrain how much they emit.
+- The asphalt plants are 2.4-9 km from the monitors; their ratio estimate (19) equals the largest null-point value
+  (5-19), so the measurements do not constrain how much they emit. They contribute little at the monitors: at 19 t/yr
+  the model gives them 0.01-0.04 ppb of mean H2S enhancement per site (about 8% of the modelled source contribution
+  across the network, against 59% for Hite and 33% for Suncor), above 1 ppb in <1% of transport hours, and adding them
+  leaves the 2025 Hite estimate unchanged.
 - The area-split geometry (main 79% / north 21%) fits better than north-only (site spread 0.32 vs 0.73).
 - CM9 sees a broad NNW sector that is not explained by Hite.
 

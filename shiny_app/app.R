@@ -190,7 +190,7 @@ ui <- page_navbar(
           " 21 tonnes a year in 2025, roughly 11 times the only H2S reported for the site. The Suncor refinery comes to about",
           " 7 tonnes a year, but fictitious sources placed where nothing is known to emit receive 5 to 19 tonnes a year from the",
           " same method, so the refinery figure is best read as an upper bound. The two asphalt plants come to about 19 tonnes a",
-          " year by this method and 22 by a joint fit of all sources, about twice the 9.3 they report. They sit 3.5 to 5 km from",
+          " year by this method and 22 by a joint fit of all sources, about twice the 9.3 they report. They sit 2.4 to 9 km from",
           " the monitors, at the edge of what the method can resolve, and the ratio figure matches the largest fictitious-source",
           " value, so the measurements cannot pin down how much they emit."),
         layout_columns(col_widths = c(6, 6),
