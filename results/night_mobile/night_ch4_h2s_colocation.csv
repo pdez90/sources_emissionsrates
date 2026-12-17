@@ -1,0 +1,3 @@
+night,spearman_dCH4_dH2S,share_top1pct_CH4_bins_with_dH2S_ge3,share_dH2S_ge3_bins_with_dCH4_gt_top5pct,n_dH2S_ge3,CH4_top_centroid_lat,CH4_top_centroid_lon,H2S_ge3_centroid_lat,H2S_ge3_centroid_lon,centroid_separation_m,CH4_top_dist_to_hotspot_m,CH4_top_dist_to_Hite_m,H2S_ge3_dist_to_Hite_m,route_min_dist_hotspot_m,bins_within_500m_hotspot,max_dCH4_within_500m_hotspot,bins_on_WNW_stretch,max_dCH4_on_WNW_stretch
+2025.12.08,0.145578,0.322581,0.0709677,620,39.7991,-104.99,39.8032,-104.973,1515.13,2980.07,3155.11,1652,1141.95,0,-Inf,22,125.8
+2026.03.09,0.122043,0.583333,0.0651303,998,39.8067,-104.953,39.8072,-104.966,1112.88,2552.09,428.29,940.481,1267.81,0,-Inf,0,-Inf

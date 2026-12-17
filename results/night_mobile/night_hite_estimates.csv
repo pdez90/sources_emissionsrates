@@ -1,0 +1,7 @@
+night,estimator,wind,Q,lo,hi,n_axis,n_ctl,axis_mean,ctl_mean,raw_mean_plume
+2025.12.08,"zeros-retained sectors (step 60), 5 s",birch,56.3,31.33,125.62,177,1347,5.22,1.6,
+2025.12.08,"zeros-retained sectors (step 60), 5 s",cm8,35.81,17.93,76.43,193,1304,4.38,1.61,
+2025.12.08,"mean plume, off-axis corrected (step 55), 1-2 s",birch,55.71,31.76,124.81,791,,,,76.23
+2026.03.09,"zeros-retained sectors (step 60), 5 s",birch,6.39,-0.12,13.66,190,969,3.66,2.49,
+2026.03.09,"zeros-retained sectors (step 60), 5 s",cm8,8.97,2.66,24.94,355,1017,4.52,2.41,
+2026.03.09,"mean plume, off-axis corrected (step 55), 1-2 s",birch,1.41,-4.71,7.8,651,,,,15.44

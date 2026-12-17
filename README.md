@@ -258,6 +258,14 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
   car 435 kg/h vs Oct 2025 EIA 29% (19-45% over the car range); CDPHE van 6-12% (vs the Feb 2023-Jun 2025 EIA mean 1,313 kg/h);
   bottom-up 14-22%. With larger U (Metro's 3.2 Mft3/d, ~1 million Dth/yr, or the 4.32 Mft3/d RNG design) the car fraction falls to 17-22%.
 
+## CDPHE night mobile surveys (step 69; added 2026-12-17; exploratory)
+8 Dec 2025 (EMU, 1 s) and 9 Mar 2026 (CAT, 2 s), from the CDPHE workbook (not committed; NIGHT_XLSX). Van wind is apparent wind, so
+Birch 1-min wind is used. Dec 8 Hite H2S: zeros-retained 56 t/yr (31-126; 36 with CM8 wind), mean plume 56; the Toxics peak chain keeps
+nothing as written (night stability, negative baseline) and 4 plumes averaging 122 t/yr with the gate opened, where the route-specific
+simulation expects x4-5.5 inflation. Fixed sites the same evening: 23-45 t/yr (Birch wind). No methanethiol in the workbook. CH4 peaks
+cluster beside Suncor and Hite north; the 29.9 ppm 9 Mar peak is a 5-s spike on the north road, 1.5 km E of the NW hotspot, not
+downwind of Hite. Details: `results/night_mobile/README_night_mobile.md`.
+
 ## Interactive explorer (Shiny app, private)
 
 `shiny_app/` is an R Shiny app for exploring the data and results: a site map, time series (published 1-h, 5-min and

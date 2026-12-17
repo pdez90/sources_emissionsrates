@@ -1,0 +1,5 @@
+night,stability_gate,n_candidate_plumes,n_kept,Q_mean,Q_median,Q_max
+2025.12.08,as written (B-D),0,0,,,
+2025.12.08,"night classes D-F, baseline offset removed",7,4,122,90.3,247.9
+2026.03.09,as written (B-D),0,0,,,
+2026.03.09,"night classes D-F, baseline offset removed",1,0,,,

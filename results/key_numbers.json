@@ -234,5 +234,34 @@
     "dm_hite_percentile": 98,
     "dm_fp_gt5": 91,
     "dm_fp_gt10": 34
+  },
+  "night_mobile": {
+    "dec8_zr_Q": 56.3,
+    "dec8_zr_lo": 31.33,
+    "dec8_zr_hi": 125.62,
+    "dec8_meanplume_Q": 55.71,
+    "dec8_peak_written_n": 0,
+    "dec8_peak_open_n": 4,
+    "dec8_peak_open_mean": 122,
+    "dec8_sim_peak_ratio_M4": 5.46,
+    "dec8_sim_meanplume_ratio_M4": 0.81,
+    "mar9_ch4_max_ppm": 29.870001,
+    "methanethiol_in_workbook": false
+  },
+  "background_methods": {
+    "real_q10_6h": 20.683,
+    "real_crosswind": 11.93,
+    "real_upwind": 15.111,
+    "real_gam": 7.118,
+    "fp_q10_6h": 8.066,
+    "fp_crosswind": 1.846,
+    "fp_upwind": -0.896,
+    "fp_gam": 2.544,
+    "slope_q10_6h": 0.609,
+    "slope_crosswind": 0.511,
+    "slope_gam": 0.491,
+    "implied_q10_6h": 23.08,
+    "implied_crosswind": 19.794,
+    "implied_gam": 10.6
   }
 }

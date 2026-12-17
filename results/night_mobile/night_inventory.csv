@@ -1,0 +1,3 @@
+night,asset,start_mst,end_mst,rows,step_s_median,gps_share,h2s_share,h2s_below_mdl_flag,h2s_nulled_BR,h2s_max,ch4_share,ch4_max_ppm,benzene_share,hcn_max,van_wind_share,van_wind_QW,corr_vanwind_vs_vanspeed,methanethiol,ethane
+2025.12.08,EMU,2025-12-08 17:43:01,2025-12-09 00:03:49,21420,1,0.6932,0.8494,0.7512,3199,15,0.9987,9.233,0.615,28.1,1,0.8462,0.6786,FALSE,FALSE
+2026.03.09,CAT,2026-03-09 18:55:01,2026-03-09 22:15:05,5926,2,1,1,0.9531,0,45,1,29.87,0.9588,7.9,0.3603,0.1532,0.9416,FALSE,FALSE
