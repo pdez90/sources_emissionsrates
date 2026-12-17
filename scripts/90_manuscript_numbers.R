@@ -184,6 +184,108 @@ add("Mobile-lab H2S mean excess", sprintf("%s (%s-%s)", fmt(mean(mc$Q_implied_by
 for (i in seq_len(nrow(h60))) add("Mobile-lab H2S mean excess", sprintf("%s (95%% %s to %s)", fmt(h60$Q_tpy[i]), fmt(h60$lo[i]), fmt(h60$hi[i])), paste("step 60 sector estimator, 5-s bins, Hite-only axis 0.3-3 km vs control > 60 deg,", h60$variant[i]), "methane/methane_hite_emission.csv")
 md(mv)
 
+# ================= draft claims register (coordinator list, 2026-12-17) =================
+w("## Draft claims register"); w("")
+w("Each entry: the value as the code gives it, and its source. 'computed here' = a small computation in this script on committed inputs; 'no code' = no script in the repo produces it."); w("")
+CR <- data.table(section = character(), claim = character(), value = character(), source = character())
+cr <- function(section, claim, value, source) CR <<- rbind(CR, data.table(section = section, claim = claim, value = as.character(value), source = source))
+f3 <- function(x) formatC(x, digits = 3, format = "fg")
+# --- 3.1 conditional probability of a top-5% value by 10-deg sector at CM8 (computed here) ---
+N <- load_native(); P0 <- load_panel(); Wn <- regional_wind(P0, N$t); wfn <- wind_from(Wn$U, Wn$V); wsn <- sqrt(Wn$U^2 + Wn$V^2)
+bH8 <- bearing(SITES$CM8, SOURCES$HitePoint[1:2])[["bearing"]]; bS8 <- bearing(SITES$CM8, SOURCES$Suncor[1:2])[["bearing"]]
+cp <- function(yrs, mask_q1 = TRUE, half = 5) { x <- N$h2s[, "CM8"]; y <- as.integer(format(N$t, "%Y")); ok <- y %in% yrs & is.finite(x) & is.finite(wfn) & wsn >= TRANSPORT_MIN_WS
+  if (mask_q1) ok <- ok & !(N$t >= as.POSIXct("2025-01-01", tz = TZ_MST) & N$t < as.POSIXct("2025-04-01", tz = TZ_MST))
+  thr <- quantile(x[is.finite(x) & y %in% yrs & (!mask_q1 | !(N$t >= as.POSIXct("2025-01-01", tz = TZ_MST) & N$t < as.POSIXct("2025-04-01", tz = TZ_MST)))], 0.95, names = FALSE)
+  binof <- function(b) floor((b %% 360)/10)
+  inb <- function(b) if (half == 5) binof(wfn) == binof(b) else abs(angdiff(wfn, b)) <= half
+  pH <- mean(x[ok & inb(bH8)] >= thr); pS <- mean(x[ok & inb(bS8)] >= thr)
+  c(thr = thr, pH = pH, pS = pS, nH = sum(ok & inb(bH8)), nS = sum(ok & inb(bS8))) }
+cpt <- rbindlist(lapply(list(list("2024-2025", 2024:2025, 5), list("2025", 2025, 5), list("2024-2025", 2024:2025, 20), list("2025", 2025, 20)), function(a) {
+  r <- cp(a[[2]], TRUE, a[[3]]); data.table(years = a[[1]], sector = if (a[[3]] == 5) "10-deg bin" else "+/-20 deg", threshold_ppb = r[["thr"]], P_top5_Hite = r[["pH"]], P_top5_Suncor = r[["pS"]], n5min_Hite = r[["nH"]], n5min_Suncor = r[["nS"]]) }))
+w("**CM8 conditional probability of a top-5% 5-min value, by sector** (computed here: Onterris native 5-min H2S at CM8, CM8 Q1 2025 masked, CM8-scaled regional wind >= 0.8 m/s; threshold = 95th percentile of all valid CM8 5-min values in the years named; sector = the 10-deg wind-from bin containing the CM8->source bearing, or +/-20 deg)"); w("")
+md(cpt); w(sprintf("CM8 -> Hite point %.0f deg, -> Suncor %.0f deg.", bH8, bS8)); w("")
+cr("3.1", "Draft: P(top-5% hour) 0.33 Hite bin vs 0.03 Suncor bin, threshold 2.55 ppb", "not reproduced by any script (no code); values below are the nearest code-driven versions", "-")
+cr("3.1", "P(top-5%) Hite vs Suncor sector, CM8, 2024-2025 10-deg", sprintf("%s vs %s (threshold %s ppb)", f3(cpt$P_top5_Hite[1]), f3(cpt$P_top5_Suncor[1]), f3(cpt$threshold_ppb[1])), "computed here (native 5-min)")
+cr("3.1", "same, 2025", sprintf("%s vs %s", f3(cpt$P_top5_Hite[2]), f3(cpt$P_top5_Suncor[2])), "computed here")
+cr("3.1", "same, 2024-2025 +/-20 deg", sprintf("%s vs %s", f3(cpt$P_top5_Hite[3]), f3(cpt$P_top5_Suncor[3])), "computed here")
+# --- 3.1 Hite-Suncor footprint correlation by site (computed here; 2025 transport hours, repo kernel) ---
+t25 <- seq(as.POSIXct("2025-01-01 00:05:00", tz = TZ_MST), as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST), by = 300); W25 <- regional_wind(P0, t25); ws25 <- sqrt(W25$U^2 + W25$V^2)
+s8 <- setdiff(SITE_LIST, c("CM6", "CM9")); FP25 <- footprints(s8, W25$U, W25$V, mst_hour(t25)); tr25 <- is.finite(ws25) & ws25 >= TRANSPORT_MIN_WS
+fc <- rbindlist(lapply(s8, function(s) data.table(site = s, r_Hite_Suncor = cor(FP25[[s]]$Hite[tr25], FP25[[s]]$Suncor[tr25], use = "complete.obs"))))
+w("**Hite vs Suncor footprint correlation by site** (computed here: repo Gaussian kernel, 2025 5-min transport periods, CM8-scaled wind)"); w(""); md(fc)
+cr("3.1", "Hite-Suncor footprint r by site", sprintf("%s to %s (CM1 %s)", f3(min(fc[site != "CM1"]$r_Hite_Suncor)), f3(max(fc[site != "CM1"]$r_Hite_Suncor)), f3(fc[site == "CM1"]$r_Hite_Suncor)), "computed here")
+mr <- rd("methane/methane_ch4_h2s_ratio.csv"); cr("3.1", "CH4:H2S molar ratio, van CH4 / fixed-site H2S", f3(mr$molar_ratio_CH4_H2S[1]), "methane/methane_ch4_h2s_ratio.csv (scripts/60); README_methane gives 75-155 across CH4 variants 750-1,500 t/yr")
+cr("3.1", "CH4:H2S molar ratio, both from the van", f3(mr$molar_ratio_CH4_H2S[2]), "methane/methane_ch4_h2s_ratio.csv (scripts/60). The draft's 'about 390 (car)' has no file: no code")
+np <- rd("night_mobile/night_ch4_peaks.csv"); npm <- np[, .SD[which.max(apex_ch4_ppm)], by = night]
+w("**Largest CH4 1-s peak per night** source: `night_mobile/night_ch4_peaks.csv` (scripts/69_night_mobile.R)"); w("")
+md(npm[, .(night, apex_mst, duration_s, apex_ch4_ppm, h2s_max_pm30s, lat, lon, dist_Hite_m, dist_Suncor_m, birch_wind_from, birch_ws)])
+for (i in seq_len(nrow(npm))) cr("3.1/3.4", paste("Night max CH4,", npm$night[i]), sprintf("%s ppm, %s s, %s m from Hite point, %s m from Suncor, Birch wind %s deg", f3(npm$apex_ch4_ppm[i]), npm$duration_s[i], npm$dist_Hite_m[i], npm$dist_Suncor_m[i], npm$birch_wind_from[i]), "night_mobile/night_ch4_peaks.csv (scripts/69)")
+co <- rd("night_mobile/night_ch4_h2s_colocation.csv"); cr("3.1", "Night rank correlation dCH4 vs dH2S", paste(sprintf("%s %s", co$night, f3(co$spearman_dCH4_dH2S)), collapse = "; "), "night_mobile/night_ch4_h2s_colocation.csv (scripts/69)")
+# --- 3.2 ---
+sb <- rd("2025_Hite_by_site_transport.csv"); qcol <- intersect(c("Q_tpy", "q", "Q"), names(sb))[1]
+if (!is.na(qcol)) cr("3.2", "Log spread of site rates 2025 (SD of ln site Q)", f3(sd(log(sb[[qcol]][sb[[qcol]] > 0]))), "computed here from 2025_Hite_by_site_transport.csv (scripts/30)")
+cr("3.1", "CM8 stagnation share of hours / of top-5% hours (step 68, Apr-Dec 2025)", sprintf("%s / %s", f3(rd("community_burden/cm8_top5_by_regime.csv")[regime == "stagnation"]$share_of_hours), f3(rd("community_burden/cm8_top5_by_regime.csv")[regime == "stagnation"]$share_of_top5)), "community_burden/cm8_top5_by_regime.csv (scripts/68); the 3.1 table above (computed here, hourly means of the published panel) gives 0.368 / 0.878")
+cr("3.2", "Mobile mean plume 0.4-4 km (step 55)", "4.6 t/yr off-axis corrected; /0.62-0.82 recovery = 6-7 t/yr", "mobile_osse/README_mobile_osse.md, mobile_osse/mobile_real_data_check.csv (scripts/55)")
+es62 <- rd("episodic/episodic_stats_vs_null.csv")
+w("**Episodic test, CM8 and Birch, base family, steady vs on/off nulls** source: `episodic/episodic_stats_vs_null.csv` (scripts/62_episodic.R)"); w("")
+md(es62[site %in% c("CM8", "BIRCH") & family == "realistic" & grepl("frac_off|_cv$", stat) & is.finite(real), .(site, model, stat, real, null_median, null_p05, null_p95, p_two)])
+tab("Episodic verdict (all families)", "episodic/episodic_verdict.csv", "scripts/62_episodic.R")
+tab("Episodic: share off by time of day, weekday and wind direction", "episodic/episodic_off_by_time.csv", "scripts/62_episodic.R", filter = 'is.finite(real)')
+tab("Virtual campaigns: summary by design, duration and estimator (step 75)", "virtual_campaigns/campaign_summary.csv", "scripts/75_virtual_campaigns.R", filter = 'case == "real"', max_rows = 400)
+tab("Virtual campaigns: days for 90% within +/-50% (step 75)", "virtual_campaigns/days_needed.csv", "scripts/75_virtual_campaigns.R")
+tab("Campaign objectives at fixed observation hours (step 80)", "campaign_objectives/campaign_objectives_summary.csv", "scripts/80_campaign_objectives.R", filter = 'type == "obs_hours"')
+pb <- rd("peak_bias/peak_bias_factors.csv"); cr("3.2", "Step 67 product of factors / interaction", sprintf("%s / %s", fmt(unlist(K$peak_bias$chain_all)), fmt(unlist(K$peak_bias$interaction))), "key_numbers peak_bias; peak_bias/peak_bias_factors.csv (scripts/67)")
+# --- 3.3 ---
+tab("Condition weighting: summary (step 66)", "weighting/weighted_summary.csv", "scripts/66_condition_weighted.R")
+tab("Condition weighting: strata (step 66)", "weighting/stratified_estimates.csv", "scripts/66_condition_weighted.R", filter = 'dimension %in% c("season", "hour_block", "wind_class", "stability")')
+tab("Condition weighting: recovery of modulated truths (step 66)", "weighting/correlated_emission_ratio_to_truth.csv", "scripts/66_condition_weighted.R")
+tab("Instrument-gap regression and groups (step 78)", "instrument_gap/instrument_gap_groups.csv", "scripts/78_instrument_gap.R"); kn("instrument_gap")
+tab("Stable-class share of transport hours and signal (step 86)", "transport_plausibility/stable_class_share.csv", "scripts/86_transport_plausibility.R")
+tab("Night stability evidence (step 88)", "transport_plausibility/night_stability_evidence.csv", "scripts/88_night_stability.R"); kn("night_stability")
+tab("Harmonised cross-model calibration (step 87)", "osse/aermod_osse_harmonised_summary.csv", "scripts/87_aermod_osse_harmonised.R"); kn("aermod_osse_harmonised")
+cr("3.3", "Cross-model recovery 0.50-0.66 (AERMOD->Gaussian) and 0.58-0.72 (Gaussian->AERMOD)", "step 63 (unharmonised); superseded by step 87 (see table above)", "osse/README_osse.md lines 148-149 (scripts/63)")
+cr("3.3", "'70-100 t/yr under neutral mixing' for the June 400 ppb readings", "no code", "-")
+cr("3.3", "Step 77 criteria c1-c6, replicates", "see scripts/77_estimator_selection.R header; es_selection_main.csv", "scripts/77")
+tab("Estimator selection (step 77)", "estimator_selection/es_selection_main.csv", "scripts/77_estimator_selection.R"); kn("estimator_selection")
+# --- 3.4 ---
+tab("Night stationary episodes (all nights)", "night_mobile/night_stationary_episodes.csv", "scripts/79_night_episodes.R / 84",
+    cols = c("night", "start_mst", "end_mst", "duration_min", "h2s_max", "rows_ge100", "share_HI", "ch4_max_ppm", "birch_ws", "birch_wind_from", "van_ws_mph", "van_wind_from", "bearing_from_Hite_deg", "dist_Hite_point_m", "dist_Delgany_odor_control_m"))
+tab("Night usability (rows >= 100 ppb, parked, moving with Birch wind)", "night_mobile/night_usability.csv", "scripts/69_night_mobile.R")
+bh <- rd("community_burden/burden_hite_by_hour.csv")
+if (!is.null(bh)) { oh <- bh[, .(hite_share_outside_08_18 = sum(hite_mod[hr < 8 | hr >= 18])/sum(hite_mod), obs_share_outside_08_18 = sum(obs[hr < 8 | hr >= 18])/sum(obs)), by = site]
+  w("**Modelled Hite and observed burden outside 08-18 MST, by site** (computed here from `community_burden/burden_hite_by_hour.csv`, scripts/68)"); w(""); md(oh)
+  cr("3.4", "Modelled Hite share outside 08-18 MST", sprintf("%s-%s (median %s)", f3(min(oh$hite_share_outside_08_18)), f3(max(oh$hite_share_outside_08_18)), f3(median(oh$hite_share_outside_08_18))), "computed here from burden_hite_by_hour.csv (scripts/68)") }
+tab("Burden attribution by site (step 68)", "community_burden/burden_attribution_by_site.csv", "scripts/68_community_burden.R"); kn("community_burden")
+# --- 3.6, discussion, methods ---
+kn("unknown_source_2025"); tab("Residual grid scan, top nodes", "unknown_source_grid_scan_2025.csv", "scripts/44_unknown_source_scan.R", max_rows = 10)
+kn("invert_q4_2025")
+cr("Discussion", "Crosswind integrals rising 1.8-5.5x when the window doubles", "no code", "-")
+cr("Discussion", "Placebo maxima 4-6 km W/NW", "20-54 t/yr at 4-6 km", "placebo/README_placebo.md (scripts/71)")
+cr("Discussion", "Share of exact zeros, 2025 native 5-min (site median)", fmt(unlist(K$validation$native_zero_share_2025_median)), "key_numbers validation (scripts/10)")
+cr("Methods", "Hite polygons", "main 52 ha, north 14 ha (OSM ways 851439381, 1482663200); 37 basins, 20 tanks (12 large 31-m)", "R/config.R; scripts/81_source_configs.R header")
+cr("Methods", "CCND anemometer speed vs Birch", "0.37-0.48x", "README.md line 101 (wind_qa / scripts/10)")
+tab("Wind QA vs DEN and Birch, by site and quarter", "wind_qa_vs_den.csv", "scripts/10_validate.R", max_rows = 60)
+hav_km <- function(lat, lon, lat0, lon0) { r <- pi/180; a <- sin((lat - lat0)*r/2)^2 + cos(lat*r)*cos(lat0*r)*sin((lon - lon0)*r/2)^2; 2*6371*asin(sqrt(a)) }
+ds <- rbindlist(lapply(SITE_LIST, function(s) data.table(site = s, dist_Hite_point_km = hav_km(SITES[[s]][1], SITES[[s]][2], SOURCES$HitePoint[1], SOURCES$HitePoint[2]),
+  bearing_to_Hite = bearing(SITES[[s]], SOURCES$HitePoint[1:2])[["bearing"]], dist_Suncor_km = hav_km(SITES[[s]][1], SITES[[s]][2], SOURCES$Suncor[1], SOURCES$Suncor[2]))))
+w("**Site distances** (computed here: great-circle, site to Hite point and Suncor)"); w(""); md(ds)
+tab("Suncor peak-selection test (step 85), real data (t/yr)", "suncor_peak/suncor_peak_real.csv", "scripts/85_suncor_peak_selection.R"); tab("Suncor peak-selection test (step 85), inflation over truth", "suncor_peak/suncor_peak_inflation.csv", "scripts/85_suncor_peak_selection.R"); kn("suncor_peak")
+ps78 <- rd("instrument_gap/instrument_gap_by_site.csv"); if (!is.null(ps78)) { ft <- summary(lm(log(Q_q10_6h) ~ log(dist_to_hite_m) + instrument, data = ps78[Q_q10_6h > 0]))$coefficients
+  cr("3.3", "Step 78 regression: original-sensor sites vs T101 (x, p); distance slope (p); n sites", sprintf("x%s (p = %s); slope %s (p = %s); n = %d", f3(exp(ft["instrumentoriginal", 1])), f3(ft["instrumentoriginal", 4]), f3(ft["log(dist_to_hite_m)", 1]), f3(ft["log(dist_to_hite_m)", 4]), nrow(ps78[Q_q10_6h > 0])), "computed here, same lm as scripts/78 line 117, on instrument_gap_by_site.csv") }
+cr("3.2", "Episodic, CM8 hourly share off: real vs steady / lognormal / 20% on-off / 50% on-off null", "0.48 vs 0.12 (0.09-0.15) / 0.32 / 0.51 / 0.79", "episodic/README_episodic.md table; episodic_stats_vs_null.csv (scripts/62)")
+cr("3.2", "Episodic, CV of q: CM8 hourly; Birch 1-min (real vs steady)", "1.62 vs 0.99; 1.56 vs 0.58", "episodic_stats_vs_null.csv, realistic family (scripts/62)")
+cr("3.2", "Episodic, time-of-day spread p; Birch usable data", "p = 0.26; Birch 980 selected 1-min periods (about 16 h), 15 whole hours", "episodic/README_episodic.md (scripts/62)")
+cr("3.4", "June parked episodes", "21:46:44-22:01:55 and 22:04:57-22:45:03 MST, 386-401 m from Hite point, bearing 249-255 deg from Hite (WSW); van wind 0.24-0.43 mph; Birch 0.69-1.93 m/s from 80-86 deg", "night_mobile/night_stationary_episodes.csv (scripts/79/84)")
+cr("3.4", "August episodes", "607 ppb episode 21:01-22:03 MST, 846 m from Hite point, bearing 189 deg (south), van wind from 191 deg, 1,209 m from Delgany odour control. The episode 43 m from Delgany is a different one (22:13-22:43, H2S max 109 ppb, CH4 9.44 ppm)", "night_mobile/night_stationary_episodes.csv")
+cr("3.6", "Residual scan peak", sprintf("%s t/yr (CM6, CM9 excluded); README: 550 m W of Hite centre, 9-12 t/yr. 'Site total about 30' = 20.7 + 9.8, not computed by any script", fmt(unlist(K$unknown_source_2025$peak_q_no_cm6_cm9))), "key_numbers unknown_source_2025 (scripts/44)")
+cr("Discussion", "Refinery plume-conditioned vs zeros-retained", sprintf("Q4 2025 plume-conditioned median %s t/yr vs Q4 zeros-retained %s; 2025 zeros-retained %s. The draft's 26-29 has no code", fmt(unlist(K$invert_q4_2025$plumecond_Refinery_median)), fmt(unlist(K$invert_q4_2025$refinery_transport)), f3(unlist(K$invert_2024_2025$refinery_2025_transport))), "key_numbers invert_q4_2025, invert_2024_2025 (scripts/30)")
+cr("Methods", "CM8 vane vs DEN / Birch", "-3 to -17 deg vs DEN; +6 deg vs Birch; other vanes drift 30-90 deg between quarters", "README.md line 102; wind_qa_vs_den.csv (scripts/10)")
+cr("Methods", "Release-height test", "no dedicated test; release heights are fixed inputs (Hite 3 m, Suncor 20 m in R/config.R; tank block 10 m in step 81)", "-")
+cr("Methods", "Sites excluded", "CM6 (T101): no H2S after Sep 2025 (66% of 2025 5-min valid). CM9 (original sensor): unexplained NNW signal. Both excluded since the first pipeline commit (scripts/30 line 52, R/osse.R line 33). CM2 is NOT excluded", "R/config.R, scripts/30")
+cr("3.2", "Q4 2025 Birch wind", "18.70 (14.88-24.83): CCND sites, Birch wind (estimates.csv A_Q4_2025_birchwind, scripts/30) = fig 2. 18.91 (14.88-24.04): CCND sites + Birch as a receptor (birch_wind_rerun.csv, scripts/53)", "both code-driven; different site sets")
+cr("Suncor", "Step 85 units and truth", sprintf("real-data values are t/yr (H2S peak 260.2, zeros off-axis 6.85; benzene 756.7, 20.0); truth H2S 7.32 t/yr (network estimate), benzene 5 t/yr; %s replicates", unlist(K$suncor_peak$nrep)), "suncor_peak/*.csv (scripts/85)")
+w("### Register"); w(""); md(CR)
+
 # ================= checks =================
 w("## Consistency checks (key_numbers.json and README.md vs result files)"); w("")
 rd_md <- paste(readLines(file.path(REPO, "README.md")), collapse = "\n")
