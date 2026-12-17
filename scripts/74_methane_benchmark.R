@@ -10,7 +10,7 @@
 #   (Hite + Northern Treatment Plant; assumed the same at Hite). Set HITE_BOD_MG_L (or edit the inputs file) to override.
 #   Sensitivity: the 2015-2024 range of the ACFR concentrations, and the Hite-only DMR means (2024; 2023-2025; Oct 2025, the car survey).
 #   Unlike step 73 (whose central BOD load averages flow x concentration with population x per-capita), the load here is flow x concentration only.
-# Outputs: results/methane/benchmark_table.csv, hite_intensity.csv, bod_sensitivity.csv, biogas_mass_balance.csv, inventory_status.csv; results/paper_figs/fig6_wwtp_benchmark.{png,csv}
+# Outputs: results/methane/benchmark_table.csv, hite_intensity.csv, bod_sensitivity.csv, biogas_mass_balance.csv, biogas_leak_partition.csv, inventory_status.csv; results/paper_figs/fig6_wwtp_benchmark.{png,csv}
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "methane"); FIG <- file.path(RESULTS, "paper_figs"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 REF <- file.path(REPO, "data", "reference")
@@ -61,6 +61,13 @@ MB <- rbindlist(lapply(seq_len(nrow(H)), function(i) { h <- H[i]; rbindlist(lapp
              U_low_kgh = round(ul), U_high_kgh = round(uh), loss_central = round(h$kgh/(sqrt(ul*uh) + h$kgh), 3),
              loss_low = round(h$kgh_low/(uh + h$kgh_low), 3), loss_high = round(h$kgh_high/(ul + h$kgh_high), 3)) })) }))
 fwrite(MB, file.path(OUT, "biogas_mass_balance.csv")); print(MB[, .(estimate = substr(estimate, 1, 22), U_source = substr(U_source, 1, 40), U_low_kgh, U_high_kgh, loss_central, loss_low, loss_high)])
+# leakage partition: if the biogas system leaked a fraction f of the CH4 it makes, the loss is L = U f/(1 - f) with U the EIA-burned CH4
+# (matched period); the rest of each estimate (E - L) is left for the liquid train, sludge handling, sewers and other sources.
+LP <- rbindlist(lapply(seq_len(nrow(H)), function(i) { h <- H[i]; u <- UE[[h$id]]; f <- c(0.02, 0.05, 0.10, 0.15, 0.20, 0.30)
+  data.table(estimate = h$estimate, E_kgh = round(h$kgh), E_low = round(h$kgh_low), E_high = round(h$kgh_high), U_eia_kgh = round(u), leak_fraction = f, leak_kgh = round(u*f/(1 - f)),
+             unexplained_kgh = round(h$kgh - u*f/(1 - f)), unexplained_share = round(1 - u*f/(1 - f)/h$kgh, 3),
+             unexplained_share_low_E = round(1 - u*f/(1 - f)/h$kgh_low, 3), unexplained_share_high_E = round(1 - u*f/(1 - f)/h$kgh_high, 3)) }))
+fwrite(LP, file.path(OUT, "biogas_leak_partition.csv")); print(LP[, .(estimate = substr(estimate, 1, 22), leak_fraction, leak_kgh, unexplained_kgh, unexplained_share)])
 
 # ---------------- what the factors predict for Hite ----------------
 pred_kgh <- function(ef) ef*bod_t_d*1e3/24
@@ -84,7 +91,12 @@ BC <- data.table(case = c("used: Metro ACFR 2024 system (inputs file)", "Metro A
                  bod_mg_l = c(HITE_BOD_MG_L, min(mh$bod_mg_l), max(mh$bod_mg_l), dm("2024-01-01", "2024-12-31"), dm("2023-01-01", "2025-12-31"), dm("2025-10-01", "2025-10-31")),
                  note = c(bod_source, sprintf("year %d", mh[which.min(bod_mg_l)]$year), sprintf("year %d", mh[which.max(bod_mg_l)]$year),
                           "12 monthly 30-day averages", "36 monthly 30-day averages", "30-day average"))
-BC[, bod_t_d := flow_m3d*bod_mg_l/1e6]
+BC[, flow_mgd := HITE_FLOW_MGD]
+oct <- dmr[period_end == as.IDate("2025-10-31")]               # Oct 2025 DMR: 277 mg/L, 132,682 kg/d, implied flow 126.5 MGD
+BC <- rbind(BC, data.table(case = "Hite DMR influent, Oct 2025, DMR load (DMR concentration and flow)", id = "dmr_oct2025_load", bod_mg_l = oct$bod_mg_l_30d_avg,
+  note = sprintf("30-day averages: %.0f kg BOD5/d at %.0f mg/L (flow %.1f MGD implied by load / concentration)", oct$bod_kg_d_30d_avg, oct$bod_mg_l_30d_avg, oct$flow_mgd_implied),
+  flow_mgd = oct$flow_mgd_implied))
+BC[, bod_t_d := flow_mgd*M3_PER_MG*bod_mg_l/1e6]
 for (k in c("ipcc", "moore_median", "moore_p90")) BC[, paste0("pred_", k, "_kg_hr") := P[id == k]$ef_kg_per_kg_bod*bod_t_d*1e3/24]
 for (k in H$id) BC[, paste0(k, "_kg_per_kg_bod") := H[id == k]$kgh*24/1e3/bod_t_d]
 BC[, bottomup_kg_per_kg_bod := NULL]          # step 73's bottom-up scales with its own BOD input; only the used case is consistent

@@ -257,6 +257,9 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
   `results/methane/biogas_mass_balance.csv` gives the loss fraction E/(U+E) if each estimate came wholly from the biogas system:
   car 435 kg/h vs Oct 2025 EIA 29% (19-45% over the car range); CDPHE van 6-12% (vs the Feb 2023-Jun 2025 EIA mean 1,313 kg/h);
   bottom-up 14-22%. With larger U (Metro's 3.2 Mft3/d, ~1 million Dth/yr, or the 4.32 Mft3/d RNG design) the car fraction falls to 17-22%.
+  `biogas_leak_partition.csv`: at leak fractions f = 2-30% of digester CH4 (loss = U f/(1-f), EIA U), the part of each estimate
+  left unexplained. Car 435 kg/h: 95% at f = 2%, 73% at 10%, 39% at 20%, ~0 at 30%; CDPHE 171: gone by f = 10-15%; bottom-up 223: by f = 15%.
+  October 2025 DMR (277 mg/L, 132.7 t BOD5/d at the DMR flow of 126.5 MGD) gives car 0.079 kg CH4/kg BOD (0.077 at 130 MGD).
 
 ## CDPHE night mobile surveys (step 69; added 2026-12-17; exploratory)
 8 Dec 2025 (EMU, 1 s) and 9 Mar 2026 (CAT, 2 s), from the CDPHE workbook (not committed; NIGHT_XLSX). Van wind is apparent wind, so
