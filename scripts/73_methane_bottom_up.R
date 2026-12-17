@@ -4,7 +4,10 @@
 #   A. IPCC 2019 Refinement Tier 1, centralised aerobic treatment, EF = Bo x MCF per kg BOD (liquid train only; what national
 #      inventories assume);
 #   B. measured whole-plant factors, 63 US plants (Moore et al. 2023), per g BOD5 (includes digesters / sludge where present);
-#   C. digester-gas loss: biogas CH4 made x the fraction that escapes (tracer measurements, Scheutz & Fredenslund 2019).
+#   C. digester-gas loss: digester CH4 x the fraction that escapes (tracer measurements, Scheutz & Fredenslund 2019). Digester CH4
+#      (primary) = CH4 burned in the cogeneration plant from EIA-923 (step 10, data/reference/hite_eia923_monthly.csv; OBG heat at
+#      HHV 55.5 MJ/kg; 2023-2025 mean, range = lowest and highest annual mean). This is gas used, a lower bound on gas made (flared
+#      and lost gas are not in it). C' keeps the earlier third-party plant-profile biogas (2.5-3.0 Mft3/d x 55-65% CH4) as a sensitivity.
 # And the reverse: what emission factor / gas loss the top-down rates imply (aircraft ~600 kg/h, METHANE_AIRCRAFT_KGH; car transects
 # from step 71 if it has run; CDPHE mobile-lab estimate from step 60 if present). Geometry plays no part here.
 # BOD load (t/day): low = flow x assumed concentration; high = population x per-capita default; central = their midpoint.
@@ -19,14 +22,19 @@ AIRCRAFT_KGH <- as.numeric(envpath("METHANE_AIRCRAFT_KGH", "600"))
 bod_low <- v("flow", "central")*M3_PER_MG*v("bod_conc", "low")/1e6; bod_high <- v("population", "central")*v("bod_percap", "high")/1e3
 bod <- c(low = bod_low, central = (bod_low + bod_high)/2, high = bod_high)
 lv <- c("low", "central", "high")
-gas <- sapply(lv, function(l) v("biogas", l)*v("biogas_ch4", l))*1e6*M3_PER_FT3*CH4_KG_M3/24          # kg CH4/h made in digesters
+gas_profile <- sapply(lv, function(l) v("biogas", l)*v("biogas_ch4", l))*1e6*M3_PER_FT3*CH4_KG_M3/24  # kg CH4/h, third-party profile
+eia <- fread(file.path(REPO, "data", "reference", "hite_eia923_monthly.csv"))[fuel_code == "OBG" & year %in% 2023:2025]
+eia_y <- eia[, .(kgh = sum(tot_mmbtu, na.rm = TRUE)*1055.06/55.5/sum(unique(data.table(month, hours))$hours)), by = year]
+eia_all <- eia[, sum(tot_mmbtu, na.rm = TRUE)]*1055.06/55.5/eia[, sum(unique(data.table(year, month, hours))$hours)]
+gas <- c(low = min(eia_y$kgh), central = eia_all, high = max(eia_y$kgh))                              # kg CH4/h used (EIA-923)
 kgh <- function(ef, load) ef*load*1e3/24
 route <- function(label, x) data.table(route = label, low = round(x[1]), central = round(x[2]), high = round(x[3]), unit = "kg CH4/h")
 A <- sapply(lv, function(l) kgh(v("ef_ipcc", l), bod[l])); B <- sapply(lv, function(l) kgh(v("ef_measured", l), bod[l]))
-Bm <- kgh(v("ef_measured_mean", "central"), bod); C <- sapply(lv, function(l) v("gas_loss", l)*gas[l])
+Bm <- kgh(v("ef_measured_mean", "central"), bod); C <- sapply(lv, function(l) v("gas_loss", l)*gas[l]); Cp <- sapply(lv, function(l) v("gas_loss", l)*gas_profile[l])
 est <- rbind(route("A. IPCC Tier 1, aerobic liquid train only", A), route("B. Measured US whole-plant factors (median, 10th-90th pct)", B),
              route(sprintf("B'. Measured US whole-plant factors, mean (%.3f)", v("ef_measured_mean", "central")), Bm),
-             route("C. Digester gas loss only", C), route("A + C. Inventory liquid train plus digester gas loss", A + C))
+             route("C. Digester gas loss only (EIA-923 digester CH4)", C), route("A + C. Inventory liquid train plus digester gas loss", A + C),
+             route("C'. Digester gas loss only (third-party profile biogas; sensitivity)", Cp))
 
 # top-down rates to compare
 td <- data.table(estimate = "Aircraft inversion (order of magnitude)", kg_hr = AIRCRAFT_KGH, low = NA_real_, high = NA_real_)
@@ -41,11 +49,12 @@ implied <- td[, .(estimate, kg_hr = round(kg_hr), range_kg_hr = ifelse(is.na(low
                   ef_g_per_g_bod_central = round(kg_hr*24/1e3/bod["central"], 3),
                   ef_range_over_bod_load = sprintf("%.3f-%.3f", kg_hr*24/1e3/bod["high"], kg_hr*24/1e3/bod["low"]),
                   g_ch4_per_m3_treated = round(kg_hr*24*1e3/(v("flow", "central")*M3_PER_MG)),
-                  pct_of_digester_ch4_central = round(100*kg_hr/gas["central"], 1),
-                  pct_of_digester_ch4_range = sprintf("%.0f-%.0f", 100*kg_hr/gas["high"], 100*kg_hr/gas["low"]))]
-ctx <- data.table(quantity = c("BOD load used (t BOD/day, low / central / high)", "Digester CH4 made (kg/h, low / central / high)",
-                               "Measured US whole-plant EFs (g CH4/g BOD5)", "Whole-plant literature range per volume (g CH4/m3)", "Measured digester gas losses"),
-                  value = c(sprintf("%.0f / %.0f / %.0f", bod[1], bod[2], bod[3]), sprintf("%.0f / %.0f / %.0f", gas[1], gas[2], gas[3]),
+                  pct_of_eia_ch4_used_central = round(100*kg_hr/gas["central"], 1),
+                  pct_of_eia_ch4_used_range = sprintf("%.0f-%.0f", 100*kg_hr/gas["high"], 100*kg_hr/gas["low"]))]
+ctx <- data.table(quantity = c("BOD load used (t BOD/day, low / central / high)", "Digester CH4 used in the CHP plant, EIA-923 2023-2025 (kg/h, lowest year / mean / highest year)",
+                               "Digester CH4 from the third-party profile biogas (kg/h; sensitivity)", "Measured US whole-plant EFs (g CH4/g BOD5)", "Whole-plant literature range per volume (g CH4/m3)", "Measured digester gas losses"),
+                  value = c(sprintf("%.0f / %.0f / %.0f", bod[1], bod[2], bod[3]), sprintf("%.0f / %.0f / %.0f", gas[1], gas[2], gas[3]), sprintf("%.0f / %.0f / %.0f", gas_profile[1], gas_profile[2], gas_profile[3]),
+                            
                             "median 0.034, mean 0.057, 90th percentile 0.099 (Moore et al. 2023)", "0.01-110 (Song et al. 2023 review)",
                             "0.4-14.9% (Scheutz & Fredenslund 2019)"))
 fwrite(est, file.path(OUT, "methane_bottom_up.csv")); fwrite(implied, file.path(OUT, "methane_bottom_up_implied.csv"))

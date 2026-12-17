@@ -1,0 +1,181 @@
+year,month,plant_id,plant_name,operator,prime_mover,fuel_code,unit,quantity,elec_quantity,mmbtu_per_unit,tot_mmbtu,elec_mmbtu,netgen_mwh,file,status,hours,ch4_kg_h_used,biogas_mft3_d_at60
+2023,1,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,1,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,99187,52277,0.584,57925,30530,3643,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1480.053,3.084
+2023,1,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,0,0
+2023,1,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,2,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,672,,
+2023,2,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,89353,47298,0.584,52182,27622,3308,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,672,1476.167,3.076
+2023,2,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,672,0,0
+2023,2,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,672,,
+2023,3,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,3,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,95756,49156,0.584,55922,28707,3425,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1428.874,2.977
+2023,3,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,7,0,0.584,4,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,0.102,0
+2023,3,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,4,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,4,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,94821,50457,0.584,55375,29467,3535,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,1462.061,3.046
+2023,4,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,0,0
+2023,4,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,5,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,5,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,76456,40884,0.584,44650,23876,2862,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1140.861,2.377
+2023,5,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,7866,4315,0.584,4594,2520,303,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,117.382,0.245
+2023,5,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,6,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,6,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,81068,42012,0.584,47344,24535,2903,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,1250.019,2.604
+2023,6,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,0,0
+2023,6,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,7,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,7,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,84229,43653,0.588,49527,25668,3028,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1265.474,2.637
+2023,7,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,0,0
+2023,7,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,8,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,8,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,79912,40258,0.59,47148,23752,2790,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1204.688,2.51
+2023,8,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,0,0
+2023,8,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,9,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,9,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,76297,39666,0.59,45015,23403,2744,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,1188.527,2.476
+2023,9,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,0,0
+2023,9,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,10,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,10,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,86465,45266,0.59,51014,26707,3154,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1303.469,2.716
+2023,10,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,0,0
+2023,10,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,11,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,11,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,71139,36998,0.59,41972,21829,2630,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,1108.183,2.309
+2023,11,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,15879,9949,0.59,9369,5870,707,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,247.369,0.515
+2023,11,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,720,,
+2023,12,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2023,12,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,OBG,Mcf,80632,41875,0.59,47573,24706,2902,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,1215.547,2.533
+2023,12,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,0,0
+2023,12,10180,Metro Wastewater Reclamation District,"Colorado Energy Nations Company, LLC",GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2023_Final_Revision.xlsx,final,744,,
+2024,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,93281,48440,0.58,54103,28095,3504,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1382.396,2.88
+2024,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,0,0
+2024,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,696,,
+2024,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,97868,50332,0.585,57253,29444,3503,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,696,1563.771,3.258
+2024,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,696,0,0
+2024,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,696,,
+2024,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,100139,51207,0.58,58081,29700,3548,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1484.039,3.092
+2024,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,0,0
+2024,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,93860,48960,0.58,54439,28397,3384,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,1437.348,2.995
+2024,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,0,0
+2024,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,75969,40243,0.58,44062,23341,2737,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1125.837,2.346
+2024,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,4109,1979,0.58,2383,1148,135,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,60.889,0.127
+2024,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,81600,42155,0.58,47328,24450,2877,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,1249.597,2.603
+2024,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,0,0
+2024,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,84265,42756,0.582,49042,24884,2924,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1253.082,2.611
+2024,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,0,0
+2024,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,83962,43055,0.585,49118,25187,2953,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1255.024,2.615
+2024,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,0,0
+2024,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,80778,40443,0.585,47255,23659,2847,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,1247.669,2.599
+2024,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,0,0
+2024,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,84269,43716,0.585,49297,25574,3058,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1259.597,2.624
+2024,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,0,0
+2024,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,68290,36082,0.585,39950,21108,2481,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,1054.796,2.198
+2024,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,0,0
+2024,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,720,,
+2024,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2024,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,96119,50769,0.585,56230,29700,3541,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,1436.744,2.993
+2024,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,0,0
+2024,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2024_Final.xlsx,final,744,,
+2025,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,96002,52376,0.582,55873,30483,3640,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1427.622,2.974
+2025,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,672,,
+2025,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,83302,46340,0.58,48315,26877,3208,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,672,1366.775,2.848
+2025,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,672,0,0
+2025,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,672,,
+2025,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,93652,49319,0.589,55161,29049,3484,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1409.43,2.936
+2025,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,85773,44975,0.589,50520,26490,3198,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,1333.875,2.779
+2025,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,0,0
+2025,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,72467,38562,0.589,42683,22713,2725,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1090.602,2.272
+2025,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,81456,42170,0.589,47978,24838,2938,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,1266.758,2.639
+2025,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,0,0
+2025,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,82492,43131,0.589,48588,25404,3033,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1241.482,2.587
+2025,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,79656,39454,0.603,48033,23791,2828,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1227.301,2.557
+2025,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,78958,40328,0.603,47612,24318,2862,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,1257.095,2.619
+2025,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,0,0
+2025,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,68648,35430,0.603,41395,21364,2555,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1057.692,2.204
+2025,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,10,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,82777,41910,0.603,49915,25272,3044,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,1317.901,2.746
+2025,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,0,0
+2025,11,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,720,,
+2025,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2025,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,94698,47813,0.603,57103,28831,3440,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,1459.05,3.04
+2025,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,0,0
+2025,12,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_12_2025_Final.xlsx,final,744,,
+2026,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,88555,45086,0.603,53399,27187,3225,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,1364.408,2.843
+2026,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,0,0
+2026,1,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),672,,
+2026,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,85485,45086,0.603,51547,27187,3243,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),672,1458.204,3.038
+2026,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),672,0,0
+2026,2,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),672,,
+2026,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,94048,47390,0.603,56711,28576,3410,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,1449.034,3.019
+2026,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,0,0
+2026,3,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,,
+2026,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,87927,45282,0.585,51437,26490,3151,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,1358.086,2.83
+2026,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,0,0
+2026,4,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,,
+2026,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,72206,39263,0.585,42241,22969,2719,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,1079.308,2.249
+2026,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,0,0
+2026,5,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,,
+2026,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,78760,40311,0.585,46075,23582,2774,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,1216.514,2.535
+2026,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,0,0
+2026,6,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,,
+2026,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,82858,42829,0.585,48472,25055,2949,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,1238.518,2.58
+2026,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,0,0
+2026,7,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,79358,40827,0.585,46424,23884,2800,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,1186.189,2.471
+2026,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,0,0
+2026,8,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),744,,
+2026,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,NG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,,
+2026,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,OBG,Mcf,78948,39267,0.595,46974,23364,2743,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,1240.25,2.584
+2026,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,IC,OBG,Mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,0,0
+2026,9,10180,Metro Wastewater Reclamation District,ENGIE Denver Metro LLC,GT,PG,mcf,0,0,0,0,0,0,EIA923_Schedules_2_3_4_5_M_09_2026_18NOV2026.xlsx,year to date (through month 9),720,,

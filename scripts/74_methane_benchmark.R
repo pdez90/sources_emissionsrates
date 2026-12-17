@@ -10,7 +10,7 @@
 #   (Hite + Northern Treatment Plant; assumed the same at Hite). Set HITE_BOD_MG_L (or edit the inputs file) to override.
 #   Sensitivity: the 2015-2024 range of the ACFR concentrations, and the Hite-only DMR means (2024; 2023-2025; Oct 2025, the car survey).
 #   Unlike step 73 (whose central BOD load averages flow x concentration with population x per-capita), the load here is flow x concentration only.
-# Outputs: results/methane/benchmark_table.csv, hite_intensity.csv, bod_sensitivity.csv, inventory_status.csv; results/paper_figs/fig6_wwtp_benchmark.{png,csv}
+# Outputs: results/methane/benchmark_table.csv, hite_intensity.csv, bod_sensitivity.csv, biogas_mass_balance.csv, inventory_status.csv; results/paper_figs/fig6_wwtp_benchmark.{png,csv}
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "methane"); FIG <- file.path(RESULTS, "paper_figs"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 REF <- file.path(REPO, "data", "reference")
@@ -42,6 +42,25 @@ H <- rbind(
              basis = "central routes: IPCC liquid train + digester gas loss (low), Moore median (mid), Moore mean (high)"))
 H[, `:=`(g_m3 = kgh*24e3/flow_m3d, g_m3_low = kgh_low*24e3/flow_m3d, g_m3_high = kgh_high*24e3/flow_m3d,
          kg_per_kg_bod = kgh*24/1e3/bod_t_d, kg_per_kg_bod_low = kgh_low*24/1e3/bod_t_d, kg_per_kg_bod_high = kgh_high*24/1e3/bod_t_d)]
+
+# ---------------- biogas mass balance: implied loss fraction E / (U + E) ----------------
+# U = digester CH4 used (kg/h). E = estimate, all of it assumed to come from the biogas system (an upper bound on the loss
+# fraction; liquid-train and sewer CH4 would lower it). EIA-923 U is matched in time: car = Oct 2025; van = mean over
+# Feb 2023 - Jun 2025 (the campaign span); bottom-up = 2023-2025 mean. Flared gas is not in U (EIA counts gas burned for power and heat).
+EIA <- fread(file.path(REF, "hite_eia923_monthly.csv"))[fuel_code == "OBG", .(mmbtu = sum(tot_mmbtu, na.rm = TRUE), hours = hours[1]), by = .(year, month)]
+EIA[, ym := year*100 + month]; eu <- function(a, b) EIA[ym >= a & ym <= b, sum(mmbtu)*1055.06/55.5/sum(hours)]
+vol_kgh <- function(mft3_d, frac) mft3_d*1e6*0.0283168*frac*0.678/24
+US <- data.table(U_source = c("EIA-923, matched period", "Third-party plant profile, 2.5-3.0 Mft3/d x 55-65% CH4", "Metro Innovation Quarterly Sep 2022: 3.2 Mft3/d (unconfirmed as biogas) x 60%",
+                              "Metro infrastructure plan 2020: ~1 million Dth/yr (all CH4 heat)", "RNG upgrading design capacity 3,000 scfm (4.32 Mft3/d) x 60%"),
+                 U_low = c(NA, vol_kgh(2.5, 0.55), vol_kgh(3.2, 0.6), 1e6*1055.06/55.5/8766, vol_kgh(4.32, 0.6)),
+                 U_high = c(NA, vol_kgh(3.0, 0.65), vol_kgh(3.2, 0.6), 1e6*1055.06/55.5/8766, vol_kgh(4.32, 0.6)))
+UE <- c(car = eu(202510, 202510), cdphe = eu(202302, 202506), bottomup = eu(202301, 202512))
+MB <- rbindlist(lapply(seq_len(nrow(H)), function(i) { h <- H[i]; rbindlist(lapply(seq_len(nrow(US)), function(j) { u <- US[j]
+  ul <- if (j == 1) UE[[h$id]] else u$U_low; uh <- if (j == 1) UE[[h$id]] else u$U_high
+  data.table(estimate = h$estimate, E_kgh = round(h$kgh), E_low = round(h$kgh_low), E_high = round(h$kgh_high), U_source = u$U_source,
+             U_low_kgh = round(ul), U_high_kgh = round(uh), loss_central = round(h$kgh/(sqrt(ul*uh) + h$kgh), 3),
+             loss_low = round(h$kgh_low/(uh + h$kgh_low), 3), loss_high = round(h$kgh_high/(ul + h$kgh_high), 3)) })) }))
+fwrite(MB, file.path(OUT, "biogas_mass_balance.csv")); print(MB[, .(estimate = substr(estimate, 1, 22), U_source = substr(U_source, 1, 40), U_low_kgh, U_high_kgh, loss_central, loss_low, loss_high)])
 
 # ---------------- what the factors predict for Hite ----------------
 pred_kgh <- function(ef) ef*bod_t_d*1e3/24
@@ -141,4 +160,8 @@ record("methane_benchmark", hite_flow_mgd = HITE_FLOW_MGD, hite_bod_mg_l = HITE_
        pred_moore_p90_kg_hr_bod_range = unlist(BC[id %in% c("acfr_low", "acfr_high")]$pred_moore_p90_kg_hr),
        car_kg_per_kg_bod_bod_range = unlist(BC[id %in% c("acfr_high", "acfr_low")]$car_kg_per_kg_bod),
        bod_hite_dmr_2024_mg_l = BC[id == "dmr_2024"]$bod_mg_l, bod_hite_dmr_2023_2025_mg_l = BC[id == "dmr_2023_2025"]$bod_mg_l,
+       eia_u_oct2025_kg_hr = round(UE[["car"]]), eia_u_van_period_kg_hr = round(UE[["cdphe"]]), eia_u_2023_2025_kg_hr = round(UE[["bottomup"]]),
+       loss_car_eia = MB[grepl("^Car", estimate) & U_source == "EIA-923, matched period"]$loss_central,
+       loss_cdphe_eia = c(MB[grepl("^CDPHE", estimate) & U_source == "EIA-923, matched period"]$loss_low, MB[grepl("^CDPHE", estimate) & U_source == "EIA-923, matched period"]$loss_central),
+       loss_bottomup_eia = c(MB[grepl("^Bottom", estimate) & U_source == "EIA-923, matched period"]$loss_low, MB[grepl("^Bottom", estimate) & U_source == "EIA-923, matched period"]$loss_high),
        ghgrp_hite_record = FALSE, ghgrp_suncor_facility_id = 1007923L, n_benchmark_plants = nrow(bm))

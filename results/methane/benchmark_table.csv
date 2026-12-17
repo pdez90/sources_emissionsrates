@@ -9,4 +9,4 @@ Melbourne Western Treatment Plant Pond 1,Australia,open-path inverse dispersion,
 Hangzhou WWTP,China,mobile CRDS,47.8,68.8,1500000,https://acp.copernicus.org/articles/25/4571/2025/,2.0-2.8x inventory,FALSE,0.764,1.1
 "Hite: Car transects, Oct 2025 (step 71)",US,car transects,247,860,492103,this repo,"central 435 kg/h; area split, Birch else CM8 wind, ethane-free; median and range of 3 transects",TRUE,12,41.9
 "Hite: CDPHE mobile labs, 2023-2025 (step 60)",US,mobile lab,85.6,171,492103,this repo,"central 171 kg/h; primary (HRRR, masked) 171 kg/h, 95% 85-274; range = primary, other-source bins dropped, CCND wind",TRUE,4.17,8.33
-Hite: Bottom-up (step 73),US,bottom-up,217,373,492103,this repo,"central 223 kg/h; central routes: IPCC liquid train + digester gas loss (low), Moore median (mid), Moore mean (high)",TRUE,10.6,18.2
+Hite: Bottom-up (step 73),US,bottom-up,216,373,492103,this repo,"central 223 kg/h; central routes: IPCC liquid train + digester gas loss (low), Moore median (mid), Moore mean (high)",TRUE,10.5,18.2

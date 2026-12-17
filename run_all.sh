@@ -12,6 +12,7 @@ if [[ "${1:-}" != "--from-processed" ]]; then
   $RS scripts/05_build_native.R        # Onterris native 5-min CCND (2024-2025) -> data/processed/ccnd_native_5min.csv.gz
   $RS scripts/07_build_bottomup.R      # NEI 2020 + CDPHE TAC 2024 -> data/reference/bottomup_inventory.csv (skips if absent)
   $RS scripts/09_build_hite_dmr.R       # EPA ECHO DMR Hite influent BOD5 -> data/reference/hite_dmr_influent_bod.csv (keeps the file if ECHO is unreachable)
+  $RS scripts/10_build_hite_eia923.R    # EIA-923 plant 10180 (Hite cogeneration) monthly digester gas -> data/reference/hite_eia923_monthly.csv (downloads zips)
   $RS scripts/08_build_facilities.R    # EPA TRI + CDPHE TAC 2024 H2S reporters in the study box -> data/reference/facilities_nearby.csv
   $RS scripts/06_build_roads.R         # TIGER highways/arterials -> data/processed/road_points.csv (skips if roads file absent)
 fi

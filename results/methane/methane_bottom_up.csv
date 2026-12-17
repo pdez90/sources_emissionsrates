@@ -2,5 +2,6 @@ route,low,central,high,unit
 "A. IPCC Tier 1, aerobic liquid train only",10,118,421,kg CH4/h
 "B. Measured US whole-plant factors (median, 10th-90th pct)",32,223,771,kg CH4/h
 "B'. Measured US whole-plant factors, mean (0.057)",303,373,444,kg CH4/h
-C. Digester gas loss only,4,99,232,kg CH4/h
-A + C. Inventory liquid train plus digester gas loss,14,217,653,kg CH4/h
+C. Digester gas loss only (EIA-923 digester CH4),5,98,197,kg CH4/h
+A + C. Inventory liquid train plus digester gas loss,15,216,618,kg CH4/h
+C'. Digester gas loss only (third-party profile biogas; sensitivity),4,99,232,kg CH4/h

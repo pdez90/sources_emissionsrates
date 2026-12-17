@@ -159,7 +159,7 @@
   "methane_bottom_up": {
     "ipcc_central_kg_hr": 118,
     "measured_median_central_kg_hr": 223,
-    "gas_loss_central_kg_hr": 99,
+    "gas_loss_central_kg_hr": 98,
     "aircraft_implied_ef": 0.092
   },
   "methane_benchmark": {
@@ -172,9 +172,9 @@
     "cdphe_g_per_m3_high": 8.33,
     "cdphe_kg_per_kg_bod_low": 0.0161,
     "cdphe_kg_per_kg_bod_high": 0.0322,
-    "bottomup_g_per_m3_low": 10.6,
+    "bottomup_g_per_m3_low": 10.5,
     "bottomup_g_per_m3_high": 18.2,
-    "bottomup_kg_per_kg_bod_low": 0.0409,
+    "bottomup_kg_per_kg_bod_low": 0.0407,
     "bottomup_kg_per_kg_bod_high": 0.0702,
     "pred_ipcc_kg_hr": 96,
     "pred_moore_median_kg_hr": 181,
@@ -190,7 +190,13 @@
     "pred_moore_p90_kg_hr_bod_range": [526, 634],
     "car_kg_per_kg_bod_bod_range": [0.0819, 0.068],
     "bod_hite_dmr_2024_mg_l": 252,
-    "bod_hite_dmr_2023_2025_mg_l": 271
+    "bod_hite_dmr_2023_2025_mg_l": 271,
+    "eia_u_oct2025_kg_hr": 1058,
+    "eia_u_van_period_kg_hr": 1313,
+    "eia_u_2023_2025_kg_hr": 1309,
+    "loss_car_eia": 0.291,
+    "loss_cdphe_eia": [0.061, 0.115],
+    "loss_bottomup_eia": [0.142, 0.222]
   },
   "aermod_osse": {
     "real_gaussian_transport": 20.682839,
@@ -211,5 +217,22 @@
     "ga15_implied": 27.7,
     "gg0_ratio_q20": 0.942,
     "aa_ratio_q20": 0.887
+  },
+  "placebo_map": {
+    "hite_q": 20.68,
+    "n_clean": 370,
+    "placebo_median": 11.98,
+    "placebo_p95": 37.64,
+    "placebo_p99": 49.39,
+    "hite_percentile": 79.7,
+    "fp_rate_gt5": 95.7,
+    "fp_rate_gt10": 61.6,
+    "share_ge_hite": 20.3,
+    "dm_n": 100,
+    "dm_median": 8.42,
+    "dm_p95": 17.46,
+    "dm_hite_percentile": 98,
+    "dm_fp_gt5": 91,
+    "dm_fp_gt10": 34
   }
 }

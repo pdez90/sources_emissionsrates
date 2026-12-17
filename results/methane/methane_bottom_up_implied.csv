@@ -1,4 +1,4 @@
-estimate,kg_hr,range_kg_hr,ef_g_per_g_bod_central,ef_range_over_bod_load,g_ch4_per_m3_treated,pct_of_digester_ch4_central,pct_of_digester_ch4_range
-Aircraft inversion (order of magnitude),600,"",0.092,0.077-0.113,29,45.5,38-55
-"Car transects, Oct 2025 (step 71; area split, ethane-free, median and range)",435,247-860,0.066,0.056-0.082,21,33,28-40
-"CDPHE mobile labs, daytime 2023-2025 (step 60; HRRR wind, hotspots + WNW masked)",171,85-274,0.026,0.022-0.032,8,12.9,11-16
+estimate,kg_hr,range_kg_hr,ef_g_per_g_bod_central,ef_range_over_bod_load,g_ch4_per_m3_treated,pct_of_eia_ch4_used_central,pct_of_eia_ch4_used_range
+Aircraft inversion (order of magnitude),600,"",0.092,0.077-0.113,29,45.8,45-47
+"Car transects, Oct 2025 (step 71; area split, ethane-free, median and range)",435,247-860,0.066,0.056-0.082,21,33.2,33-34
+"CDPHE mobile labs, daytime 2023-2025 (step 60; HRRR wind, hotspots + WNW masked)",171,85-274,0.026,0.022-0.032,8,13,13-13

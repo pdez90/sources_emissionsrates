@@ -1,6 +1,7 @@
 quantity,value
 "BOD load used (t BOD/day, low / central / high)",127 / 157 / 187
-"Digester CH4 made (kg/h, low / central / high)",1100 / 1320 / 1560
+"Digester CH4 used in the CHP plant, EIA-923 2023-2025 (kg/h, lowest year / mean / highest year)",1287 / 1309 / 1323
+Digester CH4 from the third-party profile biogas (kg/h; sensitivity),1100 / 1320 / 1560
 Measured US whole-plant EFs (g CH4/g BOD5),"median 0.034, mean 0.057, 90th percentile 0.099 (Moore et al. 2023)"
 Whole-plant literature range per volume (g CH4/m3),0.01-110 (Song et al. 2023 review)
 Measured digester gas losses,0.4-14.9% (Scheutz & Fredenslund 2019)

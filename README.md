@@ -58,6 +58,7 @@ data/reference/
   facilities_nearby.csv   EPA TRI facilities (2021-2023, all chemicals) and CDPHE TAC 2024 H2S reporters in the study box (step 08)
   methane_hite_bottomup_inputs.csv  plant size and CH4 emission factors, each with its source (step 73)
   metro_bod_history.csv             Metro system flow and BOD5 load 2015-2024, 2024 ACFR (step 74)
+  hite_eia923_monthly.csv           EIA-923 plant 10180 monthly fuel use and generation, all fuel rows (step 10)
   hite_dmr_influent_bod.csv         Hite-only monthly influent BOD5 from EPA DMRs, NPDES CO0026638 (step 09)
   wwtp_methane_benchmarks.csv       measured CH4 at other wastewater plants, with sources (step 74)
   wwtp_methane_factors.csv          Moore et al. measured/inventory ratio and per-volume intensity range (step 74)
@@ -233,8 +234,8 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
   Cherokee, which burns pipeline gas (fossil) and so cannot explain ethane-free peaks. Peak-by-peak positions, road cells and the map
   stay local (`data/interim/methane/`).
 - **Step 73, bottom-up.** IPCC Tier 1 liquid train 118 kg/h (10-421); measured US whole-plant factors 223 (32-771); digester
-  gas loss 99 (4-232). The car's 435 kg/h implies 0.066 g CH4/g BOD (Moore et al. 2023: median 0.034, 90th percentile 0.099) or
-  33% of the digester CH4 if it were all gas loss; the aircraft's 600 kg/h implies 0.092 and 46% (BOD 259 mg/L, Metro 2024).
+  gas loss 98 (5-197) on the EIA-923 digester CH4 (99, 4-232 on the earlier third-party biogas, kept as a sensitivity). The car's 435 kg/h implies 0.066 g CH4/g BOD (Moore et al. 2023: median 0.034, 90th percentile 0.099) or
+  33% of the CH4 the CHP plant burns (EIA-923) if it were all gas loss; the aircraft's 600 kg/h implies 0.092 and 46% (BOD 259 mg/L, Metro 2024).
 - **Step 74, benchmarks and inventory status.** Hite at 130 MGD (492,000 m3/d) and influent BOD5 259 mg/L (127 t BOD/day):
   Metro Water Recovery's 2024 system load / flow (2024 ACFR p. 98: 148 US tons/day at 137 MGD; Hite plus the Northern Treatment
   Plant, assumed the same at Hite). One parameter, `HITE_BOD_MG_L` or `bod_conc` in `methane_hite_bottomup_inputs.csv`. The
@@ -248,6 +249,14 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
   1007923). Gridded priors for the combined Hite + Suncor cell (GRA2PES waste ~385 kg/h, EPA gridded ~200-250 kg/h) are recorded
   from project notes; the gridded files are not in the repo. Outputs: `results/methane/{benchmark_table, hite_intensity,
   bod_sensitivity, inventory_status}.csv`, `results/paper_figs/fig6_wwtp_benchmark.{png,csv}`.
+- **Step 10, EIA-923 digester gas.** Plant 10180 (Metro Wastewater Reclamation District, operator ENGIE Denver Metro LLC) reports
+  monthly OBG (digester gas) burned in its gas turbines (and a little in IC engines); no natural gas. Total fuel consumption 609,614
+  MMBtu (2023), 608,541 (2024), 593,176 (2025), 443,280 (Jan-Sep 2026); heat content 0.58-0.60 MMBtu/Mcf (about 59% CH4). With all
+  OBG heat as CH4 (HHV 55.5 MJ/kg): 1,323, 1,317, 1,287 and 1,286 kg CH4/h used (2.7 Mft3/d of 60% biogas); October 2025 1,058 kg/h
+  (the year's lowest month). This is gas burned for power and heat, not gas made: flared and lost gas are extra.
+  `results/methane/biogas_mass_balance.csv` gives the loss fraction E/(U+E) if each estimate came wholly from the biogas system:
+  car 435 kg/h vs Oct 2025 EIA 29% (19-45% over the car range); CDPHE van 6-12% (vs the Feb 2023-Jun 2025 EIA mean 1,313 kg/h);
+  bottom-up 14-22%. With larger U (Metro's 3.2 Mft3/d, ~1 million Dth/yr, or the 4.32 Mft3/d RNG design) the car fraction falls to 17-22%.
 
 ## Interactive explorer (Shiny app, private)
 
