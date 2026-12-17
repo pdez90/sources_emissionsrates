@@ -288,6 +288,27 @@ Results in results/background/ (background_summary.csv, background_real_placebos
   0-1 t/yr and the false positive to 2-3 t/yr; Hite stays at the 98th-100th percentile of the distance-matched placebos.
 - Upwind controls have no false positive (-1.2) but a heavy placebo tail (p95 74 t/yr; Hite at the 86th percentile).
 
+## Condition-weighted estimates (step 66; added 2026-12-17)
+`scripts/66_condition_weighted.R`: 2025 zeros-retained estimates by stratum (season, 6-h block, wind class, kernel stability class,
+season x hour, month x hour), reweighted to the 2025 frequency of each stratum and corrected by the steady-source simulation factor
+for that stratum (S5, 10 replicates). Results in results/weighting/.
+- Reweighted: season 18.9, 6-h block 22.5, season x hour 21.5, month x hour 21.2, stability 36.7 (pooled 20.7). After the steady-source
+  correction they converge to 22.6-31.1 (stability 23.5, season 22.6; the pooled correction gives 25.1).
+- Emission correlated with conditions (+/-50%, true mean fixed): the corrected pooled estimate recovers 0.79 (more emission in
+  unstable/neutral hours) to 1.23 (more in stable hours) of the truth; daytime-heavy emission 0.85; temperature, wind and calm cases 1.00-1.08.
+  Stratum-weighted corrected estimates stay within 0.78-1.21 in every case.
+
+## Virtual campaigns (step 75; added 2026-12-17)
+`scripts/75_virtual_campaigns.R`: 500 campaigns per design x duration (5-180 sampling days) resampled from the 2025 record at the primary
+sites (daytime: weekdays 08-18 h MST; night 18-06 h; random days; a block in each season; triggered: only steps when any site's
+enhancement is >= 5 ppb), each estimated zeros-retained, plume-conditioned
+and peak, and compared with the full-record estimate; OSSE truth 25 t/yr (steady and 50% duty) and a daytime-plus-one-continuous-monitor hybrid.
+Results in results/virtual_campaigns/ and results/paper_figs/virtual_campaigns.png.
+- The weekday daytime window is 30% of the time but holds 14% of > 5 ppb episodes, 13% of > 10 ppb and 18% of the Hite burden.
+- Zeros-retained: random days reach +/-50% for 90% of campaigns in 10 days, seasonal 20, daytime and night 60; triggered campaigns are
+  biased high (x1.4-1.5) and never get there.
+- Plume-conditioned is biased about x2 (x3-5 in daytime) and never reaches +/-50%; peak is x4-16 and never reaches it.
+
 ## Interactive explorer (Shiny app, private)
 
 `shiny_app/` is an R Shiny app for exploring the data and results: a site map, time series (published 1-h, 5-min and

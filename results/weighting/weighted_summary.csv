@@ -1,0 +1,8 @@
+dimension,weighted_all_hours,weighted_transport,weighted_all_hours_corrected,weighted_transport_corrected,n_strata,strata_with_estimate,weighted_all_lo,weighted_all_hi,weight_coverage_all,spread_min,spread_max
+pooled (primary),20.68,20.68,25.09,25.09,,,,,,,
+season,19.24,18.87,22.94,22.6,4,4,17.99,22.42,1,15.68,26.3
+hour_block,22.45,22.53,30.37,31.13,4,4,19.48,24.95,1,17.1,27.2
+wind_class,24.03,24.03,21.56,21.56,3,3,21.45,29.44,0.69,15.9,45.46
+stability,32.95,36.7,23.37,23.52,4,4,28.84,38.48,1,16.62,60.79
+season_x_hour,21.72,21.52,29.72,29.68,16,16,19.45,25.1,1,12.41,36.92
+month_x_hour,21.69,21.22,29.95,29.6,48,45,19,40.47,1,4.16,59.72

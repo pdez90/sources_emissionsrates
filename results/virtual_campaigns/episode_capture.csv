@@ -1,0 +1,6 @@
+design,time_share,episodes5_share,episodes10_share,burden_share,hite_dominated_step_share,burden_per_time
+daytime,0.298,0.138,0.126,0.184,0.366,0.619
+night,0.5,0.708,0.791,0.64,0.377,1.281
+random,1,1,1,1,1,1
+seasonal,1,1,1,1,1,1
+triggered,0.329,1,1,0.697,0.246,2.121
