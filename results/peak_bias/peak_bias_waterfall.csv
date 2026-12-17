@@ -1,0 +1,12 @@
+step,factor,cumulative
+estimator: P08 inversion model vs transport kernel,1.192,1.192
+estimator: 1-s maximum within each encounter,1.5,1.787
+estimator: plume flags + P07 acceptance,2.527,4.516
+data: real background (dithered),7.354,33.213
+data: + integer rounding (instrument resolution),0.982,32.62
+data: wind error (alone),1.058,34.508
+product of the one-at-a-time factors,34.508,
+all together (simulated),24.321,
+interaction (all together / product),0.705,
+"1-s vs 10-min peak, perfect data",,
+"1-s vs 10-min peak, all factors",23.463,

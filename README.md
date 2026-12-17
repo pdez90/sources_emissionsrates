@@ -408,3 +408,14 @@ re-estimates the day with zeros-retained, mean-plume, 10-min-mean and encounter-
 that day's route and HRRR wind with Q_T = 0-100 t/yr over the same van's H2S record from other days (200 draws). The background
 carrier is real van data and may itself contain Hite plumes, so the null (Q_T = 0) is conservative in the direction of finding
 signal. Outputs: `results/mobile_audit/`.
+
+## Peak-bias breakdown (step 67; added 2026-12-17)
+
+`scripts/67_peak_bias_breakdown.R` (18 replicates, true rate 25 t/yr on the real van routes) splits the ~25x inflation
+of the mobile peak chain one factor at a time. With perfect data the estimator steps alone give x3.9 (P08 inversion vs
+transport kernel x1.19; 1-s maximum within the encounter x1.5; plume flags and P07 acceptance x2.5). Real background
+variability is the dominant data factor (x7.4 on top, chain x29), integer rounding adds nothing on its own (x0.98) and
+wind error alone very little (x1.06). All factors together give x24 (5-95%: 10-58), less than the product of the
+one-at-a-time factors (x34.5; interaction 0.70). Zeros-retained on the same routes: x0.87 with perfect data, x4.7 with all
+factors (single-day route estimates; the annual fixed-site estimator is calibrated separately). Outputs: results/peak_bias/,
+results/paper_figs/peak_bias_waterfall.png.
