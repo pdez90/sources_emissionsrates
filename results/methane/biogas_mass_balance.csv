@@ -9,8 +9,8 @@ estimate,E_kgh,E_low,E_high,U_source,U_low_kgh,U_high_kgh,loss_central,loss_low,
 "CDPHE mobile labs, 2023-2025 (step 60)",171,86,171,Metro Innovation Quarterly Sep 2022: 3.2 Mft3/d (unconfirmed as biogas) x 60%,1536,1536,0.1,0.053,0.1
 "CDPHE mobile labs, 2023-2025 (step 60)",171,86,171,Metro infrastructure plan 2020: ~1 million Dth/yr (all CH4 heat),2169,2169,0.073,0.038,0.073
 "CDPHE mobile labs, 2023-2025 (step 60)",171,86,171,"RNG upgrading design capacity 3,000 scfm (4.32 Mft3/d) x 60%",2073,2073,0.076,0.04,0.076
-Bottom-up (step 73),223,216,373,"EIA-923, matched period",1309,1309,0.146,0.142,0.222
-Bottom-up (step 73),223,216,373,"Third-party plant profile, 2.5-3.0 Mft3/d x 55-65% CH4",1100,1560,0.145,0.122,0.253
-Bottom-up (step 73),223,216,373,Metro Innovation Quarterly Sep 2022: 3.2 Mft3/d (unconfirmed as biogas) x 60%,1536,1536,0.127,0.123,0.195
-Bottom-up (step 73),223,216,373,Metro infrastructure plan 2020: ~1 million Dth/yr (all CH4 heat),2169,2169,0.093,0.091,0.147
-Bottom-up (step 73),223,216,373,"RNG upgrading design capacity 3,000 scfm (4.32 Mft3/d) x 60%",2073,2073,0.097,0.094,0.152
+Bottom-up (step 73),181,202,303,"EIA-923, matched period",1309,1309,0.121,0.134,0.188
+Bottom-up (step 73),181,202,303,"Third-party plant profile, 2.5-3.0 Mft3/d x 55-65% CH4",1100,1560,0.121,0.115,0.216
+Bottom-up (step 73),181,202,303,Metro Innovation Quarterly Sep 2022: 3.2 Mft3/d (unconfirmed as biogas) x 60%,1536,1536,0.105,0.116,0.165
+Bottom-up (step 73),181,202,303,Metro infrastructure plan 2020: ~1 million Dth/yr (all CH4 heat),2169,2169,0.077,0.085,0.123
+Bottom-up (step 73),181,202,303,"RNG upgrading design capacity 3,000 scfm (4.32 Mft3/d) x 60%",2073,2073,0.08,0.089,0.128

@@ -10,7 +10,10 @@
 #      and lost gas are not in it). C' keeps the earlier third-party plant-profile biogas (2.5-3.0 Mft3/d x 55-65% CH4) as a sensitivity.
 # And the reverse: what emission factor / gas loss the top-down rates imply (aircraft ~600 kg/h, METHANE_AIRCRAFT_KGH; car transects
 # from step 71 if it has run; CDPHE mobile-lab estimate from step 60 if present). Geometry plays no part here.
-# BOD load (t/day): low = flow x assumed concentration; high = population x per-capita default; central = their midpoint.
+# BOD load (t/day) = flow x measured influent concentration (259 mg/L, Metro 2024 ACFR), the same load as step 74; low / high
+# carry the flow range (120-140 MGD). (Until 2026-12-17 the central load averaged this with population x the IPCC per-capita
+# default, which put routes A and B on a higher load than step 74.) Route C applies the loss fraction f to CH4 produced:
+# loss = burned x f / (1 - f), as in the step-74 leak partition (previously burned x f).
 # Outputs: results/methane/methane_bottom_up.csv, methane_bottom_up_implied.csv
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "methane"); dir.create(OUT, showWarnings = FALSE)
@@ -19,9 +22,8 @@ v <- function(n, col) inp[name == n][[col]]
 M3_PER_MG <- 3785.41; M3_PER_FT3 <- 0.0283168; CH4_KG_M3 <- 0.678          # kg CH4 per m3 at 15 C, 1 atm (standard cubic foot basis)
 AIRCRAFT_KGH <- as.numeric(envpath("METHANE_AIRCRAFT_KGH", "600"))
 
-bod_low <- v("flow", "central")*M3_PER_MG*v("bod_conc", "low")/1e6; bod_high <- v("population", "central")*v("bod_percap", "high")/1e3
-bod <- c(low = bod_low, central = (bod_low + bod_high)/2, high = bod_high)
 lv <- c("low", "central", "high")
+bod <- sapply(lv, function(l) v("flow", l)*M3_PER_MG*v("bod_conc", l)/1e6)
 gas_profile <- sapply(lv, function(l) v("biogas", l)*v("biogas_ch4", l))*1e6*M3_PER_FT3*CH4_KG_M3/24  # kg CH4/h, third-party profile
 eia <- fread(file.path(REPO, "data", "reference", "hite_eia923_monthly.csv"))[fuel_code == "OBG" & year %in% 2023:2025]
 eia_y <- eia[, .(kgh = sum(tot_mmbtu, na.rm = TRUE)*1055.06/55.5/sum(unique(data.table(month, hours))$hours)), by = year]
@@ -30,7 +32,7 @@ gas <- c(low = min(eia_y$kgh), central = eia_all, high = max(eia_y$kgh))        
 kgh <- function(ef, load) ef*load*1e3/24
 route <- function(label, x) data.table(route = label, low = round(x[1]), central = round(x[2]), high = round(x[3]), unit = "kg CH4/h")
 A <- sapply(lv, function(l) kgh(v("ef_ipcc", l), bod[l])); B <- sapply(lv, function(l) kgh(v("ef_measured", l), bod[l]))
-Bm <- kgh(v("ef_measured_mean", "central"), bod); C <- sapply(lv, function(l) v("gas_loss", l)*gas[l]); Cp <- sapply(lv, function(l) v("gas_loss", l)*gas_profile[l])
+Bm <- kgh(v("ef_measured_mean", "central"), bod); lossf <- function(f) f/(1 - f); C <- sapply(lv, function(l) lossf(v("gas_loss", l))*gas[l]); Cp <- sapply(lv, function(l) lossf(v("gas_loss", l))*gas_profile[l])
 est <- rbind(route("A. IPCC Tier 1, aerobic liquid train only", A), route("B. Measured US whole-plant factors (median, 10th-90th pct)", B),
              route(sprintf("B'. Measured US whole-plant factors, mean (%.3f)", v("ef_measured_mean", "central")), Bm),
              route("C. Digester gas loss only (EIA-923 digester CH4)", C), route("A + C. Inventory liquid train plus digester gas loss", A + C),

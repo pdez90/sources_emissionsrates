@@ -157,10 +157,10 @@
     "n_drives_ethane_free_beside_hite": 4
   },
   "methane_bottom_up": {
-    "ipcc_central_kg_hr": 118,
-    "measured_median_central_kg_hr": 223,
-    "gas_loss_central_kg_hr": 98,
-    "aircraft_implied_ef": 0.092
+    "ipcc_central_kg_hr": 96,
+    "measured_median_central_kg_hr": 181,
+    "gas_loss_central_kg_hr": 106,
+    "aircraft_implied_ef": 0.113
   },
   "methane_benchmark": {
     "hite_flow_mgd": 130,
@@ -172,10 +172,10 @@
     "cdphe_g_per_m3_high": 8.33,
     "cdphe_kg_per_kg_bod_low": 0.0161,
     "cdphe_kg_per_kg_bod_high": 0.0322,
-    "bottomup_g_per_m3_low": 10.5,
-    "bottomup_g_per_m3_high": 18.2,
-    "bottomup_kg_per_kg_bod_low": 0.0407,
-    "bottomup_kg_per_kg_bod_high": 0.0702,
+    "bottomup_g_per_m3_low": 9.85,
+    "bottomup_g_per_m3_high": 14.8,
+    "bottomup_kg_per_kg_bod_low": 0.038,
+    "bottomup_kg_per_kg_bod_high": 0.0571,
     "pred_ipcc_kg_hr": 96,
     "pred_moore_median_kg_hr": 181,
     "pred_moore_p90_kg_hr": 526,
@@ -196,7 +196,7 @@
     "eia_u_2023_2025_kg_hr": 1309,
     "loss_car_eia": 0.291,
     "loss_cdphe_eia": [0.061, 0.115],
-    "loss_bottomup_eia": [0.142, 0.222]
+    "loss_bottomup_eia": [0.134, 0.188]
   },
   "aermod_osse": {
     "real_gaussian_transport": 20.682839,
