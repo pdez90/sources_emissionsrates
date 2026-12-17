@@ -1,0 +1,15 @@
+group,method,est,lo,hi,range_note
+"Fixed sites, zeros-retained","2025, transport (primary)",20.68,17.8,22.5,95% day-block bootstrap
+"Fixed sites, zeros-retained","2025, all hours",14.01,,,95% day-block bootstrap
+"Fixed sites, zeros-retained","2025, binned NNLS",11.93,,,95% day-block bootstrap
+"Fixed sites, zeros-retained","2025, native 5-min H2S",21.45,18.53,23.81,95% day-block bootstrap
+"Fixed sites, zeros-retained","2025, AERMOD footprints",23.37,16.9,31.9,95% day-block bootstrap
+"Fixed sites, zeros-retained","Q4 2025, Birch wind",18.7,14.88,24.83,95% day-block bootstrap
+"Fixed sites, zeros-retained","Q4 2025-Q2 2026, Birch only",11.42,9.45,13.48,95% day-block bootstrap
+Simulation-calibrated,"2025 transport, 15 deg wind error",24.9,20.8,31.5,5-95% over replicates
+Simulation-calibrated,"2025 transport, real share of zeros",28.2,24.8,33.3,5-95% over replicates
+Simulation-calibrated,"2025 transport, 30 deg wind error",34,27.2,40.6,5-95% over replicates
+Mobile labs,Mean excess on plume axis (0.2-2 km),14.42,12.03,16.52,range over wind/model choices
+Peak-selected (upper bounds),"Fixed sites, plume-conditioned (Q4 2025)",139.57,53.26,281.91,per-event IQR
+Peak-selected (upper bounds),"Fixed sites, peak 5-min (Q4 2025)",230.15,,,""
+Peak-selected (upper bounds),"Mobile plume encounters, Toxics paper (4 plumes)",1036,471,1964,paper's 95% CI
