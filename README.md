@@ -276,6 +276,18 @@ simulation expects x4-5.5 inflation. Fixed sites the same evening: 23-45 t/yr (B
 cluster beside Suncor and Hite north; the 29.9 ppm 9 Mar peak is a 5-s spike on the north road, 1.5 km E of the NW hotspot, not
 downwind of Hite. Details: `results/night_mobile/README_night_mobile.md`.
 
+## Background methods (step 65; added 2026-12-17)
+`scripts/65_background_methods.R` reruns the 2025 primary estimate, the step-64 placebo map (370 clean nodes; 100 distance-matched within
++/-30% of Hite's 2,890 m) and the S5 simulation (Q = 0/5/20/50, 20 replicates) under 11 background definitions: rolling q05/q10/q25 over
+3-24 h, rolling medians (q50_6h, q50_24h: signed enhancement), matched crosswind controls (sites with no known-source footprint at that step),
+upwind controls (within 60 deg upwind of Hite) and a joint per-site GAM (hourly; smooth time trend + cyclic hour + source footprints).
+Results in results/background/ (background_summary.csv, background_real_placebos.csv, background_osse.csv, background_methods.png).
+- Rolling low percentiles (q05-q25) give 17.4-23.5 t/yr with a placebo floor of 6-12 t/yr (distance-matched median) and a false positive of
+  5-11 t/yr at Q = 0; implied truth 22.9-25.2.
+- Crosswind controls (11.9; implied 19.5, 17.1-22.4), q50_24h (12.4; implied 19.7) and the GAM (7.1; implied 12.4) cut the placebo floor to
+  0-1 t/yr and the false positive to 2-3 t/yr; Hite stays at the 98th-100th percentile of the distance-matched placebos.
+- Upwind controls have no false positive (-1.2) but a heavy placebo tail (p95 74 t/yr; Hite at the 86th percentile).
+
 ## Interactive explorer (Shiny app, private)
 
 `shiny_app/` is an R Shiny app for exploring the data and results: a site map, time series (published 1-h, 5-min and
