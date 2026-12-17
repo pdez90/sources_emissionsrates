@@ -1,0 +1,25 @@
+source,subset,class,n,share
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",stable (0<L<=50),710,0.354
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",stable (0<L<=50),320,0.976
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",slightly stable (50<L<=200),980,0.488
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",near-neutral (|L|>200),296,0.147
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",slightly stable (50<L<=200),1,0.003
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",unstable,21,0.01
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",unstable,6,0.018
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",near-neutral (|L|>200),1,0.003
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",stable (0<L<=50),1030,0.441
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",slightly stable (50<L<=200),981,0.42
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",near-neutral (|L|>200),297,0.127
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",unstable,27,0.012
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",B,177,0.118
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",E,153,0.102
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",A,545,0.364
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",C,268,0.179
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",D,331,0.221
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",F,25,0.017
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.2",A,674,0.45
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.2",E,105,0.07
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.2",D,264,0.176
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.2",C,261,0.174
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.2",B,183,0.122
+"Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.2",F,12,0.008
