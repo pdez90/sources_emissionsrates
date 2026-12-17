@@ -1,0 +1,13 @@
+site,family,measure,real,null_median,p_value
+BIRCH,realistic,sd_hour_bins,,,
+BIRCH,realistic,sd_dir_bins,0.2222,0.1212,0.2985
+BIRCH,realistic,wkend_minus_wkday,-0.03846,0.03846,0.9055
+BIRCH,base,sd_hour_bins,,,
+BIRCH,base,sd_dir_bins,0.2222,0.101,0.1148
+BIRCH,base,wkend_minus_wkday,-0.03846,-0.07692,0.7049
+CM8,realistic,sd_hour_bins,0.1115,0.08114,0.2587
+CM8,realistic,sd_dir_bins,0.1771,0.1144,0.04478
+CM8,realistic,wkend_minus_wkday,0.02066,-0.004427,0.592
+CM8,base,sd_hour_bins,0.1115,0.06274,0.04918
+CM8,base,sd_dir_bins,0.1771,0.06106,0.01639
+CM8,base,wkend_minus_wkday,0.02066,-0.0122,0.4754

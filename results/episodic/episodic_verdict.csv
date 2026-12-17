@@ -1,0 +1,17 @@
+site,family,model,n_stats,D2_real,D2_null_median,p_value,n_stats_outside_5_95
+BIRCH,base,onoff50,7,13.73,5.527,0.1475,1
+BIRCH,base,onoff,7,22.98,5.269,0.04918,4
+BIRCH,base,lognorm,7,97.35,4.505,0.01639,2
+BIRCH,base,steady,7,342.3,5.353,0.01639,6
+CM8,base,onoff50,16,52.41,13.21,0.01639,4
+CM8,base,onoff,16,109.1,14.29,0.01639,13
+CM8,base,lognorm,16,280.7,13.76,0.01639,7
+CM8,base,steady,16,552.9,13.91,0.01639,9
+BIRCH,realistic,onoff,7,20.63,4.924,0.04975,1
+BIRCH,realistic,lognorm,7,25.9,4.995,0.03483,3
+BIRCH,realistic,onoff50,7,152.3,5.369,0.004975,4
+BIRCH,realistic,steady,7,1134,4.824,0.004975,6
+CM8,realistic,onoff,16,129.7,13.42,0.004975,9
+CM8,realistic,lognorm,16,133.1,13.18,0.004975,7
+CM8,realistic,onoff50,16,180,13.45,0.004975,8
+CM8,realistic,steady,16,2708,14.64,0.004975,13
