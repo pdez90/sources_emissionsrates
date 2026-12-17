@@ -1,0 +1,5 @@
+wind,model,n_points,n_days,n_vehicle_days,obs_mean_ppb,obs_median_ppb,obs_p95_ppb,model_ppb_per_tpy,model_mean_ppb_at_1036,model_mean_ppb_at_25,model_mean_ppb_at_21,obs_mean_offaxis_ppb,n_offaxis,obs_excess_ppb,Q_implied_by_ratio,Q_implied_by_excess
+HRRR,"current (area split, H 3 m, z 3 m)",3159,54,54,2.109,2,6,0.02361,24.46,0.5903,0.4958,1.767,42370,0.3422,89.33,14.49
+HRRR,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3159,54,54,2.109,2,6,0.02071,21.46,0.5178,0.435,1.767,42370,0.3422,101.8,16.52
+CM8,"current (area split, H 3 m, z 3 m)",3915,45,45,2.161,2,6,0.03238,33.55,0.8095,0.68,1.772,32040,0.3896,66.74,12.03
+CM8,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3915,45,45,2.161,2,6,0.02664,27.59,0.6659,0.5594,1.772,32040,0.3896,81.14,14.63
