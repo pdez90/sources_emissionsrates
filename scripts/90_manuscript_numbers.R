@@ -52,6 +52,15 @@ tab("Plume coverage: Hite-downwind hours in a plume, by month", "paper_figs/fig3
 tab("43-ppb mobile check", "mobile_check/mobile_43ppb_check.csv", "scripts/54_mobile_43ppb_check.R")
 tab("Mobile-route simulation (step 55, 25 t/yr, 30 replicates)", "mobile_osse/mobile_osse_summary.csv", "scripts/55_mobile_osse.R")
 tab("Mobile real-data check of the peak chain (4 plumes, 1,036 t/yr)", "mobile_osse/mobile_real_data_check.csv", "scripts/55_mobile_osse.R")
+tab("Peak-bias breakdown: factors (step 67)", "peak_bias/peak_bias_factors.csv", "scripts/67_peak_bias_breakdown.R")
+tab("Peak-bias breakdown: summary (step 67)", "peak_bias/peak_bias_summary.csv", "scripts/67_peak_bias_breakdown.R")
+tab("Audit of the four mobile encounters (step 82)", "mobile_audit/mobile_audit_encounters.csv", "scripts/82_mobile_inversion_audit.R")
+tab("Audit summary (step 82)", "mobile_audit/mobile_audit_summary.csv", "scripts/82_mobile_inversion_audit.R"); kn("mobile_audit")
+tab("Mobile averaging interval (step 89)", "89_mobile_averaging_interval.csv", "scripts/89_mobile_averaging_interval.R"); kn("mobile_averaging")
+tab("Mobile averaging, real data by encounter (step 89)", "mobile_audit/averaging_real_by_encounter.csv", "scripts/89_mobile_averaging_interval.R")
+tab("Mobile methane resolution (step 89)", "mobile_audit/averaging_methane_resolution.csv", "scripts/89_mobile_averaging_interval.R")
+tab("Peak selection at Suncor: inflation (step 85)", "suncor_peak/suncor_peak_inflation.csv", "scripts/85_suncor_peak_selection.R")
+tab("Peak selection at Suncor: real data (step 85)", "suncor_peak/suncor_peak_real.csv", "scripts/85_suncor_peak_selection.R")
 tab("Mean-excess mobile estimate (step 60)", "methane/methane_hite_emission.csv", "scripts/60_mobile_methane_signature.R", note = "Intervals after the 2026-12-17 bootstrap fix (1db7ae7).")
 tab("Plume-conditioned events, Q4 2025 (per observation)", "q4_2025_plume_conditioned_Hite.csv", "scripts/30_invert.R", max_rows = 0)
 w("(", nrow(rd("q4_2025_plume_conditioned_Hite.csv")), " rows; summary in key_numbers invert_q4_2025 above.)"); w("")
@@ -68,6 +77,18 @@ tab("Calibration lines and implied true rates (all families)", "osse/osse_calibr
 tab("Cross-model (AERMOD vs Gaussian truth/inversion) summary", "osse/aermod_osse_calibration.csv", "scripts/63_aermod_truth_osse.R"); kn("aermod_osse")
 tab("Placebo-source map summary", "placebo/placebo_summary.csv", "scripts/64_placebo_map.R"); kn("placebo_map")
 if (file.exists(file.path(RESULTS, "background", "background_summary.csv"))) tab("Background methods (step 65; see run status in README)", "background/background_summary.csv", "scripts/65_background_methods.R")
+tab("Estimator selection (step 77, test run)", "estimator_selection/es_selection_main.csv", "scripts/77_estimator_selection.R")
+tab("Estimator selection: real-data placebos (step 77)", "estimator_selection/es_real_placebos.csv", "scripts/77_estimator_selection.R")
+tab("Estimator selection: self-subtraction (step 77)", "estimator_selection/es_self_subtraction.csv", "scripts/77_estimator_selection.R")
+tab("Instrument x background x transport factorial (step 78)", "instrument_gap/instrument_background_factorial.csv", "scripts/78_instrument_gap.R")
+tab("Instrument gap by site (step 78)", "instrument_gap/instrument_gap_by_site.csv", "scripts/78_instrument_gap.R")
+tab("Source configurations (step 81)", "source_configs/source_config_scores.csv", "scripts/81_source_configs.R")
+tab("AERMOD harmonisation ladder (step 86)", "transport_plausibility/aermod_harmonisation_ladder.csv", "scripts/86_transport_plausibility.R")
+tab("Harmonised hourly estimates (step 86)", "transport_plausibility/transport_harmonised_estimates.csv", "scripts/86_transport_plausibility.R")
+tab("Transport plausibility scores (step 86)", "transport_plausibility/transport_scores.csv", "scripts/86_transport_plausibility.R")
+tab("Alt-kernel pieces (step 86)", "transport_plausibility/alt_kernel_pieces.csv", "scripts/86_transport_plausibility.R")
+tab("Harmonised cross-model calibration (step 87)", "osse/aermod_osse_harmonised_calibration.csv", "scripts/87_aermod_osse_harmonised.R")
+tab("Night stability evidence (step 88)", "transport_plausibility/night_stability_evidence.csv", "scripts/88_night_stability.R")
 kn("multipollutant_2025")
 
 # ================= 3.4 =================
@@ -86,6 +107,15 @@ tab("Night mobile: CH4 sector excess", "night_mobile/night_sector_excess.csv", "
 tab("Night mobile: CH4 peaks by location", "night_mobile/night_ch4_peaks_by_location.csv", "scripts/69_night_mobile.R")
 tab("Night mobile: audit-factor sensitivity", "night_mobile/night_audit_sensitivity.csv", "scripts/69_night_mobile.R"); kn("night_mobile")
 for (f in c("virtual_campaigns/days_needed.csv", "virtual_campaigns/episode_capture.csv")) if (file.exists(file.path(RESULTS, f))) tab(paste("Virtual campaigns:", f), f, "scripts/75_virtual_campaigns.R")
+tab("Equal-budget campaigns: budget needed (step 80)", "campaign_objectives/campaign_budget_needed.csv", "scripts/80_campaign_objectives.R")
+tab("Equal-budget campaigns: design scores (step 80)", "campaign_objectives/campaign_design_scores.csv", "scripts/80_campaign_objectives.R")
+tab("Community burden by regime (step 68)", "community_burden/burden_by_regime.csv", "scripts/68_community_burden.R")
+tab("Community burden: episodes (step 68)", "community_burden/burden_episodes.csv", "scripts/68_community_burden.R", max_rows = 40)
+tab("Population in the Hite contour (step 68)", "community_burden/population_in_hite_contour.csv", "scripts/68_community_burden.R")
+tab("Night episodes (step 79)", "night_mobile/night_episodes.csv", "scripts/79_night_episodes.R")
+tab("Night methanethiol: clock (step 84)", "night_mobile/night_ptr_clock.csv", "scripts/84_night_methanethiol.R")
+tab("Night methanethiol: episodes (step 84; unit-mass, provisional)", "night_mobile/night_methanethiol_episodes.csv", "scripts/84_night_methanethiol.R")
+tab("Night methanethiol: by night (step 84)", "night_mobile/night_methanethiol_by_night.csv", "scripts/84_night_methanethiol.R")
 
 # ================= 3.5 =================
 w("## 3.5 What satellites miss"); w("")
@@ -96,6 +126,8 @@ tab("Carbon Mapper scene POD", "methane/methane_cm_scene_pod.csv", "scripts/70_m
 tab("Car flux summary and sensitivities", "methane/methane_car_flux_summary.csv", "scripts/71_methane_car_flux.R")
 tab("Car flux per transect", "methane/methane_car_flux_transects.csv", "scripts/71_methane_car_flux.R"); kn("methane_car_flux"); kn("methane_peak_positions")
 tab("Van CH4 by season", "methane/methane_hite_emission_by_season.csv", "scripts/60_mobile_methane_signature.R")
+tab("Satellite non-detection (step 83)", "methane/satellite_nondetection_summary.csv", "scripts/83_satellite_nondetection.R")
+tab("Car intensity with the October 2025 DMR (step 74)", "methane/hite_intensity_car_oct_dmr.csv", "scripts/74_methane_benchmark.R")
 
 # ================= 3.6 =================
 w("## 3.6 Reconciling with facility records"); w("")
@@ -156,7 +188,9 @@ md(mv)
 w("## Consistency checks (key_numbers.json and README.md vs result files)"); w("")
 rd_md <- paste(readLines(file.path(REPO, "README.md")), collapse = "\n")
 ck <- data.table(item = character(), file_value = numeric(), other_value = numeric(), where = character(), status = character())
-chk <- function(item, fv, ov, where, tol = 0.01) ck <<- rbind(ck, data.table(item = item, file_value = fv, other_value = ov, where = where,
+chk <- function(item, fv, ov, where, tol = 0.01) { if (length(ov) > 1) where <- sprintf("%s (%d values; first used)", where, length(ov)); if (length(fv) > 1) item <- sprintf("%s (%d file values; first used)", item, length(fv))
+  fv <- suppressWarnings(as.numeric(fv)[1]); ov <- suppressWarnings(as.numeric(ov)[1]); chk0(item, fv, ov, where, tol) }
+chk0 <- function(item, fv, ov, where, tol = 0.01) ck <<- rbind(ck, data.table(item = item, file_value = fv, other_value = ov, where = where,
   status = if (!is.finite(fv) || !is.finite(ov)) "missing" else if (abs(fv - ov) <= tol*max(1, abs(fv))) "ok" else "MISMATCH"))
 pr <- es[part == "B_cm8wind" & target == "Hite" & regime == "transport" & period == "2025"]
 chk("Primary 2025 transport Hite", pr$site_median[1], unlist(K$invert_2024_2025$hite_2025_transport), "key_numbers invert_2024_2025")
