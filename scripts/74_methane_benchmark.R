@@ -1,13 +1,16 @@
 # Step 74: Hite CH4 against other measured wastewater plants and against the per-BOD emission factors; inventory status.
 # Inputs (all committed):
-#   data/reference/methane_hite_bottomup_inputs.csv  Hite flow (MGD), influent BOD (mg/L, ASSUMED), IPCC and Moore et al. 2023 factors
+#   data/reference/methane_hite_bottomup_inputs.csv  Hite flow (MGD), influent BOD (mg/L), IPCC and Moore et al. 2023 factors
+#   data/reference/metro_bod_history.csv              Metro system flow and BOD5 load 2015-2024 (2024 ACFR); mg/L recomputed here
+#   data/reference/hite_dmr_influent_bod.csv          Hite-only monthly influent BOD5 from EPA DMRs (step 09), as a check
 #   data/reference/wwtp_methane_factors.csv           factors not already in the inputs file (Moore measured/inventory ratio, intensity range)
 #   data/reference/wwtp_methane_benchmarks.csv        measured CH4 at other plants, with sources
 #   results/methane/{methane_car_flux_summary, methane_hite_emission, methane_bottom_up}.csv  Hite estimates (steps 60, 71, 73)
-# BOD: one parameter, HITE_BOD_MG_L. It defaults to the inputs file's bod_conc (250 mg/L, an assumed typical US influent); set the
-#   environment variable HITE_BOD_MG_L (or edit the inputs file) to Metro Water Recovery's measured influent BOD5 and rerun.
+# BOD: one parameter, HITE_BOD_MG_L. It defaults to the inputs file's bod_conc: 259 mg/L, Metro's 2024 system-wide load / flow
+#   (Hite + Northern Treatment Plant; assumed the same at Hite). Set HITE_BOD_MG_L (or edit the inputs file) to override.
+#   Sensitivity: the 2015-2024 range of the ACFR concentrations, and the Hite-only DMR means (2024; 2023-2025; Oct 2025, the car survey).
 #   Unlike step 73 (whose central BOD load averages flow x concentration with population x per-capita), the load here is flow x concentration only.
-# Outputs: results/methane/benchmark_table.csv, hite_intensity.csv, inventory_status.csv; results/paper_figs/fig6_wwtp_benchmark.{png,csv}
+# Outputs: results/methane/benchmark_table.csv, hite_intensity.csv, bod_sensitivity.csv, inventory_status.csv; results/paper_figs/fig6_wwtp_benchmark.{png,csv}
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "methane"); FIG <- file.path(RESULTS, "paper_figs"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 REF <- file.path(REPO, "data", "reference")
@@ -17,7 +20,7 @@ M3_PER_MG <- 3785.41
 
 # ---------------- Hite size ----------------
 HITE_FLOW_MGD <- v("flow", "central")
-HITE_BOD_MG_L <- as.numeric(envpath("HITE_BOD_MG_L", as.character(v("bod_conc", "low"))))   # <- replace with Metro's measured influent BOD5
+HITE_BOD_MG_L <- as.numeric(envpath("HITE_BOD_MG_L", as.character(v("bod_conc", "central"))))   # influent BOD5, mg/L
 bod_source <- if (nzchar(Sys.getenv("HITE_BOD_MG_L"))) "HITE_BOD_MG_L environment variable" else inp[name == "bod_conc"]$source
 flow_m3d <- HITE_FLOW_MGD*M3_PER_MG
 bod_t_d <- flow_m3d*HITE_BOD_MG_L/1e6                                                         # t BOD/day (= kg BOD/m3 x m3/d / 1000)
@@ -49,6 +52,25 @@ P <- data.table(reference = c("IPCC 2019 Tier 1, centralised aerobic", "Moore et
                 ef_kg_per_kg_bod = c(v("ef_ipcc", "central"), v("ef_measured", "central"), v("ef_measured", "high"), v("ef_ipcc", "central")*ratio$value),
                 ef_low = c(v("ef_ipcc", "low"), NA, NA, v("ef_ipcc", "central")*ratio$low), ef_high = c(v("ef_ipcc", "high"), NA, NA, v("ef_ipcc", "central")*ratio$high))
 P[, `:=`(kgh = pred_kgh(ef_kg_per_kg_bod), kgh_low = pred_kgh(ef_low), kgh_high = pred_kgh(ef_high))][, g_m3 := kgh*24e3/flow_m3d]
+
+# ---------------- BOD sensitivity ----------------
+SHORT_TON_KG <- 907.18474
+mh <- fread(file.path(REF, "metro_bod_history.csv"))[, bod_mg_l := bod_short_tons_day*SHORT_TON_KG/(flow_mgd*M3_PER_MG)*1e3]
+stopifnot(all(abs(mh$bod_mg_l - mh$bod_mg_l_derived) < 1))
+dmr <- fread(file.path(REF, "hite_dmr_influent_bod.csv"))[, period_end := as.IDate(period_end)]
+dm <- function(from, to) dmr[period_end >= as.IDate(from) & period_end <= as.IDate(to), mean(bod_mg_l_30d_avg)]
+BC <- data.table(case = c("used: Metro ACFR 2024 system (inputs file)", "Metro ACFR 2015-2024 system, lowest year", "Metro ACFR 2015-2024 system, highest year",
+                          "Hite DMR influent, 2024 mean", "Hite DMR influent, 2023-2025 mean", "Hite DMR influent, Oct 2025 (car survey month)"),
+                 id = c("used", "acfr_low", "acfr_high", "dmr_2024", "dmr_2023_2025", "dmr_oct2025"),
+                 bod_mg_l = c(HITE_BOD_MG_L, min(mh$bod_mg_l), max(mh$bod_mg_l), dm("2024-01-01", "2024-12-31"), dm("2023-01-01", "2025-12-31"), dm("2025-10-01", "2025-10-31")),
+                 note = c(bod_source, sprintf("year %d", mh[which.min(bod_mg_l)]$year), sprintf("year %d", mh[which.max(bod_mg_l)]$year),
+                          "12 monthly 30-day averages", "36 monthly 30-day averages", "30-day average"))
+BC[, bod_t_d := flow_m3d*bod_mg_l/1e6]
+for (k in c("ipcc", "moore_median", "moore_p90")) BC[, paste0("pred_", k, "_kg_hr") := P[id == k]$ef_kg_per_kg_bod*bod_t_d*1e3/24]
+for (k in H$id) BC[, paste0(k, "_kg_per_kg_bod") := H[id == k]$kgh*24/1e3/bod_t_d]
+BC[, bottomup_kg_per_kg_bod := NULL]          # step 73's bottom-up scales with its own BOD input; only the used case is consistent
+num <- names(BC)[sapply(BC, is.numeric)]; BC[, (num) := lapply(.SD, signif, 3), .SDcols = num]
+fwrite(BC, file.path(OUT, "bod_sensitivity.csv")); print(BC[, -"note"])
 
 intens <- rbind(
   H[, .(type = "estimate", name = estimate, kgh, kgh_low, kgh_high, g_m3, g_m3_low, g_m3_high, kg_per_kg_bod, kg_per_kg_bod_low, kg_per_kg_bod_high, basis)],
@@ -92,7 +114,8 @@ par(mar = c(4, 16, 2.2, 1), mgp = c(2.2, 0.6, 0)); n <- nrow(F6); yy <- -(seq_le
 plot(NA, xlim = c(5, 1500), ylim = range(yy) + c(-0.6, 1.4), log = "x", yaxt = "n", xaxt = "n", xlab = "CH4 emission (kg/h)", ylab = "")
 axis(1, at = c(5, 10, 20, 50, 100, 200, 500, 1000), labels = c(5, 10, 20, 50, 100, 200, 500, "1,000"), cex.axis = 0.75)
 pc <- c(ipcc = "#7f8c8d", moore_median = "#8e44ad", moore_p90 = "#8e44ad"); pl <- c(ipcc = 2, moore_median = 2, moore_p90 = 3)
-for (k in names(pc)) { x <- P[id == k]$kgh; abline(v = x, lty = pl[k], col = pc[k]) }
+for (k in names(pc)) { x <- P[id == k]$kgh; r <- unlist(BC[id %in% c("acfr_low", "acfr_high"), paste0("pred_", k, "_kg_hr"), with = FALSE])
+  rect(min(r), par("usr")[3], max(r), par("usr")[4], col = adjustcolor(pc[k], 0.12), border = NA); abline(v = x, lty = pl[k], col = pc[k]) }
 text(P[id %in% names(pc)]$kgh, max(yy) + c(0.75, 1.15, 0.75), sprintf("%s\n%.0f", c("IPCC Tier 1", "Moore median", "Moore p90"), P[id %in% names(pc)]$kgh),
      cex = 0.55, col = pc[P[id %in% names(pc)]$id], pos = c(2, 4, 4), offset = 0.2)
 col <- ifelse(F6$hite, "#c0392b", "#1b6ca8")
@@ -101,8 +124,9 @@ pt <- F6$lo == F6$hi; points(F6$lo[pt], yy[pt], pch = 21, bg = col[pt], cex = 1)
 points(F6$mid, yy, pch = 21, bg = col, cex = 1.1)
 axis(2, at = yy[!F6$hite], labels = F6$label[!F6$hite], las = 1, cex.axis = 0.62, tick = FALSE)
 axis(2, at = yy[F6$hite], labels = F6$label[F6$hite], las = 1, cex.axis = 0.62, tick = FALSE, font = 2, col.axis = "#c0392b")
-mtext(sprintf("Hite: %.0f MGD, influent BOD %.0f mg/L (%s); factor predictions = factor x %.0f t BOD/day", HITE_FLOW_MGD, HITE_BOD_MG_L,
-              if (nzchar(Sys.getenv("HITE_BOD_MG_L"))) "set" else "assumed", bod_t_d), side = 3, line = 0.6, cex = 0.55, adj = 0)
+mtext(sprintf("Hite: %.0f MGD, influent BOD %.0f mg/L (%s); %.0f t BOD/day; shading: BOD %.0f-%.0f mg/L (Metro 2015-24)",
+              HITE_FLOW_MGD, HITE_BOD_MG_L, if (nzchar(Sys.getenv("HITE_BOD_MG_L"))) "set" else "Metro 2024", bod_t_d,
+              BC[id == "acfr_low"]$bod_mg_l, BC[id == "acfr_high"]$bod_mg_l), side = 3, line = 0.6, cex = 0.5, adj = 0)
 dev.off()
 
 g <- function(k, col) intens[name == H[id == k]$estimate][[col]]; pp <- function(k) round(P[id == k]$kgh)
@@ -112,4 +136,9 @@ record("methane_benchmark", hite_flow_mgd = HITE_FLOW_MGD, hite_bod_mg_l = HITE_
        bottomup_g_per_m3_low = g("bottomup", "g_m3_low"), bottomup_g_per_m3_high = g("bottomup", "g_m3_high"),
        bottomup_kg_per_kg_bod_low = g("bottomup", "kg_per_kg_bod_low"), bottomup_kg_per_kg_bod_high = g("bottomup", "kg_per_kg_bod_high"),
        pred_ipcc_kg_hr = pp("ipcc"), pred_moore_median_kg_hr = pp("moore_median"), pred_moore_p90_kg_hr = pp("moore_p90"), pred_ipcc_x_ratio_kg_hr = pp("ipcc_x_ratio"),
+       bod_acfr_low_mg_l = BC[id == "acfr_low"]$bod_mg_l, bod_acfr_high_mg_l = BC[id == "acfr_high"]$bod_mg_l,
+       pred_ipcc_kg_hr_bod_range = unlist(BC[id %in% c("acfr_low", "acfr_high")]$pred_ipcc_kg_hr), pred_moore_median_kg_hr_bod_range = unlist(BC[id %in% c("acfr_low", "acfr_high")]$pred_moore_median_kg_hr),
+       pred_moore_p90_kg_hr_bod_range = unlist(BC[id %in% c("acfr_low", "acfr_high")]$pred_moore_p90_kg_hr),
+       car_kg_per_kg_bod_bod_range = unlist(BC[id %in% c("acfr_high", "acfr_low")]$car_kg_per_kg_bod),
+       bod_hite_dmr_2024_mg_l = BC[id == "dmr_2024"]$bod_mg_l, bod_hite_dmr_2023_2025_mg_l = BC[id == "dmr_2023_2025"]$bod_mg_l,
        ghgrp_hite_record = FALSE, ghgrp_suncor_facility_id = 1007923L, n_benchmark_plants = nrow(bm))

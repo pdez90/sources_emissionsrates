@@ -57,6 +57,8 @@ data/reference/
   bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair and the two asphalt plants (metric t/yr; step 07)
   facilities_nearby.csv   EPA TRI facilities (2021-2023, all chemicals) and CDPHE TAC 2024 H2S reporters in the study box (step 08)
   methane_hite_bottomup_inputs.csv  plant size and CH4 emission factors, each with its source (step 73)
+  metro_bod_history.csv             Metro system flow and BOD5 load 2015-2024, 2024 ACFR (step 74)
+  hite_dmr_influent_bod.csv         Hite-only monthly influent BOD5 from EPA DMRs, NPDES CO0026638 (step 09)
   wwtp_methane_benchmarks.csv       measured CH4 at other wastewater plants, with sources (step 74)
   wwtp_methane_factors.csv          Moore et al. measured/inventory ratio and per-volume intensity range (step 74)
 results/              outputs (CSV + key_numbers.json)
@@ -230,20 +232,22 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
   Hite (9 on 2 drives with the old point and its 0.45 km circle); every road that close to Hite is also within 0.5 km of
   Cherokee, which burns pipeline gas (fossil) and so cannot explain ethane-free peaks. Peak-by-peak positions, road cells and the map
   stay local (`data/interim/methane/`).
-- **Step 73, bottom-up.** IPCC Tier 1 liquid train 116 kg/h (9-421); measured US whole-plant factors 220 (31-771); digester
-  gas loss 99 (4-232). The car's 435 kg/h implies 0.067 g CH4/g BOD (Moore et al. 2023: median 0.034, 90th percentile 0.099) or
-  33% of the digester CH4 if it were all gas loss; the aircraft's 600 kg/h implies 0.093 and 46%.
-- **Step 74, benchmarks and inventory status.** Hite at 130 MGD (492,000 m3/d) and an ASSUMED influent BOD of 250 mg/L
-  (123 t BOD/day; one parameter, `HITE_BOD_MG_L`, or `bod_conc` in `methane_hite_bottomup_inputs.csv`: replace with Metro's
-  measured value). Note step 73's central BOD load (155 t/day) also averages in population x per-capita; step 74 uses flow x
-  concentration only. Intensities: car 21 g CH4/m3, 0.085 kg CH4/kg BOD (range 12-42 g/m3); CDPHE mobile labs 4-8 g/m3,
-  0.017-0.033; bottom-up 10-18 g/m3, 0.042-0.072. Factor predictions for Hite: IPCC Tier 1 92 kg/h, Moore et al. 2023 median 174,
-  90th percentile 507 (IPCC x Moore's 1.9 measured/inventory ratio: 175). Other plants (8, with sources) are in
+- **Step 73, bottom-up.** IPCC Tier 1 liquid train 118 kg/h (10-421); measured US whole-plant factors 223 (32-771); digester
+  gas loss 99 (4-232). The car's 435 kg/h implies 0.066 g CH4/g BOD (Moore et al. 2023: median 0.034, 90th percentile 0.099) or
+  33% of the digester CH4 if it were all gas loss; the aircraft's 600 kg/h implies 0.092 and 46% (BOD 259 mg/L, Metro 2024).
+- **Step 74, benchmarks and inventory status.** Hite at 130 MGD (492,000 m3/d) and influent BOD5 259 mg/L (127 t BOD/day):
+  Metro Water Recovery's 2024 system load / flow (2024 ACFR p. 98: 148 US tons/day at 137 MGD; Hite plus the Northern Treatment
+  Plant, assumed the same at Hite). One parameter, `HITE_BOD_MG_L` or `bod_conc` in `methane_hite_bottomup_inputs.csv`. The
+  2015-2024 ACFR concentrations (`metro_bod_history.csv`, recomputed from tons and flow) span 259-312 mg/L; Hite's own DMR
+  influent BOD5 (step 09, `hite_dmr_influent_bod.csv`, NPDES CO0026638) averages 252 mg/L in 2024, 271 in 2023-2025 and 277 in
+  Oct 2025. Intensities at 259: car 21 g CH4/m3, 0.082 kg CH4/kg BOD; CDPHE mobile labs 4-8 g/m3, 0.016-0.032; bottom-up 11-18
+  g/m3, 0.041-0.070. Factor predictions for Hite at 259 (259-312): IPCC Tier 1 96 (96-115) kg/h, Moore et al. 2023 median 181
+  (180-218), 90th percentile 526 (526-634); IPCC x Moore's 1.9 measured/inventory ratio 182. Other plants (8, with sources) are in
   `data/reference/wwtp_methane_benchmarks.csv`; factors not already in the inputs file in `wwtp_methane_factors.csv`. EPA GHGRP
   has no Hite record (Envirofacts PUB_DIM_FACILITY, CO names containing METRO or WASTEWATER, and zip 80229: 0 rows; Suncor is
   1007923). Gridded priors for the combined Hite + Suncor cell (GRA2PES waste ~385 kg/h, EPA gridded ~200-250 kg/h) are recorded
   from project notes; the gridded files are not in the repo. Outputs: `results/methane/{benchmark_table, hite_intensity,
-  inventory_status}.csv`, `results/paper_figs/fig6_wwtp_benchmark.{png,csv}`.
+  bod_sensitivity, inventory_status}.csv`, `results/paper_figs/fig6_wwtp_benchmark.{png,csv}`.
 
 ## Interactive explorer (Shiny app, private)
 

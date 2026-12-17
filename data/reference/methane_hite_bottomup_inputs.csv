@@ -1,7 +1,7 @@
 name,low,central,high,unit,source
 flow,120,130,140,MGD,"waterandwastewater.com plant profile (public records to late 2023): 'about 130 MGD'; +/- 10 MGD assumed"
 population,2200000,2200000,2200000,people,"same profile: about 2.2 million served"
-bod_conc,250,,,mg/L,"ASSUMED typical medium-strength US influent; replace with Metro Water Recovery's own figure"
+bod_conc,259,259,259,mg/L,"Metro Water Recovery 2024 Annual Comprehensive Financial Report, statistical section p. 98 (PDF p. 104): 2024 system average 148 US tons BOD5/day at 137 MGD. Covers Hite plus the Northern Treatment Plant since 2016; the concentration is derived and assumed the same at Hite. Design loading 212 tons/day at 220 MGD under NPDES CO0026638. History in metro_bod_history.csv; Hite-only DMR influent BOD in hite_dmr_influent_bod.csv"
 bod_percap,,,0.085,kg BOD/person/day,"IPCC 2006 Vol 5 Table 6.4, North America default"
 biogas,2.5,2.75,3.0,million ft3/day,"waterandwastewater.com plant profile: 2.5 to 3.0 million cubic feet per day"
 biogas_ch4,0.55,0.60,0.65,fraction,"typical digester gas"

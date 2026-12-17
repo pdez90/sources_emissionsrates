@@ -1,0 +1,7 @@
+case,id,bod_mg_l,note,bod_t_d,pred_ipcc_kg_hr,pred_moore_median_kg_hr,pred_moore_p90_kg_hr,car_kg_per_kg_bod,cdphe_kg_per_kg_bod
+used: Metro ACFR 2024 system (inputs file),used,259,"Metro Water Recovery 2024 Annual Comprehensive Financial Report, statistical section p. 98 (PDF p. 104): 2024 system average 148 US tons BOD5/day at 137 MGD. Covers Hite plus the Northern Treatment Plant since 2016; the concentration is derived and assumed the same at Hite. Design loading 212 tons/day at 220 MGD under NPDES CO0026638. History in metro_bod_history.csv; Hite-only DMR influent BOD in hite_dmr_influent_bod.csv",127,95.6,181,526,0.0819,0.0322
+"Metro ACFR 2015-2024 system, lowest year",acfr_low,259,year 2024,127,95.6,180,526,0.0819,0.0322
+"Metro ACFR 2015-2024 system, highest year",acfr_high,312,year 2020,154,115,218,634,0.068,0.0267
+"Hite DMR influent, 2024 mean",dmr_2024,252,12 monthly 30-day averages,124,93,176,512,0.0842,0.033
+"Hite DMR influent, 2023-2025 mean",dmr_2023_2025,271,36 monthly 30-day averages,133,100,189,550,0.0783,0.0307
+"Hite DMR influent, Oct 2025 (car survey month)",dmr_oct2025,277,30-day average,136,102,193,562,0.0766,0.0301

@@ -1,5 +1,5 @@
 quantity,value
-"BOD load used (t BOD/day, low / central / high)",123 / 155 / 187
+"BOD load used (t BOD/day, low / central / high)",127 / 157 / 187
 "Digester CH4 made (kg/h, low / central / high)",1100 / 1320 / 1560
 Measured US whole-plant EFs (g CH4/g BOD5),"median 0.034, mean 0.057, 90th percentile 0.099 (Moore et al. 2023)"
 Whole-plant literature range per volume (g CH4/m3),0.01-110 (Song et al. 2023 review)
