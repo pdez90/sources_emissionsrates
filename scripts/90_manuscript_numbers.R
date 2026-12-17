@@ -147,8 +147,8 @@ add("Gaussian real-data Hite (step 63 frame)", fmt(unlist(ao$real_gaussian_trans
 for (i in which(br$target == "Hite" & br$regime == "transport" & br$period == "Q4_2025")) add("Birch-wind Q4 2025 Hite", sprintf("network %s; Birch receptor %s", fmt(br$Q_tpy[i]), fmt(br$birch_Q[i])), sprintf("wind %s, receptors %s (%s)", br$wind[i], br$receptors[i], br$sites[i]), "birch_wind/birch_wind_rerun.csv (step 53)")
 add("Birch-wind Q4 2025 Hite", fmt(f2[method == "Q4 2025, Birch wind"]$est), "Part A of step 30: CCND sites only with Birch wind (no Birch receptor), event-masked frame", "paper_figs/fig2_estimates.csv / estimates.csv")
 mc <- rd("mobile_check/mobile_43ppb_check.csv"); h60 <- rd("methane/methane_hite_emission.csv")[tracer == "H2S"]
-add("Mobile-lab H2S mean excess", sprintf("%s (%s-%s)", fmt(median(mc$Q_implied_by_excess)), fmt(min(mc$Q_implied_by_excess)), fmt(max(mc$Q_implied_by_excess))),
-    "step 54: all points 0.2-2 km on the modelled plume axis, mean minus off-axis mean, / model ppb per t/yr; range over HRRR/CM8 wind and 2 kernels (fig 2 uses this)", "mobile_check/mobile_43ppb_check.csv")
+add("Mobile-lab H2S mean excess", sprintf("%s (%s-%s)", fmt(mean(mc$Q_implied_by_excess)), fmt(min(mc$Q_implied_by_excess)), fmt(max(mc$Q_implied_by_excess))),
+    "step 54: all points 0.2-2 km on the modelled plume axis, mean minus off-axis mean, / model ppb per t/yr; mean and range over HRRR/CM8 wind and 2 kernels (= fig 2)", "mobile_check/mobile_43ppb_check.csv")
 for (i in seq_len(nrow(h60))) add("Mobile-lab H2S mean excess", sprintf("%s (95%% %s to %s)", fmt(h60$Q_tpy[i]), fmt(h60$lo[i]), fmt(h60$hi[i])), paste("step 60 sector estimator, 5-s bins, Hite-only axis 0.3-3 km vs control > 60 deg,", h60$variant[i]), "methane/methane_hite_emission.csv")
 md(mv)
 
