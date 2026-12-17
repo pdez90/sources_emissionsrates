@@ -1,0 +1,7 @@
+quantity,value
+"original facility mean (four encounters, baseline P08)",1036.04339342962
+original range of the four,471-1964
+mean of the per-day zeros-retained (repo kernel),292.779926752435
+mean of the per-day mean-plume (off-axis corrected),-11.1630160666699
+mean of the 10-min-mean P08 inversions,199.680009592928
+share of no-source draws whose kept plume gives Q >= original (mean over encounters),0.12625

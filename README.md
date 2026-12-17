@@ -400,3 +400,11 @@ The remaining class differences come from one deliberate change. The R version e
 ## References
 - Patel, M. Y. et al. (2025) Plume detection and emissions quantification potential using a dense sensor network. *ACS EST Air* 2, 1099–1106.
 - Patel, M. Y. et al. (2026) Using network observations to constrain CO and CO2 emissions from an oil refinery. *JGR Atmospheres*.
+
+## Audit of the earlier mobile encounter fluxes (step 82; added 2026-12-17)
+Analysis only; the air-toxics repository and its outputs are read, never changed. `scripts/82_mobile_inversion_audit.R` takes the
+four retained Hite H2S plumes of the air-toxics P07/P08 chain (705, 1964, 471, 1003 t/yr, baseline scenario) and, for each van day,
+re-estimates the day with zeros-retained, mean-plume, 10-min-mean and encounter-mean estimators, then reruns the step-55 chain on
+that day's route and HRRR wind with Q_T = 0-100 t/yr over the same van's H2S record from other days (200 draws). The background
+carrier is real van data and may itself contain Hite plumes, so the null (Q_T = 0) is conservative in the direction of finding
+signal. Outputs: `results/mobile_audit/`.
