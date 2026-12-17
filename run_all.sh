@@ -22,4 +22,9 @@ $RS scripts/41_mobile_compare.R        # mobile passes vs fixed sites (skips wit
 $RS scripts/42_multipollutant.R        # all-species emission estimates: Hite, refinery, highways; null-source test; inventories
 $RS scripts/43_plume_chemistry_2025.R  # 2025 plume detection + co-pollutant/H2S ratios, Suncor vs P66, traffic screen
 $RS scripts/44_unknown_source_scan.R  # ~8 min: residual roses + grid scan for sources not in the model
+# Methane at Hite (Oct 2025 car survey, Carbon Mapper, bottom-up). 71-72 skip without the car file (CAR_1HZ_FILE)
+$RS scripts/70_methane_detectability.R # Carbon Mapper detection odds at Hite (committed public scene cache)
+$RS scripts/71_methane_car_flux.R      # Hite CH4 from the car transects, Birch/CM8 wind, area-split vs point
+$RS scripts/72_methane_peak_positions.R # where the car's CH4 peaks sit (no wind), ethane test
+$RS scripts/73_methane_bottom_up.R     # bottom-up Hite CH4 (IPCC, measured US factors, digester gas loss)
 $RS scripts/99_vet.R                   # checks; exits non-zero on failure

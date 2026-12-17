@@ -37,8 +37,13 @@ R/                    library (sourced by every script)
   multipollutant.R    species table, highway line sources, descriptive statistics, mobile-lab passes, multi-source NNLS,
                       plume-chemistry emission ratios, traffic screen
   results.R           key_numbers.json, CSV writer
+  methane_common.R    methane (steps 70-73): Hite geometry (area split / old point), car-survey loader, Birch/CM8 valley wind
+  methane_flux.R      car-transect CH4 flux (crosswind-integrated Gaussian plume, area-split weighting)
+  methane_pod.R       Carbon Mapper scene probability-of-detection (Burr fit), scene cache builder
 scripts/              01-07 build data, 10 validate, 20 detect, 30 invert (H2S), 40 descriptive statistics,
-                      41 mobile vs fixed sites, 42 all-species emission estimates, 43 2025 plume chemistry, 44 unknown-source scan, 99 vet
+                      41 mobile vs fixed sites, 42 all-species emission estimates, 43 2025 plume chemistry, 44 unknown-source scan,
+                      70-73 methane at Hite (satellite detectability, car flux, car peak positions, bottom-up), 99 vet
+data/external/carbonmapper/hite_scenes.json  public Carbon Mapper STAC methane scenes whose footprint covers Hite (step 70)
 data/processed/       compact inputs (committed); every timestamp is fixed MST (UTC-7), interval end
   ccnd_5min_h2s.csv.gz    t_mst, quarter, h2s_CM1..CM10 (ppb, as published: trailing 1-h means, floored at 0)
   ccnd_5min_wind.csv.gz   u_, v_, ws_CM1..CM10 (m/s; u,v = vector towards)
@@ -51,6 +56,7 @@ data/processed/       compact inputs (committed); every timestamp is fixed MST (
 data/reference/
   bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair and the two asphalt plants (metric t/yr; step 07)
   facilities_nearby.csv   EPA TRI facilities (2021-2023, all chemicals) and CDPHE TAC 2024 H2S reporters in the study box (step 08)
+  methane_hite_bottomup_inputs.csv  plant size and CH4 emission factors, each with its source (step 73)
 results/              outputs (CSV + key_numbers.json)
 tests/expected.json   regression targets for 99_vet.R
 ```
@@ -66,6 +72,7 @@ tests/expected.json   regression targets for 99_vet.R
 | CDPHE mobile labs, 1 Hz (`mobile.RData`, data frame `df_out`) | `../../Suncor/` | CDPHE (CAT/EMU vans), 2023-02 to 2025-06 |
 | TIGER roads (`all_colorado_roads.RData`, sf) | `../../Suncor/` | US Census TIGER/Line |
 | NEI 2020 point file (FF10) and CDPHE TAC CY2024 workbook | `EMIS_RAW_NEI`; `docs/` | EPA; CDPHE HB22-1244 |
+| AMMBEC car survey, Oct 2025, 1 Hz (`merged_1hz.csv`: LI-COR CH4, Aeris C2H6) | `CAR_1HZ_FILE` (default `~/Downloads/Methane_Raw_Data/plume_outputs/merged_1hz.csv`) | AMMBEC methane campaign car pipeline |
 
 Override these locations with `EMIS_RAW_CCND`, `EMIS_RAW_BIRCH`, `EMIS_RAW_DEN`, `EMIS_RAW_NATIVE`, `EMIS_RAW_MOBILE`, `EMIS_RAW_ROADS`, `EMIS_RAW_NEI` and `EMIS_RAW_TAC`.
 Steps 40-42 run from the committed files; the mobile parts of 40-41 are skipped if the mobile file is absent.
@@ -180,6 +187,50 @@ reference check (Birch); the other species are used as published.
 - **Highways**: CO 26 t per km of carriageway per year (TIGER S1100 lines in the box, 186 km), within the range expected
   from traffic volumes, but the same estimator also assigns 145 t/yr of H2S to the highways, so the highway terms absorb
   any spatially widespread enhancement and are upper bounds.
+
+## Methane at Hite: satellites, car transects, bottom-up (steps 70-73; added 2026-12-17; exploratory)
+
+Ported from the satellite cross-checks of the AMMBEC methane project (Methane_AMMBEC/satellite, scripts 06-10). The aircraft
+inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's area-split Hite geometry (main 39.8069, -104.9549 at
+0.79; north 39.8140, -104.9561 at 0.21) and its own Birch / CM8 wind; the single point the satellite scripts used (EPA RMP,
+39.8111, -104.9536) is kept as a comparison. Outputs are aggregates in `results/methane/` (see `results/methane/README_methane.md`).
+
+- **Step 70, Carbon Mapper detectability.** 13 public scenes cover a Hite part, 12 with a probability-of-detection curve (11 EMIT,
+  1 Tanager on 2026-03-25 with 50% POD at 201 kg/h). Chance that the record holds at least one detection if Hite emits 600 kg/h:
+
+  | Arrangement | Area split | Old point |
+  |---|---|---|
+  | one source | 1.00 | 1.00 |
+  | two sources, main 79% / north 21% | 0.99 | |
+  | 3 sources | 0.91 | 0.89 |
+  | 6 sources | 0.44 | 0.43 |
+  | 12 sources | 0.12 | 0.11 |
+
+  Rate the record had a 50% (95%) chance to catch: 196 (365) kg/h for one source, 247 (457) for the two-area split, ~1,030 (1,640)
+  for 12 sources. The non-detection rules out a concentrated 600 kg/h source, not a distributed one; the area split changes
+  nothing material.
+- **Step 71, car-transect flux** (Oct 2025; Birch 10-min wind, CM8 x 1/0.37 in Birch gaps; minimum wind 0.8 m/s). Three
+  ethane-free transects that cross the plume axis, on three evenings/mornings 1.0-1.3 km downwind:
+
+  | Variant | Area split (kg CH4/h) | Old point (kg CH4/h) |
+  |---|---|---|
+  | Birch else CM8, min 0.8 m/s, ethane-free (primary) | **435** (247-860), n = 3 | 500 (342-674), n = 3 |
+  | same, all downwind transects | 341 (33-860), n = 4 | 500 (342-674), n = 3 |
+  | Birch else CM8, min 1.5 m/s | 341 (247-435), n = 2 | 421 (342-500), n = 2 |
+  | CM8 alone, min 0.8 m/s | 153 (149-1,012), n = 3 | 199 (196-981), n = 3 |
+
+  The old-point rows reproduce the satellite step 10 run (504, 349-673; 426; 205) to within rounding of the wind files. Per transect
+  the split moves Q by -28% to +28%: the main centre is 0.2-0.45 km closer to the transects, which lowers sigma_z and Q (Oct 21: 342
+  -> 247; Oct 23: 500 -> 435), while on Oct 26 the wider two-part sector takes in more enhancement (CY +28%; 674 -> 860). The extra split transect (Oct 29, 2.6 km downwind, 23 ppb peak) carries fossil ethane
+  (C2H6:CH4 0.04) and does not cross the axis, so it is not counted in the primary row. One stability class either way moves the
+  primary median to 860 or leaves it at 435. Treat as good to a factor of ~3.
+- **Step 72, peak positions** (no wind). With the split footprints, 13 ethane-free peaks on 4 of 15 drives sit within 0.5 km of
+  Hite (9 on 2 drives with the old point and its 0.45 km circle); every road that close to Hite is also within 0.5 km of
+  Cherokee, which burns pipeline gas (fossil) and so cannot explain ethane-free peaks. Peak-by-peak positions, road cells and the map
+  stay local (`data/interim/methane/`).
+- **Step 73, bottom-up.** IPCC Tier 1 liquid train 116 kg/h (9-421); measured US whole-plant factors 220 (31-771); digester
+  gas loss 99 (4-232). The car's 435 kg/h implies 0.067 g CH4/g BOD (Moore et al. 2023: median 0.034, 90th percentile 0.099) or
+  33% of the digester CH4 if it were all gas loss; the aircraft's 600 kg/h implies 0.093 and 46%.
 
 ## Interactive explorer (Shiny app, private)
 

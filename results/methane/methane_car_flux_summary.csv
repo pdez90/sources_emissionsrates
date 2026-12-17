@@ -1,0 +1,25 @@
+variant,subset,n,n_days,Q_median,Q_min,Q_max,Q_median_less_stable,Q_median_more_stable,median_upwind_over_downwind_CY
+"split, Birch else CM8, min 0.8",all downwind transects,4,4,341,33,860,725.5,341,0.04
+"split, Birch else CM8, min 0.8",ethane-free,3,3,435,247,860,860,435,0.04
+"split, Birch else CM8, min 0.8","ethane-free, no other facility upwind",3,3,435,247,860,860,435,0.04
+"split, Birch else CM8, min 0.8",... and crossing the plume axis,3,3,435,247,860,860,435,0.04
+"split, Birch else CM8, min 1.5",all downwind transects,3,3,247,33,435,591,247,0.04
+"split, Birch else CM8, min 1.5",ethane-free,2,2,341,247,435,857,341,0.04
+"split, Birch else CM8, min 1.5","ethane-free, no other facility upwind",2,2,341,247,435,857,341,0.04
+"split, Birch else CM8, min 1.5",... and crossing the plume axis,2,2,341,247,435,857,341,0.04
+"split, CM8 alone, min 0.8",all downwind transects,4,4,151,87,1012,375,151,0.08
+"split, CM8 alone, min 0.8",ethane-free,3,3,153,149,1012,384,153,0.08
+"split, CM8 alone, min 0.8","ethane-free, no other facility upwind",3,3,153,149,1012,384,153,0.08
+"split, CM8 alone, min 0.8",... and crossing the plume axis,3,3,153,149,1012,384,153,0.08
+"point, Birch else CM8, min 0.8",all downwind transects,3,3,500,342,674,890,371,0.02
+"point, Birch else CM8, min 0.8",ethane-free,3,3,500,342,674,890,371,0.02
+"point, Birch else CM8, min 0.8","ethane-free, no other facility upwind",3,3,500,342,674,890,371,0.02
+"point, Birch else CM8, min 0.8",... and crossing the plume axis,3,3,500,342,674,890,371,0.02
+"point, Birch else CM8, min 1.5",all downwind transects,2,2,421,342,500,1118.5,421,0.02
+"point, Birch else CM8, min 1.5",ethane-free,2,2,421,342,500,1118.5,421,0.02
+"point, Birch else CM8, min 1.5","ethane-free, no other facility upwind",2,2,421,342,500,1118.5,421,0.02
+"point, Birch else CM8, min 1.5",... and crossing the plume axis,2,2,421,342,500,1118.5,421,0.02
+"point, CM8 alone, min 0.8",all downwind transects,3,3,199,196,981,524,199,0.03
+"point, CM8 alone, min 0.8",ethane-free,3,3,199,196,981,524,199,0.03
+"point, CM8 alone, min 0.8","ethane-free, no other facility upwind",3,3,199,196,981,524,199,0.03
+"point, CM8 alone, min 0.8",... and crossing the plume axis,3,3,199,196,981,524,199,0.03

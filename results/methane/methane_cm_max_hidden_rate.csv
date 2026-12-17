@@ -1,0 +1,10 @@
+geometry,n_sources,arrangement,rate_50pct_chance_kg_hr,rate_95pct_chance_kg_hr
+split,1,Main 1 x 100%,196,365
+split,2,"Main 1 x 79%, North 1 x 21%",247,457
+split,3,"Main 2 x 39%, North 1 x 21%",381,650
+split,6,"Main 5 x 16%, North 1 x 21%",634,1035
+split,12,"Main 9 x 9%, North 3 x 7%",1026,1641
+point,1,PointRMP 1 x 100%,196,365
+point,3,PointRMP 3 x 33%,403,676
+point,6,PointRMP 6 x 17%,644,1046
+point,12,PointRMP 12 x 8%,1034,1653

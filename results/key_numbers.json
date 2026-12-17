@@ -132,5 +132,34 @@
     "peak_lat_no_cm6_cm9": 39.81,
     "peak_lon_no_cm6_cm9": -104.962,
     "peak_q_no_cm6_cm9": 9.800231
+  },
+  "methane_detectability": {
+    "n_scenes_pod": 12,
+    "split_p_any_600_concentrated": 1,
+    "split_p_any_600_area2": 0.994,
+    "split_p_any_600_n12": 0.117,
+    "point_p_any_600_n1": 1,
+    "point_p_any_600_n12": 0.114
+  },
+  "methane_car_flux": {
+    "hite_split_all_q_median_kg_hr": 341,
+    "hite_split_all_n": 4,
+    "hite_split_ethanefree_q_median_kg_hr": 435,
+    "hite_split_ethanefree_q_min_kg_hr": 247,
+    "hite_split_ethanefree_q_max_kg_hr": 860,
+    "hite_split_ethanefree_n": 3,
+    "hite_point_ethanefree_q_median_kg_hr": 500
+  },
+  "methane_peak_positions": {
+    "n_drives": 15,
+    "n_peaks": 85,
+    "n_ethane_free_beside_hite": 13,
+    "n_drives_ethane_free_beside_hite": 4
+  },
+  "methane_bottom_up": {
+    "ipcc_central_kg_hr": 116,
+    "measured_median_central_kg_hr": 220,
+    "gas_loss_central_kg_hr": 99,
+    "aircraft_implied_ef": 0.093
   }
 }

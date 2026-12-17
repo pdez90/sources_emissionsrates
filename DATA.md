@@ -54,3 +54,20 @@
 - CDPHE HB22-1244 toxic air contaminant report CY2024 (`TAC_Rpt_Data_2024__1-1-2026.xlsx`), AIRS 001-0003 (Suncor),
   001-0015 (P66), 001-0097 (Hite and ENGIE cogeneration). Pounds x 0.000453592.
 - Summary: `data/reference/bottomup_inventory.csv` (step 07).
+
+## AMMBEC car survey, October 2025 (methane steps 71-72)
+- `merged_1hz.csv` from the AMMBEC car pipeline (plume_outputs): 1 Hz LI-COR CH4 and Aeris CH4/C2H6, GPS, `d_ch4`/`d_c2h6`
+  (excess over the pipeline's rolling baseline); 34 drives, 2025-10-08 to 2025-10-31, 15 of them within 3 km of Hite. `time_utc` is ISO UTC.
+- Location: `CAR_1HZ_FILE` (default `~/Downloads/Methane_Raw_Data/plume_outputs/merged_1hz.csv`). Not committed; only aggregates
+  (per-transect flux rows, counts by drive and position class) go to `results/methane/`.
+
+## Carbon Mapper scenes (methane step 70)
+- `data/external/carbonmapper/hite_scenes.json` (~75 kB, committed): the methane scenes from Carbon Mapper's public STAC API
+  (api.carbonmapper.org) whose footprint contains a Hite part or the old Hite point, with date, instrument, cloud cover, and the
+  scene probability-of-detection summary (`cm:pod`). Cut from the pages saved on 2026-12-16 by the satellite cross-checks
+  (Methane_AMMBEC/satellite, step 05); rebuild with `METHANE_CM_REBUILD=1` and `METHANE_CM_STAC_DIR`. Carbon Mapper data are
+  published under CC BY 4.0; cite Carbon Mapper.
+
+## Bottom-up inputs (methane step 73)
+- `data/reference/methane_hite_bottomup_inputs.csv`: Hite flow, population served, biogas production (public plant profile),
+  assumed influent BOD, and emission factors (IPCC 2006/2019, Moore et al. 2023, Scheutz & Fredenslund 2019), each with its source.

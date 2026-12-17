@@ -1,0 +1,22 @@
+variant,status,N
+"split, Birch else CM8, min 0.8",not downwind,12
+"split, Birch else CM8, min 0.8",downwind transect,4
+"split, Birch else CM8, min 0.8",downwind but does not cross the plume,1
+"split, Birch else CM8, min 0.8",wind too light,6
+"split, Birch else CM8, min 1.5",not downwind,4
+"split, Birch else CM8, min 1.5",wind too light,15
+"split, Birch else CM8, min 1.5",downwind transect,3
+"split, Birch else CM8, min 1.5",downwind but does not cross the plume,1
+"split, CM8 alone, min 0.8",not downwind,9
+"split, CM8 alone, min 0.8",downwind but does not cross the plume,1
+"split, CM8 alone, min 0.8",downwind transect,4
+"split, CM8 alone, min 0.8",wind too light,9
+"point, Birch else CM8, min 0.8",not downwind,7
+"point, Birch else CM8, min 0.8",downwind transect,3
+"point, Birch else CM8, min 0.8",wind too light,4
+"point, Birch else CM8, min 1.5",not downwind,3
+"point, Birch else CM8, min 1.5",wind too light,9
+"point, Birch else CM8, min 1.5",downwind transect,2
+"point, CM8 alone, min 0.8",not downwind,6
+"point, CM8 alone, min 0.8",downwind transect,3
+"point, CM8 alone, min 0.8",wind too light,5

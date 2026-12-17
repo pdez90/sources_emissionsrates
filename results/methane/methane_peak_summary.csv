@@ -1,0 +1,50 @@
+geometry,what,gas,beside,n
+split,drives with such a peak,ethane-free,Cherokee+Hite,4
+split,drives with such a peak,ethane-free,Suncor,4
+split,drives with such a peak,ethane-free,neither,10
+split,drives with such a peak,fossil,Cherokee+Hite,1
+split,drives with such a peak,fossil,Suncor,5
+split,drives with such a peak,fossil,neither,8
+split,peaks,ethane-free,Cherokee+Hite,13
+split,peaks,ethane-free,Suncor,14
+split,peaks,ethane-free,neither,40
+split,peaks,fossil,Cherokee+Hite,1
+split,peaks,fossil,Suncor,7
+split,peaks,fossil,neither,10
+split,repeating road cells,ethane-free,Cherokee+Hite,13
+split,repeating road cells,ethane-free,Suncor,30
+split,repeating road cells,ethane-free,neither,54
+split,repeating road cells,fossil,Cherokee,3
+split,repeating road cells,fossil,Suncor,9
+split,repeating road cells,fossil,neither,29
+split,road cells crossed on >= 2 drives,(any),Cherokee,4
+split,road cells crossed on >= 2 drives,(any),Cherokee+Hite,13
+split,road cells crossed on >= 2 drives,(any),Hite,3
+split,road cells crossed on >= 2 drives,(any),Suncor,31
+split,road cells crossed on >= 2 drives,(any),neither,85
+point,drives with such a peak,ethane-free,Cherokee,4
+point,drives with such a peak,ethane-free,Cherokee+Hite,2
+point,drives with such a peak,ethane-free,Suncor,5
+point,drives with such a peak,ethane-free,neither,8
+point,drives with such a peak,fossil,Cherokee,1
+point,drives with such a peak,fossil,Suncor,5
+point,drives with such a peak,fossil,neither,5
+point,peaks,ethane-free,Cherokee,4
+point,peaks,ethane-free,Cherokee+Hite,9
+point,peaks,ethane-free,Suncor,16
+point,peaks,ethane-free,neither,23
+point,peaks,fossil,Cherokee,1
+point,peaks,fossil,Suncor,7
+point,peaks,fossil,neither,6
+point,repeating road cells,ethane-free,Cherokee,5
+point,repeating road cells,ethane-free,Cherokee+Hite,7
+point,repeating road cells,ethane-free,Suncor,31
+point,repeating road cells,ethane-free,neither,46
+point,repeating road cells,fossil,Cherokee,3
+point,repeating road cells,fossil,Suncor,9
+point,repeating road cells,fossil,neither,16
+point,road cells crossed on >= 2 drives,(any),Cherokee,9
+point,road cells crossed on >= 2 drives,(any),Cherokee+Hite,8
+point,road cells crossed on >= 2 drives,(any),Hite,3
+point,road cells crossed on >= 2 drives,(any),Suncor,33
+point,road cells crossed on >= 2 drives,(any),neither,59

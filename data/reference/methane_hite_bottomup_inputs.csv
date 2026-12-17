@@ -1,0 +1,11 @@
+name,low,central,high,unit,source
+flow,120,130,140,MGD,"waterandwastewater.com plant profile (public records to late 2023): 'about 130 MGD'; +/- 10 MGD assumed"
+population,2200000,2200000,2200000,people,"same profile: about 2.2 million served"
+bod_conc,250,,,mg/L,"ASSUMED typical medium-strength US influent; replace with Metro Water Recovery's own figure"
+bod_percap,,,0.085,kg BOD/person/day,"IPCC 2006 Vol 5 Table 6.4, North America default"
+biogas,2.5,2.75,3.0,million ft3/day,"waterandwastewater.com plant profile: 2.5 to 3.0 million cubic feet per day"
+biogas_ch4,0.55,0.60,0.65,fraction,"typical digester gas"
+ef_ipcc,0.0018,0.018,0.054,kg CH4/kg BOD,"IPCC 2019 Refinement Vol 5 Table 6.3: Bo 0.6 x MCF 0.03 (0.003-0.09)"
+ef_measured,0.006,0.034,0.099,g CH4/g BOD5,"Moore et al. 2023 ES&T, 63 US plants: median (10th-90th percentile)"
+ef_measured_mean,,0.057,,g CH4/g BOD5,"Moore et al. 2023 ES&T, 63 US plants: mean"
+gas_loss,0.004,0.075,0.149,fraction of CH4 made,"Scheutz & Fredenslund 2019 Waste Management: wastewater biogas plants average 7.5%; all 23 plants 0.4-14.9%"

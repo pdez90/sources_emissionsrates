@@ -83,3 +83,23 @@ Bins are classed by wind, 0.3–3 km from each source:
 **Comparison with a car-based survey**
 - A car-based CH4 survey value of ~500 kg/h (~4,400 t/yr) is cited for comparison only and was not reanalysed.
 - This estimate is ~2–6 times lower. Possible reasons: the vans sample in daytime, the kernel's area split, and the off-axis background.
+
+# Steps 70-73: satellites, car transects, bottom-up (added 2026-12-17)
+
+Ported from Methane_AMMBEC/satellite scripts 06-10. Hite geometry: the repo's area split (main 0.79, north 0.21); the satellite
+scripts' single point (EPA RMP, 39.8111, -104.9536) is kept as a comparison column or variant. Summary and caveats in the main README.
+
+| File | Step | Contents |
+|---|---|---|
+| methane_cm_scene_pod.csv | 70 | Carbon Mapper scenes covering each Hite part: instrument, cloud, 10/50/90% POD rates, Burr fit (k, Q0), fit check |
+| methane_cm_detectability.csv | 70 | P(at least one detection) for 300/600/1000 kg/h spread over 1-12 sources, split and point |
+| methane_cm_max_hidden_rate.csv | 70 | Total rate the record had a 50% / 95% chance of detecting, by arrangement |
+| methane_car_flux_transects.csv | 71 | One row per downwind transect and variant (geometry, wind source, minimum wind): wind, distance, CY, stability, Q and its one-class bracket, C2H6:CH4 slope |
+| methane_car_flux_summary.csv | 71 | Median and range by variant and subset (all, ethane-free, no other facility upwind, crossing the axis) |
+| methane_car_pass_status.csv | 71 | Passes by outcome (transect, too light, not downwind, ...) per variant |
+| methane_peak_summary.csv | 72 | Peaks, drives, repeating road cells and road cells covered, by gas (ethane-free / fossil) and position (beside Hite / Suncor / Cherokee / neither), split and point |
+| methane_peaks_by_drive.csv | 72 | Peak counts per drive by gas and position (split) |
+| methane_car_approach.csv | 72 | Per drive: seconds within 3 km, valley-wide CH4 blanket, closest approach to each footprint edge |
+| methane_bottom_up.csv | 73 | Routes A (IPCC), B (measured US factors), C (digester gas loss), A + C; kg CH4/h |
+| methane_bottom_up_implied.csv | 73 | Emission factor, g per m3 and share of digester CH4 implied by the aircraft, car (step 71) and mobile-lab (step 60) rates |
+| methane_bottom_up_context.csv | 73 | BOD load and digester CH4 used, literature ranges |

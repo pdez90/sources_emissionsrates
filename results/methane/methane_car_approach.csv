@@ -1,0 +1,16 @@
+drive,date_local,seconds_in_area,blanket_median_ppb,blanket_max_ppb,min_edge_Hite_km,min_edge_Suncor_km,min_edge_Cherokee_km,seconds_within_near_Hite,seconds_within_near_Suncor
+Wed_Oct8_Evening,2025-10-08,260,79.51,111.21,1.97,3.41,1.8,0,0
+Wednesday_Oct8_morning,2025-10-08,910,11.47,215.78,0.3,0,0.2,46,323
+Mon_Oct13_evening,2025-10-13,29,78.61,78.61,2.57,1.59,2.64,0,0
+Thu_Oct16_evening,2025-10-16,72,46.21,46.21,2.45,0.72,3.22,0,0
+Mon_Oct20_evening,2025-10-20,750,28.1,79.77,1.8,1.86,1.19,0,0
+Tue_Oct21_evening,2025-10-21,975,37.16,282.08,0.3,0,0.2,72,302
+Wed_Oct22_evening,2025-10-22,885,27.81,207.1,0.3,0,0.2,60,344
+Wed_Oct22_morning,2025-10-22,1042,34.08,230.12,0.92,1.6,0.36,0,0
+Thu_Oct23_evening,2025-10-23,1444,12.8,170,0,0,0,435,709
+Sun_Oct26_morning,2025-10-26,1233,30.95,192.99,0,0,0,347,592
+Wed_Oct29_evening,2025-10-29,37,28.61,28.61,2.56,1.55,2.64,0,0
+Wed_Oct29_morning,2025-10-29,58,13.12,13.12,2.51,1.45,2.59,0,0
+Thu_Oct30_afternoon,2025-10-30,1518,8.89,67.64,0.48,0,1.08,53,869
+Thu_Oct30_evening,2025-10-30,76,201.07,218.11,2.52,1.44,2.59,0,0
+Fri_Oct31_morning,2025-10-31,157,-8.12,-5.07,1.98,2.92,1.22,0,0
