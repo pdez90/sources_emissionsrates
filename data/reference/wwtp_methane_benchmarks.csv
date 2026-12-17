@@ -1,0 +1,9 @@
+plant,country,method,ch4_kgh_low,ch4_kgh_high,flow_m3d,source_url,note
+San Jose-Santa Clara,US,aircraft,204,427,NA,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,
+EBMUD Oakland,US,aircraft,82,130,NA,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,
+SF Southeast,US,aircraft,62,229,NA,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,
+Central Contra Costa,US,aircraft,120,120,NA,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,
+Avedore,Denmark,tracer,92.3,92.3,NA,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,biogas leak
+Kralingseveer,Netherlands,off-gas,8.8,17.9,75000,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,
+Melbourne Western Treatment Plant Pond 1,Australia,open-path inverse dispersion,313,366,114000,https://amt.copernicus.org/articles/19/5157/2026/,aerated lagoon only; about 2x NGERS reported
+Hangzhou WWTP,China,mobile CRDS,47.76,68.78,1500000,https://acp.copernicus.org/articles/25/4571/2025/,2.0-2.8x inventory

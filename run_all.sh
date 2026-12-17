@@ -27,4 +27,5 @@ $RS scripts/70_methane_detectability.R # Carbon Mapper detection odds at Hite (c
 $RS scripts/71_methane_car_flux.R      # Hite CH4 from the car transects, Birch/CM8 wind, area-split vs point
 $RS scripts/72_methane_peak_positions.R # where the car's CH4 peaks sit (no wind), ethane test
 $RS scripts/73_methane_bottom_up.R     # bottom-up Hite CH4 (IPCC, measured US factors, digester gas loss)
+$RS scripts/74_methane_benchmark.R     # Hite CH4 vs other measured plants and per-BOD factors; GHGRP/gridded inventory status; fig6
 $RS scripts/99_vet.R                   # checks; exits non-zero on failure

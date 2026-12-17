@@ -1,0 +1,5 @@
+item,value,scope,how,query_url
+EPA GHGRP (Hite),no record,Metro Water Recovery Robert W. Hite Treatment Facility,"Envirofacts PUB_DIM_FACILITY: state CO and facility name containing METRO, state CO and name containing WASTEWATER, and zip 80229: all returned 0 rows (rechecked 2026-12-17; the same query form returns 14 rows for name containing SUNCOR)",https://data.epa.gov/efservice/pub_dim_facility/state/=/CO/facility_name/containing/METRO/json ; .../facility_name/containing/WASTEWATER/json ; https://data.epa.gov/efservice/pub_dim_facility/zip/=/80229/json
+EPA GHGRP (Suncor),"facility 1007923 (SUNCOR ENERGY (USA) COMMERCE CITY REFINERY), reporting 2015-2023",Suncor Commerce City refinery,Envirofacts PUB_DIM_FACILITY facility_id 1007923,https://data.epa.gov/efservice/pub_dim_facility/facility_id/=/1007923/json
+GRA2PES waste sector prior,about 385 kg CH4/h,grid cell holding Hite and Suncor (combined),value from project notes; the gridded files are not stored in this repo,""
+EPA gridded methane inventory prior,about 200-250 kg CH4/h,grid cell holding Hite and Suncor (combined),value from project notes; the gridded files are not stored in this repo,""

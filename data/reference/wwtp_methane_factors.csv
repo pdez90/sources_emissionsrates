@@ -1,0 +1,3 @@
+name,value,low,high,units,source
+moore_measured_over_inventory,1.9,1.5,2.4,ratio,"Moore et al. 2023 ES&T: measured / inventory CH4, US plants"
+plant_intensity_range,,0.01,110,g CH4/m3,"Whole-plant CH4 per volume treated; step 73 cites this range to Song et al. 2023 review (the step-74 brief cited Moore et al. 2023)"

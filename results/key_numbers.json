@@ -161,5 +161,27 @@
     "measured_median_central_kg_hr": 220,
     "gas_loss_central_kg_hr": 99,
     "aircraft_implied_ef": 0.093
+  },
+  "methane_benchmark": {
+    "hite_flow_mgd": 130,
+    "hite_bod_mg_l": 250,
+    "hite_bod_t_day": 123,
+    "car_g_per_m3": 21.2,
+    "car_kg_per_kg_bod": 0.0849,
+    "cdphe_g_per_m3_low": 4.17,
+    "cdphe_g_per_m3_high": 8.33,
+    "cdphe_kg_per_kg_bod_low": 0.0167,
+    "cdphe_kg_per_kg_bod_high": 0.0333,
+    "bottomup_g_per_m3_low": 10.5,
+    "bottomup_g_per_m3_high": 17.9,
+    "bottomup_kg_per_kg_bod_low": 0.0419,
+    "bottomup_kg_per_kg_bod_high": 0.0718,
+    "pred_ipcc_kg_hr": 92,
+    "pred_moore_median_kg_hr": 174,
+    "pred_moore_p90_kg_hr": 507,
+    "pred_ipcc_x_ratio_kg_hr": 175,
+    "ghgrp_hite_record": false,
+    "ghgrp_suncor_facility_id": 1007923,
+    "n_benchmark_plants": 8
   }
 }

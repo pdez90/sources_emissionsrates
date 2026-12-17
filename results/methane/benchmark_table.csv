@@ -1,0 +1,12 @@
+plant,country,method,ch4_kgh_low,ch4_kgh_high,flow_m3d,source,note,hite,g_m3_low,g_m3_high
+San Jose-Santa Clara,US,aircraft,204,427,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,"",FALSE,,
+EBMUD Oakland,US,aircraft,82,130,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,"",FALSE,,
+SF Southeast,US,aircraft,62,229,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,"",FALSE,,
+Central Contra Costa,US,aircraft,120,120,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,"",FALSE,,
+Avedore,Denmark,tracer,92.3,92.3,,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,biogas leak,FALSE,,
+Kralingseveer,Netherlands,off-gas,8.8,17.9,75000,https://pmc.ncbi.nlm.nih.gov/articles/PMC12332905/,"",FALSE,2.82,5.73
+Melbourne Western Treatment Plant Pond 1,Australia,open-path inverse dispersion,313,366,114000,https://amt.copernicus.org/articles/19/5157/2026/,aerated lagoon only; about 2x NGERS reported,FALSE,65.9,77.1
+Hangzhou WWTP,China,mobile CRDS,47.8,68.8,1500000,https://acp.copernicus.org/articles/25/4571/2025/,2.0-2.8x inventory,FALSE,0.764,1.1
+"Hite: Car transects, Oct 2025 (step 71)",US,car transects,247,860,492103,this repo,"central 435 kg/h; area split, Birch else CM8 wind, ethane-free; median and range of 3 transects",TRUE,12,41.9
+"Hite: CDPHE mobile labs, 2023-2025 (step 60)",US,mobile lab,85.6,171,492103,this repo,"central 171 kg/h; primary (HRRR, masked) 171 kg/h, 95% 85-274; range = primary, other-source bins dropped, CCND wind",TRUE,4.17,8.33
+Hite: Bottom-up (step 73),US,bottom-up,215,368,492103,this repo,"central 220 kg/h; central routes: IPCC liquid train + digester gas loss (low), Moore median (mid), Moore mean (high)",TRUE,10.5,17.9

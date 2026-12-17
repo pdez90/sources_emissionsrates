@@ -42,7 +42,7 @@ R/                    library (sourced by every script)
   methane_pod.R       Carbon Mapper scene probability-of-detection (Burr fit), scene cache builder
 scripts/              01-07 build data, 10 validate, 20 detect, 30 invert (H2S), 40 descriptive statistics,
                       41 mobile vs fixed sites, 42 all-species emission estimates, 43 2025 plume chemistry, 44 unknown-source scan,
-                      70-73 methane at Hite (satellite detectability, car flux, car peak positions, bottom-up), 99 vet
+                      70-74 methane at Hite (satellite detectability, car flux, car peak positions, bottom-up, benchmarks), 99 vet
 data/external/carbonmapper/hite_scenes.json  public Carbon Mapper STAC methane scenes whose footprint covers Hite (step 70)
 data/processed/       compact inputs (committed); every timestamp is fixed MST (UTC-7), interval end
   ccnd_5min_h2s.csv.gz    t_mst, quarter, h2s_CM1..CM10 (ppb, as published: trailing 1-h means, floored at 0)
@@ -57,6 +57,8 @@ data/reference/
   bottomup_inventory.csv  NEI 2020 and CDPHE TAC CY2024 emissions for Hite, Suncor, P66, Sinclair and the two asphalt plants (metric t/yr; step 07)
   facilities_nearby.csv   EPA TRI facilities (2021-2023, all chemicals) and CDPHE TAC 2024 H2S reporters in the study box (step 08)
   methane_hite_bottomup_inputs.csv  plant size and CH4 emission factors, each with its source (step 73)
+  wwtp_methane_benchmarks.csv       measured CH4 at other wastewater plants, with sources (step 74)
+  wwtp_methane_factors.csv          Moore et al. measured/inventory ratio and per-volume intensity range (step 74)
 results/              outputs (CSV + key_numbers.json)
 tests/expected.json   regression targets for 99_vet.R
 ```
@@ -188,7 +190,7 @@ reference check (Birch); the other species are used as published.
   from traffic volumes, but the same estimator also assigns 145 t/yr of H2S to the highways, so the highway terms absorb
   any spatially widespread enhancement and are upper bounds.
 
-## Methane at Hite: satellites, car transects, bottom-up (steps 70-73; added 2026-12-17; exploratory)
+## Methane at Hite: satellites, car transects, bottom-up, benchmarks (steps 70-74; added 2026-12-17; exploratory)
 
 Ported from the satellite cross-checks of the AMMBEC methane project (Methane_AMMBEC/satellite, scripts 06-10). The aircraft
 inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's area-split Hite geometry (main 39.8069, -104.9549 at
@@ -231,6 +233,17 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
 - **Step 73, bottom-up.** IPCC Tier 1 liquid train 116 kg/h (9-421); measured US whole-plant factors 220 (31-771); digester
   gas loss 99 (4-232). The car's 435 kg/h implies 0.067 g CH4/g BOD (Moore et al. 2023: median 0.034, 90th percentile 0.099) or
   33% of the digester CH4 if it were all gas loss; the aircraft's 600 kg/h implies 0.093 and 46%.
+- **Step 74, benchmarks and inventory status.** Hite at 130 MGD (492,000 m3/d) and an ASSUMED influent BOD of 250 mg/L
+  (123 t BOD/day; one parameter, `HITE_BOD_MG_L`, or `bod_conc` in `methane_hite_bottomup_inputs.csv`: replace with Metro's
+  measured value). Note step 73's central BOD load (155 t/day) also averages in population x per-capita; step 74 uses flow x
+  concentration only. Intensities: car 21 g CH4/m3, 0.085 kg CH4/kg BOD (range 12-42 g/m3); CDPHE mobile labs 4-8 g/m3,
+  0.017-0.033; bottom-up 10-18 g/m3, 0.042-0.072. Factor predictions for Hite: IPCC Tier 1 92 kg/h, Moore et al. 2023 median 174,
+  90th percentile 507 (IPCC x Moore's 1.9 measured/inventory ratio: 175). Other plants (8, with sources) are in
+  `data/reference/wwtp_methane_benchmarks.csv`; factors not already in the inputs file in `wwtp_methane_factors.csv`. EPA GHGRP
+  has no Hite record (Envirofacts PUB_DIM_FACILITY, CO names containing METRO or WASTEWATER, and zip 80229: 0 rows; Suncor is
+  1007923). Gridded priors for the combined Hite + Suncor cell (GRA2PES waste ~385 kg/h, EPA gridded ~200-250 kg/h) are recorded
+  from project notes; the gridded files are not in the repo. Outputs: `results/methane/{benchmark_table, hite_intensity,
+  inventory_status}.csv`, `results/paper_figs/fig6_wwtp_benchmark.{png,csv}`.
 
 ## Interactive explorer (Shiny app, private)
 
