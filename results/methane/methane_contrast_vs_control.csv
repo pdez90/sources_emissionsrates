@@ -1,0 +1,22 @@
+variant,sector,ch4_excess_minus_control_ppb,lo,hi,p_le_0,days,top3_day_share
+no mask,Hite only,51.13,19.85,95.9,0,40,0.5121
+no mask,Suncor only,5.218,-3.692,15.3,0.131,72,0.9322
+no mask,both,20.19,6.43,39.63,5e-04,72,0.4514
+CH4 hotspots masked,Hite only,51.5,22.47,95.99,0,40,0.5088
+CH4 hotspots masked,Suncor only,5.591,-3.609,15.61,0.122,72,0.8757
+CH4 hotspots masked,both,20.66,7.143,39.66,5e-04,72,0.4435
+hotspots + WNW masked,Hite only,51.74,21.08,97.39,0,40,0.5068
+hotspots + WNW masked,Suncor only,5.831,-3.253,16.99,0.1075,72,0.843
+hotspots + WNW masked,both,20.34,7.547,37.77,0.0015,72,0.4172
+hotspots + WNW + corridor masked,Hite only,53.16,22.79,97.97,0,40,0.4952
+hotspots + WNW + corridor masked,Suncor only,7.243,-2.103,17.19,0.0665,72,0.6951
+hotspots + WNW + corridor masked,both,19.45,6.599,37.27,0.001,60,0.4645
+"hotspots + WNW masked, bins downwind of them dropped",Hite only,40.84,15.2,118.3,5e-04,19,0.5659
+"hotspots + WNW masked, bins downwind of them dropped",Suncor only,6.053,-3.523,15.72,0.102,72,0.8152
+"hotspots + WNW masked, bins downwind of them dropped",both,13.37,0.02241,33.32,0.025,60,0.637
+"rotated -15, hotspots + WNW masked",Hite only,46.29,20.98,88.36,0,49,0.4404
+"rotated -15, hotspots + WNW masked",Suncor only,2.834,-4.892,10.86,0.2325,77,1.047
+"rotated -15, hotspots + WNW masked",both,19.57,7.475,35.15,0,71,0.4349
+"rotated +15, hotspots + WNW masked",Hite only,49.14,14.14,106.9,5e-04,39,0.6176
+"rotated +15, hotspots + WNW masked",Suncor only,7.212,-1.231,16.28,0.053,61,0.5801
+"rotated +15, hotspots + WNW masked",both,10.73,-0.7768,26.32,0.0365,59,0.6527

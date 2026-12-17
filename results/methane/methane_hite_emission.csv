@@ -1,0 +1,9 @@
+variant,tracer,Q_tpy,lo,hi,n_axis,days,Q_recovery_corrected_lo,Q_recovery_corrected_hi
+"HRRR wind, hotspots + WNW masked",ch4,1496,746.7,2403,1135,40,1825,2413
+"HRRR wind, CH4 hotspots masked",ch4,1489,772.8,2373,1135,40,1816,2402
+"HRRR wind, no mask",ch4,1478,729.4,2357,1135,40,1803,2384
+"HRRR wind, + corridor masked",ch4,1537,815,2476,1135,40,1874,2479
+"HRRR wind, masked, bins downwind of other CH4 sources dropped",ch4,749.7,337.7,1813,133,19,914.3,1209
+"CCND wind, hotspots + WNW masked",ch4,867.2,357.7,1387,1552,47,1058,1399
+"HRRR wind, hotspots + WNW masked",H2S,8.939,1.11,16.95,1050,39,10.9,14.42
+"CCND wind, hotspots + WNW masked",H2S,16.08,0.7041,30.19,1359,46,19.61,25.94

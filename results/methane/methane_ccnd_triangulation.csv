@@ -1,0 +1,56 @@
+variant,sector,tracer,n_5s,days,excess,lo,hi,unit
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Hite only,ch4,1552,47,47.83,32.88,69.19,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Hite only,H2S,1359,46,2.167,1.935,2.422,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Hite only,Benzene,1217,40,0.2704,0.2125,0.3388,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Hite only,Toluene,1196,40,0.6168,0.44,0.8479,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Hite only,HCN,277,6,0.9126,0.1954,1.517,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Suncor only,ch4,2037,59,31.11,24.34,38.74,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Suncor only,H2S,1643,59,2.038,1.866,2.222,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Suncor only,Benzene,1389,46,0.2647,0.195,0.3779,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Suncor only,Toluene,1388,46,0.5159,0.4063,0.6585,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",Suncor only,HCN,330,9,0.6043,0.3757,0.9101,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",both,ch4,1558,62,32.4,24.11,42.9,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",both,H2S,1341,60,2.088,1.887,2.346,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",both,Benzene,1189,51,0.219,0.1579,0.3082,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",both,Toluene,1185,51,0.496,0.2729,0.8502,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",both,HCN,430,12,0.4979,0.3437,0.7584,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",control,ch4,35220,143,24.3,19.22,31.08,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",control,H2S,30050,141,1.959,1.906,2.022,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",control,Benzene,27500,121,0.2105,0.1744,0.254,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",control,Toluene,27150,121,0.3862,0.3286,0.4484,ppb
+"CCND regional wind (CM8-scaled), hotspots + WNW masked",control,HCN,4736,25,0.6146,0.4352,0.8996,ppb
+"HRRR wind, same bins",Hite only,ch4,909,30,73.94,45.33,115.8,ppb
+"HRRR wind, same bins",Hite only,H2S,829,29,2.074,1.903,2.246,ppb
+"HRRR wind, same bins",Hite only,Benzene,765,28,0.3375,0.2444,0.4397,ppb
+"HRRR wind, same bins",Hite only,Toluene,762,28,0.7521,0.4341,1.121,ppb
+"HRRR wind, same bins",Hite only,HCN,206,7,0.5672,0.4033,1.847,ppb
+"HRRR wind, same bins",Suncor only,ch4,1840,54,30.88,22.76,41.55,ppb
+"HRRR wind, same bins",Suncor only,H2S,1661,54,2.241,2.058,2.443,ppb
+"HRRR wind, same bins",Suncor only,Benzene,1523,46,0.3367,0.2594,0.4333,ppb
+"HRRR wind, same bins",Suncor only,Toluene,1519,46,0.5855,0.3862,0.868,ppb
+"HRRR wind, same bins",Suncor only,HCN,534,12,0.6571,0.2968,1.238,ppb
+"HRRR wind, same bins",both,ch4,881,53,35.31,24.55,52.3,ppb
+"HRRR wind, same bins",both,H2S,767,51,2.012,1.803,2.275,ppb
+"HRRR wind, same bins",both,Benzene,788,46,0.2284,0.1826,0.2948,ppb
+"HRRR wind, same bins",both,Toluene,785,45,0.5017,0.3135,0.6897,ppb
+"HRRR wind, same bins",both,HCN,263,12,0.5882,0.379,0.8058,ppb
+"HRRR wind, same bins",control,ch4,38000,145,25.24,20.19,31.39,ppb
+"HRRR wind, same bins",control,H2S,32290,145,1.955,1.903,2.014,ppb
+"HRRR wind, same bins",control,Benzene,29380,120,0.2046,0.1726,0.2421,ppb
+"HRRR wind, same bins",control,Toluene,28600,120,0.405,0.3487,0.4743,ppb
+"HRRR wind, same bins",control,HCN,5328,26,0.5498,0.4098,0.7567,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Hite event,ch4,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Hite event,H2S,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Hite event,Benzene,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Hite event,Toluene,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Hite event,HCN,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Refinery event,ch4,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Refinery event,H2S,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Refinery event,Benzene,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Refinery event,Toluene,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked",CCND Refinery event,HCN,0,0,,,,ppb
+"CCND event label (2025), hotspots + WNW masked","2025, no CCND event",ch4,16560,41,31.97,26.39,39.39,ppb
+"CCND event label (2025), hotspots + WNW masked","2025, no CCND event",H2S,16240,41,1.955,1.887,2.039,ppb
+"CCND event label (2025), hotspots + WNW masked","2025, no CCND event",Benzene,15560,39,0.2406,0.2044,0.2893,ppb
+"CCND event label (2025), hotspots + WNW masked","2025, no CCND event",Toluene,15510,40,0.3771,0.3311,0.4264,ppb
+"CCND event label (2025), hotspots + WNW masked","2025, no CCND event",HCN,13010,36,0.8302,0.5674,1.147,ppb

@@ -1,0 +1,201 @@
+variant,sector,tracer,n_5s,days,excess,lo,hi,unit
+"HRRR wind, no mask",Hite only,ch4,1135,40,78.78,47.92,123.1,ppb
+"HRRR wind, no mask",Hite only,H2S,1050,39,2.123,1.966,2.289,ppb
+"HRRR wind, no mask",Hite only,Benzene,851,37,0.3473,0.2614,0.4435,ppb
+"HRRR wind, no mask",Hite only,Toluene,843,37,0.8216,0.4741,1.214,ppb
+"HRRR wind, no mask",Hite only,HCN,221,10,0.6135,0.4122,1.754,ppb
+"HRRR wind, no mask",Suncor only,ch4,2598,72,32.87,25.24,41.94,ppb
+"HRRR wind, no mask",Suncor only,H2S,2281,72,2.211,2.07,2.366,ppb
+"HRRR wind, no mask",Suncor only,Benzene,2069,60,0.3191,0.254,0.3933,ppb
+"HRRR wind, no mask",Suncor only,Toluene,2069,60,0.5436,0.3796,0.7583,ppb
+"HRRR wind, no mask",Suncor only,HCN,803,21,1,0.5815,1.533,ppb
+"HRRR wind, no mask",both,ch4,1297,72,47.85,35.44,66.03,ppb
+"HRRR wind, no mask",both,H2S,1169,70,2.089,1.908,2.301,ppb
+"HRRR wind, no mask",both,Benzene,1158,63,0.2382,0.1997,0.2868,ppb
+"HRRR wind, no mask",both,Toluene,1164,63,0.4683,0.326,0.6136,ppb
+"HRRR wind, no mask",both,HCN,407,19,1.139,0.6732,1.72,ppb
+"HRRR wind, no mask",control,ch4,50020,173,27.65,22.87,33.95,ppb
+"HRRR wind, no mask",control,H2S,41970,173,1.977,1.926,2.03,ppb
+"HRRR wind, no mask",control,Benzene,36940,141,0.211,0.1833,0.2452,ppb
+"HRRR wind, no mask",control,Toluene,36070,141,0.4019,0.3483,0.4617,ppb
+"HRRR wind, no mask",control,HCN,7726,35,0.6875,0.5158,0.9536,ppb
+"HRRR wind, CH4 hotspots masked",Hite only,ch4,1135,40,78.78,48.95,123.1,ppb
+"HRRR wind, CH4 hotspots masked",Hite only,H2S,1050,39,2.123,1.963,2.292,ppb
+"HRRR wind, CH4 hotspots masked",Hite only,Benzene,851,37,0.3473,0.2659,0.439,ppb
+"HRRR wind, CH4 hotspots masked",Hite only,Toluene,843,37,0.8216,0.4518,1.214,ppb
+"HRRR wind, CH4 hotspots masked",Hite only,HCN,221,10,0.6135,0.4075,1.716,ppb
+"HRRR wind, CH4 hotspots masked",Suncor only,ch4,2598,72,32.87,25.1,41.93,ppb
+"HRRR wind, CH4 hotspots masked",Suncor only,H2S,2281,72,2.211,2.079,2.37,ppb
+"HRRR wind, CH4 hotspots masked",Suncor only,Benzene,2069,60,0.3191,0.2563,0.3962,ppb
+"HRRR wind, CH4 hotspots masked",Suncor only,Toluene,2069,60,0.5436,0.3804,0.7641,ppb
+"HRRR wind, CH4 hotspots masked",Suncor only,HCN,803,21,1,0.5767,1.507,ppb
+"HRRR wind, CH4 hotspots masked",both,ch4,1262,72,47.94,35.49,64.99,ppb
+"HRRR wind, CH4 hotspots masked",both,H2S,1136,70,2.069,1.886,2.278,ppb
+"HRRR wind, CH4 hotspots masked",both,Benzene,1124,63,0.2405,0.1999,0.293,ppb
+"HRRR wind, CH4 hotspots masked",both,Toluene,1130,63,0.4702,0.3295,0.6143,ppb
+"HRRR wind, CH4 hotspots masked",both,HCN,394,19,1.118,0.6713,1.666,ppb
+"HRRR wind, CH4 hotspots masked",control,ch4,49720,171,27.28,22.68,33.01,ppb
+"HRRR wind, CH4 hotspots masked",control,H2S,41700,171,1.978,1.925,2.033,ppb
+"HRRR wind, CH4 hotspots masked",control,Benzene,36660,139,0.2103,0.1818,0.2441,ppb
+"HRRR wind, CH4 hotspots masked",control,Toluene,35790,139,0.4008,0.3489,0.4615,ppb
+"HRRR wind, CH4 hotspots masked",control,HCN,7627,35,0.6856,0.5124,0.9431,ppb
+"HRRR wind, hotspots + WNW stretch masked",Hite only,ch4,1135,40,78.78,49.93,125.2,ppb
+"HRRR wind, hotspots + WNW stretch masked",Hite only,H2S,1050,39,2.123,1.965,2.289,ppb
+"HRRR wind, hotspots + WNW stretch masked",Hite only,Benzene,851,37,0.3473,0.2611,0.4416,ppb
+"HRRR wind, hotspots + WNW stretch masked",Hite only,Toluene,843,37,0.8216,0.4737,1.194,ppb
+"HRRR wind, hotspots + WNW stretch masked",Hite only,HCN,221,10,0.6135,0.412,1.681,ppb
+"HRRR wind, hotspots + WNW stretch masked",Suncor only,ch4,2598,72,32.87,25.71,42.27,ppb
+"HRRR wind, hotspots + WNW stretch masked",Suncor only,H2S,2281,72,2.211,2.078,2.366,ppb
+"HRRR wind, hotspots + WNW stretch masked",Suncor only,Benzene,2069,60,0.3191,0.2541,0.3956,ppb
+"HRRR wind, hotspots + WNW stretch masked",Suncor only,Toluene,2069,60,0.5436,0.3856,0.754,ppb
+"HRRR wind, hotspots + WNW stretch masked",Suncor only,HCN,803,21,1,0.5908,1.54,ppb
+"HRRR wind, hotspots + WNW stretch masked",both,ch4,1242,72,47.38,35.09,64.21,ppb
+"HRRR wind, hotspots + WNW stretch masked",both,H2S,1118,70,2.072,1.886,2.303,ppb
+"HRRR wind, hotspots + WNW stretch masked",both,Benzene,1106,63,0.2401,0.1995,0.2912,ppb
+"HRRR wind, hotspots + WNW stretch masked",both,Toluene,1112,63,0.4714,0.3336,0.6214,ppb
+"HRRR wind, hotspots + WNW stretch masked",both,HCN,388,19,1.096,0.6712,1.641,ppb
+"HRRR wind, hotspots + WNW stretch masked",control,ch4,49630,171,27.04,22.14,32.15,ppb
+"HRRR wind, hotspots + WNW stretch masked",control,H2S,41620,171,1.979,1.924,2.033,ppb
+"HRRR wind, hotspots + WNW stretch masked",control,Benzene,36580,139,0.2101,0.1813,0.2439,ppb
+"HRRR wind, hotspots + WNW stretch masked",control,Toluene,35710,139,0.4001,0.3453,0.4617,ppb
+"HRRR wind, hotspots + WNW stretch masked",control,HCN,7599,35,0.6847,0.5082,0.9557,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Hite only,ch4,1135,40,78.78,48.97,122.7,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Hite only,H2S,1050,39,2.123,1.972,2.278,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Hite only,Benzene,851,37,0.3473,0.2636,0.4367,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Hite only,Toluene,843,37,0.8216,0.4876,1.226,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Hite only,HCN,221,10,0.6135,0.4089,1.742,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Suncor only,ch4,2598,72,32.87,25.44,41.87,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Suncor only,H2S,2281,72,2.211,2.065,2.37,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Suncor only,Benzene,2069,60,0.3191,0.2599,0.393,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Suncor only,Toluene,2069,60,0.5436,0.3853,0.7679,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",Suncor only,HCN,803,21,1,0.5823,1.502,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",both,ch4,1171,60,45.08,32.83,61.62,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",both,H2S,1052,58,2.084,1.889,2.334,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",both,Benzene,1047,53,0.2343,0.1942,0.2877,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",both,Toluene,1053,53,0.4674,0.3198,0.6204,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",both,HCN,365,17,0.9848,0.5704,1.457,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",control,ch4,49220,168,25.63,21.23,30.58,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",control,H2S,41240,168,1.978,1.925,2.035,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",control,Benzene,36220,135,0.2091,0.1792,0.2456,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",control,Toluene,35360,135,0.3982,0.3405,0.4587,ppb
+"HRRR wind, hotspots + WNW + rail/river corridor masked",control,HCN,7501,35,0.6812,0.4951,0.9524,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Hite only,ch4,133,19,67.66,44.02,144,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Hite only,H2S,118,18,2.479,2.027,3.403,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Hite only,Benzene,130,17,0.4496,0.2396,0.6472,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Hite only,Toluene,130,17,0.7859,0.4095,1.103,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Hite only,HCN,51,5,0.5834,0.3779,1.884,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Suncor only,ch4,2598,72,32.87,25.53,41.94,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Suncor only,H2S,2281,72,2.211,2.061,2.365,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Suncor only,Benzene,2069,60,0.3191,0.2529,0.3901,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Suncor only,Toluene,2069,60,0.5436,0.387,0.759,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",Suncor only,HCN,803,21,1,0.5921,1.547,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",both,ch4,869,60,40.18,28.31,59,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",both,H2S,777,59,2.021,1.818,2.258,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",both,Benzene,777,53,0.2142,0.1726,0.2719,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",both,Toluene,783,52,0.4926,0.307,0.6896,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",both,HCN,290,18,1.055,0.626,1.636,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",control,ch4,49460,171,26.82,22.12,32.13,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",control,H2S,41460,171,1.977,1.925,2.035,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",control,Benzene,36420,139,0.2096,0.1807,0.2437,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",control,Toluene,35550,139,0.3998,0.3448,0.461,ppb
+"HRRR wind, hotspots + WNW masked, bins downwind of them dropped",control,HCN,7526,35,0.6774,0.4917,0.9352,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Hite only,ch4,1167,49,73.31,48.23,116.5,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Hite only,H2S,1067,48,2.19,1.966,2.471,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Hite only,Benzene,1042,43,0.3423,0.2246,0.5238,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Hite only,Toluene,982,43,0.4928,0.3541,0.6424,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Hite only,HCN,300,10,0.7005,0.4158,1.387,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Suncor only,ch4,2688,77,29.86,24.23,36.37,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Suncor only,H2S,2282,74,2.225,2.071,2.395,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Suncor only,Benzene,1949,63,0.3676,0.2932,0.4599,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Suncor only,Toluene,1945,64,0.7117,0.4606,1.036,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",Suncor only,HCN,615,18,0.7428,0.4256,1.243,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",both,ch4,1718,71,46.59,35.78,62.24,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",both,H2S,1530,69,2.131,2.026,2.26,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",both,Benzene,1339,63,0.2295,0.1948,0.2694,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",both,Toluene,1352,63,0.4402,0.3258,0.602,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",both,HCN,493,19,1.424,0.7046,1.793,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",control,ch4,46900,172,27.02,22.08,32.51,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",control,H2S,39470,172,1.981,1.928,2.037,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",control,Benzene,34940,140,0.2109,0.1807,0.2468,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",control,Toluene,34080,140,0.379,0.3275,0.4372,ppb
+"HRRR wind rotated -15 deg, hotspots + WNW masked",control,HCN,7143,36,0.6949,0.5176,0.9519,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Hite only,ch4,1116,39,75.82,40.9,137.2,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Hite only,H2S,1028,39,2.138,1.972,2.341,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Hite only,Benzene,956,35,0.3156,0.2431,0.4084,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Hite only,Toluene,954,35,0.6895,0.4693,0.9044,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Hite only,HCN,195,6,1.199,0.4134,1.909,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Suncor only,ch4,2318,61,33.89,27.16,41.74,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Suncor only,H2S,2049,61,2.1,1.969,2.243,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Suncor only,Benzene,1823,51,0.2673,0.2123,0.3384,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Suncor only,Toluene,1818,51,0.389,0.2794,0.5367,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",Suncor only,HCN,808,21,1.045,0.64,1.434,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",both,ch4,1082,59,37.41,26.86,54.33,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",both,H2S,966,59,1.986,1.827,2.185,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",both,Benzene,960,53,0.2187,0.1626,0.2923,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",both,Toluene,958,53,0.3686,0.2274,0.5524,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",both,HCN,228,16,1.267,0.8072,1.946,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",control,ch4,52440,172,26.68,22.44,31.74,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",control,H2S,43820,172,1.984,1.93,2.037,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",control,Benzene,38060,141,0.21,0.1825,0.2428,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",control,Toluene,37180,141,0.3948,0.3443,0.4484,ppb
+"HRRR wind rotated +15 deg, hotspots + WNW masked",control,HCN,7874,34,0.7008,0.5149,0.9687,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Hite only,ch4,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Hite only,H2S,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Hite only,Benzene,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Hite only,Toluene,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Hite only,HCN,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Suncor only,ch4,480,42,63.55,47.76,81.5,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Suncor only,H2S,449,42,2.555,2.272,2.894,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Suncor only,Benzene,430,39,0.6427,0.497,0.782,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Suncor only,Toluene,429,39,0.9043,0.7198,1.064,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",Suncor only,HCN,106,11,1.078,0.566,1.602,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",both,ch4,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",both,H2S,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",both,Benzene,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",both,Toluene,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",both,HCN,0,0,,,,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",control,ch4,2636,99,31.8,26.23,38.53,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",control,H2S,2168,99,2.076,1.933,2.226,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",control,Benzene,1650,75,0.3383,0.2499,0.4559,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",control,Toluene,1671,75,0.6212,0.5059,0.7429,ppb
+"HRRR wind, 0.3-1 km, hotspots + WNW masked",control,HCN,366,15,0.9539,0.4382,1.763,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Hite only,ch4,575,31,138.3,87.99,214,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Hite only,H2S,531,30,2.341,2.123,2.595,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Hite only,Benzene,451,28,0.432,0.3195,0.5977,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Hite only,Toluene,442,28,0.8941,0.5656,1.321,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Hite only,HCN,160,6,0.5756,0.3845,1.845,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Suncor only,ch4,1002,34,28.31,15.47,43.97,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Suncor only,H2S,914,32,2.224,1.996,2.512,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Suncor only,Benzene,852,27,0.2671,0.174,0.3872,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Suncor only,Toluene,850,27,0.6128,0.3101,1.084,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",Suncor only,HCN,392,10,1.083,0.5244,1.676,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",both,ch4,203,34,114.2,70.72,168.2,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",both,H2S,188,32,2.537,2.036,3.104,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",both,Benzene,163,31,0.3336,0.2333,0.4846,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",both,Toluene,169,31,0.4697,0.3739,0.5665,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",both,HCN,53,10,1.467,0.8392,2.224,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",control,ch4,13870,163,23.99,19.48,29.33,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",control,H2S,11820,163,1.993,1.918,2.08,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",control,Benzene,10650,130,0.1996,0.1716,0.2342,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",control,Toluene,9956,130,0.5992,0.4619,0.7504,ppb
+"HRRR wind, 1-2 km, hotspots + WNW masked",control,HCN,2242,34,0.6354,0.4691,0.9001,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Hite only,ch4,560,22,17.7,12.13,25.99,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Hite only,H2S,519,22,1.9,1.721,2.056,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Hite only,Benzene,400,21,0.2519,0.1311,0.3962,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Hite only,Toluene,401,21,0.7418,0.1958,1.388,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Hite only,HCN,61,8,0.713,0.362,1.736,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Suncor only,ch4,1116,52,23.77,16.89,32.21,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Suncor only,H2S,918,52,2.03,1.868,2.175,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Suncor only,Benzene,787,43,0.1986,0.155,0.2576,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Suncor only,Toluene,790,43,0.2734,0.1816,0.4005,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",Suncor only,HCN,305,17,0.8666,0.5302,1.446,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",both,ch4,1242,72,47.38,35.25,63.67,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",both,H2S,1118,70,2.072,1.89,2.288,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",both,Benzene,1106,63,0.2401,0.2002,0.2933,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",both,Toluene,1112,63,0.4714,0.3321,0.6164,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",both,HCN,388,19,1.096,0.6728,1.665,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",control,ch4,33120,171,27.94,22.48,34.63,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",control,H2S,27630,171,1.965,1.915,2.021,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",control,Benzene,24280,139,0.206,0.1738,0.246,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",control,Toluene,24080,139,0.3024,0.2481,0.367,ppb
+"HRRR wind, 2-3 km, hotspots + WNW masked",control,HCN,4991,35,0.6871,0.5068,0.9422,ppb

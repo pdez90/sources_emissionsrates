@@ -1,0 +1,10 @@
+variant,sector,n_5s,dCH4_over_dH2S,dCH4_over_dBenzene
+HRRR sectors,control,41620,14.11,132.3
+HRRR sectors,both,1118,23.46,186
+HRRR sectors,Suncor only,2281,15.05,104.7
+HRRR sectors,Hite only,1050,37.55,242.8
+CCND-wind sectors,control,30050,12.58,113.9
+CCND-wind sectors,Hite only,1359,23.77,202.4
+CCND-wind sectors,both,1341,16.27,145.7
+CCND-wind sectors,Suncor only,1643,15.83,132.8
+CCND event labels,"2025, no CCND event",16240,16.48,131.4
