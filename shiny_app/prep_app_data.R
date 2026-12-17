@@ -59,3 +59,4 @@ PUB <- file.path(REPO, "shiny_app", "public_data"); dir.create(PUB, showWarnings
 for (f in c("meta.rds", "ccnd_hourly.rds", "ccnd_h2s_5min.rds", "wind_regional.rds", "birch_1min.rds", "events.rds", "results.rds"))
   file.copy(file.path(OUT, f), file.path(PUB, f), overwrite = TRUE)
 cat("done ->", OUT, "(private) and", PUB, "(public)\n")
+source(file.path(REPO, "shiny_app", "prep_findings.R"))

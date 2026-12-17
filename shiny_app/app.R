@@ -9,7 +9,7 @@ DATA <- Find(function(d) file.exists(file.path(d, "meta.rds")), c("data", file.p
 ld <- function(f) { p <- file.path(DATA, f); if (file.exists(p)) readRDS(p) else NULL }
 META <- ld("meta.rds"); H <- ld("ccnd_hourly.rds"); H5 <- ld("ccnd_h2s_5min.rds"); WR <- ld("wind_regional.rds")
 N5 <- ld("ccnd_native5.rds"); B1 <- ld("birch_1min.rds"); EV <- ld("events.rds"); RES <- ld("results.rds")
-MOB <- ld("mobile_1hz.rds"); MOBS <- ld("mobile_summary.rds")
+MOB <- ld("mobile_1hz.rds"); MOBS <- ld("mobile_summary.rds"); FIND <- ld("findings.rds")
 if (is.null(META)) stop("No app data. Run: Rscript shiny_app/prep_app_data.R")
 PRIVATE <- !is.null(N5) || !is.null(MOB)
 TS_SRC <- c("Published 1-h means" = "hourly", "Published 5-min steps (H2S)" = "5min"); if (!is.null(N5)) TS_SRC <- c(TS_SRC, "Native 5-min (Onterris; 2024-25)" = "native5")
@@ -95,6 +95,76 @@ sig <- function(d) { d <- copy(d); for (j in names(d)) if (is.numeric(d[[j]])) s
 # ============================== UI ==============================
 ui <- page_navbar(
   title = "North Denver H2S explorer", theme = bs_theme(version = 5, bootswatch = "flatly"), fillable = FALSE,
+  nav_panel("Findings",
+    navset_card_tab(
+      nav_panel("Summary",
+        div(style = "max-width: 1100px;",
+          h4("From plume encounters to annual emissions"),
+          intro("This page summarises the current results (built ", textOutput("f_built", inline = TRUE), "). They are",
+            " working results for a manuscript in preparation, not final values."),
+          h5("How much H2S does Hite emit?"),
+          intro("Reference-grade measurements and simulation-calibrated inversions point to about 20 tonnes of H2S a year",
+            " (roughly 16 to 23 by the more defensible methods), about ten times the 1.9 t/yr reported for the site's",
+            " cogeneration plant. The full-network estimate of 20.7 t/yr is the historical reference. The preferred",
+            " estimates now use only the Teledyne T101 sites (CM1, CM2, CM7, CM8, CM10), which agree with each other across",
+            " background methods; the original low-cost sensors do not. Uncertainty in how the air moves (the dispersion",
+            " model) remains the largest source of error."),
+          h5("Why four mobile plume peaks imply 1,036 t/yr"),
+          intro("An earlier mobile study annualised four selected plume peaks to an average of 1,036 t/yr. Simulations with a",
+            " known source reproduce this gap through peak selection, background variability, instrument resolution and",
+            " mismatched averaging times. Three of the four encounters can be reproduced with no source at Hite at all.",
+            " The same selection effect appears at the Suncor refinery for H2S and benzene, so it is a property of the",
+            " method, not of the plant."),
+          h5("When to monitor"),
+          intro("All 339 routine mobile deployments were in the daytime, yet weekday working hours account for only about",
+            " 18% of the H2S concentration burden attributed to Hite. At the nearest community monitor (CM8), 77% of the",
+            " observed H2S burden occurs in conditions too calm or variable to attribute to a source, and 94% of the 211",
+            " hours-long episodes above 10 ppb (April to December 2025) began between 6 pm and 8 am. Night drives by CDPHE",
+            " in June and August 2026 found sustained H2S of 100 to 600 ppb beside the plant and the Delgany interceptor,",
+            " with methanethiol."),
+          h5("Different questions need different monitoring"),
+          tableOutput("f_objectives"),
+          note("Suggested by the virtual-campaign experiments at Hite; not tested at other facilities."))),
+      nav_panel("H2S estimate",
+        intro("Annual H2S from Hite (t/yr) by sensor group, background method and dispersion model. 'Calibrated' corrects",
+          " each estimate using simulations with a known emission rate (5-95% range in brackets). The original",
+          " sensors give unstable results that depend strongly on the background method."),
+        DTOutput("f_factorial"),
+        note("Background: q10_6h = rolling 10th percentile over 6 h; crosswind = matched crosswind sites; gam = joint",
+             " background model. Birch is CDPHE's Birch Street T101 (Oct-Dec 2025 only).")),
+      nav_panel("Dispersion models",
+        intro("Each row simulates a year of observations with one dispersion model as 'truth' and estimates emissions with",
+          " another. Both models do well against their own simulations (AERMOD 15.6, Gaussian 22.9 t/yr implied), but",
+          " differ when the assumptions are crossed (28 to 56 t/yr). These are sensitivity experiments, not",
+          " measurements of the true rate."),
+        DTOutput("f_cross"),
+        h5("Night-time stability (no H2S data used)"),
+        intro("A Gaussian model that treats every night as neutral gives about 100 t/yr. The meteorological record does not",
+          " support that assumption: AERMET classifies about 84% of night transport hours as stable or slightly stable.",
+          " That result is kept as a less-supported sensitivity."),
+        DTOutput("f_stab")),
+      nav_panel("Monitoring design",
+        intro("Virtual campaigns drawn from the continuous 2025 record, each with the same sampling budget. The table gives",
+          " the budget at which 90% of campaigns come within +/-50% of the full-record estimate."),
+        DTOutput("f_budget"),
+        h5("All objectives at each budget"), DTOutput("f_obj_all"),
+        note("capture_top5 = share of the top 5% of concentration hours captured; within50_q10 = share of campaigns within",
+             " +/-50% (reference estimator); med_ratio = median ratio to the full-record estimate.")),
+      nav_panel("Mobile peaks",
+        h5("Audit of the four mobile plume encounters"), DTOutput("f_audit"),
+        h5("Peak selection at a second facility (Suncor)"),
+        intro("Inflation = estimate / true rate in simulations with a known Suncor source; Hite shown for comparison."),
+        DTOutput("f_suncor")),
+      nav_panel("Night sulfur",
+        intro("Methanethiol from CDPHE's PTR mass spectrometer on the June and August 2026 night drives, against H2S. These",
+          " are unit-mass values: other ions at the same mass may contribute, so the ratios are provisional. Near the",
+          " Delgany interceptor there is about eight times more methanethiol per ppb of H2S than beside the plant."),
+        DTOutput("f_mt")),
+      nav_panel("Methane & satellite",
+        intro("Probability that 12 Carbon Mapper overpasses all miss Hite's methane, by total rate and how it is split",
+          " (N = number of separate emitters, d = share of time each emits). A concentrated source of a few hundred kg/h",
+          " would almost certainly have been seen; the same total spread over many intermittent sources often would not."),
+        DTOutput("f_sat")))),
   nav_panel("Map",
     layout_sidebar(sidebar = sidebar(width = 300,
         selectInput("m_sp", "Pollutant", SP_CHOICES, "h2s"),
@@ -215,8 +285,10 @@ ui <- page_navbar(
       nav_panel("H2S emission rates",
         intro("The model estimates each source's H2S emissions by comparing what the monitors measured with what a Gaussian",
           " plume model predicts for a known emission rate. It uses every period when a monitor sat downwind of the source,",
-          " including the many periods without a plume, so that a few large plumes do not inflate the result. Hite emits about",
-          " 21 tonnes a year in 2025, roughly 11 times the only H2S reported for the site. The Suncor refinery comes to about",
+          " including the many periods without a plume, so that a few large plumes do not inflate the result. With the full",
+          " network (the historical reference shown here) Hite emits about 21 tonnes a year in 2025, roughly 11 times the only",
+          " H2S reported for the site; the preferred estimates, from the reference-grade T101 sites only, are about 16 to 23",
+          " (see Findings). The Suncor refinery comes to about",
           " 7 tonnes a year, but fictitious sources placed where nothing is known to emit receive 5 to 19 tonnes a year from the",
           " same method, so the refinery figure is best read as an upper bound. The two asphalt plants come to about 19 tonnes a",
           " year by this method and 22 by a joint fit of all sources, about twice the 9.3 they report. They sit 2.4 to 9 km from",
@@ -418,6 +490,24 @@ ui <- page_navbar(
 
 # ============================== server ==============================
 server <- function(input, output, session) {
+  # ---- Findings ----
+  fd <- function(k) { x <- FIND[[k]]; req(x); sig(x) }
+  output$f_built <- renderText(if (is.null(FIND)) "not available" else format(FIND$built))
+  output$f_objectives <- renderTable(data.table(Objective = c("Find pollution hotspots", "Investigate odour episodes", "Estimate representative emissions",
+      "Characterise community concentrations", "Identify individual emitting processes"),
+    `Strategy suggested by the results` = c("Targeted mobile monitoring", "Event-triggered and night-time monitoring",
+      "Temporally diverse sampling that keeps non-plume observations", "Continuous monitoring, including stagnant periods",
+      "Near-source measurements and better spatial constraints")), striped = TRUE)
+  output$f_factorial <- renderDT({ x <- fd("factorial"); DT_(x[, .(transport, sensors = row, background, estimate = Q, lo, hi, calibrated, cal_p05, cal_p95)], n = 25) })
+  output$f_cross <- renderDT({ x <- fd("crossmodel"); DT_(x[, .(pairing, slope, intercept, `ratio at 20 t/yr` = ratio20, `real estimate` = real_estimate, `implied rate` = Q_true_implied, p05, p95)]) })
+  output$f_stab <- renderDT(DT_(fd("stability"), n = 15))
+  output$f_budget <- renderDT({ x <- FIND$budget; req(x); DT_(dcast(x, type + estimator ~ design, value.var = "budget_for_90pct_within50"), n = 10) })
+  output$f_obj_all <- renderDT({ x <- fd("objectives"); DT_(x[, .(type, budget, design, within50_q10, med_ratio_q10, within50_cw, capture_top5, P_detect, P_attr_correct)], n = 15) })
+  output$f_audit <- renderDT(DT_(fd("audit"), n = 15))
+  output$f_suncor <- renderDT(DT_(fd("suncor_peak"), n = 15))
+  output$f_mt <- renderDT({ x <- fd("methanethiol"); DT_(x[, .(episode = label, start, end, `CH3SH median (ppb)` = mt_median, `CH3SH 1-min max` = mt_max_1min,
+    `H2S max (ppb)` = h2s_max_workbook, r = r10, `slope (ppb/ppb)` = slope10)]) })
+  output$f_sat <- renderDT(DT_(fd("satellite"), n = 20))
   # ---------- Map ----------
   site_stats <- reactive({
     k <- input$m_sp; t0 <- as.POSIXct(paste(input$m_dr[1], "00:00"), tz = TZ); t1 <- as.POSIXct(paste(input$m_dr[2], "23:59"), tz = TZ)

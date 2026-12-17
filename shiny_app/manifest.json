@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "locale": "en_US",
+  "locale": "C",
   "platform": "4.3.3",
   "metadata": {
     "appmode": "shiny",
@@ -2129,7 +2129,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "0b3536d657550e19b3e791ead144f405"
+      "checksum": "27e169b502a6c9f84af81b66866c1ed5"
     },
     "public_data/birch_1min.rds": {
       "checksum": "96624a31404a1e1fe5ac0d68442eb74c"
@@ -2142,6 +2142,9 @@
     },
     "public_data/events.rds": {
       "checksum": "4b4eab62689b3fea426c6e40cdbac988"
+    },
+    "public_data/findings.rds": {
+      "checksum": "de9c19fc8c98148a1444481d1997deab"
     },
     "public_data/meta.rds": {
       "checksum": "54d35f24e019b0eef65a36487ffbae3e"
