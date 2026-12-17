@@ -1,0 +1,12 @@
+pollutant,estimator,inflation_median,p05,p95,share_reps_with_value,kept_median
+H2S,peak,57.97,22.96,152.8,1,2
+benzene,peak,139.1,85.58,203.3,1,19
+H2S,plume_cond,32.62,28.88,42.05,1,2
+benzene,plume_cond,27.33,23.27,82.57,1,19
+H2S,zeros,10.4,10.25,10.8,1,2
+benzene,zeros,5.712,5.159,7.951,1,19
+H2S,zeros_offaxis,1.062,0.977,1.608,1,2
+benzene,zeros_offaxis,0.8781,0.2574,3.186,1,19
+"H2S (Hite, step 55 M3)",peak,26.78,13.58,63.37,1,4
+"H2S (Hite, step 55 M3)",zeros,4.309,4.099,4.539,1,4
+"H2S (Hite, step 55 M3)",zeros_offaxis,0.738,,,1,4
