@@ -1,0 +1,6 @@
+interval_s,peak_encounter_mean,zeros_retained_mean,chain_mean,n_days_with_plume,plumes_kept,axis_rows,rows,inflation_peak_over_zr,placebo_share_positive,placebo_chain_med,sim25_chain_ratio,sim25_chain_ratio_p05,sim25_chain_ratio_p95,sim25_zr_ratio,sim25_zr_ratio_p05,sim25_zr_ratio_p95,sim25_p_keep,share_bias_removed_by_averaging,share_bias_removed_by_estimator_switch
+1,1032,292.8,1224,3,3,1765,54740,3.523,0.2175,803,30.11,15.92,64.4,0.8825,-0.4907,11,0.2175,0,1.037
+5,782.5,261.2,1930,1,1,959,12160,2.996,0.1325,585.3,23.24,12.81,42.97,0.9974,-0.3738,9.563,0.13,0.07608,1.037
+10,615.6,233.9,1643,1,1,575,6094,2.632,0.0475,420.5,16.82,6.193,49.54,1.152,-0.1146,8.101,0.0475,0.171,1.037
+30,275.8,135.8,,0,0,207,2045,2.031,0,,,,,1.324,0,5.113,0,,1.037
+60,170.3,115,,0,0,106,1027,1.482,0,,,,,1.135,0,3.889,0,,1.037
