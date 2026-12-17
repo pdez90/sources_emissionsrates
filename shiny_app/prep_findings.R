@@ -13,6 +13,7 @@ F <- list(
   satellite   = rdf("methane/satellite_nondetection_summary.csv"),
   audit       = rdf("mobile_audit/mobile_audit_summary.csv"),
   suncor_peak = rdf("suncor_peak/suncor_peak_inflation.csv"),
+  averaging   = rdf("89_mobile_averaging_interval.csv"),
   built       = Sys.Date())
 for (d in c("data", "public_data")) { o <- file.path(REPO, "shiny_app", d); dir.create(o, showWarnings = FALSE); saveRDS(F, file.path(o, "findings.rds"), compress = "xz") }
 cat("findings.rds:", paste(names(F)[!vapply(F, is.null, TRUE)], collapse = ", "), "\n")
