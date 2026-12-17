@@ -112,9 +112,10 @@ fC <- rep(NA_real_, nrow(J)); fC[ok] <- fp_points(J$lat[ok], J$lon[ok], W$U, W$V
 emis <- function(fp, sec, keep, label, var = "dch4", mw = MW_CH4) {
   ax <- keep & !is.na(sec) & sec == "Hite only" & is.finite(J[[var]]) & is.finite(fp) & fp > 0; ct <- keep & !is.na(sec) & sec == "control" & is.finite(J[[var]])
   conv <- MWH/mw                                                                 # fp_points is in H2S ppb per g/s; ppb per g/s scales with 1/MW
-  f <- function(ia, ic) { (sum(J[[var]][ia]) - sum(ia)*mean(J[[var]][ic]))/sum(fp[ia]*conv)*TPY_PER_GS }
-  da <- split(which(ax), J$day[ax]); dc <- split(which(ct), J$day[ct]); q <- f(ax, ct)
-  b <- replicate(NB, { ia <- unlist(da[sample(length(da), replace = TRUE)]); ic <- unlist(dc[sample(length(dc), replace = TRUE)]); f(seq_len(nrow(J)) %in% ia, seq_len(nrow(J)) %in% ic) })
+  # ia, ic: row indices; a day drawn k times in the bootstrap enters k times (fixed 2026-12-17: earlier draws were collapsed with %in%)
+  f <- function(ia, ic) { (sum(J[[var]][ia]) - length(ia)*mean(J[[var]][ic]))/sum(fp[ia]*conv)*TPY_PER_GS }
+  da <- split(which(ax), J$day[ax]); dc <- split(which(ct), J$day[ct]); q <- f(which(ax), which(ct))
+  b <- replicate(NB, { ia <- unlist(da[sample(length(da), replace = TRUE)]); ic <- unlist(dc[sample(length(dc), replace = TRUE)]); f(ia, ic) })
   data.table(variant = label, tracer = sub("^d", "", var), Q_tpy = q, lo = quantile(b, .025), hi = quantile(b, .975), n_axis = sum(ax), days = length(da)) }
 T3 <- rbind(emis(J$fpH, sH, m2, "HRRR wind, hotspots + WNW masked"), emis(J$fpH, sH, m1, "HRRR wind, CH4 hotspots masked"), emis(J$fpH, sH, all_ok, "HRRR wind, no mask"),
             emis(J$fpH, sH, m3, "HRRR wind, + corridor masked"), emis(J$fpH, sH, m2 & !J$dw_other_H, "HRRR wind, masked, bins downwind of other CH4 sources dropped"), emis(J$fpC, sC, kC, "CCND wind, hotspots + WNW masked"),
@@ -129,6 +130,20 @@ RAT[, `:=`(mass_ratio_CH4_H2S = CH4_tpy/H2S_tpy, molar_ratio_CH4_H2S = (CH4_tpy/
 REF <- data.table(reference = c("Anaerobic digester biogas (typical composition: 55-70% CH4, H2S 100-10,000 ppmv)", "Car-based CH4 survey estimate for the plant (cited, not reanalysed)"),
                   molar_ratio_CH4_H2S = c("~55-7,000", NA), CH4_tpy = c(NA, "~500 kg/h = ~4,380 t/yr"))
 fwrite(T3[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "methane_hite_emission.csv"))
+# seasonal breakdown of the primary CH4 estimate (HRRR wind, hotspots + WNW masked): pooled within season (control from the same
+# season), day-block bootstrap; per-day estimates (each day's axis bins against the season's control mean) and the share <= 0
+seasonal <- function(fp, sec, keep, var = "dch4", mw = MW_CH4) { conv <- MWH/mw; mo <- as.integer(format(J$day, "%m")); se <- c("winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter")[mo]
+  ax <- keep & !is.na(sec) & sec == "Hite only" & is.finite(J[[var]]) & is.finite(fp) & fp > 0; ct <- keep & !is.na(sec) & sec == "control" & is.finite(J[[var]])
+  f <- function(ia, ic) (sum(J[[var]][ia]) - length(ia)*mean(J[[var]][ic]))/sum(fp[ia]*conv)*TPY_PER_GS
+  rbindlist(lapply(c("winter", "spring", "summer", "autumn", "all"), function(z) { a <- ax & (z == "all" | se == z); c0 <- ct & (z == "all" | se == z)
+    if (sum(a) < 5 || sum(c0) < 5) return(data.table(season = z, n_axis = sum(a), days = uniqueN(J$day[a])))
+    da <- split(which(a), J$day[a]); dc <- split(which(c0), J$day[c0]); q <- f(which(a), which(c0)); cm <- mean(J[[var]][c0])
+    b <- replicate(NB, f(unlist(da[sample(length(da), replace = TRUE)]), unlist(dc[sample(length(dc), replace = TRUE)])))
+    pd <- sapply(da, function(i) (sum(J[[var]][i]) - length(i)*cm)/sum(fp[i]*conv)*TPY_PER_GS)
+    data.table(season = z, n_axis = sum(a), days = length(da), Q_tpy = q, lo = quantile(b, .025, names = FALSE), hi = quantile(b, .975, names = FALSE), kg_h = q*1000/8766,
+               kg_h_lo = quantile(b, .025, names = FALSE)*1000/8766, kg_h_hi = quantile(b, .975, names = FALSE)*1000/8766, share_days_le0 = mean(pd <= 0), median_day_kg_h = median(pd)*1000/8766) })) }
+SEAS <- seasonal(J$fpH, sH, m2)
+fwrite(SEAS[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "methane_hite_emission_by_season.csv")); print(SEAS)
 fwrite(RAT[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "methane_ch4_h2s_ratio.csv")); fwrite(REF, file.path(OUT, "methane_reference_values.csv"))
 fwrite(HS, file.path(OUT, "methane_masked_sources.csv"))
 print(T3); print(RAT)

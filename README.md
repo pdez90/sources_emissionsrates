@@ -261,6 +261,13 @@ inversion there puts roughly 0.6 t CH4/h at Hite. These steps use this repo's ar
   left unexplained. Car 435 kg/h: 95% at f = 2%, 73% at 10%, 39% at 20%, ~0 at 30%; CDPHE 171: gone by f = 10-15%; bottom-up 223: by f = 15%.
   October 2025 DMR (277 mg/L, 132.7 t BOD5/d at the DMR flow of 126.5 MGD) gives car 0.079 kg CH4/kg BOD (0.077 at 130 MGD).
 
+## Step 60 bootstrap fix (2026-12-17)
+The day-block bootstrap of the step-60 mobile CH4/H2S emission collapsed days drawn more than once (`%in%`), so its intervals were
+too narrow. Fixed (indices keep multiplicity): primary CH4 1,496 t/yr, 95% 639-2,725 (was 747-2,403); 171 kg/h (73-311, was 85-274).
+H2S from the vans 8.9 t/yr (-1.2 to 20.1; was 1.1-17.0). Point estimates are unchanged. No other bootstrap in the repo had the pattern.
+Seasonal breakdown (`results/methane/methane_hite_emission_by_season.csv`, season's own control): winter 260 kg/h (15 days), spring 72 (13),
+summer 244 (5), autumn 775 (7); 25% of day estimates are <= 0.
+
 ## CDPHE night mobile surveys (step 69; added 2026-12-17; exploratory)
 8 Dec 2025 (EMU, 1 s) and 9 Mar 2026 (CAT, 2 s), from the CDPHE workbook (not committed; NIGHT_XLSX). Van wind is apparent wind, so
 Birch 1-min wind is used. Dec 8 Hite H2S: zeros-retained 56 t/yr (31-126; 36 with CM8 wind), mean plume 56; the Toxics peak chain keeps

@@ -14,10 +14,10 @@ panel,sector,tracer,unit,n_5s,days,excess,lo,hi
 "a  HRRR wind, CH4 hotspots masked",both,Benzene,ppb,1106,63,0.2401,0.1995,0.2912
 "a  HRRR wind, CH4 hotspots masked",both,Toluene,ppb,1112,63,0.4714,0.3336,0.6214
 "a  HRRR wind, CH4 hotspots masked",both,HCN,ppb,388,19,1.096,0.6712,1.641
-"a  HRRR wind, CH4 hotspots masked",control,ch4,ppb,49630,171,27.04,22.14,32.15
-"a  HRRR wind, CH4 hotspots masked",control,H2S,ppb,41620,171,1.979,1.924,2.033
+"a  HRRR wind, CH4 hotspots masked",control,ch4,ppb,49629,171,27.04,22.14,32.15
+"a  HRRR wind, CH4 hotspots masked",control,H2S,ppb,41619,171,1.979,1.924,2.033
 "a  HRRR wind, CH4 hotspots masked",control,Benzene,ppb,36580,139,0.2101,0.1813,0.2439
-"a  HRRR wind, CH4 hotspots masked",control,Toluene,ppb,35710,139,0.4001,0.3453,0.4617
+"a  HRRR wind, CH4 hotspots masked",control,Toluene,ppb,35711,139,0.4001,0.3453,0.4617
 "a  HRRR wind, CH4 hotspots masked",control,HCN,ppb,7599,35,0.6847,0.5082,0.9557
 "b  CCND regional wind, same masks",Hite only,ch4,ppb,1552,47,47.83,32.88,69.19
 "b  CCND regional wind, same masks",Hite only,H2S,ppb,1359,46,2.167,1.935,2.422
@@ -34,8 +34,8 @@ panel,sector,tracer,unit,n_5s,days,excess,lo,hi
 "b  CCND regional wind, same masks",both,Benzene,ppb,1189,51,0.219,0.1579,0.3082
 "b  CCND regional wind, same masks",both,Toluene,ppb,1185,51,0.496,0.2729,0.8502
 "b  CCND regional wind, same masks",both,HCN,ppb,430,12,0.4979,0.3437,0.7584
-"b  CCND regional wind, same masks",control,ch4,ppb,35220,143,24.3,19.22,31.08
-"b  CCND regional wind, same masks",control,H2S,ppb,30050,141,1.959,1.906,2.022
-"b  CCND regional wind, same masks",control,Benzene,ppb,27500,121,0.2105,0.1744,0.254
-"b  CCND regional wind, same masks",control,Toluene,ppb,27150,121,0.3862,0.3286,0.4484
+"b  CCND regional wind, same masks",control,ch4,ppb,35225,143,24.3,19.22,31.08
+"b  CCND regional wind, same masks",control,H2S,ppb,30046,141,1.959,1.906,2.022
+"b  CCND regional wind, same masks",control,Benzene,ppb,27503,121,0.2105,0.1744,0.254
+"b  CCND regional wind, same masks",control,Toluene,ppb,27154,121,0.3862,0.3286,0.4484
 "b  CCND regional wind, same masks",control,HCN,ppb,4736,25,0.6146,0.4352,0.8996
