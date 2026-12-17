@@ -1,0 +1,5 @@
+night,h2s_rows,share_parked,share_parked_near_calm,share_moving_with_birch_wind_ge08,birch_wind_available,ccnd_available,rows_ge100,rows_ge100_while_parked,h2s_max,rows_HI,h2s_max_moving,h2s_p99_moving,usable_for_emission
+2025.12.08,18190,0.3791,0.3785,0.6209,1,TRUE,0,0,15,0,15,9,moving rows with Birch wind >= 0.8 m/s (62% of rows); parked near-calm rows are concentration evidence only
+2026.03.09,5926,0.09619,0.01485,0.9038,1,TRUE,0,0,45,0,45,20,moving rows with Birch wind >= 0.8 m/s (90% of rows); parked near-calm rows are concentration evidence only
+2026.06.08,14170,0.3581,0.358,0.4081,1,FALSE,3033,2678,416,3033,256,192,moving rows with Birch wind >= 0.8 m/s (41% of rows); parked near-calm rows are concentration evidence only
+2026.08.24,16280,0.5036,0.5036,0,0,FALSE,754,705,607,754,306,55,no: no independent wind (Birch ends 2026-06-30; no CCND); concentration evidence only

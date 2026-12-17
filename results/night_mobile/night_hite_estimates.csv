@@ -1,7 +1,45 @@
-night,estimator,wind,Q,lo,hi,n_axis,n_ctl,axis_mean,ctl_mean,raw_mean_plume
-2025.12.08,"zeros-retained sectors (step 60), 5 s",birch,56.3,31.33,125.62,177,1347,5.22,1.6,
-2025.12.08,"zeros-retained sectors (step 60), 5 s",cm8,35.81,17.93,76.43,193,1304,4.38,1.61,
-2025.12.08,"mean plume, off-axis corrected (step 55), 1-2 s",birch,55.71,31.76,124.81,791,,,,76.23
-2026.03.09,"zeros-retained sectors (step 60), 5 s",birch,6.39,-0.12,13.66,190,969,3.66,2.49,
-2026.03.09,"zeros-retained sectors (step 60), 5 s",cm8,8.97,2.66,24.94,355,1017,4.52,2.41,
-2026.03.09,"mean plume, off-axis corrected (step 55), 1-2 s",birch,1.41,-4.71,7.8,651,,,,15.44
+night,h2s_values,estimator,wind,Q,lo,hi,n_axis,n_ctl,axis_mean,ctl_mean,raw_mean_plume
+2025.12.08,all values,"zeros-retained sectors (step 60), 5 s",birch,56.3,31.33,125.62,177,1347,5.22,1.6,
+2025.12.08,all values,"zeros-retained sectors (step 60), 5 s",cm8,35.81,17.93,76.43,193,1304,4.38,1.61,
+2025.12.08,all values,"mean plume, off-axis corrected (step 55), 1-2 s",birch,55.71,31.76,124.81,791,,,,76.23
+2025.12.08,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",birch,56.3,33.13,125.19,177,1347,5.22,1.6,
+2025.12.08,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",cm8,35.81,16.93,74.04,193,1304,4.38,1.61,
+2025.12.08,HI-flagged values excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,55.71,32.45,124.19,791,,,,76.23
+2025.12.08,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",birch,56.07,31.98,128.03,177,1347,5.2,1.6,
+2025.12.08,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,35.59,15.88,74.14,193,1304,4.36,1.61,
+2025.12.08,stationary near-calm rows excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,55.82,32.48,123.36,791,,,,76.23
+2025.12.08,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",birch,56.07,30.91,125.06,177,1347,5.2,1.6,
+2025.12.08,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,35.59,16.51,77.99,193,1304,4.36,1.61,
+2025.12.08,all stationary rows excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,55.82,32.32,123.7,791,,,,76.23
+2026.03.09,all values,"zeros-retained sectors (step 60), 5 s",birch,6.39,0,13.49,190,969,3.66,2.49,
+2026.03.09,all values,"zeros-retained sectors (step 60), 5 s",cm8,8.97,2.24,24.93,355,1017,4.52,2.41,
+2026.03.09,all values,"mean plume, off-axis corrected (step 55), 1-2 s",birch,1.41,-4.78,8.4,651,,,,15.44
+2026.03.09,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",birch,6.39,-0.46,13.58,190,969,3.66,2.49,
+2026.03.09,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",cm8,8.97,2.54,23.48,355,1017,4.52,2.41,
+2026.03.09,HI-flagged values excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,1.41,-4.73,8.67,651,,,,15.44
+2026.03.09,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",birch,6.39,-0.11,13.13,190,969,3.66,2.49,
+2026.03.09,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,8.97,3.07,22.91,355,1017,4.52,2.41,
+2026.03.09,stationary near-calm rows excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,1.41,-4.55,8.51,651,,,,15.44
+2026.03.09,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",birch,6.36,0.51,13.18,190,969,3.65,2.49,
+2026.03.09,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,12.29,2.39,31.46,245,1017,5.13,2.41,
+2026.03.09,all stationary rows excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,1.67,-4.32,8.44,651,,,,15.44
+2026.06.08,all values,"zeros-retained sectors (step 60), 5 s",birch,576.35,94.78,11862.66,370,835,60.4,6.21,
+2026.06.08,all values,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.06.08,all values,"mean plume, off-axis corrected (step 55), 1-2 s",birch,19.47,-30.57,142.69,1182,,,,52.38
+2026.06.08,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",birch,62.56,-3.83,893.72,132,819,20.39,3.9,
+2026.06.08,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.06.08,HI-flagged values excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,-1.09,-16.15,12.43,997,,,,12.57
+2026.06.08,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",birch,30.93,-1.73,223.18,93,811,15.44,3.86,
+2026.06.08,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.06.08,stationary near-calm rows excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,-6.58,-31.62,16.64,989,,,,15.99
+2026.06.08,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",birch,30.93,-1.57,235.06,93,811,15.44,3.86,
+2026.06.08,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.06.08,all stationary rows excluded,"mean plume, off-axis corrected (step 55), 1-2 s",birch,-6.58,-31.99,17.25,989,,,,15.99
+2026.08.24,all values,"zeros-retained sectors (step 60), 5 s",birch,,,,0,0,,,
+2026.08.24,all values,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.08.24,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",birch,,,,0,0,,,
+2026.08.24,HI-flagged values excluded,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.08.24,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",birch,,,,0,0,,,
+2026.08.24,stationary near-calm rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,
+2026.08.24,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",birch,,,,0,0,,,
+2026.08.24,all stationary rows excluded,"zeros-retained sectors (step 60), 5 s",cm8,,,,0,0,,,

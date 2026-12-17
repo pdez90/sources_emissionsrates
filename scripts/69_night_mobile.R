@@ -1,4 +1,11 @@
-# Step 69: CDPHE Commerce City night mobile surveys (8 Dec 2025, EMU, 1 s; 9 Mar 2026, CAT, 2 s).
+# Step 69: CDPHE Commerce City night mobile surveys (8 Dec 2025, EMU, 1 s; 9 Mar 2026, CAT, 2 s; 8 Jun 2026; 24 Aug 2026).
+# Extended 2026-12-17 to the June and August nights (workbook with four data sheets). Birch wind ends 2026-06-30 and the CCND
+# workbooks end with Q1 2026, so: 8 Jun has Birch wind and the Birch receptor only (no CCND, no CM8 wind); 24 Aug has no
+# independent wind at all, so it gives concentration evidence only. H2S values with CDPHE flag HI (above the typical
+# calibration range, informational) are kept; every H2S estimate is also run without them, and without stationary near-calm
+# rows (van parked for >= 60 s with Birch wind < 0.8 m/s, or the van's own wind < 0.8 m/s where Birch is missing), which
+# are not usable for a plume inversion. Stationary episodes are located against Hite, the Delgany interceptor odor-control
+# site (6450 York St, approximate), the step-41 residual-scan peak (39.810, -104.962) and Suncor (night_stationary_episodes.csv).
 # Workbook (CDPHE, not committed): NIGHT_XLSX, default <project>/cdphe_evening_deployments/2025_2026_CommerceCityNight.xlsx.
 # Contents: H2S, HCN, BTX, trimethylbenzene (ppb), CH4 (ppm), GPS, van met (wind, RH, P, T), CDPHE qualifier flags.
 # No methanethiol, no ethane. The van's wind is apparent wind while it moves (corr. with van speed 0.68 / 0.94; CDPHE flags
@@ -30,7 +37,9 @@ NM <- c("Asset", "time", "hcn", "hcn_f", "h2s", "h2s_f", "benz", "benz_f", "tol"
 rd <- function(sh) { x <- suppressWarnings(as.data.table(readxl::read_excel(NIGHT_XLSX, sheet = sh, guess_max = 1e5))); stopifnot(ncol(x) == length(NM)); setnames(x, NM)
   x[, t := as.POSIXct(substr(time, 1, 19), format = "%Y-%m-%dT%H:%M:%S", tz = TZ_MST)][, night := sh][]   # stamps carry -0700: true MST
 }
-SH <- c("2025.12.08", "2026.03.09"); V <- setNames(lapply(SH, rd), SH)
+SH <- grep("^20[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}$", readxl::excel_sheets(NIGHT_XLSX), value = TRUE); V <- setNames(lapply(SH, rd), SH)
+MDT_NIGHT <- function(nt) as.integer(substr(nt, 6, 7)) %in% 3:10   # stamps are MST; local clock time is MDT from March to October
+for (nt in SH) V[[nt]][, h2s_hi := grepl("HI", h2s_f)][, h2s_noHI := fifelse(h2s_hi, NA_real_, h2s)]
 spd_van <- function(x) { d <- c(NA, sqrt(diff(x$lon*111320*cos(39.81*pi/180))^2 + diff(x$lat*110540)^2)/diff(as.numeric(x$t))); d }
 INV <- rbindlist(lapply(V, function(x) { vs <- spd_van(x); data.table(night = x$night[1], asset = x$Asset[1], start_mst = format(min(x$t)), end_mst = format(max(x$t)), rows = nrow(x),
   step_s_median = median(diff(as.numeric(x$t))), gps_share = mean(is.finite(x$lat)), h2s_share = mean(is.finite(x$h2s)), h2s_below_mdl_flag = mean(x$h2s_f %in% "MD"),
@@ -42,7 +51,7 @@ fwrite(INV[, lapply(.SD, function(z) if (is.numeric(z)) signif(z, 4) else z)], f
 # ---------------- wind: Birch 1-min (10-min centred vector mean); CM8-scaled regional (5-min) as sensitivity ----------------
 b1 <- birch_load_1min(); b5 <- birch_five_min(b1); P <- load_panel()
 cen <- function(x, k = 10) as.numeric(frollmean(x, k, align = "center", na.rm = TRUE))
-B1 <- b1[t >= as.POSIXct("2025-12-07", tz = TZ_MST) & t < as.POSIXct("2025-12-10", tz = TZ_MST) | t >= as.POSIXct("2026-03-08", tz = TZ_MST) & t < as.POSIXct("2026-03-11", tz = TZ_MST)]
+nd <- as.POSIXct(gsub("\\.", "-", SH), tz = TZ_MST); B1 <- b1[Reduce(`|`, lapply(nd, function(d) t >= d - 86400 & t < d + 2*86400))]
 setorder(B1, t); B1[, `:=`(us = cen(u), vs = cen(v))]
 # Q1 2026 CCND frame for 9 Mar (as step 61)
 q1 <- local({ f <- file.path(RAW_CCND, "CCND Q1 2026 Data.xlsx"); if (!file.exists(f)) return(NULL); tag <- extract_workbook(f); Q <- quarter_frames(tag)
@@ -51,12 +60,15 @@ q1 <- local({ f <- file.path(RAW_CCND, "CCND Q1 2026 Data.xlsx"); if (!file.exis
   for (s in intersect(SITE_LIST, names(d))) M[i[ok], s] <- d[[s]][ok]; out <- list(t = tt, h2s = M)
   W <- Q$wind; for (k in c("u", "v")) { M <- matrix(NA_real_, n, 10, dimnames = list(NULL, SITE_LIST)); i <- match(as.numeric(W$t5), as.numeric(tt)); j <- match(as.character(W$site), SITE_LIST)
     ok <- !is.na(i) & !is.na(j); M[cbind(i[ok], j[ok])] <- W[[k]][ok]; out[[k]] <- M }; out })
-panel_for <- function(nt) if (nt == SH[1]) P else q1
+panel_for <- function(nt) if (nt == "2025.12.08") P else if (nt == "2026.03.09") q1 else NULL
 attach_wind <- function(x) {
   m <- match(floor(as.numeric(x$t)/60)*60, as.numeric(B1$t)); x[, `:=`(u = B1$us[m], v = B1$vs[m])]
   PP <- panel_for(x$night[1]); if (!is.null(PP)) { te <- bin_end(x$t, 300); W <- regional_wind(PP, te); x[, `:=`(u8 = W$U, v8 = W$V)] } else x[, `:=`(u8 = NA_real_, v8 = NA_real_)]
   x[, `:=`(wf = wind_from(u, v), ws = sqrt(u^2 + v^2), hr = as.integer(format(t, "%H")), vspd = spd_van(x))][] }
 V <- lapply(V, attach_wind)
+for (nt in SH) V[[nt]][, `:=`(parked = { m <- frollmean(fifelse(is.finite(vspd), vspd, 0), 31, align = "center") < 0.5; m[is.na(m)] <- FALSE
+  r <- rleid(m); m & ave(seq_along(m), r, FUN = length)*median(diff(as.numeric(t)), na.rm = TRUE) >= 60 },
+  wind_ms = fifelse(is.finite(ws), ws, ws_mph*0.44704))][, calm_parked := parked & ((!is.finite(ws) | ws < 0.8) | (is.finite(ws_mph) & ws_mph*0.44704 < 0.8))][, `:=`(h2s_moving = fifelse(calm_parked, NA_real_, h2s), h2s_noparked = fifelse(parked, NA_real_, h2s))]
 # van wind check while parked (speed < 0.3 m/s for the surrounding 30 s), not flagged QW
 WC <- rbindlist(lapply(V, function(x) { k <- which(frollmean(fifelse(is.finite(x$vspd), x$vspd, 0), 31, align = "center") < 0.3 & is.finite(x$ws_mph) & !(x$met_f %in% "QW") & is.finite(x$wf))
   if (length(k) < 30) return(data.table(night = x$night[1], n_parked_s = length(k)))
@@ -110,14 +122,16 @@ mp_boot <- function(D, col = "obs") {                                        # s
 
 # ---------------- 1. Hite H2S from the vans ----------------
 E1 <- list(); PK <- list(); PKP <- list(); Dn <- list(); Jn <- list()
-for (nt in SH) { x <- V[[nt]]; J <- bins5(x); Jn[[nt]] <- J
-  for (w in c("birch", "cm8")) { e <- emis(J, "dh2s", w); E1[[length(E1) + 1]] <- data.table(night = nt, estimator = "zeros-retained sectors (step 60), 5 s", wind = w, t(e)) }
-  D <- add_baseline(frame55(x), "obs"); Dn[[nt]] <- D; mp <- mp_boot(D)
-  E1[[length(E1) + 1]] <- data.table(night = nt, estimator = "mean plume, off-axis corrected (step 55), 1-2 s", wind = "birch", Q = mp[["offaxis"]], lo = mp[["lo"]], hi = mp[["hi"]], n_axis = mp[["n_axis"]], raw_mean_plume = mp[["raw"]])
+HV <- c("all values" = "h2s", "HI-flagged values excluded" = "h2s_noHI", "stationary near-calm rows excluded" = "h2s_moving", "all stationary rows excluded" = "h2s_noparked")
+for (nt in SH) for (hv in names(HV)) { x <- V[[nt]]; col <- HV[[hv]]; J <- bins5(x, col); if (hv == "all values") Jn[[nt]] <- J
+  for (w in c("birch", "cm8")) { e <- emis(J, "dh2s", w); E1[[length(E1) + 1]] <- data.table(night = nt, h2s_values = hv, estimator = "zeros-retained sectors (step 60), 5 s", wind = w, t(e)) }
+  F55 <- frame55(x, col); if (nrow(F55) < 600) next
+  D <- add_baseline(F55, "obs"); if (hv == "all values") Dn[[nt]] <- D; mp <- mp_boot(D)
+  E1[[length(E1) + 1]] <- data.table(night = nt, h2s_values = hv, estimator = "mean plume, off-axis corrected (step 55), 1-2 s", wind = "birch", Q = mp[["offaxis"]], lo = mp[["lo"]], hi = mp[["hi"]], n_axis = mp[["n_axis"]], raw_mean_plume = mp[["raw"]])
   for (g in c("as written (B-D)", "night classes D-F, baseline offset removed")) { pk <- if (g == "as written (B-D)") peak_pipeline(D, "obs") else pp_open(D, "obs")
-    PK[[length(PK) + 1]] <- data.table(night = nt, stability_gate = g, n_candidate_plumes = pk$n_flagged, n_kept = pk$n_kept, Q_mean = if (length(pk$Q)) mean(pk$Q) else NA_real_,
+    PK[[length(PK) + 1]] <- data.table(night = nt, h2s_values = hv, stability_gate = g, n_candidate_plumes = pk$n_flagged, n_kept = pk$n_kept, Q_mean = if (length(pk$Q)) mean(pk$Q) else NA_real_,
       Q_median = if (length(pk$Q)) median(pk$Q) else NA_real_, Q_max = if (length(pk$Q)) max(pk$Q) else NA_real_)
-    if (length(pk$Q)) PKP[[length(PKP) + 1]] <- cbind(night = nt, gate = g, pk$peaks[, .(time_mst = format(date), dist_km = round(dist_wwtp, 2), dH2S, Stab, theta = round(theta, 1))], Q_tpy = round(pk$Q, 1)) } }
+    if (length(pk$Q)) PKP[[length(PKP) + 1]] <- cbind(night = nt, h2s_values = hv, gate = g, pk$peaks[, .(time_mst = format(date), dist_km = round(dist_wwtp, 2), dH2S, Stab, theta = round(theta, 1))], Q_tpy = round(pk$Q, 1)) } }
 E1 <- rbindlist(E1, fill = TRUE); PK <- rbindlist(PK); PKP <- rbindlist(PKP, fill = TRUE)
 print(E1); print(PK); print(PKP)
 
@@ -139,8 +153,8 @@ one_rep <- function(r, D) { set.seed(6900 + r); n <- nrow(D); hrs <- floor(as.nu
     pa <- peak_pipeline(S, "obs"); po <- pp_open(S, "obs"); mp <- mean_plume(S, "obs")
     rows[[length(rows) + 1]] <- data.table(scenario = sc$name, replicate = r, kept_BD = pa$n_kept, kept_DF = po$n_kept, peak_mean_DF = if (length(po$Q)) mean(po$Q) else NA_real_,
       peak_max_DF = if (length(po$Q)) max(po$Q) else NA_real_, meanplume = mp[["ratio"]], meanplume_offaxis = mp[["ratio_offaxis_corrected"]]) }
-  rbindlist(rows) }
-SIM <- rbindlist(lapply(SH, function(nt) { r <- rbindlist(parallel::mclapply(seq_len(NREP), function(i) tryCatch(one_rep(i, Dn[[nt]]), error = function(e) data.table(scenario = paste("ERROR", conditionMessage(e)))),
+  rbindlist(rows, fill = TRUE) }
+SIM <- rbindlist(lapply(names(Dn), function(nt) { r <- rbindlist(parallel::mclapply(seq_len(NREP), function(i) tryCatch(one_rep(i, Dn[[nt]]), error = function(e) data.table(scenario = paste("ERROR", conditionMessage(e)))),
   mc.cores = CORES, mc.preschedule = FALSE), fill = TRUE); r[, night := nt] }), fill = TRUE)
 if (any(grepl("ERROR", SIM$scenario))) print(unique(SIM[grepl("ERROR", scenario)]$scenario)); SIM <- SIM[!grepl("ERROR", scenario)]
 SIMS <- SIM[, .(n = .N, kept_BD_median = median(as.numeric(kept_BD)), kept_DF_median = median(as.numeric(kept_DF)), share_reps_no_plume_DF = mean(kept_DF == 0),
@@ -150,21 +164,24 @@ SIMS <- SIM[, .(n = .N, kept_BD_median = median(as.numeric(kept_BD)), kept_DF_me
 fwrite(SIM, file.path(OUT, "night_mobile_osse_reps.csv")); fwrite(SIMS[, lapply(.SD, function(z) if (is.numeric(z)) round(z, 3) else z)], file.path(OUT, "night_mobile_osse_summary.csv")); print(SIMS)
 
 # ---------------- 1e. fixed sites, same evening ----------------
-fixed_evening <- function(nt, t0, t1) { PP <- panel_for(nt); if (is.null(PP)) return(NULL)
+fixed_evening <- function(nt, t0, t1) { PP <- panel_for(nt); birch_only <- is.null(PP); if (birch_only) PP <- P
   tt <- seq(as.POSIXct(format(t0 - 86400, "%Y-%m-%d 00:05:00"), tz = TZ_MST), as.POSIXct(format(t1 + 86400, "%Y-%m-%d 00:00:00"), tz = TZ_MST), by = 300)
-  i <- match(as.numeric(tt), as.numeric(PP$t)); sites <- setdiff(SITE_LIST, c("CM6", "CM9"))
+  i <- match(as.numeric(tt), as.numeric(PP$t)); sites <- if (birch_only) character() else setdiff(SITE_LIST, c("CM6", "CM9"))
   H <- cbind(PP$h2s[i, sites, drop = FALSE], BIRCH = roll_mean(series_at(b5$t, b5$h2s, tt), 12, 9)); enh <- enhancement(H); hr <- mst_hour(tt)
   win <- tt > t0 & tt <= t1; blk <- floor(as.numeric(tt)/900); rows <- list()
-  for (wn in c("birch", "cm8")) { W <- if (wn == "birch") regional_wind(PP, tt, birch5 = b5) else regional_wind(PP, tt); sp <- sqrt(W$U^2 + W$V^2)
+  for (wn in if (birch_only) "birch" else c("birch", "cm8")) { W <- if (wn == "birch") regional_wind(PP, tt, birch5 = b5) else regional_wind(PP, tt); sp <- sqrt(W$U^2 + W$V^2)
     FP <- footprints(colnames(H), W$U, W$V, hr)
     for (rg in c("transport", "all")) { base <- win & !is.na(sp) & (if (rg == "transport") sp >= TRANSPORT_MIN_WS else TRUE)
-      r <- ratio_by_site(enh, FP, "Hite", base, blk, tt); if (!length(r$q)) next; ci <- boot_site_median(r$daily, nb = 1000, seed = 69)
+      r <- ratio_by_site(enh, FP, "Hite", base, blk, tt); if (!length(r$q)) { pt <- FP[[1]]$Hite; rows[[length(rows) + 1]] <- data.table(night = nt, window = sprintf("%s-%s", format(t0, "%H:%M"), format(t1, "%H:%M")), wind = wn, regime = rg,
+        n_sites = 0L, sites = sprintf("no site with >= 20 Hite-downwind 5-min steps (%s: %d)", colnames(H)[1], sum(base & is.finite(pt) & pt > 0.05)), mean_speed = mean(sp[win], na.rm = TRUE)); next }; ci <- boot_site_median(r$daily, nb = 1000, seed = 69)
       rows[[length(rows) + 1]] <- data.table(night = nt, window = sprintf("%s-%s", format(t0, "%H:%M"), format(t1, "%H:%M")), wind = wn, regime = rg, network_Q = median(r$q), lo = ci[1], hi = ci[3],
         n_sites = length(r$q), CM8_Q = unname(r$q["CM8"]), BIRCH_Q = unname(r$q["BIRCH"]), sites = paste(names(r$q), collapse = ","), mean_speed = mean(sp[win], na.rm = TRUE)) } }
-  rbindlist(rows) }
+  rbindlist(rows, fill = TRUE) }
 FX <- rbind(fixed_evening(SH[1], as.POSIXct("2025-12-08 17:40", tz = TZ_MST), as.POSIXct("2025-12-08 22:00", tz = TZ_MST)),
             fixed_evening(SH[1], as.POSIXct("2025-12-08 17:00", tz = TZ_MST), as.POSIXct("2025-12-09 00:00", tz = TZ_MST)),
-            fixed_evening(SH[2], as.POSIXct("2026-03-09 18:50", tz = TZ_MST), as.POSIXct("2026-03-09 22:20", tz = TZ_MST)), fill = TRUE)
+            fixed_evening(SH[2], as.POSIXct("2026-03-09 18:50", tz = TZ_MST), as.POSIXct("2026-03-09 22:20", tz = TZ_MST)),
+            rbindlist(lapply(setdiff(SH, SH[1:2]), function(nt) { x <- V[[nt]]; t0 <- as.POSIXct(floor(as.numeric(min(x$t))/300)*300, origin = "1970-01-01", tz = TZ_MST)
+              t1 <- as.POSIXct(ceiling(as.numeric(max(x$t))/300)*300, origin = "1970-01-01", tz = TZ_MST); if (!any(b5$t > t0 & b5$t <= t1 & is.finite(b5$u))) return(NULL); fixed_evening(nt, t0, t1) }), fill = TRUE), fill = TRUE)
 S52 <- fread(file.path(RESULTS, "diurnal", "diurnal_ratio_by_bin.csv"))[bin %in% c("18-21", "21-24")][, .(night = "step 52 (all 2025 / Q4 2025-Q2 2026)", window = bin, wind = frame, regime = "", network_Q = Q, lo, hi, n_sites)]
 S52c <- fread(file.path(RESULTS, "diurnal", "diurnal_artefact_corrected.csv"))[bin %in% c("18-21", "21-24")][, .(night = "step 52, steady-source artefact corrected", window = bin, wind = "2025 CM8 wind, transport", regime = "S5 factor", network_Q = Q_corrected_S5, lo = lo_corrected_S5, hi = hi_corrected_S5)]
 FX <- rbind(FX, S52, S52c, fill = TRUE); fwrite(FX[, lapply(.SD, function(z) if (is.numeric(z)) round(z, 2) else z)], file.path(OUT, "night_fixed_sites.csv")); print(FX)
@@ -207,16 +224,16 @@ for (nt in SH) { J <- Jn[[nt]]; okw <- if (nt == SH[2]) rep(TRUE, nrow(J)) else 
     bins_on_WNW_stretch = sum(abs(J$lon - WNW_LON)*111320*cos(39.81*pi/180) <= 300 & J$lat > 39.805 & J$lat < 39.835),
     max_dCH4_on_WNW_stretch = suppressWarnings(max(J$dch4[abs(J$lon - WNW_LON)*111320*cos(39.81*pi/180) <= 300 & J$lat > 39.805 & J$lat < 39.835], na.rm = TRUE)))
   # CH4 peaks: runs of dCH4 >= 500 ppb (gaps <= 15 s), apex located
-  x <- V[[nt]][is.finite(lat) & is.finite(ch4)]; x[, dch4 := 1000*ch4 - rq(1000*ch4, if (nt == SH[1]) 1201 else 601)]
+  x <- V[[nt]][is.finite(lat) & is.finite(ch4)]; x[, dch4 := 1000*ch4 - rq(1000*ch4, if (median(diff(as.numeric(t)), na.rm = TRUE) <= 1.5) 1201 else 601)]
   kk <- which(x$dch4 >= 500); if (length(kk)) { g <- cumsum(c(1, diff(as.numeric(x$t[kk])) > 15))
     CP[[length(CP) + 1]] <- rbindlist(lapply(split(kk, g), function(r) { a <- r[which.max(x$dch4[r])]; w <- abs(as.numeric(x$t - x$t[a])) <= 30
       gh <- geo(SOURCES$HitePoint, x$lat[a], x$lon[a]); gs <- geo(SOURCES$Suncor, x$lat[a], x$lon[a]); go <- geo(HOT, x$lat[a], x$lon[a])
-      data.table(night = nt, apex_mst = format(x$t[a]), apex_mdt = format(x$t[a] + 3600*(nt == SH[2])), duration_s = as.numeric(x$t[max(r)]) - as.numeric(x$t[min(r)]) + 1,
+      data.table(night = nt, apex_mst = format(x$t[a]), apex_mdt = format(x$t[a] + 3600*MDT_NIGHT(nt)), duration_s = as.numeric(x$t[max(r)]) - as.numeric(x$t[min(r)]) + 1,
         apex_ch4_ppm = x$ch4[a], apex_dch4_ppb = x$dch4[a], h2s_max_pm30s = suppressWarnings(max(x$h2s[w], na.rm = TRUE)), benz_max_pm30s = suppressWarnings(max(x$benz[w], na.rm = TRUE)),
         lat = round(x$lat[a], 5), lon = round(x$lon[a], 5), dist_Hite_m = round(gh$d), dist_HiteMain_m = round(geo(SOURCES$HiteMain, x$lat[a], x$lon[a])$d), dist_HiteNorth_m = round(geo(SOURCES$HiteNorth, x$lat[a], x$lon[a])$d), dist_Suncor_m = round(gs$d), dist_NW_hotspot_m = round(go$d),
         dist_WNW_stretch_m = round(abs(x$lon[a] - WNW_LON)*111320*cos(39.81*pi/180)), birch_wind_from = round(x$wf[a]), birch_ws = round(x$ws[a], 1),
         downwind_of_Hite = abs(angdiff(x$wf[a], gh$b)) <= 20, downwind_of_hotspot = abs(angdiff(x$wf[a], go$b)) <= 20, downwind_of_Suncor = abs(angdiff(x$wf[a], gs$b)) <= 20,
-        van_wind_from = if (is.finite(x$ws_mph[a])) x$wd[a] else NA_real_, wind_note = if (nt == SH[2] && x$t[a] >= as.POSIXct("2026-03-09 20:07", tz = TZ_MST)) "van wind = kriged ASOS in CDPHE report (approximate); Birch measured" else "Birch measured") })) } }
+        van_wind_from = if (is.finite(x$ws_mph[a])) x$wd[a] else NA_real_, wind_note = if (nt == SH[2] && x$t[a] >= as.POSIXct("2026-03-09 20:07", tz = TZ_MST)) "van wind = kriged ASOS in CDPHE report (approximate); Birch measured" else if (is.finite(x$ws[a])) "Birch measured" else "no Birch wind", ch4_flag = x$ch4_f[a]) })) } }
 SEC <- rbindlist(SEC, fill = TRUE); CO <- rbindlist(CO); CP <- rbindlist(CP)
 # label each CH4 peak by what it sits beside (footprint radii as step 72: Hite main 0.41 km, north 0.21 km, Suncor 0.8 km; +200 m road offset)
 CP[, beside := fcase(dist_HiteMain_m <= 610 | dist_HiteNorth_m <= 410, "Hite", dist_Suncor_m <= 1000, "Suncor", dist_NW_hotspot_m <= 500, "NW hotspot",
@@ -230,7 +247,7 @@ fwrite(CP[, lapply(.SD, function(z) if (is.numeric(z)) signif(z, 6) else z)], fi
 # ---------------- 5. audit factors ----------------
 AU <- list()
 for (nt in SH) for (mdl in c(3, 5, 8)) { x <- copy(V[[nt]]); x[, h2c := fifelse(is.finite(h2s) & h2s < mdl, 0, h2s)]
-  J <- bins5(x, "h2c"); e <- emis(J, "dh2s"); D <- add_baseline(frame55(x, "h2c"), "obs"); mp <- mp_boot(D); po <- pp_open(D, "obs")
+  J <- bins5(x, "h2c"); e <- emis(J, "dh2s"); F55 <- frame55(x, "h2c"); if (nrow(F55) < 600) next; D <- add_baseline(F55, "obs"); mp <- mp_boot(D); po <- pp_open(D, "obs")
   AU[[length(AU) + 1]] <- data.table(night = nt, censor_below_ppb = mdl, zr_sectors_Q = e[["Q"]], zr_lo = e[["lo"]], zr_hi = e[["hi"]], meanplume_offaxis_Q = mp[["offaxis"]],
     peak_DF_n = po$n_kept, peak_DF_mean = if (length(po$Q)) mean(po$Q) else NA_real_) }
 AU <- rbindlist(AU)
@@ -242,8 +259,38 @@ print(AU); print(CH4R)
 fwrite(E1[, lapply(.SD, function(z) if (is.numeric(z)) round(z, 2) else z)], file.path(OUT, "night_hite_estimates.csv")); fwrite(PK[, lapply(.SD, function(z) if (is.numeric(z)) round(z, 1) else z)], file.path(OUT, "night_peak_chain.csv"))
 if (nrow(PKP)) fwrite(PKP, file.path(OUT, "night_peak_chain_plumes.csv"))
 
+# ---------------- 6. stationary near-calm episodes and what each night can support ----------------
+DELGANY <- c(39.8132, -104.9596)    # Metro odor-control facility for the Delgany / South Thornton interceptors, 6450 York St (approximate, street grid)
+SCAN <- c(39.810, -104.962)         # step-41 residual grid-scan peak, ~550 m west of the modelled Hite centre
+PLACES <- list(Hite_point = SOURCES$HitePoint, Hite_main = SOURCES$HiteMain, Hite_north = SOURCES$HiteNorth, Delgany_odor_control = DELGANY, residual_scan_peak = SCAN, Suncor = SOURCES$Suncor, Birch = ALL_SITES$BIRCH)
+EP <- rbindlist(lapply(SH, function(nt) { x <- V[[nt]]; r <- rleid(x$parked); idx <- split(seq_len(nrow(x)), r)
+  rbindlist(lapply(idx, function(k) { if (!x$parked[k[1]] || !any(is.finite(x$h2s[k]))) return(NULL); lat <- median(x$lat[k], na.rm = TRUE); lon <- median(x$lon[k], na.rm = TRUE)
+    t0 <- min(x$t[k]); t1 <- max(x$t[k]); bw <- b1[t >= floor(as.numeric(t0)/60)*60 & t <= t1 + 60]
+    d <- sapply(PLACES, function(p) round(geo(p, lat, lon)$d)); names(d) <- paste0("dist_", names(d), "_m")
+    bH <- geo(SOURCES$HitePoint, lat, lon)$b; bD <- geo(DELGANY, lat, lon)$b; wfm <- suppressWarnings(median(x$wf[k], na.rm = TRUE)); vw <- x$wd[k][is.finite(x$ws_mph[k])]
+    cbind(data.table(night = nt, start_mst = format(t0), end_mst = format(t1), duration_min = round((as.numeric(t1) - as.numeric(t0))/60, 1), lat = round(lat, 4), lon = round(lon, 4),
+      h2s_max = max(x$h2s[k], na.rm = TRUE), h2s_mean = mean(x$h2s[k], na.rm = TRUE), rows_ge100 = sum(x$h2s[k] >= 100, na.rm = TRUE), share_HI = mean(x$h2s_hi[k]),
+      ch4_max_ppm = suppressWarnings(max(x$ch4[k], na.rm = TRUE)), birch_ws = round(median(x$ws[k], na.rm = TRUE), 2), birch_wind_from = round(wfm),
+      van_ws_mph = round(median(x$ws_mph[k], na.rm = TRUE), 2), van_wind_from = if (length(vw)) round(median(vw)) else NA_real_, share_QW = mean(x$met_f[k] %in% "QW"),
+      calm = all(x$calm_parked[k]), birch_h2s_max_same_time = if (nrow(bw)) suppressWarnings(max(bw$h2s, na.rm = TRUE)) else NA_real_,
+      birch_h2s_mean_same_time = if (nrow(bw)) mean(bw$h2s, na.rm = TRUE) else NA_real_,
+      bearing_from_Hite_deg = round((bH + 180) %% 360), bearing_from_Delgany_deg = round((bD + 180) %% 360)), t(d),
+      t(setNames(sapply(PLACES[c("Hite_point", "Delgany_odor_control", "residual_scan_peak", "Suncor")], function(p) round(abs(angdiff(wfm, geo(p, lat, lon)$b)))), paste0("birch_wind_off_", c("Hite", "Delgany", "scan", "Suncor"), "_deg"))),
+      t(setNames(sapply(PLACES[c("Hite_point", "Delgany_odor_control", "residual_scan_peak", "Suncor")], function(p) if (length(vw)) round(abs(angdiff(median(vw), geo(p, lat, lon)$b))) else NA_real_), paste0("van_wind_off_", c("Hite", "Delgany", "scan", "Suncor"), "_deg")))) })) }), fill = TRUE)
+EP <- EP[h2s_max >= 10][order(night, start_mst)]
+fwrite(EP[, lapply(.SD, function(z) if (is.numeric(z)) signif(z, 7) else z)], file.path(OUT, "night_stationary_episodes.csv")); print(EP)
+US <- rbindlist(lapply(SH, function(nt) { x <- V[[nt]]; ok <- is.finite(x$h2s); mv <- ok & !x$parked
+  inv <- mv & is.finite(x$ws) & x$ws >= TRANSPORT_MIN_WS
+  data.table(night = nt, h2s_rows = sum(ok), share_parked = mean(x$parked[ok]), share_parked_near_calm = mean(x$calm_parked[ok]),
+    share_moving_with_birch_wind_ge08 = mean(inv[ok]), birch_wind_available = mean(is.finite(x$ws[ok])), ccnd_available = !is.null(panel_for(nt)),
+    rows_ge100 = sum(x$h2s >= 100, na.rm = TRUE), rows_ge100_while_parked = sum(x$h2s >= 100 & x$parked, na.rm = TRUE), h2s_max = max(x$h2s, na.rm = TRUE),
+    rows_HI = sum(x$h2s_hi), h2s_max_moving = suppressWarnings(max(x$h2s[mv], na.rm = TRUE)), h2s_p99_moving = quantile(x$h2s[mv], 0.99, na.rm = TRUE, names = FALSE),
+    usable_for_emission = if (!any(is.finite(x$ws[ok]))) "no: no independent wind (Birch ends 2026-06-30; no CCND); concentration evidence only" else
+      sprintf("moving rows with Birch wind >= 0.8 m/s (%.0f%% of rows); parked near-calm rows are concentration evidence only", 100*mean(inv[ok]))) }))
+fwrite(US[, lapply(.SD, function(z) if (is.numeric(z)) signif(z, 4) else z)], file.path(OUT, "night_usability.csv")); print(US)
+
 # ---------------- figure: routes coloured by H2S and CH4 excess, Birch wind ----------------
-png(file.path(FIG, "night_mobile_map.png"), width = 2600, height = 2400, res = 220); par(mfrow = c(2, 2), mar = c(3.5, 3.5, 2.5, 1), mgp = c(2.1, 0.6, 0))
+png(file.path(FIG, "night_mobile_map.png"), width = 2600, height = 1200*length(SH), res = 220); par(mfrow = c(length(SH), 2), mar = c(3.5, 3.5, 2.5, 1), mgp = c(2.1, 0.6, 0))
 for (nt in SH) { J <- Jn[[nt]]
   for (v in c("dh2s", "dch4")) { z <- J[[v]]; br <- if (v == "dh2s") c(-Inf, 1, 3, 5, 10, Inf) else c(-Inf, 50, 200, 500, 2000, Inf)
     cl <- c("grey80", "#fdd49e", "#fc8d59", "#d7301f", "#7f0000")[findInterval(z, br[-c(1, length(br))]) + 1]; o <- order(z)
@@ -255,15 +302,17 @@ for (nt in SH) { J <- Jn[[nt]]
     for (s in names(MON)) points(MON[[s]][2], MON[[s]][1], pch = 24, bg = "white", cex = 0.9)
     if (v == "dch4" && nrow(CP[night == nt])) { a <- CP[night == nt][which.max(apex_ch4_ppm)]; points(a$lon, a$lat, pch = 1, cex = 2.5, lwd = 2); text(a$lon, a$lat, sprintf("%.1f ppm", a$apex_ch4_ppm), pos = 1, cex = 0.75) }
     wm <- c(mean(J$u, na.rm = TRUE), mean(J$v, na.rm = TRUE)); u0 <- par("usr"); x0 <- u0[1] + 0.12*diff(u0[1:2]); y0 <- u0[4] - 0.12*diff(u0[3:4]); sc <- 0.012/max(0.5, sqrt(sum(wm^2)))
-    arrows(x0, y0, x0 + wm[1]*sc, y0 + wm[2]*sc, lwd = 2, length = 0.08); text(x0, y0, sprintf("Birch mean wind %.1f m/s", sqrt(sum(wm^2))), pos = 1, cex = 0.65)
+    arrows(x0, y0, x0 + wm[1]*sc, y0 + wm[2]*sc, lwd = 2, length = 0.08); text(x0, y0, if (all(is.finite(wm))) sprintf("Birch mean wind %.1f m/s", sqrt(sum(wm^2))) else "no Birch wind (record ends 2026-06-30)", pos = 1, cex = 0.65)
     legend("bottomright", legend = c(paste0("< ", br[2]), paste(br[2:4], br[3:5], sep = "-"), paste0(">= ", br[5])), pch = 16, col = c("grey80", "#fdd49e", "#fc8d59", "#d7301f", "#7f0000"), cex = 0.65, bg = "white", title = "ppb") } }
 dev.off()
 
-k1 <- function(nt, est, w = "birch") E1[night == nt & estimator == est & wind == w]
+k1 <- function(nt, est, w = "birch", hv = "all values") E1[night == nt & estimator == est & wind == w & h2s_values == hv]
 z1 <- k1(SH[1], "zeros-retained sectors (step 60), 5 s"); m1 <- k1(SH[1], "mean plume, off-axis corrected (step 55), 1-2 s")
 record("night_mobile", dec8_zr_Q = round(z1$Q, 2), dec8_zr_lo = round(z1$lo, 2), dec8_zr_hi = round(z1$hi, 2), dec8_meanplume_Q = round(m1$Q, 2),
-  dec8_peak_written_n = PK[night == SH[1] & stability_gate == "as written (B-D)"]$n_kept, dec8_peak_open_n = PK[night == SH[1] & stability_gate != "as written (B-D)"]$n_kept,
-  dec8_peak_open_mean = round(PK[night == SH[1] & stability_gate != "as written (B-D)"]$Q_mean, 1),
+  dec8_peak_written_n = PK[night == SH[1] & h2s_values == "all values" & stability_gate == "as written (B-D)"]$n_kept, dec8_peak_open_n = PK[night == SH[1] & h2s_values == "all values" & stability_gate != "as written (B-D)"]$n_kept,
+  dec8_peak_open_mean = round(PK[night == SH[1] & h2s_values == "all values" & stability_gate != "as written (B-D)"]$Q_mean, 1),
   dec8_sim_peak_ratio_M4 = round(SIMS[night == SH[1] & scenario == "M4_lognormal"]$peak_ratio_median, 2), dec8_sim_meanplume_ratio_M4 = round(SIMS[night == SH[1] & scenario == "M4_lognormal"]$meanplume_offaxis_ratio_median, 2),
-  mar9_ch4_max_ppm = max(CP[night == SH[2]]$apex_ch4_ppm), methanethiol_in_workbook = FALSE)
+  mar9_ch4_max_ppm = max(CP[night == SH[2]]$apex_ch4_ppm), methanethiol_in_workbook = FALSE, nights = paste(SH, collapse = ","),
+  jun8_zr_Q = round(k1("2026.06.08", "zeros-retained sectors (step 60), 5 s")$Q, 2), jun8_zr_Q_moving = round(k1("2026.06.08", "zeros-retained sectors (step 60), 5 s", hv = "stationary near-calm rows excluded")$Q, 2),
+  jun8_h2s_max = US[night == "2026.06.08"]$h2s_max, aug24_h2s_max = US[night == "2026.08.24"]$h2s_max)
 cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))

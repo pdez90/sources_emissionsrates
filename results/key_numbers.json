@@ -246,7 +246,12 @@
     "dec8_sim_peak_ratio_M4": 5.46,
     "dec8_sim_meanplume_ratio_M4": 0.81,
     "mar9_ch4_max_ppm": 29.870001,
-    "methanethiol_in_workbook": false
+    "methanethiol_in_workbook": false,
+    "nights": "2025.12.08,2026.03.09,2026.06.08,2026.08.24",
+    "jun8_zr_Q": 576.35,
+    "jun8_zr_Q_moving": 30.93,
+    "jun8_h2s_max": 416,
+    "aug24_h2s_max": 607
   },
   "background_methods": {
     "real_q10_6h": 20.683,

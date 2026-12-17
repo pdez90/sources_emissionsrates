@@ -46,3 +46,29 @@ night,monitor,monitor_type,start_mst,duration_s,n,min_dist_m,van_mean,van_max,va
 2026.03.09,BIRCH,Birch 1-min (instantaneous),2026-03-09 21:18:49,101,51,13,0.29,4,0.12,0.17,2.26,0.17,0.12
 2026.03.09,BIRCH,Birch 1-min (instantaneous),2026-03-09 21:36:15,101,51,13,1.04,5,0.27,0.08,2.04,0.08,0.96
 2026.03.09,BIRCH,Birch 1-min (instantaneous),2026-03-09 21:53:23,99,50,13,1.44,6,0.42,1.76,2.17,1.76,-0.32
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 19:14:57,74,60,88,-0.33,2,0,,2.01,,
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 19:37:06,80,68,89,0.21,3,0.19,,2.04,,
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 19:57:27,78,66,89,0,3,0.08,,2.03,,
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 20:16:54,119,112,89,2.91,13,0.54,,2.08,,
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 20:37:21,81,77,89,3.34,7,0.7,,2.07,,
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 20:56:28,86,81,89,1.14,4,0.25,,2.21,,
+2026.06.08,CM2,CCND 5-min (published trailing-hour mean),2026-06-08 21:18:34,90,81,88,0.77,10,0.2,,2.11,,
+2026.06.08,CM4,CCND 5-min (published trailing-hour mean),2026-06-08 19:26:35,83,78,111,-0.13,3,0.05,,2.01,,
+2026.06.08,CM4,CCND 5-min (published trailing-hour mean),2026-06-08 19:45:47,137,126,111,-0.34,3,0.03,,2.03,,
+2026.06.08,CM4,CCND 5-min (published trailing-hour mean),2026-06-08 20:06:45,84,79,111,11.11,20,1,,2.17,,
+2026.06.08,CM4,CCND 5-min (published trailing-hour mean),2026-06-08 20:26:48,156,144,111,0.27,4,0.14,,2.06,,
+2026.06.08,CM4,CCND 5-min (published trailing-hour mean),2026-06-08 20:46:26,82,74,111,0.22,4,0.22,,2.08,,
+2026.06.08,CM4,CCND 5-min (published trailing-hour mean),2026-06-08 21:09:33,82,69,111,-0.3,3,0.06,,2.06,,
+2026.06.08,BIRCH,Birch 1-min (instantaneous),2026-06-08 19:26:37,93,87,13,-0.06,4,0.09,1.07,2.01,1.07,-1.13
+2026.06.08,BIRCH,Birch 1-min (instantaneous),2026-06-08 19:45:50,150,107,14,-0.44,3,0.04,0.96,2.03,0.96,-1.4
+2026.06.08,BIRCH,Birch 1-min (instantaneous),2026-06-08 20:06:47,100,94,13,10.5,20,1,10.02,2.17,10.02,0.48
+2026.06.08,BIRCH,Birch 1-min (instantaneous),2026-06-08 20:26:51,169,123,13,0.59,4,0.19,2.09,2.06,2.09,-1.5
+2026.06.08,BIRCH,Birch 1-min (instantaneous),2026-06-08 20:46:28,96,87,13,0.18,4,0.16,2.17,2.08,2.17,-1.99
+2026.06.08,BIRCH,Birch 1-min (instantaneous),2026-06-08 21:09:34,95,81,13,-0.31,3,0.1,0.8,2.06,0.8,-1.11
+2026.08.24,CM2,CCND 5-min (published trailing-hour mean),2026-08-24 19:13:13,74,69,88,-0.55,2,0,,1.97,,
+2026.08.24,CM2,CCND 5-min (published trailing-hour mean),2026-08-24 19:30:23,86,81,88,1.21,7,0.3,,1.97,,
+2026.08.24,CM2,CCND 5-min (published trailing-hour mean),2026-08-24 19:48:08,85,80,88,1.45,10,0.28,,2,,
+2026.08.24,CM4,CCND 5-min (published trailing-hour mean),2026-08-24 19:21:16,86,80,112,-0.5,3,0.11,,1.98,,
+2026.08.24,CM4,CCND 5-min (published trailing-hour mean),2026-08-24 19:39:27,85,80,111,0.35,5,0.12,,2,,
+2026.08.24,BIRCH,Birch 1-min (instantaneous),2026-08-24 19:21:19,102,95,13,-0.66,3,0.09,,1.98,,
+2026.08.24,BIRCH,Birch 1-min (instantaneous),2026-08-24 19:39:30,99,93,13,0.38,5,0.08,,2,,

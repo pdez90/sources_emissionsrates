@@ -9,6 +9,10 @@ night,window,wind,regime,network_Q,lo,hi,n_sites,CM8_Q,BIRCH_Q,sites,mean_speed
 2025.12.08,17:00-00:00,cm8,all,25.89,14.75,42.44,4,28.88,,"CM5,CM7,CM8,CM10",2.94
 2026.03.09,18:50-22:20,birch,transport,7.45,0.79,15.96,1,,,CM7,1.59
 2026.03.09,18:50-22:20,birch,all,7.45,0.79,15.96,1,,,CM7,1.59
+2026.03.09,18:50-22:20,cm8,transport,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (CM1: 11),1.4
+2026.03.09,18:50-22:20,cm8,all,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (CM1: 11),1.4
+2026.06.08,18:25-23:00,birch,transport,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (BIRCH: 0),1.17
+2026.06.08,18:25-23:00,birch,all,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (BIRCH: 2),1.17
 step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport","",20.39,15.78,26.18,8,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport","",21.05,16.52,25.7,8,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, all hours","",15.88,12.61,19.2,8,,,,

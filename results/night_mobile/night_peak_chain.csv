@@ -1,5 +1,25 @@
-night,stability_gate,n_candidate_plumes,n_kept,Q_mean,Q_median,Q_max
-2025.12.08,as written (B-D),0,0,,,
-2025.12.08,"night classes D-F, baseline offset removed",7,4,122,90.3,247.9
-2026.03.09,as written (B-D),0,0,,,
-2026.03.09,"night classes D-F, baseline offset removed",1,0,,,
+night,h2s_values,stability_gate,n_candidate_plumes,n_kept,Q_mean,Q_median,Q_max
+2025.12.08,all values,as written (B-D),0,0,,,
+2025.12.08,all values,"night classes D-F, baseline offset removed",7,4,122,90.3,247.9
+2025.12.08,HI-flagged values excluded,as written (B-D),0,0,,,
+2025.12.08,HI-flagged values excluded,"night classes D-F, baseline offset removed",7,4,122,90.3,247.9
+2025.12.08,stationary near-calm rows excluded,as written (B-D),0,0,,,
+2025.12.08,stationary near-calm rows excluded,"night classes D-F, baseline offset removed",7,4,122,90.3,247.9
+2025.12.08,all stationary rows excluded,as written (B-D),0,0,,,
+2025.12.08,all stationary rows excluded,"night classes D-F, baseline offset removed",7,4,122,90.3,247.9
+2026.03.09,all values,as written (B-D),0,0,,,
+2026.03.09,all values,"night classes D-F, baseline offset removed",1,0,,,
+2026.03.09,HI-flagged values excluded,as written (B-D),0,0,,,
+2026.03.09,HI-flagged values excluded,"night classes D-F, baseline offset removed",1,0,,,
+2026.03.09,stationary near-calm rows excluded,as written (B-D),0,0,,,
+2026.03.09,stationary near-calm rows excluded,"night classes D-F, baseline offset removed",1,0,,,
+2026.03.09,all stationary rows excluded,as written (B-D),0,0,,,
+2026.03.09,all stationary rows excluded,"night classes D-F, baseline offset removed",1,0,,,
+2026.06.08,all values,as written (B-D),0,0,,,
+2026.06.08,all values,"night classes D-F, baseline offset removed",2,0,,,
+2026.06.08,HI-flagged values excluded,as written (B-D),0,0,,,
+2026.06.08,HI-flagged values excluded,"night classes D-F, baseline offset removed",3,0,,,
+2026.06.08,stationary near-calm rows excluded,as written (B-D),0,0,,,
+2026.06.08,stationary near-calm rows excluded,"night classes D-F, baseline offset removed",2,0,,,
+2026.06.08,all stationary rows excluded,as written (B-D),0,0,,,
+2026.06.08,all stationary rows excluded,"night classes D-F, baseline offset removed",2,0,,,

@@ -309,6 +309,21 @@ Results in results/virtual_campaigns/ and results/paper_figs/virtual_campaigns.p
   biased high (x1.4-1.5) and never get there.
 - Plume-conditioned is biased about x2 (x3-5 in daytime) and never reaches +/-50%; peak is x4-16 and never reaches it.
 
+## Night surveys of 8 Jun and 24 Aug 2026 (step 69 extension; added 2026-12-17)
+The CDPHE workbook now has four nights; step 69 reads every dated sheet. Birch wind ends 2026-06-30 and the CCND workbooks end with
+Q1 2026, so 8 Jun has Birch wind and the Birch receptor only and 24 Aug has no independent wind (concentration evidence only).
+H2S estimates are run with all values, without HI-flagged values, without parked near-calm rows and without all parked rows
+(night_hite_estimates.csv); night_usability.csv says which rows can support an inversion; night_stationary_episodes.csv locates
+the parked high-H2S episodes against Hite, the Delgany odor-control site (6450 York St, approximate), the residual-scan peak and Suncor.
+- 8 Jun: H2S to 416 ppb; 3,033 rows >= 100 ppb (all HI-flagged), 2,678 of them while parked 380-400 m WSW of Hite (39.809, -104.960),
+  200 m from the residual-scan peak, with the van's wind 0.1-0.4 mph but Birch wind from 80-86 deg (10-12 deg off the Hite bearing).
+  Birch saw at most 1.1-2.3 ppb at those times. Zeros-retained with all values 576 t/yr (95-11,900): not usable; without the parked rows
+  31 (-2 to 235); without HI values 63 (-4 to 894). Birch was downwind of Hite in 0-2 five-min steps, so no fixed-site estimate.
+- 24 Aug: H2S to 607 ppb; 754 rows >= 100 ppb, 705 while parked, mainly 62 min at 39.8025, -104.957 (850 m S of Hite, 1.0 km W of
+  Suncor; van wind 0.4 mph from 191 deg, i.e. not from Hite), and 30 min 43 m from the Delgany odor-control site (max 109 ppb). No
+  emission estimate is possible.
+- The 29.9 ppm CH4 apex is on 9 Mar 2026 (flag EH). 8 Jun CH4: Hite-only sector +120 ppb vs control +77; Suncor-only +566.
+
 ## Interactive explorer (Shiny app, private)
 
 `shiny_app/` is an R Shiny app for exploring the data and results: a site map, time series (published 1-h, 5-min and
