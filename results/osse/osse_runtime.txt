@@ -1,0 +1,3 @@
+runtime_min=6.53
+replicates=30
+cores=10
