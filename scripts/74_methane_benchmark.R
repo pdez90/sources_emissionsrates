@@ -42,6 +42,13 @@ H <- rbind(
              basis = "central routes: IPCC liquid train + digester gas loss (low), Moore median (mid), Moore mean (high)"))
 H[, `:=`(g_m3 = kgh*24e3/flow_m3d, g_m3_low = kgh_low*24e3/flow_m3d, g_m3_high = kgh_high*24e3/flow_m3d,
          kg_per_kg_bod = kgh*24/1e3/bod_t_d, kg_per_kg_bod_low = kgh_low*24/1e3/bod_t_d, kg_per_kg_bod_high = kgh_high*24/1e3/bod_t_d)]
+# Car transects normalised with Hite's own October 2025 DMR influent (30-day mean BOD load and implied flow), matched in time
+DMR <- fread(file.path(REF, "hite_dmr_influent_bod.csv"))[period_end == "2025-10-31"]
+CAR_OCT <- H[id == "car", .(estimate = "Car transects, Oct 2025, October DMR normalisation", kgh, kgh_low, kgh_high, flow_mgd_oct = DMR$flow_mgd_implied,
+  bod_mg_l_oct = DMR$bod_mg_l_30d_avg, bod_t_d_oct = DMR$bod_kg_d_30d_avg/1e3,
+  g_m3 = kgh*24e3/(DMR$flow_mgd_implied*M3_PER_MG), g_m3_low = kgh_low*24e3/(DMR$flow_mgd_implied*M3_PER_MG), g_m3_high = kgh_high*24e3/(DMR$flow_mgd_implied*M3_PER_MG),
+  kg_per_kg_bod = kgh*24/DMR$bod_kg_d_30d_avg, kg_per_kg_bod_low = kgh_low*24/DMR$bod_kg_d_30d_avg, kg_per_kg_bod_high = kgh_high*24/DMR$bod_kg_d_30d_avg)]
+fwrite(CAR_OCT[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "hite_intensity_car_oct_dmr.csv")); print(CAR_OCT)
 
 # ---------------- biogas mass balance: implied loss fraction E / (U + E) ----------------
 # U = digester CH4 used (kg/h). E = estimate, all of it assumed to come from the biogas system (an upper bound on the loss
@@ -161,7 +168,7 @@ mtext(sprintf("Hite: %.0f MGD, influent BOD %.0f mg/L (%s); %.0f t BOD/day; shad
 dev.off()
 
 g <- function(k, col) intens[name == H[id == k]$estimate][[col]]; pp <- function(k) round(P[id == k]$kgh)
-record("methane_benchmark", hite_flow_mgd = HITE_FLOW_MGD, hite_bod_mg_l = HITE_BOD_MG_L, hite_bod_t_day = round(bod_t_d, 1),
+record("methane_benchmark", car_kg_per_kg_bod_oct_dmr = CAR_OCT$kg_per_kg_bod, car_g_m3_oct_dmr = CAR_OCT$g_m3, hite_flow_mgd = HITE_FLOW_MGD, hite_bod_mg_l = HITE_BOD_MG_L, hite_bod_t_day = round(bod_t_d, 1),
        car_g_per_m3 = g("car", "g_m3"), car_kg_per_kg_bod = g("car", "kg_per_kg_bod"),
        cdphe_g_per_m3_low = g("cdphe", "g_m3_low"), cdphe_g_per_m3_high = g("cdphe", "g_m3"), cdphe_kg_per_kg_bod_low = g("cdphe", "kg_per_kg_bod_low"), cdphe_kg_per_kg_bod_high = g("cdphe", "kg_per_kg_bod"),
        bottomup_g_per_m3_low = g("bottomup", "g_m3_low"), bottomup_g_per_m3_high = g("bottomup", "g_m3_high"),
