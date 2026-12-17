@@ -93,3 +93,40 @@ that passes the same angle (<= 30 deg) and wind (>= 0.8 m/s) filters, from 1 h b
 - S0/S1 skip the hourly averaging of the Birch column that `panel_q4` applies; from S2 on it is applied as `panel_q4` does.
 - The calibration line is fitted only for 15 deg wind error. With 30 deg the slope is lower (about 0.44 at Q = 20), which would
   raise the implied true value to about 34 t/yr.
+
+## Extension (scripts/51_osse_ext.R; 30 replicates, 16 min on 12 cores)
+`R/osse.R` was extended backwards-compatibly (new random draws appended after the old ones; re-running replicate 2 of S1 and
+S5 reproduces `osse_recovery.csv` exactly). New outputs: `osse_ext_recovery.csv`, `osse_ext_summary.csv`,
+`osse_ext_event_counts.csv`, `osse_ext_recovery.png`, `osse_calibration_all.csv`, `osse_wind_error_cm8_vs_birch.csv`.
+
+**Measured wind error.** CM8 x 1/0.37 against Birch (trailing-hour vector means, Q4 2025, both >= 0.8 m/s, n = 13,686):
+direction difference median +4.9 deg, SD 15.8 deg (robust 13.5), hourly autocorrelation 0.44; log speed ratio SD 0.31.
+The 15-deg base case is therefore realistic (with less persistence than the 0.8 assumed); 30 deg is pessimistic.
+
+**New cases** (all on S5_bg_lognormal):
+- S5_w30 at Q = 5 and 50 t/yr (the 30-deg calibration).
+- S7_zeros: native 5-min values shifted per site so that the share of exact zeros equals the real 2025 share (11-61%).
+- S8_kernel: truth from a different dispersion setup: Hite as an enlarged area (main 5 x 5 points over 1000 x 800 m, north
+  3 x 3 over 500 x 400 m), sigma_y x 1.5, sigma_z x 1.25, and no night E-F class (-> D). Decomposed at Q = 20 (area only,
+  sigma only, night stability only).
+- S9_realistic: zeros + S8 kernel + the measured wind error (SD 16 deg, bias +5 deg, hourly r 0.44), Q = 5/20/50, and on/off.
+
+| Scenario (Q = 20) | ratio transport | all hours | NNLS | Q4 Birch | plume-cond. | peak |
+|---|---|---|---|---|---|---|
+| S7 zeros | 0.76 (0.68-0.90) | 0.60 | 0.43 | 0.80 | 0.72 | 1.78 |
+| S8 kernel, all three changes | 0.38 (0.31-0.42) | 0.24 | 0.15 | 0.39 | 0.41 | 0.62 |
+| S8 area only | 0.87 | 0.61 | 0.39 | 0.94 | 0.63 | 0.98 |
+| S8 sigma only | 0.71 | 0.51 | 0.35 | 0.75 | 0.63 | 1.18 |
+| S8 night stability only | 0.47 | 0.30 | 0.20 | 0.46 | 0.55 | 1.00 |
+| S9 realistic | 0.26 (0.25-0.28) | 0.18 | 0.13 | 0.29 | 0.42 | 0.64 |
+
+**Implied true Hite emission (transport ratio, real 20.7 t/yr; per-replicate line over Q = 5/20/50):**
+15 deg 24.9 (20.8-31.5); 30 deg 34.0 (27.2-40.6); zeros noise 28.2 (24.8-33.3); different kernel 102 (89-118);
+S9 115 (105-128).
+
+**Reading the kernel cases.** The estimate scales with the dilution the model assumes. The S8 kernel dilutes 2.6x more
+than the estimator's kernel, mostly by removing the stable night class, so a truth from it is recovered at 0.38x. The
+magnitude is set by the chosen perturbation, not measured. The one independent dispersion model available, AERMOD (CM8
+met, 2025; scripts/52_diurnal.R), gives 23.4 t/yr from the real data against 20.7 with the Gaussian kernel, i.e. 13%
+higher, not 2.6x. With that as the evidence on kernel error, the implied range moves from 21-34 to about 25-40 t/yr; the
+S8/S9 values (~100 t/yr) show what a much more dilutive atmosphere would imply and are not a central estimate.

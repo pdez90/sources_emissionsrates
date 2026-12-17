@@ -13,6 +13,9 @@ OSSE_PHI <- c(CM1 = 0.91, CM2 = 0.84, CM3 = 0.53, CM4 = 0.68, CM5 = 0.71, CM6 = 
 OSSE_BIRCH_SIG1 <- 0.43; OSSE_BIRCH_PHI1 <- 0.8^(1/5)        # Birch 1-min (5-min: sigma 0.42, phi 0.80)
 OSSE_OFFSET_SD <- 0.3                                       # constant site offsets (ppb)
 OSSE_PHI_WIND  <- 0.8^(1/12)                                # hourly autocorrelation 0.8 -> per 5 min
+OSSE_PHI_WIND2 <- 0.44^(1/12)                              # CM8 vs Birch Q4 2025: lag-12 autocorrelation of the direction difference
+# share of exact zeros in the native 2025 5-min H2S per site (results/native_h2s_zero_share.csv / load_native())
+OSSE_ZERO_SHARE <- c(CM1 = 0.11, CM2 = 0.41, CM3 = 0.43, CM4 = 0.35, CM5 = 0.34, CM6 = 0.60, CM7 = 0.57, CM8 = 0.41, CM9 = 0.61, CM10 = 0.47)
 OSSE_SPEED_SD  <- 0.3                                       # lognormal speed error (median 1)
 
 # AR(1) series with marginal sd `sd` and lag-1 coefficient `phi`, stationary start
@@ -65,7 +68,9 @@ osse_draw <- function(fr, rep, seed_base = 20261216) {
        noiseA = sapply(A$sites, function(s) ar1(nA, OSSE_PHI[s], OSSE_SIG[s])),
        noiseB = sapply(SITE_LIST, function(s) ar1(nB, OSSE_PHI[s], OSSE_SIG[s])),
        noiseB1 = ar1(length(B$b1t), OSSE_BIRCH_PHI1, OSSE_BIRCH_SIG1),
-       off = setNames(rnorm(11, 0, OSSE_OFFSET_SD), c(SITE_LIST, "BIRCH")))
+       off = setNames(rnorm(11, 0, OSSE_OFFSET_SD), c(SITE_LIST, "BIRCH")),
+       # extension (scripts/51): wind-direction error with the CM8-vs-Birch hourly autocorrelation (0.44 at 1 h)
+       dirA2 = ar1(nA, OSSE_PHI_WIND2, 1), dirB2 = ar1(nB, OSSE_PHI_WIND2, 1))
 }
 background <- function(t, slow) {                              # diurnal (peak 04 MST) + slow regional, >= 0
   h <- as.numeric(format(t, "%H", tz = TZ_MST)) + as.numeric(format(t, "%M", tz = TZ_MST))/60
@@ -73,12 +78,47 @@ background <- function(t, slow) {                              # diurnal (peak 0
 }
 
 # truth footprints (perturbed wind), cached per replicate and direction-error SD
-truth_fp <- function(F, rnd, dsd, frame) {
-  if (dsd == 0) return(F$FP)
-  d <- if (frame == "A") rnd$dirA else rnd$dirB; s <- if (frame == "A") rnd$spdA else rnd$spdB
-  W <- rotate_wind(F$U, F$V, dsd*d, exp(OSSE_SPEED_SD*s))
-  footprints(F$sites, W$U, W$V, F$hr)
+truth_fp <- function(F, rnd, dsd, frame, kernel = "base", wind = "base", bias = 0) {
+  if (dsd == 0 && bias == 0 && kernel == "base") return(F$FP)
+  d <- if (wind == "cm8birch") { if (frame == "A") rnd$dirA2 else rnd$dirB2 } else { if (frame == "A") rnd$dirA else rnd$dirB }
+  s <- if (frame == "A") rnd$spdA else rnd$spdB
+  W <- if (dsd == 0 && bias == 0) list(U = F$U, V = F$V) else rotate_wind(F$U, F$V, bias + dsd*d, exp(OSSE_SPEED_SD*s))
+  if (kernel == "base") footprints(F$sites, W$U, W$V, F$hr) else footprints_alt(F$sites, W$U, W$V, F$hr, kernel)
 }
+
+# ---- alternative dispersion for the truth (extension; the estimators keep R/gaussian.R) ---------------------------
+# Hite as an enlarged area: main 5 x 5 points over 1000 m x 800 m (80 ha vs 52 ha), north 3 x 3 over 500 m x 400 m;
+# sigma_y x 1.5, sigma_z x 1.25 (urban roughness, meander); night stable class E-F (4) -> D (3) (urban heat island).
+ALT_SY <- 1.5; ALT_SZ <- 1.25
+alt_points <- function(src, nx, ny, wx, wy) {
+  s <- SOURCES[[src]]; dx <- if (nx > 1) seq(-wx/2, wx/2, length.out = nx) else 0; dy <- if (ny > 1) seq(-wy/2, wy/2, length.out = ny) else 0
+  g <- expand.grid(dx = dx, dy = dy)
+  cbind(lat = s[1] + g$dy/110540, lon = s[2] + g$dx/(111320*cos(39.81*pi/180)), H = s[3], w = 1/nrow(g))
+}
+ALT_GROUPS <- list(Hite = rbind(transform(as.data.frame(alt_points("HiteMain", 5, 5, 1000, 800)), w = w*HITE_SPLIT$HiteMain),
+                                transform(as.data.frame(alt_points("HiteNorth", 3, 3, 500, 400)), w = w*HITE_SPLIT$HiteNorth)),
+                   Suncor = as.data.frame(alt_points("Suncor", 1, 1, 0, 0)),
+                   Asphalt = rbind(transform(as.data.frame(alt_points("Trumbull", 1, 1, 0, 0)), w = ASPHALT_SPLIT$Trumbull),
+                                   transform(as.data.frame(alt_points("DenverRoofing", 1, 1, 0, 0)), w = ASPHALT_SPLIT$DenverRoofing)))
+BASE_GROUPS <- list(Hite = rbind(transform(as.data.frame(alt_points("HiteMain", 1, 1, 0, 0)), w = HITE_SPLIT$HiteMain),
+                                 transform(as.data.frame(alt_points("HiteNorth", 1, 1, 0, 0)), w = HITE_SPLIT$HiteNorth)),
+                    Suncor = ALT_GROUPS$Suncor, Asphalt = ALT_GROUPS$Asphalt)
+# kernel variants: "alt" = all three changes; "area", "sigma" (x1.5 / x1.25), "stab" (night E-F -> D) = one change each
+KERNELS <- list(alt = list(area = TRUE, sy = ALT_SY, sz = ALT_SZ, nostable = TRUE), area = list(area = TRUE, sy = 1, sz = 1, nostable = FALSE),
+                sigma = list(area = FALSE, sy = ALT_SY, sz = ALT_SZ, nostable = FALSE), stab = list(area = FALSE, sy = 1, sz = 1, nostable = TRUE))
+footprint_alt <- function(site, U, V, hr, pts, zr = 3, umin = 0.5, ky = KERNELS$alt) {
+  n <- sqrt(U^2 + V^2); sp <- pmax(n, umin); wf <- wind_from(U, V); cls <- stab(sp, hr); if (ky$nostable) cls[cls == 4] <- 3; out <- numeric(length(U))
+  for (k in seq_len(nrow(pts))) {
+    bd <- bearing(ALL_SITES[[site]], c(pts$lat[k], pts$lon[k])); H <- pts$H[k]
+    dth <- angdiff(wf, bd["bearing"])*pi/180; xd <- bd["dist"]*cos(dth); yd <- bd["dist"]*sin(dth); xd[xd <= 10] <- NA
+    g <- sig(xd, cls); sy <- g$sy*ky$sy; sz <- g$sz*ky$sz
+    cc <- pts$w[k]/(2*pi*sp*sy*sz)*exp(-yd^2/(2*sy^2))*(exp(-(zr - H)^2/(2*sz^2)) + exp(-(zr + H)^2/(2*sz^2)))
+    cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3
+  }
+  out[!is.finite(U) | !is.finite(V)] <- NA; out
+}
+footprints_alt <- function(sites, U, V, hr, kernel = "alt") { ky <- KERNELS[[kernel]]; G <- if (ky$area) ALT_GROUPS else BASE_GROUPS
+  setNames(lapply(sites, function(s) lapply(G, function(p) footprint_alt(s, U, V, hr, p, ky = ky))), sites) }
 
 # ---- synthetic observations for one scenario --------------------------------------------------------------------
 # sc: list(name, noise, instr, dsd, var = "none"|"lognorm"|"onoff", bg, Q); instr = TRUE sets gain, floor and avg (each can be
@@ -92,6 +132,8 @@ osse_synth <- function(fr, rnd, sc, FPA, FPB, Q_suncor = 7, Q_asphalt = 9.3) {
     G <- if (sc$gain) osse_gain(sites, tt) else matrix(1, length(tt), length(sites))
     X <- C + if (sc$bg) bg else 0
     X <- G*X; if (sc$noise) X <- X + noise + matrix(off[sites], nrow(X), length(sites), byrow = TRUE)
+    if (isTRUE(sc$zeros)) for (j in seq_along(sites)) {            # shift so the native zero share matches the real 2025 share
+      X[, j] <- X[, j] - quantile(X[, j], OSSE_ZERO_SHARE[sites[j]], na.rm = TRUE, names = FALSE) }
     if (sc$floor) X <- pmax(X, 0)                                  # published 5-min values are floored at 0
     X
   }
@@ -185,8 +227,9 @@ osse_replicate <- function(fr, rep, scen = OSSE_SCENARIOS) {
   rnd <- osse_draw(fr, rep); cache <- list(); rows <- list()
   for (sc in scen) {
     if (sc$name == "S0_perfect" && rep > 1) next                   # deterministic: one replicate only
-    key <- as.character(sc$dsd)
-    if (is.null(cache[[key]])) cache[[key]] <- list(A = truth_fp(fr$A, rnd, sc$dsd, "A"), B = truth_fp(fr$B, rnd, sc$dsd, "B"))
+    kn <- if (is.null(sc$kernel)) "base" else sc$kernel; wn <- if (is.null(sc$wind)) "base" else sc$wind; bs <- if (is.null(sc$bias)) 0 else sc$bias
+    key <- paste(sc$dsd, kn, wn, bs)
+    if (is.null(cache[[key]])) cache[[key]] <- list(A = truth_fp(fr$A, rnd, sc$dsd, "A", kn, wn, bs), B = truth_fp(fr$B, rnd, sc$dsd, "B", kn, wn, bs))
     t0 <- Sys.time(); S <- osse_synth(fr, rnd, sc, cache[[key]]$A, cache[[key]]$B)
     est <- osse_estimate(fr, S$pubA, S$X, S$natB, S$b1, gain = if (isTRUE(sc$gain) || (is.null(sc$gain) && sc$instr)) 0.70 else 1)
     rows[[length(rows) + 1]] <- data.table(scenario = sc$name, replicate = rep, estimator = names(est), Q_est = unname(est), Q_true = sc$Q,
