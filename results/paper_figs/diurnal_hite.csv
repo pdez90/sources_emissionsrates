@@ -1,0 +1,41 @@
+panel,kind,frame,bin,Q,lo,hi
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",00-03,18.65,12.25,25.25
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",03-06,25.04,17.33,31.81
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",06-09,15.85,11.87,19.05
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",09-12,74.71,38.72,96.96
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",12-15,48.38,34.86,65.79
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",15-18,21.03,15.36,28.23
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",18-21,20.39,15.77,26.18
+"CCND sites, CM8-scaled wind (2025)","real data, Gaussian","2025 CM8 wind, transport",21-24,21.05,16.52,25.7
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",00-03,11.75,7.85,15.44
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",03-06,13.68,8.58,19.32
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",06-09,10.67,6.66,14.44
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",09-12,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",12-15,70.65,33.43,138.08
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",15-18,7.37,4.07,12.25
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",18-21,12.16,5.36,18.83
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",21-24,7.33,5.1,8.7
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",00-03,19.4,14.31,27.34
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",03-06,22.77,16.69,34.14
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",06-09,13.93,8.62,26.81
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",09-12,6.74,2.25,11.06
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",12-15,11.66,6.72,18.63
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",15-18,11.21,5.3,19.71
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",18-21,20.82,13.93,28.94
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",21-24,28.46,13.27,48.37
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",00-03,14.83,12.66,17.17
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",03-06,19.49,16.78,20.89
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",06-09,21.13,16.97,22.3
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",09-12,59.87,52.66,78.28
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",12-15,29.86,22.73,52.11
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",15-18,9.11,7.88,10.81
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",18-21,13.54,12.31,14.45
+"CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",21-24,14.5,12.29,19.09
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",00-03,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",03-06,12.83,7.12,14.57
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",06-09,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",09-12,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",12-15,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",15-18,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",18-21,,,
+"Birch wind, Birch receptor (Q4 2025 - Q2 2026)",steady 20 t/yr (OSSE): artefact,"Q4 2025-Q2 2026 Birch wind+receptor, transport",21-24,,,
