@@ -66,35 +66,34 @@ cal <- fread(file.path(RESULTS, "osse", "osse_calibration_all.csv")); c15 <- cal
 c30 <- cal[estimator == "ratio_transport_2025" & family == "S5 30 deg"]; cz <- cal[estimator == "ratio_transport_2025" & family == "S7 zeros noise"]
 bw <- fread(file.path(RESULTS, "birch_wind", "birch_wind_rerun.csv"))[wind == "birch" & receptors == "birch_only" & period == "pooled_Q4_2025_Q2_2026" & regime == "transport" & target == "Hite"]
 mc <- fread(file.path(RESULTS, "mobile_check", "mobile_43ppb_check.csv")); rc <- fread(file.path(RESULTS, "osse", "osse_real_data_check.csv"))
+th86 <- fread(file.path(RESULTS, "transport_plausibility", "transport_harmonised_estimates.csv")); f78 <- fread(file.path(RESULTS, "instrument_gap", "instrument_background_factorial.csv"))
 pcq <- fread(file.path(RESULTS, "q4_2025_plume_conditioned_Hite.csv"))[, .(q = median(Q_tpy)), by = ev]$q
-aer <- tryCatch({ A <- fread(file.path(PROJECT, "aermod_package", "aermod_footprints.csv"))[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
-  d <- sprintf("%08d", A$date_mst_hour_ending); A[, t := as.POSIXct(sprintf("20%s-%s-%s", substr(d, 1, 2), substr(d, 3, 4), substr(d, 5, 6)), tz = TZ_MST) + as.integer(substr(d, 7, 8))*3600]
-  A[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; Wd <- dcast(A, t + site ~ group, value.var = "ppb"); s2 <- setdiff(SITE_LIST, c("CM6", "CM9"))
-  enh2 <- enhancement(P$h2s[match(as.numeric(t2), as.numeric(P$t)), s2]); th <- sort(unique(Wd$t)); ih <- match(as.numeric(th), as.numeric(t2)); k <- !is.na(ih); th <- th[k]; ih <- ih[k]
-  FA <- setNames(lapply(s2, function(s) { w <- Wd[site == s][match(as.numeric(th), as.numeric(t))]; list(Hite = HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH, Suncor = w$SUNCOR) }), s2)
-  r <- ratio_by_site(enh2[ih, , drop = FALSE], FA, "Hite", !is.na(ws2[ih]) & ws2[ih] >= TRANSPORT_MIN_WS, day_of(th), th,
-                     site_mask = list(CM8 = !(th >= as.POSIXct("2025-01-01", tz = TZ_MST) & th < as.POSIXct("2025-04-01", tz = TZ_MST))))
-  ci <- boot_site_median(r$daily, nb = 300); c(median(r$q), ci[1], ci[3]) }, error = function(e) c(NA, NA, NA))
+# (fig 2 AERMOD row: the harmonised hourly value of step 86; the 5-min-frame AERMOD screen of earlier versions is retired)
 F2 <- rbindlist(list(
   data.table(group = "Fixed sites, zeros-retained", method = "2025, transport (primary)", est = b25$site_median, lo = b25$ci_lo, hi = b25$ci_hi),
   data.table(group = "Fixed sites, zeros-retained", method = "2025, all hours", est = K$invert_2024_2025$hite_2025_all, lo = NA, hi = NA),
   data.table(group = "Fixed sites, zeros-retained", method = "2025, binned NNLS", est = E[part == "B_cm8wind" & target == "NNLS" & regime == "transport" & period == 2025, hite][1], lo = NA, hi = NA),
   data.table(group = "Fixed sites, zeros-retained", method = "2025, native 5-min H2S", est = nat$site_median, lo = nat$ci_lo, hi = nat$ci_hi),
-  data.table(group = "Fixed sites, zeros-retained", method = "2025, AERMOD footprints", est = aer[1], lo = aer[2], hi = aer[3]),
-  data.table(group = "Fixed sites, zeros-retained", method = "Q4 2025, Birch wind", est = qa$site_median, lo = qa$ci_lo, hi = qa$ci_hi),
+  data.table(group = "Fixed sites, zeros-retained", method = "2025, hourly, Gaussian (harmonised)", est = th86[transport == "base", Q], lo = th86[transport == "base", lo], hi = th86[transport == "base", hi]),
+  data.table(group = "Fixed sites, zeros-retained", method = "2025, hourly, AERMOD (harmonised)", est = th86[transport == "AERMOD", Q], lo = th86[transport == "AERMOD", lo], hi = th86[transport == "AERMOD", hi]),
+  data.table(group = "Fixed sites, zeros-retained", method = "Q4 2025, Birch wind (CCND sites)", est = qa$site_median, lo = qa$ci_lo, hi = qa$ci_hi),
   data.table(group = "Fixed sites, zeros-retained", method = "Q4 2025-Q2 2026, Birch only", est = bw$Q_tpy, lo = bw$ci_lo, hi = bw$ci_hi),
   data.table(group = "Simulation-calibrated", method = "2025 transport, 15 deg wind error", est = c15$Q_true_implied, lo = c15$p05, hi = c15$p95),
   data.table(group = "Simulation-calibrated", method = "2025 transport, real share of zeros", est = cz$Q_true_implied, lo = cz$p05, hi = cz$p95),
   data.table(group = "Simulation-calibrated", method = "2025 transport, 30 deg wind error", est = c30$Q_true_implied, lo = c30$p05, hi = c30$p95),
+  data.table(group = "Simulation-calibrated", method = "T101 sites, rolling background (preferred)", est = f78[transport == "Gaussian" & row == "T101" & background == "q10_6h", calibrated], lo = f78[transport == "Gaussian" & row == "T101" & background == "q10_6h", cal_p05], hi = f78[transport == "Gaussian" & row == "T101" & background == "q10_6h", cal_p95]),
+  data.table(group = "Simulation-calibrated", method = "T101 sites, crosswind background", est = f78[transport == "Gaussian" & row == "T101" & background == "crosswind", calibrated], lo = f78[transport == "Gaussian" & row == "T101" & background == "crosswind", cal_p05], hi = f78[transport == "Gaussian" & row == "T101" & background == "crosswind", cal_p95]),
+  data.table(group = "Simulation-calibrated", method = "T101 sites, joint background model", est = f78[transport == "Gaussian" & row == "T101" & background == "gam", calibrated], lo = f78[transport == "Gaussian" & row == "T101" & background == "gam", cal_p05], hi = f78[transport == "Gaussian" & row == "T101" & background == "gam", cal_p95]),
+  data.table(group = "Simulation-calibrated", method = "T101 sites, AERMOD, rolling background", est = f78[transport == "AERMOD" & row == "T101" & background == "q10_6h", calibrated], lo = f78[transport == "AERMOD" & row == "T101" & background == "q10_6h", cal_p05], hi = f78[transport == "AERMOD" & row == "T101" & background == "q10_6h", cal_p95]),
   data.table(group = "Mobile labs", method = "Mean excess on plume axis (0.2-2 km)", est = mean(mc$Q_implied_by_excess), lo = min(mc$Q_implied_by_excess), hi = max(mc$Q_implied_by_excess)),
-  data.table(group = "Peak-selected (upper bounds)", method = "Fixed sites, plume-conditioned (Q4 2025)", est = median(pcq), lo = quantile(pcq, 0.25, names = FALSE), hi = quantile(pcq, 0.75, names = FALSE)),
-  data.table(group = "Peak-selected (upper bounds)", method = "Fixed sites, peak 5-min (Q4 2025)", est = rc[estimator == "peak_based_q4", Q_real], lo = NA, hi = NA),
-  data.table(group = "Peak-selected (upper bounds)", method = "Mobile plume encounters, Toxics paper (4 plumes)", est = 1036, lo = 471, hi = 1964)))
+  data.table(group = "Peak-selected (not bounds)", method = "Fixed sites, plume-conditioned (Q4 2025)", est = median(pcq), lo = quantile(pcq, 0.25, names = FALSE), hi = quantile(pcq, 0.75, names = FALSE)),
+  data.table(group = "Peak-selected (not bounds)", method = "Fixed sites, peak 5-min (Q4 2025)", est = rc[estimator == "peak_based_q4", Q_real], lo = NA, hi = NA),
+  data.table(group = "Peak-selected (not bounds)", method = "Mobile plume encounters, Toxics paper (4 plumes)", est = 1036, lo = 471, hi = 1964)))
 F2[, range_note := fifelse(group == "Fixed sites, zeros-retained", "95% day-block bootstrap", fifelse(group == "Simulation-calibrated", "5-95% over replicates",
                    fifelse(group == "Mobile labs", "range over wind/model choices", fifelse(grepl("plume-conditioned", method), "per-event IQR", fifelse(grepl("Toxics", method), "paper's 95% CI", "")))))]
 fwrite(F2[, .(group, method, est = round(est, 2), lo = round(lo, 2), hi = round(hi, 2), range_note)], file.path(FIG, "fig2_estimates.csv"))
 png_open("fig2_estimates.png", 2600, 2000); par(mar = c(4, 17, 1, 1), mgp = c(2.2, 0.6, 0)); n <- nrow(F2); gi <- as.integer(factor(F2$group, unique(F2$group))); yy <- -(seq_len(n) + 0.8*(gi - 1))
-gc_ <- c("Fixed sites, zeros-retained" = "#1b6ca8", "Simulation-calibrated" = "#8e44ad", "Mobile labs" = "#2e8b57", "Peak-selected (upper bounds)" = "#c0392b")
+gc_ <- c("Fixed sites, zeros-retained" = "#1b6ca8", "Simulation-calibrated" = "#8e44ad", "Mobile labs" = "#2e8b57", "Peak-selected (not bounds)" = "#c0392b")
 plot(NA, xlim = c(1, 3000), ylim = range(yy) + c(-0.6, 1.1), log = "x", yaxt = "n", xlab = "Hite H2S emission (t/yr)", ylab = "", xaxt = "n")
 axis(1, at = c(1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000), labels = c(1, 2, 5, 10, 20, 50, 100, 200, 500, "1,000", "2,000"), cex.axis = 0.75)
 abline(v = c(1.93, 4.8), lty = c(2, 3), col = "grey30"); text(1.93, max(yy) + 0.55, "reported\n1.93", cex = 0.55, pos = 2); text(4.8, max(yy) + 0.55, "permitted\n4.8", cex = 0.55, pos = 4)
