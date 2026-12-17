@@ -191,5 +191,25 @@
     "car_kg_per_kg_bod_bod_range": [0.0819, 0.068],
     "bod_hite_dmr_2024_mg_l": 252,
     "bod_hite_dmr_2023_2025_mg_l": 271
+  },
+  "aermod_osse": {
+    "real_gaussian_transport": 20.682839,
+    "real_aermod_transport": 16.24305,
+    "gg15_slope": 0.577,
+    "gg15_intercept": 6.59,
+    "gg15_implied": 24.9,
+    "ag_ratio_q20": 0.575,
+    "ag_slope": 0.331,
+    "ag_intercept": 5.19,
+    "ag_implied": 47.6,
+    "ag_implied_p05": 37.8,
+    "ag_implied_p95": 56.5,
+    "ga0_ratio_q20": 0.65,
+    "ga0_slope": 0.304,
+    "ga0_intercept": 7.43,
+    "ga0_implied": 29.4,
+    "ga15_implied": 27.7,
+    "gg0_ratio_q20": 0.942,
+    "aa_ratio_q20": 0.887
   }
 }

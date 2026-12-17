@@ -130,3 +130,28 @@ magnitude is set by the chosen perturbation, not measured. The one independent d
 met, 2025; scripts/52_diurnal.R), gives 23.4 t/yr from the real data against 20.7 with the Gaussian kernel, i.e. 13%
 higher, not 2.6x. With that as the evidence on kernel error, the implied range moves from 21-34 to about 25-40 t/yr; the
 S8/S9 values (~100 t/yr) show what a much more dilutive atmosphere would imply and are not a central estimate.
+
+## Independent transport (scripts/63_aermod_truth_osse.R; 30 replicates, 2.4 min on 12 cores)
+Answers the "inverse crime" concern: truth and inversion from different dispersion models. AERMOD footprints (CM8 met, 2025,
+hourly, HMAIN/HNORTH/SUNCOR at the CCND sites; `../aermod_package`) are spread over their twelve 5-min steps. Everything else is
+S5_bg_lognormal (same seeds), Q_Hite = 5/20/50 t/yr. Only the 2025 frame (AERMOD has no Birch receptor); the asphalt plants
+always use the Gaussian kernel. AERMOD truth carries no added wind error (its met is fixed); Gaussian truth is run with none
+and with 15 deg. Outputs: `aermod_osse_recovery.csv`, `aermod_osse_summary.csv`, `aermod_osse_calibration.csv`, `aermod_osse.png`.
+
+Real data, transport ratio 2025: Gaussian 20.7 t/yr; AERMOD footprints on the 5-min grid 16.2 (step 52's 23.4 used the hourly
+steps only, a different subset and weighting).
+
+| Truth -> inversion (transport ratio) | Q_est/Q_true at Q = 20 (5-95%) | Q_est = a + b Q | Implied true from the real value |
+|---|---|---|---|
+| Gaussian (15 deg) -> Gaussian (= S5) | 0.88 (0.75-1.01) | 6.6 + 0.58 Q | 24.9 (20.8-31.5) from 20.7 |
+| Gaussian (no wind error) -> Gaussian | 0.94 (0.84-1.01) | 5.5 + 0.69 Q | 21.9 (20.3-26.4) from 20.7 |
+| **AERMOD -> Gaussian** | **0.58 (0.50-0.66)** | **5.2 + 0.33 Q** | **47.6 (37.8-56.5) from 20.7** |
+| Gaussian (no wind error) -> AERMOD | 0.65 (0.58-0.72) | 7.4 + 0.30 Q | 29.4 (25.4-36.8) from 16.2 |
+| Gaussian (15 deg) -> AERMOD | 0.67 (0.55-0.80) | 7.6 + 0.30 Q | 27.7 (19.7-40.2) from 16.2 |
+| AERMOD -> AERMOD | 0.89 (0.77-1.01) | 6.5 + 0.62 Q | 16.3 (13.2-19.7) from 16.2 |
+
+Reading: when the inversion model is not the truth model, either way round, the slope falls from ~0.6-0.7 to ~0.3 and the
+additive ~5-7 t/yr stays. The same-kernel calibration (21-34 t/yr) is therefore optimistic: with AERMOD as the atmosphere the
+Gaussian 20.7 implies ~48 t/yr (38-57), and with the Gaussian as the atmosphere the AERMOD 16.2 implies ~28-29 (20-40). The two
+cross pairings bracket the true rate at roughly 25-55 t/yr, i.e. tens of t/yr, with the model choice now the largest uncertainty.
+Not tested: a third, observation-based transport (e.g. a tracer release), which is what would decide between the kernels.
