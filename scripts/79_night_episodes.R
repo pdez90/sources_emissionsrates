@@ -62,8 +62,12 @@ fwrite(num(ST), file.path(OUT, "night_episodes.csv")); fwrite(num(FL), file.path
 print(num(ST)); print(num(FX))
 
 # ---- Figure 5 ----------------------------------------------------------------------------------------------------------
-ne <- nrow(EPS); png(file.path(FIG, "fig5_night_episodes.png"), width = 950*ne, height = 2600, res = 210)
-par(mfcol = c(4, ne), mar = c(2.5, 4.2, 2, 0.8), oma = c(1, 0, 0, 0), mgp = c(2.2, 0.6, 0))
+# methanethiol (step 84 aligned PTR unit-mass table, outside git) when present: an extra row per episode
+PTRF <- file.path(PROJECT, "cdphe_evening_deployments", "hite_night_ptr", "night_ptr_aligned_R.csv")
+MT <- if (file.exists(PTRF)) fread(PTRF, colClasses = list(character = c("night", "t_mst")))[, t := as.POSIXct(t_mst, tz = TZ_MST)][, night := sprintf("%s.%s.%s", substr(night, 1, 4), substr(night, 5, 6), substr(night, 7, 8))] else NULL
+nr <- if (is.null(MT)) 4 else 5
+ne <- nrow(EPS); png(file.path(FIG, "fig5_night_episodes.png"), width = 950*ne, height = 650*nr, res = 210)
+par(mfcol = c(nr, ne), mar = c(2.5, 4.2, 2, 0.8), oma = c(1, 0, 0, 0), mgp = c(2.2, 0.6, 0))
 for (k in seq_len(ne)) { e <- EPS[k]; x <- V[[e$night]][t >= e$start - 300 & t <= e$end + 300]; bw <- b1[t >= e$start - 300 & t <= e$end + 300]
   fl <- !is.na(x$h2s_f) & x$h2s_f != ""; hi <- grepl("HI|EH", x$h2s_f)
   plot(x$t, pmax(x$h2s, 0.5), log = "y", type = "l", col = "grey40", xlab = "", ylab = "H2S (ppb)", main = sprintf("%s (%s)", e$id, if (e$kind == "stationary") "parked" else "night max"), cex.main = 0.9)
@@ -71,6 +75,10 @@ for (k in seq_len(ne)) { e <- EPS[k]; x <- V[[e$night]][t >= e$start - 300 & t <
   if (nrow(bw)) lines(bw$t, pmax(bw$h2s, 0.5), col = "#e67e22", lwd = 1.5)
   abline(v = c(e$start, e$end), lty = 3); if (k == 1) legend("topleft", c("van", "HI/EH flag", "other flag", "Birch 1-min"), col = c("grey40", "#c0392b", "#2c7fb8", "#e67e22"), lty = c(1, NA, NA, 1), pch = c(NA, 16, 16, NA), cex = 0.6, bg = "white")
   plot(x$t, x$ch4, type = "l", col = "#2e8b57", xlab = "", ylab = "CH4 (ppm)")
+  if (!is.null(MT)) { m <- MT[night == e$night & t >= e$start - 300 & t <= e$end + 300]
+    if (nrow(m)) { plot(m$t, m$methanethiol_ppb_umr, type = "l", col = "#8e44ad", xlab = "", ylab = "CH3SH (ppb, unit mass)", xlim = range(x$t))
+      if (k == 1) legend("topleft", "PTR unit-mass CH5S+ (provisional)", col = "#8e44ad", lty = 1, cex = 0.6, bg = "white") }
+    else { plot.new(); text(0.5, 0.5, "no PTR data", cex = 0.8) } }
   wsv <- x$ws_mph*0.44704; yl <- range(c(0, wsv, sqrt(bw$u^2 + bw$v^2)), na.rm = TRUE); if (!all(is.finite(yl))) yl <- c(0, 1)
   plot(x$t, wsv, type = "l", col = "grey30", ylim = yl, xlab = "", ylab = "wind speed (m/s)"); if (nrow(bw)) lines(bw$t, sqrt(bw$u^2 + bw$v^2), col = "#e67e22", lwd = 1.5)
   if (k == 1) legend("topleft", c("van (QW in part)", "Birch"), col = c("grey30", "#e67e22"), lty = 1, cex = 0.6, bg = "white")
