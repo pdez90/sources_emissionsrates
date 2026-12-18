@@ -71,6 +71,6 @@ BY <- rbindlist(lapply(sort(unique(year(D$start))), function(y) { d <- D[year(st
 print(BY[, lapply(.SD, signif, 4)])
 # sampler means vs modelled mean footprint
 SM <- D[, .(benz = mean(benz), fS = mean(fS), fP = mean(fP)), by = SamplerName][order(-benz)]; print(SM[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 3) else x)])
-tag <- sprintf("_H%g_%s_%s%s%s", H_SUN, WIND, FE, if (nzchar(MIN_DATE)) paste0("_from", MIN_DATE) else "", if (grepl("combined", SAMPLES)) "_combined" else "", if (nzchar(MAX_DATE)) paste0("_to", MAX_DATE) else "")
+tag <- sprintf("_H%g_%s_%s%s%s%s%s", H_SUN, WIND, FE, if (nzchar(MIN_DATE)) paste0("_from", MIN_DATE) else "", if (grepl("combined", SAMPLES)) "_combined" else "", if (grepl("webfire2026", SAMPLES)) "_webfire2026" else "", if (nzchar(MAX_DATE)) paste0("_to", MAX_DATE) else "")
 fwrite(RES, file.path(OUT, paste0("method325_suncor_benzene_rate", tag, ".csv"))); fwrite(BY, file.path(OUT, paste0("method325_suncor_benzene_rate_by_year", tag, ".csv")))
 fwrite(SM, file.path(OUT, paste0("method325_sampler_means_footprints", tag, ".csv")))

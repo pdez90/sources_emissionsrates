@@ -19,5 +19,11 @@ quarterly Method 325 (40 CFR 63.658) report in the EPA template; the xlsx files 
 | 86405967 | 2025-08-08 | CO_FLM Suncor Refinery 2025 Q2.xlsx |
 | 86530109 | 2025-10-16 | CO_FLM Suncor Refinery 2025 Q3.xlsx |
 | 86950432 | 2026-02-09 | CO_FLM Suncor Refinery 2025 Q4.xlsx |
+| 87090672 | 2026-05-08 | CO_FLM Suncor Refinery 2026 Q1.xlsx (sensitivity only) |
+| 87282948 | 2026-08-11 | CO_FLM Suncor Refinery 2026 Q2.xlsx (sensitivity only) |
+| 87709093 | 2026-11-06 | CO_FLM Suncor Refinery 2026 Q3.xlsx (sensitivity only) |
 
 Each file downloads from https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=<document ID>.
+
+The 2026 reports are used only when `M325_WITH_2026=1` is set for `07_method325_benzene.R` and `12_eip_benzene.R` (outputs
+tagged `_webfire2026`); by default 07 reads 2022 Q3 to 2025 Q4 only.
