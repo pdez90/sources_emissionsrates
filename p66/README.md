@@ -5,15 +5,15 @@ Branch `p66-import`. Scripts reproduce the Phillips 66 (P66) results in the comb
 Scripts are the analysis-notebook cells, extracted verbatim and run in order; only file paths were changed (`data/` in, `results/` out). Python 3.11, numpy, pandas, scipy, openpyxl; the versions of the
 18 Dec 2026 re-run are pinned in `requirements.txt` (`pip install -r p66/requirements.txt`, or the same versions from conda-forge).
 
-**Re-run check (18 Dec 2026, Python 3.11.18 with the pinned versions; the original versions are not recorded).** Section 10
-outputs and the localization best cells are identical. Headline held-out dLL values are identical (e.g. CM8 rackNE 1814.3,
-CM10 2715.2), but bootstrap 95% intervals shift (CM8 rackNE 1244-2313 committed vs 1287-2365), small configurations move by a
-few log-likelihood units in the censored-lognormal test, `n_beat_background` changes by up to 4 cells, and the
-censored-lognormal best dLL by up to 0.5. The section 11 Tobit fits are less stable: several multi-source configurations move by
-tens of units (CM8 NuStar 1787.0 -> 1731.6; CM8 full minus rackNE -845.5 -> -877.8; CM6 additive -13.0 -> +11.2; CM6+15 full
-minus rackNE -33.3 -> -5.3), so the Tobit configuration comparisons should be read as approximate, and signs near zero as
-undetermined. A Python 3.9 run gave the same differences, so they come from
-library versions (random-number streams and optimizer paths), not the Python version. The committed results are kept.
+**Reference outputs (18 Dec 2026).** The results in `results/` were regenerated with Python 3.11.18 and the versions in
+`requirements.txt`; they replace the earlier outputs, whose library versions were not recorded. Changes from the earlier
+outputs: section 10 and the inventory check identical; lognormal held-out dLL identical (CM8 rackNE 1814.3, CM10 2715.2) with
+bootstrap intervals shifted (CM8 rackNE 1244.1-2312.5 -> 1286.5-2365.0); Tobit CM10 rackNE -3804.7 -> -3804.9, CM6 rackNE
+4.1 -> 15.4, full minus rackNE CM8 -845.5 -> -877.8, CM10 -575.5 -> -565.2, CM6 267.2 -> 247.1, CM6+15 -33.3 -> -5.3, CM8
+NuStar 1787.0 -> 1731.6, CM6 additive -13.0 -> 11.2; location map best cells unchanged, censored-lognormal best dLL CM8 1549.8
+-> 1550.3 and CM10 2418.0 -> 2418.1, cells beating background CM10 18 -> 20 (lognormal). A Python 3.9 run gave the same kind of
+differences, so they come from library versions (random-number streams and optimizer paths). The Tobit fits' sensitivity to
+the optimizer start is checked by `04b_tobit_start_stability.py`.
 
 ## Data (`data/`)
 | File | What |
@@ -46,14 +46,14 @@ Model fits use fixed seeds, so ΔLL totals and "fraction of days better" should 
 
 **Section 11 (script 04), held-out ΔLL vs background:**
 - Lognormal, rackNE alone: CM8 1814.3, CM10 2715.2, CM6 698.4, CM6+15 466.7 (fraction of days better 0.703, 0.600, 0.645, 0.658). Tanks, rackNC, offsite: |ΔLL| < 5.
-- Tobit, rackNE alone: CM8 2943.9, CM10 −3804.7, CM6 4.1, CM6+15 −17.2. Full minus rackNE vs full: CM8 −845.5, CM10 −575.5, CM6 267.2, CM6+15 −33.3.
+- Tobit, rackNE alone: CM8 2943.9, CM10 −3804.9, CM6 15.4, CM6+15 −17.2. Full minus rackNE vs full: CM8 −877.8, CM10 −565.2, CM6 247.1, CM6+15 −5.3.
 - Inventory check: path 2 tanks at TRI rate predicted above MDL 2.92% (CM8) vs observed detection 0.26%.
 
 **Section 12 (scripts 05–06), best single-source cell (176 cells), held-out ΔLL, distance to plan rack, cells not distinguishable from best:**
 | Wind | Lognormal | Tobit |
 |---|---|---|
-| CM8 | 39.7975, −104.9381; 1549.8; 30 m; 1 cell | 39.7975, −104.9388; 2886.5; 38 m; 109 cells |
-| CM10 | 39.7975, −104.9381; 2418.0; 30 m; 1 cell | 39.7975, −104.9388; 1229.1; 38 m; 2 cells |
+| CM8 | 39.7975, −104.9381; 1550.3; 30 m; 1 cell | 39.7975, −104.9388; 2886.5; 38 m; 109 cells |
+| CM10 | 39.7975, −104.9381; 2418.1; 30 m; 1 cell | 39.7975, −104.9388; 1229.1; 38 m; 2 cells |
 | CM6 | 39.7975, −104.9388; 865.0; 38 m; 1 cell | 39.7965, −104.9395; 505.4; 159 m; 4 cells (38–249 m) |
 | CM6+15 | 39.7975, −104.9388; 485.0; 38 m; 2 cells | 39.7965, −104.9409; 575.8; 249 m; 3 cells (119–249 m) |
 
