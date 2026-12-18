@@ -75,10 +75,16 @@ height H.
 | `13_canister_alkanes.R`, `15_trigger_wind.R` | canister CSVs, CCND wind | CCND Summa canisters with footprints. | Canisters cannot separate Suncor from Hite. CM8 propane 420 ppb on 26 Jul 2025, 05:26 MST, on a 197° wind. CM5 butane 99–290 ppb on SSE winds: a separate source. |
 | `11_cm2_pm25.R` | `raw/ccnd` (not included) | PM2.5 at CM2 in the Suncor sector, 2023–2025. | Q 5.0 (4.3–6.0), but the fictitious-source median is 7.3 and p90 15: no Suncor PM2.5 signal. |
 
-The tank placement (EPA-flagged tanks against the samplers) is in `results/south_tank_clusters_osm.csv`. It comes from
-OSM tank outlines split by the fence polygon and by Brighton Blvd, together with the 2021 stormwater plan (EPA 2021
-inspection, appendix C). The plan puts T-774 to T-778 north of Plant 1 by Sand Creek (near FL1/FL16), and T-71 and
-T-75 on Plant 1's south-east boundary (near FL7/FL10). No script computes this.
+The tank placement is in `results/south_tank_clusters_osm.csv` (OSM tank outlines split by the fence polygon and by
+Brighton Blvd) and is mapped by `20_tank_sampler_van_map.R`. Two documents are used, for different things:
+- **Emission findings:** the EPA/CDPHE Notice of Violation of 2 July 2024 (2023 inspection; `raw/epa/nov.txt`). It names
+  open sewer boxes at T70, T75, T777, T778 and eight other tanks, and rim-seal or vacuum-breaker emissions at T70, T78,
+  T777 and T778 (with T38, T58, T67).
+- **Approximate positions only:** Suncor's 2021 Stormwater Management Plan (EPA copy, inspection appendix C). It places
+  T-71 and T-75 by "the south tank farm concrete drainage channel" on Plant 1's south-east boundary (near FL7/FL10),
+  T-774 to T-778 north and north-west of Plant 1 by Sand Creek (near FL1/FL16), and a bermed "Plant 2 South Tank Farm"
+  east of Brighton Blvd. It reports no OGI or emission findings. The Plant 2 South Tank Farm is named in the plan but
+  has no NOV finding. No coordinates are published for individual tanks, so the mapped positions are approximate.
 
 ## Source documents (public)
 

@@ -5,8 +5,8 @@
 #   EPA/CDPHE Notice of Violation, 2 July 2024 (raw/epa/nov.txt; findings of the 2023 inspection): para 127, open boxes in the
 #     sewer line at T2010, T34, T55, T67, T77, T78, T70, T75, T775, T777, T778, T80; para 258 and the OGI table, emissions
 #     from the rim seals or vacuum breakers of external floating-roof tanks T38, T58, T67, T70, T78, T777, T778.
-#   Tank placement: no coordinates are published for individual tanks. The 2021 stormwater plan (EPA 2021 inspection,
-#     appendix C) puts T-774 to T-778 north of Plant 1 by Sand Creek (near FL1/FL16) and T-71 and T-75 on Plant 1's
+#   Tank placement: no coordinates are published for individual tanks. Suncor's 2021 Stormwater Management Plan (EPA copy,
+#     2021 inspection appendix C; positions only, no emission findings) puts T-774 to T-778 north of Plant 1 by Sand Creek (near FL1/FL16) and T-71 and T-75 on Plant 1's
 #     south-east boundary (near FL7/FL10); the NOV names T70 and T75, not T71. The labelled positions below are therefore
 #     APPROXIMATE (group level, placed from those descriptions), and drawn as dashed circles of 150 m.
 #   OSM storage tanks (raw/osm/suncor_tanks.json, centres) and the south tank-cluster hulls (results/south_tank_clusters_osm.csv).
@@ -27,11 +27,11 @@ xy_of <- function(s) unlist(SAM[SamplerName == s, .(lat, lon)])
 FLAG <- rbind(
   data.table(group = "T70, T75 (NOV: open sewer box; T70 rim-seal emissions)", where = "Plant 1 south-east boundary (stormwater plan; approx.)",
              lat = mean(c(xy_of("FL7")[1], xy_of("FL10")[1])) + 0.0006, lon = mean(c(xy_of("FL7")[2], xy_of("FL10")[2]))),
-  data.table(group = "Plant 2 tanks east of Brighton Blvd (south tank farm)", where = "OSM cluster in_east (centroid)",
+  data.table(group = "Plant 2 South Tank Farm (named in the 2021 SWMP; no NOV finding)", where = "OSM cluster in_east (centroid; approx.)",
              lat = CL[cluster == "in_east", mean(lat)], lon = CL[cluster == "in_east", mean(lon)]),
   data.table(group = "T777, T778 (NOV: rim-seal / vacuum-breaker emissions; open sewer box)", where = "north of Plant 1 by Sand Creek (stormwater plan; approx.)",
              lat = mean(c(xy_of("FL1")[1], xy_of("FL16")[1])) - 0.0006, lon = mean(c(xy_of("FL1")[2], xy_of("FL16")[2]))))
-FLAG[, label := c("T70/T75", "Plant 2 south tanks", "T777/T778")]
+FLAG[, label := c("T70/T75 (NOV)", "Plant 2 South Tank Farm\n(SWMP; no NOV finding)", "T777/T778 (NOV)")]
 TAB <- rbindlist(lapply(seq_len(nrow(FLAG)), function(i) { d <- sqrt(rowSums((mx(SAM$lat, SAM$lon) - matrix(mx(FLAG$lat[i], FLAG$lon[i]), nrow(SAM), 2, byrow = TRUE))^2))
   o <- order(d)[1:2]; data.table(flagged = FLAG$group[i], placement = FLAG$where[i], nearest_samplers = paste(SAM$SamplerName[o], collapse = ", "),
     distance_m = paste(round(d[o]), collapse = ", "), sampler_mean_benzene_ugm3 = paste(sprintf("%.2f", SAM$mean_ugm3[o]), collapse = ", ")) }))
@@ -68,6 +68,8 @@ g <- ggplot() + geom_tile(data = CE, aes(lon, lat, fill = pmin(pmax(median_enh_p
   scale_colour_viridis_c(option = "magma", direction = -1, name = "Method 325 mean\nbenzene (ug/m3)\n2022 Q3-2025 Q4") +
   coord_quickmap(xlim = c(-104.9585, -104.9355), ylim = c(39.7930, 39.8125)) + theme_bw(9) + labs(x = "longitude", y = "latitude",
   title = "Suncor fenceline: EPA-flagged tanks, OSM tanks, Method 325 samplers and van benzene",
-  caption = paste("Dashed circles: tank groups named in the 2024 EPA/CDPHE NOV (2023 inspection); positions are approximate (no tank coordinates are published).",
-                  "Small circles: OSM storage tanks; dotted outlines: south tank clusters. An observed leak does not by itself predict its contribution to ambient concentrations.", sep = "\n"))
+  caption = paste("Dashed circles: T70/T75 and T777/T778, emission findings in the 2024 EPA/CDPHE NOV (2023 inspection);",
+                  "Plant 2 South Tank Farm, named in Suncor's 2021 Stormwater Management Plan, no NOV finding.",
+                  "Positions are approximate, from the 2021 plan's descriptions (no tank coordinates are published).",
+                  "Small circles: OSM storage tanks; dotted outlines: south tank clusters.", "An observed leak does not by itself predict its contribution to ambient concentrations.", sep = "\n"))
 ggsave(file.path(OUT, "tank_sampler_van_map.png"), g, width = 9, height = 8.5, dpi = 160)
