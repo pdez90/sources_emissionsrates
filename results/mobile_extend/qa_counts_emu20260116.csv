@@ -1,0 +1,9 @@
+variant,item,value
+emu20260116,rows_read,18671
+emu20260116,gps_removed,1484
+emu20260116,rows_after_gps,17148
+emu20260116,dup_rows,0
+emu20260116,br_with_value,0
+emu20260116,h2s_reported,17059
+emu20260116,h2s_after_flags,17059
+emu20260116,hq_rows_removed,31

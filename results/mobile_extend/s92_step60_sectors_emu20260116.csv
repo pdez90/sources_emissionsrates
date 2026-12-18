@@ -1,0 +1,121 @@
+wind,subset,sector,tracer,n_5s,days,excess,lo,hi,bins,variant
+CM8,orig 2023-02..2025-06,Hite only,H2S,0,0,,,,all 5-s bins,emu20260116
+CM8,orig 2023-02..2025-06,Suncor only,H2S,0,0,,,,all 5-s bins,emu20260116
+CM8,orig 2023-02..2025-06,both,H2S,0,0,,,,all 5-s bins,emu20260116
+CM8,orig 2023-02..2025-06,control,H2S,0,0,,,,all 5-s bins,emu20260116
+CM8,new 2025-07..2026-06,Hite only,H2S,6,1,,,,all 5-s bins,emu20260116
+CM8,new 2025-07..2026-06,Suncor only,H2S,59,1,2.292,2.292,2.292,all 5-s bins,emu20260116
+CM8,new 2025-07..2026-06,both,H2S,8,1,,,,all 5-s bins,emu20260116
+CM8,new 2025-07..2026-06,control,H2S,2563,1,1.998,1.998,1.998,all 5-s bins,emu20260116
+CM8,Q4 2025..Q2 2026,Hite only,H2S,6,1,,,,all 5-s bins,emu20260116
+CM8,Q4 2025..Q2 2026,Suncor only,H2S,59,1,2.292,2.292,2.292,all 5-s bins,emu20260116
+CM8,Q4 2025..Q2 2026,both,H2S,8,1,,,,all 5-s bins,emu20260116
+CM8,Q4 2025..Q2 2026,control,H2S,2563,1,1.998,1.998,1.998,all 5-s bins,emu20260116
+CM8,Q1-Q2 2026,Hite only,H2S,6,1,,,,all 5-s bins,emu20260116
+CM8,Q1-Q2 2026,Suncor only,H2S,59,1,2.292,2.292,2.292,all 5-s bins,emu20260116
+CM8,Q1-Q2 2026,both,H2S,8,1,,,,all 5-s bins,emu20260116
+CM8,Q1-Q2 2026,control,H2S,2563,1,1.998,1.998,1.998,all 5-s bins,emu20260116
+CM8,all,Hite only,H2S,6,1,,,,all 5-s bins,emu20260116
+CM8,all,Suncor only,H2S,59,1,2.292,2.292,2.292,all 5-s bins,emu20260116
+CM8,all,both,H2S,8,1,,,,all 5-s bins,emu20260116
+CM8,all,control,H2S,2563,1,1.998,1.998,1.998,all 5-s bins,emu20260116
+CM8,orig 2023-02..2025-06,Hite only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,Suncor only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,both,ch4,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,control,ch4,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,Hite only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,Suncor only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,both,H2S,0,0,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,control,H2S,0,0,,,,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,Hite only,ch4,6,1,,,,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,Suncor only,ch4,59,1,11.59,11.59,11.59,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,both,ch4,8,1,,,,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,control,ch4,2565,1,10.6,10.6,10.6,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,Hite only,H2S,6,1,,,,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,Suncor only,H2S,59,1,2.294,2.294,2.294,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,both,H2S,8,1,,,,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,control,H2S,2563,1,1.999,1.999,1.999,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,Hite only,ch4,6,1,,,,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,Suncor only,ch4,59,1,11.59,11.59,11.59,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,both,ch4,8,1,,,,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,control,ch4,2565,1,10.6,10.6,10.6,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,Hite only,H2S,6,1,,,,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,Suncor only,H2S,59,1,2.294,2.294,2.294,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,both,H2S,8,1,,,,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,control,H2S,2563,1,1.999,1.999,1.999,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,Hite only,ch4,6,1,,,,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,Suncor only,ch4,59,1,11.59,11.59,11.59,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,both,ch4,8,1,,,,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,control,ch4,2565,1,10.6,10.6,10.6,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,Hite only,H2S,6,1,,,,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,Suncor only,H2S,59,1,2.294,2.294,2.294,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,both,H2S,8,1,,,,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,control,H2S,2563,1,1.999,1.999,1.999,5-s bins with CH4,emu20260116
+CM8,all,Hite only,ch4,6,1,,,,5-s bins with CH4,emu20260116
+CM8,all,Suncor only,ch4,59,1,11.59,11.59,11.59,5-s bins with CH4,emu20260116
+CM8,all,both,ch4,8,1,,,,5-s bins with CH4,emu20260116
+CM8,all,control,ch4,2565,1,10.6,10.6,10.6,5-s bins with CH4,emu20260116
+CM8,all,Hite only,H2S,6,1,,,,5-s bins with CH4,emu20260116
+CM8,all,Suncor only,H2S,59,1,2.294,2.294,2.294,5-s bins with CH4,emu20260116
+CM8,all,both,H2S,8,1,,,,5-s bins with CH4,emu20260116
+CM8,all,control,H2S,2563,1,1.999,1.999,1.999,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,Hite only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,orig 2023-02..2025-06,Suncor only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,orig 2023-02..2025-06,both,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,orig 2023-02..2025-06,control,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,new 2025-07..2026-06,Hite only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,new 2025-07..2026-06,Suncor only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,new 2025-07..2026-06,both,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,new 2025-07..2026-06,control,H2S,2234,1,2.016,2.016,2.016,all 5-s bins,emu20260116
+Birch,Q4 2025..Q2 2026,Hite only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,Q4 2025..Q2 2026,Suncor only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,Q4 2025..Q2 2026,both,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,Q4 2025..Q2 2026,control,H2S,2234,1,2.016,2.016,2.016,all 5-s bins,emu20260116
+Birch,Q1-Q2 2026,Hite only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,Q1-Q2 2026,Suncor only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,Q1-Q2 2026,both,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,Q1-Q2 2026,control,H2S,2234,1,2.016,2.016,2.016,all 5-s bins,emu20260116
+Birch,all,Hite only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,all,Suncor only,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,all,both,H2S,0,0,,,,all 5-s bins,emu20260116
+Birch,all,control,H2S,2234,1,2.016,2.016,2.016,all 5-s bins,emu20260116
+Birch,orig 2023-02..2025-06,Hite only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,Suncor only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,both,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,control,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,Hite only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,Suncor only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,both,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,control,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,Hite only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,Suncor only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,both,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,control,ch4,2236,1,11.86,11.86,11.86,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,Hite only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,Suncor only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,both,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,control,H2S,2234,1,2.017,2.017,2.017,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,Hite only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,Suncor only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,both,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,control,ch4,2236,1,11.86,11.86,11.86,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,Hite only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,Suncor only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,both,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,control,H2S,2234,1,2.017,2.017,2.017,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,Hite only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,Suncor only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,both,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,control,ch4,2236,1,11.86,11.86,11.86,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,Hite only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,Suncor only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,both,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,control,H2S,2234,1,2.017,2.017,2.017,5-s bins with CH4,emu20260116
+Birch,all,Hite only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,all,Suncor only,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,all,both,ch4,0,0,,,,5-s bins with CH4,emu20260116
+Birch,all,control,ch4,2236,1,11.86,11.86,11.86,5-s bins with CH4,emu20260116
+Birch,all,Hite only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,all,Suncor only,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,all,both,H2S,0,0,,,,5-s bins with CH4,emu20260116
+Birch,all,control,H2S,2234,1,2.017,2.017,2.017,5-s bins with CH4,emu20260116

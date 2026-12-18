@@ -1,0 +1,9 @@
+wind,subset,candidates_flagged,after_min3pts,retained,Q_mean,Q_median,fail_stab,fail_dur,variant
+CM8,orig 2023-02..2025-06,0,0,0,,,,,emu20260116
+CM8,new 2025-07..2026-06,0,0,0,,,,,emu20260116
+CM8,Q4 2025..Q2 2026,0,0,0,,,,,emu20260116
+CM8,all,0,0,0,,,,,emu20260116
+Birch,orig 2023-02..2025-06,0,0,0,,,,,emu20260116
+Birch,new 2025-07..2026-06,0,0,0,,,,,emu20260116
+Birch,Q4 2025..Q2 2026,0,0,0,,,,,emu20260116
+Birch,all,0,0,0,,,,,emu20260116

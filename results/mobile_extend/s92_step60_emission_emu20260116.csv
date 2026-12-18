@@ -1,0 +1,31 @@
+wind,subset,tracer,n_axis,days,Q_tpy,lo,hi,n_control,control_mean,bins,variant
+CM8,orig 2023-02..2025-06,H2S,0,0,,,,,,all 5-s bins,emu20260116
+CM8,new 2025-07..2026-06,H2S,6,1,-6.022,-6.022,-6.022,2563,1.998,all 5-s bins,emu20260116
+CM8,Q4 2025..Q2 2026,H2S,6,1,-6.022,-6.022,-6.022,2563,1.998,all 5-s bins,emu20260116
+CM8,Q1-Q2 2026,H2S,6,1,-6.022,-6.022,-6.022,2563,1.998,all 5-s bins,emu20260116
+CM8,all,H2S,6,1,-6.022,-6.022,-6.022,2563,1.998,all 5-s bins,emu20260116
+CM8,orig 2023-02..2025-06,ch4,0,0,,,,,,5-s bins with CH4,emu20260116
+CM8,orig 2023-02..2025-06,H2S,0,0,,,,,,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,ch4,6,1,27940,27940,27940,2565,10.6,5-s bins with CH4,emu20260116
+CM8,new 2025-07..2026-06,H2S,6,1,-6.21,-6.21,-6.21,2563,1.999,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,ch4,6,1,27940,27940,27940,2565,10.6,5-s bins with CH4,emu20260116
+CM8,Q4 2025..Q2 2026,H2S,6,1,-6.21,-6.21,-6.21,2563,1.999,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,ch4,6,1,27940,27940,27940,2565,10.6,5-s bins with CH4,emu20260116
+CM8,Q1-Q2 2026,H2S,6,1,-6.21,-6.21,-6.21,2563,1.999,5-s bins with CH4,emu20260116
+CM8,all,ch4,6,1,27940,27940,27940,2565,10.6,5-s bins with CH4,emu20260116
+CM8,all,H2S,6,1,-6.21,-6.21,-6.21,2563,1.999,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,H2S,0,0,,,,,,all 5-s bins,emu20260116
+Birch,new 2025-07..2026-06,H2S,0,0,,,,,,all 5-s bins,emu20260116
+Birch,Q4 2025..Q2 2026,H2S,0,0,,,,,,all 5-s bins,emu20260116
+Birch,Q1-Q2 2026,H2S,0,0,,,,,,all 5-s bins,emu20260116
+Birch,all,H2S,0,0,,,,,,all 5-s bins,emu20260116
+Birch,orig 2023-02..2025-06,ch4,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,orig 2023-02..2025-06,H2S,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,ch4,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,new 2025-07..2026-06,H2S,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,ch4,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,Q4 2025..Q2 2026,H2S,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,ch4,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,Q1-Q2 2026,H2S,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,all,ch4,0,0,,,,,,5-s bins with CH4,emu20260116
+Birch,all,H2S,0,0,,,,,,5-s bins with CH4,emu20260116

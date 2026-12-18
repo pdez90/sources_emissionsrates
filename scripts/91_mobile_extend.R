@@ -20,6 +20,7 @@
 #   ext         original + new months, Toxics delays                       (primary extended record)
 #   orig_readme original months, read-me delays by quarter                 (delay sensitivity)
 #   ext_readme  original + new months, read-me delays by quarter           (delay sensitivity)
+#   emu20260116 the separate file EMU_20260116.xlsx alone (16 Jan 2026, EMU), primary delays; not merged into ext
 #   ext_xgonly  as ext, but GPS screen drops only rows whose GPS_flag carries a null code (XG/AL/...), keeping SX/QG/CG
 # Primary delays (CAT/EMU): H2S 21/17 s, aromatics 4/5 s, HCN 6/3 s, as in the Toxics build: delays supplied by CDPHE for the
 # whole period (pers. comm. to P. deSouza); quarterly read-mes list other values, tested as sensitivity (the *_readme variants).
@@ -50,9 +51,16 @@ read_route <- function(prefix) {
   L <- lapply(f, function(p) { x <- read.csv(p); if (!nrow(x)) return(NULL); x[, COMMON] })   # Methane_* columns of 2026 left out
   do.call(rbind, L[!vapply(L, is.null, logical(1))])
 }
+if (VARIANT == "emu20260116") {   # the separate CDPHE file EMU_20260116.xlsx (not in the monthly workbooks), processed on its own
+  # (exported by ~/Downloads/Suncor/Updated/csv_emu/_export_emu.py). Its stamps are "YYYY-MM-DDTHH:MM:SS.000000-0700": the
+  # fraction must be zero, and the stamp is rewritten to the monthly files' "YYYY-MM-DD HH:MM:SS-0700" before the same steps.
+  mobile <- read.csv(file.path(SUNCOR_BASE, "Updated/csv_emu/EMU_20260116.csv"))[, COMMON]
+  tm <- mobile$Local_Time_MST; if (!all(grepl("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.000000-0700$", tm))) stop("unexpected EMU_20260116 time format")
+  mobile$Local_Time_MST <- paste0(substr(tm, 1, 10), " ", substr(tm, 12, 19), "-0700"); mobile$Site <- "EMU_20260116 (separate file)"
+} else {
 mobile <- read_route("Suncor"); mobile$Site <- "Suncor and Phillips 66 Terminal"
 mobile1 <- read_route("Terminal"); mobile1$Site <- "Holly Energy Partners (Sinclair) Terminal"
-mobile <- rbind(mobile, mobile1); rm(mobile1)
+mobile <- rbind(mobile, mobile1); rm(mobile1) }
 COUNTS <- list(rows_read = nrow(mobile))
 .off <- substr(mobile$Local_Time_MST, 20, 24); .off_tab <- table(.off[nzchar(.off)])
 if (!identical(names(.off_tab), "-0700")) stop("Local_Time_MST offsets not uniform -0700: ", paste(names(.off_tab), collapse = ","))

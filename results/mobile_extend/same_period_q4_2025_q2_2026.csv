@@ -1,0 +1,18 @@
+platform,method,wind,period,Q_tpy,lo,hi,n
+mobile lab,step 54 mean excess along the Hite axis,CM8,Q4 2025..Q2 2026,11.9,,,"3663 points, 20 days"
+mobile lab,step 54 mean excess along the Hite axis,Birch,Q4 2025..Q2 2026,1.438,,,"4469 points, 27 days"
+mobile lab,step 54 mean excess along the Hite axis,HRRR,Q4 2025..Q2 2026,21.62,,,"2954 points, 30 days"
+mobile lab,"step 60 zeros-retained sectors, 5-s bins",CM8,Q4 2025..Q2 2026,27.93,1.738,84.19,"1065 axis bins, 25 days"
+mobile lab,"step 60 zeros-retained sectors, 5-s bins",CM8,Q1-Q2 2026,40.09,5.133,162.6,"628 axis bins, 15 days"
+mobile lab,"step 60 zeros-retained sectors, 5-s bins",Birch,Q4 2025..Q2 2026,17.02,0.7897,51.65,"890 axis bins, 25 days"
+mobile lab,"step 60 zeros-retained sectors, 5-s bins",Birch,Q1-Q2 2026,28.84,7.032,63.36,"658 axis bins, 19 days"
+mobile lab,"step 60 zeros-retained sectors, 5-s bins",HRRR,Q4 2025..Q2 2026,14.09,-0.3604,35.79,"686 axis bins, 29 days"
+mobile lab,"step 60 zeros-retained sectors, 5-s bins",HRRR,Q1-Q2 2026,14.17,-1.122,39.65,"505 axis bins, 22 days"
+fixed: Birch St only,"zeros-retained ratio, transport",Birch,Q4_2025,16.42,,,1 site
+fixed: Birch St only,"zeros-retained ratio, transport",Birch,Q1_2026,10.65,,,1 site
+fixed: Birch St only,"zeros-retained ratio, transport",Birch,Q2_2026,9.41,,,1 site
+fixed: Birch St only,"zeros-retained ratio, transport",Birch,H1_2026,10.26,,,1 site
+fixed: Birch St only,"zeros-retained ratio, transport",Birch,pooled_Q4_2025_Q2_2026,11.42,,,1 site
+fixed: CCND + Birch network,"zeros-retained ratio, site median, transport",Birch,Q4_2025,18.91,14.88,24.04,9 sites
+fixed: CCND + Birch network,"zeros-retained ratio, site median, transport",Birch,pooled_Q4_2025_Q2_2026,18.91,14.07,24.53,9 sites
+fixed: CCND + Birch network,"zeros-retained ratio, site median, transport (step 61)",Birch,Q1_2026,15.63,13.06,18.39,6 sites

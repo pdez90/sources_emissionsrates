@@ -12,7 +12,8 @@
 # (mobile_hrrr.RData) for 2023-02..2025-06 and from step 93 (same Herbie call, verified identical on 10 check days) for the new
 # months, looked up by (UTC hour, position); with HRRR the chain uses the Toxics stability ladder (P00, cloud cover) and HRRR PBL,
 # and step 60 uses its own HRRR rules (no transport-speed threshold), as published. Runs when the step-93 files exist.
-# Env: MX92_VARIANTS (default "ext,ext_readme,orig_readme,ext_xgonly"), MX92_NB (bootstrap draws, default 2000).
+# Env: MX92_VARIANTS (default "ext,ext_readme,orig_readme,ext_xgonly"; "emu20260116" = the separate EMU file, run with
+# MX92_NO_HRRR=1 since no HRRR was fetched for that day), MX92_NB (bootstrap draws, default 2000), MX92_NO_HRRR.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "mobile_osse.R")); source(TOX_P00)                         # Toxics P00 (read only): stability ladder
 OUT <- file.path(RESULTS, "mobile_extend"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
@@ -148,7 +149,7 @@ hour_of <- function(date) as.POSIXct(trunc(as.numeric(date) + 1800) %/% 3600 * 3
 HL <- unique(R0[, .(hour_utc = hour_of(date), Latitude, Longitude, u10 = as.numeric(u10), v10 = as.numeric(v10), hpbl = as.numeric(hpbl), tcdc = as.numeric(tcdc))], by = c("hour_utc", "Latitude", "Longitude"))
 fnew <- Sys.glob(file.path(MXD, "hrrr_new_*.rds")); HAVE_HRRR <- length(fnew) > 0
 if (HAVE_HRRR) HL <- unique(rbind(HL, rbindlist(lapply(fnew, readRDS))[, .(hour_utc, Latitude, Longitude, u10, v10, hpbl, tcdc)]), by = c("hour_utc", "Latitude", "Longitude"))
-if (HAVE_HRRR) WINDS$HRRR <- "HRRR"
+if (HAVE_HRRR && Sys.getenv("MX92_NO_HRRR") != "1") WINDS$HRRR <- "HRRR"   # MX92_NO_HRRR=1: days with no HRRR fetched (EMU_20260116)
 A0[, `:=`(u10 = as.numeric(R0$u10), v10 = as.numeric(R0$v10))]
 A0 <- A0[, .(lat = mean(Latitude), lon = mean(Longitude), grp = AssetSiteDay[1], H2S = mean(H2S_raw, na.rm = TRUE), u = mean(u10), v = mean(v10)), by = .(Asset, t5)]
 rm(R0); gc()
@@ -169,9 +170,11 @@ fwrite(VAL, file.path(OUT, "s92_validation.csv"))
 CH0[, period := "Toxics-built CH4 (Picarro raw files), 2023-02..2025-06"]
 
 # ================= 2026 CDPHE methane =================
-read_ch4 <- function(readme_delay) { f <- file.path(SUN, "Updated/csv_ext", sprintf("%s_%s_2026.csv", rep(c("Suncor", "Terminal"), each = 6), rep(c("Jan", "Feb", "March", "April", "May", "June"), 2)))
+read_ch4 <- function(readme_delay, emu = FALSE) { f <- if (emu) file.path(SUN, "Updated/csv_emu/EMU_20260116.csv") else file.path(SUN, "Updated/csv_ext", sprintf("%s_%s_2026.csv", rep(c("Suncor", "Terminal"), each = 6), rep(c("Jan", "Feb", "March", "April", "May", "June"), 2)))
   d <- rbindlist(lapply(f, function(p) fread(p, select = c("Asset (CAT/EMU)", "Local_Time_MST", "Methane_ppm", "Methane_flag", "GPS_flag", "Latitude", "Longitude"), colClasses = "character")))
-  setnames(d, 1, "Asset"); stopifnot(all(substr(d$Local_Time_MST, 20, 24) == "-0700"))
+  setnames(d, 1, "Asset"); if (emu) { stopifnot(all(grepl("T\\d{2}:\\d{2}:\\d{2}\\.000000-0700$", d$Local_Time_MST)))
+    d[, Local_Time_MST := paste0(substr(Local_Time_MST, 1, 10), " ", substr(Local_Time_MST, 12, 19), "-0700")] }
+  stopifnot(all(substr(d$Local_Time_MST, 20, 24) == "-0700"))
   n0 <- nrow(d); d <- d[GPS_flag == "" & Latitude != "" & Longitude != ""]
   tk <- strsplit(toupper(d$Methane_flag), "[,.;[:space:]]+"); unk <- setdiff(unique(unlist(tk)), c("", "HI", "SX", "MD", "QX", "EH", "LJ", "NS", "IH", "IL", "IR", "IT", "QG", "QP", "QT", "QW", "CD", "CG", "AL", "AN", "AO", "AQ", "AT", "AX", "AY", "AZ", "BA", "BD", "BH", "BK", "BL", "BM", "BR", "EC", "MB", "XX", "XG"))
   if (length(unk)) stop("unknown methane flag codes: ", paste(unk, collapse = ","))
@@ -208,7 +211,7 @@ for (VAR in VARIANTS) { cat("== variant", VAR, "\n")
   # step 60: all 5-s bins (H2S), and CH4-joined bins (stored Toxics CH4 for the original months, CDPHE CH4 for 2026)
   A <- D[, t5 := as.POSIXct(floor(as.numeric(date)/5)*5, origin = "1970-01-01", tz = "UTC")][, .(lat = mean(Latitude), lon = mean(Longitude), grp = AssetSiteDay[1], H2S = mean(H2S_raw, na.rm = TRUE), u = mean(u10), v = mean(v10)), by = .(Asset, t5)]
   rm(D, M); gc()
-  ch26 <- read_ch4(grepl("readme", VAR)); CH <- rbind(CH0[, .(Asset, t5, ch4)], ch26$bins)
+  ch26 <- read_ch4(grepl("readme", VAR), emu = VAR == "emu20260116"); CH <- rbind(CH0[, .(Asset, t5, ch4)], ch26$bins)
   J <- prep60(copy(A)); Jc <- prep60(merge(A, CH, by = c("Asset", "t5")))                     # all bins (H2S); bins with CH4 (as step 60)
   mk <- function(J) list(`orig 2023-02..2025-06` = J$tm < NEW0, `new 2025-07..2026-06` = J$tm >= NEW0, `Q4 2025..Q2 2026` = J$tm >= OVL0,
                          `Q1-Q2 2026` = J$tm >= as.POSIXct("2026-01-01", tz = TZ_MST), `all` = rep(TRUE, nrow(J)))
@@ -216,7 +219,7 @@ for (VAR in VARIANTS) { cat("== variant", VAR, "\n")
   for (w in names(WINDS)) { r1 <- run60(J, w, mk(J), "H2S"); r2 <- run60(Jc, w, mk(Jc), c("ch4", "H2S"))
     ALL60S[[length(ALL60S) + 1]] <- rbind(r1$sector[, bins := "all 5-s bins"], r2$sector[, bins := "5-s bins with CH4"])[, variant := VAR]
     ALL60E[[length(ALL60E) + 1]] <- rbind(r1$emission[, bins := "all 5-s bins"], r2$emission[, bins := "5-s bins with CH4"], fill = TRUE)[, variant := VAR] }
-  if (VAR == VARIANTS[1]) CH4CMP <- rbind(CH0[, .(source = "Toxics-built (Picarro raw, 21/17 s), 2023-02..2025-06", ch4)], ch26$bins[, .(source = "CDPHE published Methane_ppm, 2026-01..2026-06", ch4)])[,
+  if (VAR == VARIANTS[1]) CH4CMP <- rbind(CH0[, .(source = "Toxics-built (Picarro raw, 21/17 s), 2023-02..2025-06", ch4)], ch26$bins[, .(source = if (VAR == "emu20260116") "CDPHE Methane_ppm, EMU_20260116 file" else "CDPHE published Methane_ppm, 2026-01..2026-06", ch4)])[,
     .(n_5s = .N, p01 = quantile(ch4, .01), p05 = quantile(ch4, .05), p10 = quantile(ch4, .10), median = median(ch4), p95 = quantile(ch4, .95), p99 = quantile(ch4, .99), max = max(ch4)), by = source]
   rm(J, Jc, A); gc() }
 

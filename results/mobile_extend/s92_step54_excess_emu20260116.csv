@@ -1,0 +1,49 @@
+wind,subset,model,n_points,n_days,n_vehicle_days,obs_mean_ppb,obs_mean_offaxis_ppb,n_offaxis,obs_excess_ppb,model_ppb_per_tpy,Q_implied_by_ratio,Q_implied_by_excess,variant
+CM8,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,all,"current (area split, H 3 m, z 3 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,orig winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new winter,"current (area split, H 3 m, z 3 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.827,10260,,,,,emu20260116
+CM8,orig spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+CM8,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,all,"current (area split, H 3 m, z 3 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,orig winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new winter,"current (area split, H 3 m, z 3 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,1.833,8616,,,,,emu20260116
+Birch,orig spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,emu20260116
+Birch,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,emu20260116

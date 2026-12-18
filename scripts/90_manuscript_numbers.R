@@ -221,6 +221,15 @@ tab("Suncor-sector bins split by distance from Hite", "night_mobile/night_methan
 tab("Top 1% methanethiol bins: co-located tracers and sector shares", "night_mobile/night_methanethiol_peaks.csv", "step 97")
 tab("Spearman correlation of 5-s methanethiol excess with other tracers", "night_mobile/night_methanethiol_cor.csv", "step 97")
 
+w("EMU_20260116 (separate CDPHE file, 16 Jan 2026, EMU; not in the monthly workbooks) processed on its own with the step-91 rules and primary delays (variant emu20260116), not merged into the extended record. No HRRR was fetched for this day, so only CM8-scaled and Birch wind are used."); w("")
+tab("EMU_20260116: QA counts", "mobile_extend/qa_counts_emu20260116.csv", "step 91")
+tab("EMU_20260116: denominators", "mobile_extend/denominators_emu20260116.csv", "step 91")
+tab("EMU_20260116: step 60 (rows with any axis bins)", "mobile_extend/s92_step60_emission_emu20260116.csv", "step 92", filter = "n_axis > 0", cols = c("wind", "subset", "bins", "tracer", "Q_tpy", "n_axis", "days"),
+    note = "Step 54 and the peak chain find no points on the Hite axis this day (0 points, 0 candidates, both winds); the 6 CM8-wind step-60 axis bins are too few for an estimate.")
+tab("EMU_20260116: methane distribution (ppb, 5-s)", "mobile_extend/s92_ch4_distribution_emu20260116.csv", "step 92")
+tab("Same period, Q4 2025 - Q2 2026: mobile lab vs fixed monitors (Hite, t/yr)", "mobile_extend/same_period_q4_2025_q2_2026.csv", "step 98",
+    note = "CCND data end with Q1 2026, so Q2 2026 has the Birch receptor only; the network rows come from steps 53 (Birch-wind rerun) and 61 (Q1 2026 workbook).")
+
 # ================= draft claims register (coordinator list, 2026-12-17) =================
 w("## Draft claims register"); w("")
 w("Each entry: the value as the code gives it, and its source. 'computed here' = a small computation in this script on committed inputs; 'no code' = no script in the repo produces it."); w("")
