@@ -3,15 +3,19 @@
 # source geometry and height, wind, background, receptors, and the output it comes from, so the reasons the numbers differ
 # are explicit. Rows from the Suncor import (suncor/ scripts 05 and 08) are read from suncor/results/ when the branch is
 # merged, otherwise from the pushed branch origin/suncor-import via git (the check of 18 Dec 2026 reproduced both).
-# The "reported 0.73 t/yr" Suncor benzene value is the one hard-coded in step 101 (relayed by the project coordinator); its
-# source document still has to be cited.
+# Reported values: ERG, "Colorado Refinery Assessment", prepared for CDPHE APCD, 10 April 2026, Table 3-2 (Suncor Refinery
+# Year 2022 Facility-Wide Emissions Comparisons), p. 3-4 (2022 NEI / EPA 2022v2 platform): benzene 0.73 tpy, H2S 4.5 tpy
+# (fn. 4: the 2022 NEI H2S is CDPHE's submittal augmented with two TRI records); nearby sources within 3.5 miles, excluding
+# Suncor: benzene 2.17, H2S 0. Verified 18 Dec 2026 against ~/Downloads/CDPHE REFINERY  ERG RPT__4_10_2026.pdf (not in the
+# repo). NEI tons are US short tons; they are converted to metric t/yr here (x 0.90718) to compare with the estimates.
 # Output: results/reconciliation/benzene.csv, h2s.csv.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R"))
 OUT <- file.path(RESULTS, "reconciliation"); dir.create(OUT, FALSE)
 imp <- function(f) { p <- file.path(.repo, "suncor", "results", f); if (file.exists(p)) return(list(d = fread(p), src = file.path("suncor/results", f)))
   txt <- system2("git", c("-C", .repo, "show", paste0("origin/suncor-import:suncor/results/", f)), stdout = TRUE); stopifnot(length(txt) > 1)
   list(d = fread(text = paste(txt, collapse = "\n")), src = paste0("origin/suncor-import:suncor/results/", f)) }
-r3 <- function(x) signif(x, 3)
+r3 <- function(x) signif(x, 3); ST <- 0.90718   # US short ton -> metric t
+ERG <- "ERG (2026) Colorado Refinery Assessment for CDPHE APCD, Table 3-2, p. 3-4 (2022 NEI)"
 # ---- benzene ----
 m8 <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined.csv"); m8s <- m8$d[model == "fS"]; m8j <- m8$d[model == "fS+fP+fH"]
 m20 <- imp("method325_suncor_benzene_rate_H20_fence_twoway_combined.csv"); m20s <- m20$d[model == "fS"]
@@ -29,8 +33,10 @@ B <- rbind(
      geometry = sprintf("as above; P66 %g, Hite %g t/yr fitted", r3(m8j$Q_p66_tpy), r3(m8j$Q_hite_tpy)), wind = "as above", background = "as above", receptors = "as above", source = m8$src),
  row(quantity = "  same, Suncor at 20 m", value = r3(m20s$Q_suncor_tpy), lo = r3(m20s$Q_lo), hi = r3(m20s$Q_hi), unit = "t/yr", estimator = "as above", data = "as above",
      geometry = "Suncor uniform over fence polygon, 20 m", wind = "as above", background = "as above", receptors = "as above", source = m20$src),
- row(quantity = "Suncor benzene, reported", value = 0.73, lo = NA, hi = NA, unit = "t/yr", estimator = "facility report (as used in step 101)", data = "", geometry = "", wind = "", background = "", receptors = "",
-     source = "scripts/101 (hard-coded; source document to cite)"),
+ row(quantity = "Suncor benzene, reported 2022 (0.73 short tons; step 101 used 0.73 as metric t/yr)", value = r3(0.73*ST), lo = NA, hi = NA, unit = "t/yr", estimator = "inventory (2022 NEI)", data = "2022", geometry = "", wind = "", background = "", receptors = "",
+     source = ERG),
+ row(quantity = "Nearby sources within 3.5 miles, benzene, reported 2022 (excludes Suncor; 2.17 short tons)", value = r3(2.17*ST), lo = NA, hi = NA, unit = "t/yr", estimator = "inventory (2022 NEI)", data = "2022", geometry = "", wind = "", background = "", receptors = "",
+     source = ERG),
  row(quantity = "Suncor benzene, spatial fit to sampler means, south tanks only", value = r3(sun9$Q_tpy_suncor_southtanks_9m), lo = NA, hi = NA, unit = "t/yr",
      estimator = sprintf("NNLS of 16 two-year sampler means on [1, footprint]; R2 %.2f, LOO RMSE %.2f ug/m3", sun9$R2, sun9$LOO_RMSE), data = "2024-2025 sampler means; 5-min footprints 2024-2025",
      geometry = "Plant 1 south tanks (OSM cluster a), 9.1 m", wind = "CM8-scaled regional (R/wind.R)", background = "one constant b0, fitted", receptors = "16 Method 325 samplers", source = "results/benzene_fenceline/free_fits.csv"),
@@ -50,7 +56,8 @@ B[, why := c(
  "Uses period-to-period changes at each sampler as the fence wind shifts; the uniform-fence geometry spreads the source over 1.5 km, so it measures the whole facility's average, not the south hotspot.",
  "P66 and Hite take nothing, so the Suncor rate is unchanged.",
  "A 20 m release puts less at the samplers per g/s, so a larger rate is needed; the interval is wide.",
- "Inventory value; not a measurement.",
+ "Inventory value; not a measurement. In metric t it is 0.66, so step 101's 'reported' scenario (0.73 t) is 10% high.",
+ "Other facilities' reported benzene within 3.5 miles is three times Suncor's.",
  "Uses the spatial pattern (south samplers about twice the rest) of two-year means; needs a concentrated source next to FL6-FL10.",
  "The rate scales with release height because the footprint at the samplers falls with height.",
  "A second south-east source improves the fit, but only at a P66 rate far above its inventory.",
@@ -65,6 +72,8 @@ c20 <- imp("cm2_suncor_rates_H20_roll.csv"); c20 <- list(d = c20$d[species == "h
 SC <- fread(file.path(RESULTS, "refinery_scenarios", "fits.csv"))[scenario == "A_Suncor_only"]
 g <- function(x) G[geometry == x]; gd <- function(x) sum(GB[geometry == x]$dominant_days); rr <- function(geo, tg) R5[geometry == geo & grepl("zeros", estimator) & target == tg]
 H <- rbind(
+ row(quantity = "Suncor H2S, reported 2022 (4.5 short tons)", value = r3(4.5*ST), lo = NA, hi = NA, unit = "t/yr", estimator = "inventory (2022 NEI: CDPHE submittal + two TRI records)", data = "2022", geometry = "", wind = "", background = "", receptors = "",
+     source = ERG),
  row(quantity = "Suncor H2S, primary (step 30)", value = r3(E$site_median), lo = r3(E$ci_lo), hi = r3(E$ci_hi), unit = "t/yr", estimator = "zeros-retained ratio sum(enh)/sum(footprint) on Suncor-dominant transport steps (dominance 0.3), median over 8 sites; day-block bootstrap",
      data = sprintf("2025 transport hours, %d site-days with dominant steps", gd("point_20m")), geometry = "point at SOURCES$Suncor, 20 m", wind = "CM8-scaled regional", background = "centred 6-h rolling 10th percentile", receptors = "8 CCND sites", source = "results/estimates.csv"),
  row(quantity = "  same, point at 3 m", value = r3(g("point_3m")$site_median), lo = r3(g("point_3m")$ci_lo), hi = r3(g("point_3m")$ci_hi), unit = "t/yr", estimator = "as above", data = sprintf("%d site-days", gd("point_3m")),
@@ -85,6 +94,7 @@ H <- rbind(
  row(quantity = "Suncor H2S, CM2 sector NNLS (step 102 scenario A)", value = r3(SC$Q_tpy_Suncor), lo = NA, hi = NA, unit = "t/yr", estimator = "NNLS of CM2 hourly enhancement on footprints (Hite, Suncor, asphalt) over all CM2 transport hours",
      data = sprintf("%d CM2 sector hours", SC$cm2_sector_hours), geometry = "fence area, 3 m", wind = "CM8-scaled regional", background = "rolling 10th percentile", receptors = "CM2", source = "results/refinery_scenarios/fits.csv"))
 H[, why := c(
+ "Inventory value; not a measurement. Nearby sources within 3.5 miles report no H2S.",
  "Paper primary; same estimator and geometry convention as Hite.",
  "Release height matters little (-3%).",
  "Spreading the source widens the angular sector where Suncor 'dominates' at far sites; more observed enhancement (other sources in that sector) is admitted while the modelled footprint barely grows, so far-site ratios inflate and the 8-site median rises 2.4x.",

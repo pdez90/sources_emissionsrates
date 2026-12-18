@@ -10,7 +10,11 @@
 #     VCU (split scenario; 37.5 m placeholder, 9 and 15 m). OSM cluster b (ownership unresolved) for reference.
 # Inventory (forward) scenarios, t/yr benzene: P66 TRI 2025 (tanks 0.1036, rack 0.00527, VCU 0.14515) or NEI 2020 (tanks
 #   0.1174 on the four gasoline tanks, VCU 1.1304); NuStar NEI 0.4895 (all tanks, or tanks 0.2098 + VCU 0.2797); Suncor inferred
-#   0.60 or reported 0.73, uniform or on the Plant 1 south tanks. Predicted sampler mean = b0 + sum Q x F with only the
+#   0.60 or reported 0.73, uniform or on the Plant 1 south tanks. Reported 0.73: ERG, "Colorado Refinery Assessment", prepared
+#   for CDPHE APCD, 10 April 2026, Table 3-2 (Suncor Refinery Year 2022 Facility-Wide Emissions Comparisons), p. 3-4, benzene
+#   0.73 tpy, from the 2022 NEI / EPA 2022v2 platform (Table 3-1, fn. 3); verified 18 Dec 2026 against the PDF at
+#   ~/Downloads/CDPHE REFINERY  ERG RPT__4_10_2026.pdf (not in the repo). "tpy" there is NEI tons, i.e. US short tons
+#   (0.73 short ton = 0.66 t); this script uses 0.73 in metric t/yr, so its "reported" scenario is 10% high. Predicted sampler mean = b0 + sum Q x F with only the
 #   background b0 fitted (b0 = mean residual, >= 0); scored by R^2 over the 16 samplers, the predicted hotspot excess (hotspot
 #   mean minus low-group mean) against the observed, and the hotspot/low ratio.
 # Free fits: NNLS of the sampler means on [1, shapes] (Q >= 0, b0 >= 0) for each facility alone and jointly; leave-one-sampler-
