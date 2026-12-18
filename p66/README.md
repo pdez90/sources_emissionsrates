@@ -13,7 +13,7 @@ bootstrap intervals shifted (CM8 rackNE 1244.1-2312.5 -> 1286.5-2365.0); Tobit C
 NuStar 1787.0 -> 1731.6, CM6 additive -13.0 -> 11.2; location map best cells unchanged, censored-lognormal best dLL CM8 1549.8
 -> 1550.3 and CM10 2418.0 -> 2418.1, cells beating background CM10 18 -> 20 (lognormal). A Python 3.9 run gave the same kind of
 differences, so they come from library versions (random-number streams and optimizer paths). The Tobit fits' sensitivity to
-the optimizer start is checked by `04b_tobit_start_stability.py`.
+the optimizer start is checked by `04b_tobit_start_stability.py` (~1.5 h with 4 threads; see section 11 below).
 
 ## Data (`data/`)
 | File | What |
@@ -30,6 +30,7 @@ the optimizer start is checked by `04b_tobit_start_stability.py`.
 2. `02_join_benzene_wind.py` → `data/p66_benzene_with_wind.csv.gz` (benzene only, joined to wind; input to scripts 03–05).
 3. `03_fenceline_by_wind_section10.py` → `p66_onsite_vs_offsite_sector_detection.csv`.
 4. `04_source_config_heldout_section11.py` (~45 min) → `p66_source_config_heldout_bootstrap.csv` (lognormal), `p66_source_config_heldout_tobit.csv`, `p66_source_config_rates_tobit.csv`, `p66_inventory_detection_check.csv`. It also writes `p66_inventory_rate_consistency.csv` and `p66_inventory_rate_profile.csv`: **not valid results** (degenerate lognormal background), do not use.
+4b. `04b_tobit_start_stability.py` (~1.5 h) → `p66_tobit_start_stability.csv`, `p66_tobit_start_fits.csv`: the section 11 Tobit fits from five optimizer starts, with the best-of-starts held-out dLL.
 5. `05_location_map_heldout_job.py <WIND>` for WIND in CM8, CM10, CM6, CM6+15 (~30 min each, can run in parallel) → `results/locmap/<WIND>.npz`.
 6. `06_location_map_summary.py` → `p66_source_location_heldout_map.csv`, `p66_source_location_heldout_summary.csv`.
 
@@ -47,6 +48,7 @@ Model fits use fixed seeds, so ΔLL totals and "fraction of days better" should 
 **Section 11 (script 04), held-out ΔLL vs background:**
 - Lognormal, rackNE alone: CM8 1814.3, CM10 2715.2, CM6 698.4, CM6+15 466.7 (fraction of days better 0.703, 0.600, 0.645, 0.658). Tanks, rackNC, offsite: |ΔLL| < 5.
 - Tobit, rackNE alone: CM8 2943.9, CM10 −3804.9, CM6 15.4, CM6+15 −17.2. Full minus rackNE vs full: CM8 −877.8, CM10 −565.2, CM6 247.1, CM6+15 −5.3.
+- **Tobit optimizer stability (script 04b).** Refitting every Tobit model of script 04 from five starts (same folds and subsamples) moves the held-out dLL by hundreds to thousands of units: L-BFGS-B reports convergence from every start but stops at different local optima (training objective up to ~1,000 units above the best start). The script-04 Tobit values above therefore depend on the start and are not reliable on their own. Keeping, in each fold, the start with the highest training likelihood (`p66_tobit_start_stability.csv`, `dLL_best_of_starts`): rackNE alone CM8 765.6 (104.5 to 1278.0), CM10 586.7 (191.7 to 978.1), CM6 21.2 (−35.2 to 87.3), CM6+15 −10.1 (−29.3 to 0.9); full minus rackNE vs full CM8 −859.6 (−1287.9 to −349.5), CM10 −542.4 (−934.2 to −95.2), CM6 −21.1 (−84.9 to 34.6), CM6+15 −20.4 (−63.2 to 4.7). At CM8 and CM10 the Tobit therefore also favours rackNE (removing it from the full model loses fit), in line with the lognormal test; CM10 rackNE changes sign from script 04's −3804.9. At CM6 and CM6+15 every Tobit comparison changes sign across starts or versions (including CM6 additive and CM6+15 full minus rackNE) and its interval spans zero: undetermined. Five starts do not guarantee the global optimum.
 - Inventory check: path 2 tanks at TRI rate predicted above MDL 2.92% (CM8) vs observed detection 0.26%.
 
 **Section 12 (scripts 05–06), best single-source cell (176 cells), held-out ΔLL, distance to plan rack, cells not distinguishable from best:**
