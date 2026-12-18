@@ -2,7 +2,18 @@
 
 Branch `p66-import`. Scripts reproduce the Phillips 66 (P66) results in the combined paper: fenceline-by-wind attribution (README section 10 of the source thread), source-configuration held-out test (section 11) and the 2-D held-out localization map (section 12). All inputs are public (P66 HB21-1189 fenceline data packets; CCND public quarterly wind workbooks; CDPHE/EPA permit and NEI/TRI values). No credentials are used.
 
-Scripts are the analysis-notebook cells, extracted verbatim and run in order; only file paths were changed (`data/` in, `results/` out). Python 3.11, numpy, pandas, scipy, openpyxl.
+Scripts are the analysis-notebook cells, extracted verbatim and run in order; only file paths were changed (`data/` in, `results/` out). Python 3.11, numpy, pandas, scipy, openpyxl; the versions of the
+18 Dec 2026 re-run are pinned in `requirements.txt` (`pip install -r p66/requirements.txt`, or the same versions from conda-forge).
+
+**Re-run check (18 Dec 2026, Python 3.11.18 with the pinned versions; the original versions are not recorded).** Section 10
+outputs and the localization best cells are identical. Headline held-out dLL values are identical (e.g. CM8 rackNE 1814.3,
+CM10 2715.2), but bootstrap 95% intervals shift (CM8 rackNE 1244-2313 committed vs 1287-2365), small configurations move by a
+few log-likelihood units in the censored-lognormal test, `n_beat_background` changes by up to 4 cells, and the
+censored-lognormal best dLL by up to 0.5. The section 11 Tobit fits are less stable: several multi-source configurations move by
+tens of units (CM8 NuStar 1787.0 -> 1731.6; CM8 full minus rackNE -845.5 -> -877.8; CM6 additive -13.0 -> +11.2; CM6+15 full
+minus rackNE -33.3 -> -5.3), so the Tobit configuration comparisons should be read as approximate, and signs near zero as
+undetermined. A Python 3.9 run gave the same differences, so they come from
+library versions (random-number streams and optimizer paths), not the Python version. The committed results are kept.
 
 ## Data (`data/`)
 | File | What |
