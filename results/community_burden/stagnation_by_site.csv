@@ -1,0 +1,253 @@
+site,period,window,regime,flag,hours,share_of_hours,share_of_conc,share_of_enh,share_of_top5,share_of_top1,n_top5,n_top1
+CM1,2025,all hours,stagnation,"",2414,0.285,0.31,0.431,0.574,0.671,423,85
+CM1,2025,all hours,transport,"",4947,0.585,0.544,0.429,0.293,0.212,423,85
+CM1,2025,all hours,variable,"",46,0.00544,0.00462,0.00294,0.00473,0,423,85
+CM1,2025,all hours,missing wind,"",1053,0.124,0.141,0.137,0.128,0.118,423,85
+CM2,2025,all hours,stagnation,"",2448,0.286,0.447,0.436,0.48,0.523,429,86
+CM2,2025,all hours,transport,"",5025,0.586,0.469,0.481,0.473,0.453,429,86
+CM2,2025,all hours,variable,"",47,0.00548,0.00295,0.00293,0.00233,0,429,86
+CM2,2025,all hours,missing wind,"",1053,0.123,0.081,0.0806,0.0443,0.0233,429,86
+CM3,2025,all hours,stagnation,"",2471,0.284,0.344,0.377,0.237,0.391,435,87
+CM3,2025,all hours,transport,"",5117,0.588,0.409,0.413,0.398,0.494,435,87
+CM3,2025,all hours,variable,"",50,0.00575,0.00135,0.00188,0,0,435,87
+CM3,2025,all hours,missing wind,"",1057,0.122,0.246,0.208,0.366,0.115,435,87
+CM4,2025,all hours,stagnation,"",2443,0.283,0.421,0.482,0.709,0.851,433,87
+CM4,2025,all hours,transport,"",5122,0.593,0.447,0.412,0.166,0.138,433,87
+CM4,2025,all hours,variable,"",50,0.00578,0.00319,0.00425,0.00231,0,433,87
+CM4,2025,all hours,missing wind,"",1029,0.119,0.128,0.102,0.122,0.0115,433,87
+CM5,2025,all hours,stagnation,"",2463,0.285,0.352,0.379,0.45,0.333,433,87
+CM5,2025,all hours,transport,"",5119,0.592,0.46,0.492,0.346,0.402,433,87
+CM5,2025,all hours,variable,"",50,0.00578,0.00315,0.00444,0.00231,0,433,87
+CM5,2025,all hours,missing wind,"",1016,0.117,0.185,0.124,0.201,0.264,433,87
+CM6,2025,all hours,stagnation,excluded from every estimate,1502,0.252,0.371,0.35,0.358,0.467,299,60
+CM6,2025,all hours,transport,excluded from every estimate,3417,0.573,0.533,0.544,0.602,0.417,299,60
+CM6,2025,all hours,variable,excluded from every estimate,25,0.00419,0.0049,0.00358,0.00669,0,299,60
+CM6,2025,all hours,missing wind,excluded from every estimate,1020,0.171,0.0905,0.102,0.0334,0.117,299,60
+CM7,2025,all hours,stagnation,"",2449,0.286,0.57,0.564,0.69,0.86,429,86
+CM7,2025,all hours,transport,"",5039,0.588,0.323,0.324,0.231,0.0698,429,86
+CM7,2025,all hours,variable,"",47,0.00548,0.00299,0.00311,0,0,429,86
+CM7,2025,all hours,missing wind,"",1037,0.121,0.104,0.109,0.0793,0.0698,429,86
+CM8,2025,all hours,stagnation,"",1810,0.362,0.756,0.774,0.868,0.9,250,50
+CM8,2025,all hours,transport,"",3077,0.616,0.23,0.211,0.12,0.08,250,50
+CM8,2025,all hours,variable,"",28,0.00561,0.0021,0.0026,0,0,250,50
+CM8,2025,all hours,missing wind,"",79,0.0158,0.0116,0.0119,0.012,0.02,250,50
+CM9,2025,all hours,stagnation,excluded from every estimate,2446,0.283,0.402,0.435,0.435,0.552,432,87
+CM9,2025,all hours,transport,excluded from every estimate,5104,0.591,0.448,0.468,0.419,0.379,432,87
+CM9,2025,all hours,variable,excluded from every estimate,50,0.00579,0.00209,0.00273,0,0,432,87
+CM9,2025,all hours,missing wind,excluded from every estimate,1032,0.12,0.147,0.0945,0.146,0.069,432,87
+CM10,2025,all hours,stagnation,"",2085,0.337,0.672,0.674,0.81,0.952,310,62
+CM10,2025,all hours,transport,"",3361,0.544,0.252,0.246,0.139,0.0484,310,62
+CM10,2025,all hours,variable,"",28,0.00453,0.00208,0.0025,0,0,310,62
+CM10,2025,all hours,missing wind,"",707,0.114,0.074,0.0776,0.0516,0,310,62
+BIRCH,Oct 2025 - Jun 2026,all hours,stagnation,"",1803,0.29,0.574,0.598,0.765,0.762,311,63
+BIRCH,Oct 2025 - Jun 2026,all hours,transport,"",4371,0.703,0.424,0.399,0.235,0.238,311,63
+BIRCH,Oct 2025 - Jun 2026,all hours,variable,"",31,0.00499,0.00206,0.00209,0,0,311,63
+BIRCH,Oct 2025 - Jun 2026,all hours,missing wind,"",12,0.00193,0.00059,0.000456,0,0,311,63
+CM1,Apr-Dec 2025,all hours,stagnation,"",1943,0.307,0.336,0.489,0.65,0.75,317,64
+CM1,Apr-Dec 2025,all hours,transport,"",4188,0.661,0.625,0.487,0.322,0.234,317,64
+CM1,Apr-Dec 2025,all hours,variable,"",46,0.00726,0.0063,0.00411,0.00631,0,317,64
+CM1,Apr-Dec 2025,all hours,missing wind,"",161,0.0254,0.0327,0.0193,0.0221,0.0156,317,64
+CM2,Apr-Dec 2025,all hours,stagnation,"",1976,0.306,0.476,0.462,0.492,0.508,323,65
+CM2,Apr-Dec 2025,all hours,transport,"",4266,0.661,0.506,0.518,0.498,0.477,323,65
+CM2,Apr-Dec 2025,all hours,variable,"",47,0.00729,0.00342,0.00337,0,0,323,65
+CM2,Apr-Dec 2025,all hours,missing wind,"",161,0.025,0.0147,0.0168,0.00929,0.0154,323,65
+CM3,Apr-Dec 2025,all hours,stagnation,"",1991,0.304,0.509,0.515,0.652,0.742,328,66
+CM3,Apr-Dec 2025,all hours,transport,"",4345,0.664,0.462,0.454,0.317,0.227,328,66
+CM3,Apr-Dec 2025,all hours,variable,"",50,0.00764,0.00368,0.00495,0,0,328,66
+CM3,Apr-Dec 2025,all hours,missing wind,"",161,0.0246,0.0253,0.0252,0.0305,0.0303,328,66
+CM4,Apr-Dec 2025,all hours,stagnation,"",1993,0.304,0.483,0.528,0.793,0.848,328,66
+CM4,Apr-Dec 2025,all hours,transport,"",4351,0.665,0.493,0.44,0.195,0.152,328,66
+CM4,Apr-Dec 2025,all hours,variable,"",50,0.00764,0.00412,0.00519,0.00305,0,328,66
+CM4,Apr-Dec 2025,all hours,missing wind,"",152,0.0232,0.0194,0.0262,0.00915,0,328,66
+CM5,Apr-Dec 2025,all hours,stagnation,"",1992,0.306,0.45,0.468,0.607,0.924,326,66
+CM5,Apr-Dec 2025,all hours,transport,"",4345,0.667,0.519,0.506,0.362,0.0758,326,66
+CM5,Apr-Dec 2025,all hours,variable,"",50,0.00767,0.00515,0.00661,0.00307,0,326,66
+CM5,Apr-Dec 2025,all hours,missing wind,"",130,0.0199,0.0258,0.0195,0.0276,0,326,66
+CM6,Apr-Dec 2025,all hours,stagnation,excluded from every estimate,1031,0.268,0.377,0.354,0.394,0.282,193,39
+CM6,Apr-Dec 2025,all hours,transport,excluded from every estimate,2651,0.69,0.57,0.611,0.56,0.538,193,39
+CM6,Apr-Dec 2025,all hours,variable,excluded from every estimate,25,0.00651,0.00553,0.00441,0.0104,0,193,39
+CM6,Apr-Dec 2025,all hours,missing wind,excluded from every estimate,135,0.0351,0.0475,0.0305,0.0363,0.179,193,39
+CM7,Apr-Dec 2025,all hours,stagnation,"",1981,0.306,0.632,0.625,0.756,0.938,324,65
+CM7,Apr-Dec 2025,all hours,transport,"",4287,0.662,0.351,0.354,0.231,0.0615,324,65
+CM7,Apr-Dec 2025,all hours,variable,"",47,0.00726,0.00385,0.00408,0,0,324,65
+CM7,Apr-Dec 2025,all hours,missing wind,"",161,0.0249,0.0134,0.0168,0.0123,0,324,65
+CM8,Apr-Dec 2025,all hours,stagnation,"",1810,0.362,0.756,0.774,0.868,0.9,250,50
+CM8,Apr-Dec 2025,all hours,transport,"",3077,0.616,0.23,0.211,0.12,0.08,250,50
+CM8,Apr-Dec 2025,all hours,variable,"",28,0.00561,0.0021,0.0026,0,0,250,50
+CM8,Apr-Dec 2025,all hours,missing wind,"",79,0.0158,0.0116,0.0119,0.012,0.02,250,50
+CM9,Apr-Dec 2025,all hours,stagnation,excluded from every estimate,1973,0.304,0.46,0.458,0.443,0.554,325,65
+CM9,Apr-Dec 2025,all hours,transport,excluded from every estimate,4327,0.667,0.517,0.519,0.535,0.415,325,65
+CM9,Apr-Dec 2025,all hours,variable,excluded from every estimate,50,0.00771,0.00307,0.00347,0.00308,0,325,65
+CM9,Apr-Dec 2025,all hours,missing wind,excluded from every estimate,136,0.021,0.0196,0.0204,0.0185,0.0308,325,65
+CM10,Apr-Dec 2025,all hours,stagnation,"",1742,0.364,0.734,0.738,0.862,0.958,240,48
+CM10,Apr-Dec 2025,all hours,transport,"",2903,0.607,0.253,0.246,0.125,0.0417,240,48
+CM10,Apr-Dec 2025,all hours,variable,"",28,0.00585,0.00243,0.00295,0,0,240,48
+CM10,Apr-Dec 2025,all hours,missing wind,"",113,0.0236,0.0106,0.013,0.0125,0,240,48
+CM1,2025,daytime 08-18,stagnation,"",758,0.218,0.237,0.353,0.477,0.706,86,17
+CM1,2025,daytime 08-18,transport,"",2607,0.75,0.725,0.627,0.5,0.294,86,17
+CM1,2025,daytime 08-18,variable,"",28,0.00806,0.00767,0.00602,0.0116,0,86,17
+CM1,2025,daytime 08-18,missing wind,"",83,0.0239,0.0304,0.0141,0.0116,0,86,17
+CM2,2025,daytime 08-18,stagnation,"",764,0.217,0.275,0.26,0.333,0.667,57,6
+CM2,2025,daytime 08-18,transport,"",2638,0.751,0.704,0.717,0.667,0.333,57,6
+CM2,2025,daytime 08-18,variable,"",29,0.00825,0.00622,0.00593,0,0,57,6
+CM2,2025,daytime 08-18,missing wind,"",83,0.0236,0.0149,0.0168,0,0,57,6
+CM3,2025,daytime 08-18,stagnation,"",770,0.215,0.375,0.407,0.373,0.419,209,74
+CM3,2025,daytime 08-18,transport,"",2704,0.753,0.621,0.587,0.627,0.581,209,74
+CM3,2025,daytime 08-18,variable,"",32,0.00892,0.0014,0.00205,0,0,209,74
+CM3,2025,daytime 08-18,missing wind,"",83,0.0231,0.00313,0.00357,0,0,209,74
+CM4,2025,daytime 08-18,stagnation,"",754,0.211,0.255,0.311,0.7,1,30,2
+CM4,2025,daytime 08-18,transport,"",2715,0.759,0.721,0.651,0.267,0,30,2
+CM4,2025,daytime 08-18,variable,"",32,0.00895,0.00504,0.00685,0,0,30,2
+CM4,2025,daytime 08-18,missing wind,"",74,0.0207,0.0191,0.0312,0.0333,0,30,2
+CM5,2025,daytime 08-18,stagnation,"",774,0.216,0.256,0.215,0.245,0.167,106,36
+CM5,2025,daytime 08-18,transport,"",2715,0.757,0.725,0.763,0.755,0.833,106,36
+CM5,2025,daytime 08-18,variable,"",32,0.00892,0.00542,0.00841,0,0,106,36
+CM5,2025,daytime 08-18,missing wind,"",66,0.0184,0.0137,0.0142,0,0,106,36
+CM6,2025,daytime 08-18,stagnation,excluded from every estimate,563,0.226,0.263,0.284,0.2,0.393,150,28
+CM6,2025,daytime 08-18,transport,excluded from every estimate,1837,0.739,0.644,0.67,0.727,0.357,150,28
+CM6,2025,daytime 08-18,variable,excluded from every estimate,17,0.00684,0.00592,0.00645,0.00667,0,150,28
+CM6,2025,daytime 08-18,missing wind,excluded from every estimate,70,0.0281,0.0871,0.0394,0.0667,0.25,150,28
+CM7,2025,daytime 08-18,stagnation,"",765,0.217,0.435,0.435,0.576,0.833,99,18
+CM7,2025,daytime 08-18,transport,"",2652,0.751,0.54,0.538,0.394,0.167,99,18
+CM7,2025,daytime 08-18,variable,"",29,0.00822,0.00834,0.00835,0,0,99,18
+CM7,2025,daytime 08-18,missing wind,"",83,0.0235,0.0169,0.0187,0.0303,0,99,18
+CM8,2025,daytime 08-18,stagnation,"",355,0.18,0.443,0.452,0.889,1,9,1
+CM8,2025,daytime 08-18,transport,"",1565,0.792,0.533,0.528,0.111,0,9,1
+CM8,2025,daytime 08-18,variable,"",18,0.00911,0.00925,0.0112,0,0,9,1
+CM8,2025,daytime 08-18,missing wind,"",38,0.0192,0.0145,0.00905,0,0,9,1
+CM9,2025,daytime 08-18,stagnation,excluded from every estimate,769,0.215,0.353,0.354,0.587,0.667,92,18
+CM9,2025,daytime 08-18,transport,excluded from every estimate,2715,0.76,0.638,0.635,0.413,0.333,92,18
+CM9,2025,daytime 08-18,variable,excluded from every estimate,32,0.00895,0.00195,0.00271,0,0,92,18
+CM9,2025,daytime 08-18,missing wind,excluded from every estimate,58,0.0162,0.0067,0.00867,0,0,92,18
+CM10,2025,daytime 08-18,stagnation,"",570,0.244,0.5,0.514,0.75,0.833,40,6
+CM10,2025,daytime 08-18,transport,"",1689,0.722,0.486,0.469,0.25,0.167,40,6
+CM10,2025,daytime 08-18,variable,"",19,0.00812,0.00786,0.00946,0,0,40,6
+CM10,2025,daytime 08-18,missing wind,"",61,0.0261,0.00648,0.00788,0,0,40,6
+BIRCH,Oct 2025 - Jun 2026,daytime 08-18,stagnation,"",400,0.154,0.38,0.41,0.78,0.5,41,4
+BIRCH,Oct 2025 - Jun 2026,daytime 08-18,transport,"",2170,0.837,0.615,0.584,0.22,0.5,41,4
+BIRCH,Oct 2025 - Jun 2026,daytime 08-18,variable,"",16,0.00617,0.00434,0.00478,0,0,41,4
+BIRCH,Oct 2025 - Jun 2026,daytime 08-18,missing wind,"",8,0.00308,0.000896,0.00125,0,0,41,4
+CM1,Apr-Dec 2025,daytime 08-18,stagnation,"",408,0.157,0.16,0.265,0.362,0.5,58,12
+CM1,Apr-Dec 2025,daytime 08-18,transport,"",2084,0.801,0.789,0.706,0.603,0.5,58,12
+CM1,Apr-Dec 2025,daytime 08-18,variable,"",28,0.0108,0.0105,0.00888,0.0172,0,58,12
+CM1,Apr-Dec 2025,daytime 08-18,missing wind,"",83,0.0319,0.0414,0.0208,0.0172,0,58,12
+CM2,Apr-Dec 2025,daytime 08-18,stagnation,"",413,0.156,0.212,0.196,0.229,0.333,35,3
+CM2,Apr-Dec 2025,daytime 08-18,transport,"",2115,0.801,0.763,0.777,0.771,0.667,35,3
+CM2,Apr-Dec 2025,daytime 08-18,variable,"",29,0.011,0.00736,0.00707,0,0,35,3
+CM2,Apr-Dec 2025,daytime 08-18,missing wind,"",83,0.0314,0.0176,0.02,0,0,35,3
+CM3,Apr-Dec 2025,daytime 08-18,stagnation,"",416,0.154,0.163,0.207,0.0714,,14,0
+CM3,Apr-Dec 2025,daytime 08-18,transport,"",2170,0.803,0.8,0.752,0.929,,14,0
+CM3,Apr-Dec 2025,daytime 08-18,variable,"",32,0.0118,0.0112,0.0151,0,,14,0
+CM3,Apr-Dec 2025,daytime 08-18,missing wind,"",83,0.0307,0.025,0.0263,0,,14,0
+CM4,Apr-Dec 2025,daytime 08-18,stagnation,"",423,0.156,0.182,0.216,0.6,,10,0
+CM4,Apr-Dec 2025,daytime 08-18,transport,"",2182,0.805,0.783,0.73,0.3,,10,0
+CM4,Apr-Dec 2025,daytime 08-18,variable,"",32,0.0118,0.00716,0.00969,0,,10,0
+CM4,Apr-Dec 2025,daytime 08-18,missing wind,"",74,0.0273,0.027,0.0441,0.1,,10,0
+CM5,Apr-Dec 2025,daytime 08-18,stagnation,"",425,0.157,0.121,0.142,0.037,0,27,1
+CM5,Apr-Dec 2025,daytime 08-18,transport,"",2179,0.806,0.832,0.808,0.963,1,27,1
+CM5,Apr-Dec 2025,daytime 08-18,variable,"",32,0.0118,0.0135,0.0188,0,0,27,1
+CM5,Apr-Dec 2025,daytime 08-18,missing wind,"",66,0.0244,0.034,0.0317,0,0,27,1
+CM6,Apr-Dec 2025,daytime 08-18,stagnation,excluded from every estimate,213,0.133,0.231,0.226,0.248,0.273,101,22
+CM6,Apr-Dec 2025,daytime 08-18,transport,excluded from every estimate,1307,0.813,0.668,0.72,0.673,0.409,101,22
+CM6,Apr-Dec 2025,daytime 08-18,variable,excluded from every estimate,17,0.0106,0.00641,0.00748,0.0099,0,101,22
+CM6,Apr-Dec 2025,daytime 08-18,missing wind,excluded from every estimate,70,0.0436,0.0944,0.0458,0.0693,0.318,101,22
+CM7,Apr-Dec 2025,daytime 08-18,stagnation,"",417,0.157,0.335,0.324,0.493,0.7,67,10
+CM7,Apr-Dec 2025,daytime 08-18,transport,"",2131,0.801,0.629,0.635,0.463,0.3,67,10
+CM7,Apr-Dec 2025,daytime 08-18,variable,"",29,0.0109,0.0118,0.0125,0,0,67,10
+CM7,Apr-Dec 2025,daytime 08-18,missing wind,"",83,0.0312,0.0239,0.0279,0.0448,0,67,10
+CM8,Apr-Dec 2025,daytime 08-18,stagnation,"",355,0.18,0.443,0.452,0.889,1,9,1
+CM8,Apr-Dec 2025,daytime 08-18,transport,"",1565,0.792,0.533,0.528,0.111,0,9,1
+CM8,Apr-Dec 2025,daytime 08-18,variable,"",18,0.00911,0.00925,0.0112,0,0,9,1
+CM8,Apr-Dec 2025,daytime 08-18,missing wind,"",38,0.0192,0.0145,0.00905,0,0,9,1
+CM9,Apr-Dec 2025,daytime 08-18,stagnation,excluded from every estimate,422,0.157,0.139,0.155,0.172,0.375,29,8
+CM9,Apr-Dec 2025,daytime 08-18,transport,excluded from every estimate,2176,0.81,0.841,0.825,0.828,0.625,29,8
+CM9,Apr-Dec 2025,daytime 08-18,variable,excluded from every estimate,32,0.0119,0.00456,0.00485,0,0,29,8
+CM9,Apr-Dec 2025,daytime 08-18,missing wind,excluded from every estimate,58,0.0216,0.0157,0.0155,0,0,29,8
+CM10,Apr-Dec 2025,daytime 08-18,stagnation,"",322,0.178,0.447,0.459,0.741,0.8,27,5
+CM10,Apr-Dec 2025,daytime 08-18,transport,"",1402,0.777,0.533,0.516,0.259,0.2,27,5
+CM10,Apr-Dec 2025,daytime 08-18,variable,"",19,0.0105,0.0107,0.0135,0,0,27,5
+CM10,Apr-Dec 2025,daytime 08-18,missing wind,"",61,0.0338,0.00883,0.0113,0,0,27,5
+CM1,2025,night,stagnation,"",1656,0.332,0.352,0.464,0.599,0.662,337,68
+CM1,2025,night,transport,"",2340,0.47,0.44,0.347,0.24,0.191,337,68
+CM1,2025,night,variable,"",18,0.00361,0.00287,0.00166,0.00297,0,337,68
+CM1,2025,night,missing wind,"",970,0.195,0.205,0.188,0.157,0.147,337,68
+CM2,2025,night,stagnation,"",1684,0.333,0.495,0.483,0.503,0.512,372,80
+CM2,2025,night,transport,"",2387,0.472,0.403,0.417,0.444,0.462,372,80
+CM2,2025,night,variable,"",18,0.00356,0.00204,0.00212,0.00269,0,372,80
+CM2,2025,night,missing wind,"",970,0.192,0.0994,0.0978,0.0511,0.025,372,80
+CM3,2025,night,stagnation,"",1701,0.333,0.328,0.358,0.111,0.231,226,13
+CM3,2025,night,transport,"",2413,0.473,0.299,0.302,0.186,0,226,13
+CM3,2025,night,variable,"",18,0.00353,0.00132,0.00177,0,0,226,13
+CM3,2025,night,missing wind,"",974,0.191,0.372,0.339,0.704,0.769,226,13
+CM4,2025,night,stagnation,"",1689,0.333,0.472,0.527,0.71,0.847,403,85
+CM4,2025,night,transport,"",2407,0.475,0.364,0.349,0.159,0.141,403,85
+CM4,2025,night,variable,"",18,0.00355,0.00262,0.00357,0.00248,0,403,85
+CM4,2025,night,missing wind,"",955,0.188,0.162,0.12,0.129,0.0118,403,85
+CM5,2025,night,stagnation,"",1689,0.334,0.382,0.443,0.517,0.451,327,51
+CM5,2025,night,transport,"",2404,0.475,0.376,0.387,0.214,0.098,327,51
+CM5,2025,night,variable,"",18,0.00356,0.00243,0.00289,0.00306,0,327,51
+CM5,2025,night,missing wind,"",950,0.188,0.24,0.167,0.266,0.451,327,51
+CM6,2025,night,stagnation,excluded from every estimate,939,0.27,0.458,0.402,0.517,0.531,149,32
+CM6,2025,night,transport,excluded from every estimate,1580,0.454,0.445,0.445,0.477,0.469,149,32
+CM6,2025,night,variable,excluded from every estimate,8,0.0023,0.00409,0.00134,0.00671,0,149,32
+CM6,2025,night,missing wind,excluded from every estimate,950,0.273,0.0931,0.152,0,0,149,32
+CM7,2025,night,stagnation,"",1684,0.334,0.616,0.609,0.724,0.868,330,68
+CM7,2025,night,transport,"",2387,0.473,0.249,0.249,0.182,0.0441,330,68
+CM7,2025,night,variable,"",18,0.00357,0.00116,0.00125,0,0,330,68
+CM7,2025,night,missing wind,"",954,0.189,0.133,0.141,0.0939,0.0882,330,68
+CM8,2025,night,stagnation,"",1455,0.482,0.795,0.815,0.867,0.898,241,49
+CM8,2025,night,transport,"",1512,0.501,0.193,0.171,0.12,0.0816,241,49
+CM8,2025,night,variable,"",10,0.00331,0.00121,0.00151,0,0,241,49
+CM8,2025,night,missing wind,"",41,0.0136,0.0113,0.0123,0.0124,0.0204,241,49
+CM9,2025,night,stagnation,excluded from every estimate,1677,0.332,0.416,0.457,0.394,0.522,340,69
+CM9,2025,night,transport,excluded from every estimate,2389,0.472,0.395,0.423,0.421,0.391,340,69
+CM9,2025,night,variable,excluded from every estimate,18,0.00356,0.00213,0.00273,0,0,340,69
+CM9,2025,night,missing wind,excluded from every estimate,974,0.193,0.187,0.118,0.185,0.087,340,69
+CM10,2025,night,stagnation,"",1515,0.394,0.71,0.709,0.819,0.964,270,56
+CM10,2025,night,transport,"",1672,0.435,0.2,0.197,0.122,0.0357,270,56
+CM10,2025,night,variable,"",9,0.00234,0.000789,0.000974,0,0,270,56
+CM10,2025,night,missing wind,"",646,0.168,0.0891,0.0928,0.0593,0,270,56
+BIRCH,Oct 2025 - Jun 2026,night,stagnation,"",1403,0.387,0.626,0.645,0.763,0.78,270,59
+BIRCH,Oct 2025 - Jun 2026,night,transport,"",2201,0.608,0.372,0.353,0.237,0.22,270,59
+BIRCH,Oct 2025 - Jun 2026,night,variable,"",15,0.00414,0.00145,0.00142,0,0,270,59
+BIRCH,Oct 2025 - Jun 2026,night,missing wind,"",4,0.0011,0.000508,0.000259,0,0,270,59
+CM1,Apr-Dec 2025,night,stagnation,"",1535,0.411,0.438,0.576,0.714,0.808,259,52
+CM1,Apr-Dec 2025,night,transport,"",2104,0.563,0.53,0.403,0.259,0.173,259,52
+CM1,Apr-Dec 2025,night,variable,"",18,0.00482,0.00392,0.00226,0.00386,0,259,52
+CM1,Apr-Dec 2025,night,missing wind,"",78,0.0209,0.0276,0.0187,0.0232,0.0192,259,52
+CM2,Apr-Dec 2025,night,stagnation,"",1563,0.41,0.548,0.531,0.524,0.516,288,62
+CM2,Apr-Dec 2025,night,transport,"",2151,0.565,0.436,0.451,0.465,0.468,288,62
+CM2,Apr-Dec 2025,night,variable,"",18,0.00472,0.00235,0.00242,0,0,288,62
+CM2,Apr-Dec 2025,night,missing wind,"",78,0.0205,0.014,0.0159,0.0104,0.0161,288,62
+CM3,Apr-Dec 2025,night,stagnation,"",1575,0.41,0.555,0.565,0.678,0.742,314,66
+CM3,Apr-Dec 2025,night,transport,"",2175,0.566,0.417,0.406,0.29,0.227,314,66
+CM3,Apr-Dec 2025,night,variable,"",18,0.00468,0.00269,0.00331,0,0,314,66
+CM3,Apr-Dec 2025,night,missing wind,"",78,0.0203,0.0253,0.025,0.0318,0.0303,314,66
+CM4,Apr-Dec 2025,night,stagnation,"",1570,0.409,0.565,0.597,0.799,0.848,318,66
+CM4,Apr-Dec 2025,night,transport,"",2169,0.566,0.415,0.377,0.192,0.152,318,66
+CM4,Apr-Dec 2025,night,variable,"",18,0.00469,0.0033,0.0042,0.00314,0,318,66
+CM4,Apr-Dec 2025,night,missing wind,"",78,0.0203,0.0174,0.0223,0.00629,0,318,66
+CM5,Apr-Dec 2025,night,stagnation,"",1567,0.411,0.512,0.543,0.659,0.938,299,65
+CM5,Apr-Dec 2025,night,transport,"",2166,0.568,0.46,0.437,0.308,0.0615,299,65
+CM5,Apr-Dec 2025,night,variable,"",18,0.00472,0.00357,0.00381,0.00334,0,299,65
+CM5,Apr-Dec 2025,night,missing wind,"",64,0.0168,0.0243,0.0167,0.0301,0,299,65
+CM6,Apr-Dec 2025,night,stagnation,excluded from every estimate,818,0.366,0.503,0.466,0.554,0.294,92,17
+CM6,Apr-Dec 2025,night,transport,excluded from every estimate,1344,0.601,0.485,0.515,0.435,0.706,92,17
+CM6,Apr-Dec 2025,night,variable,excluded from every estimate,8,0.00358,0.00477,0.00173,0.0109,0,92,17
+CM6,Apr-Dec 2025,night,missing wind,excluded from every estimate,65,0.0291,0.00718,0.0172,0,0,92,17
+CM7,Apr-Dec 2025,night,stagnation,"",1564,0.41,0.722,0.715,0.825,0.982,257,55
+CM7,Apr-Dec 2025,night,transport,"",2156,0.565,0.267,0.27,0.171,0.0182,257,55
+CM7,Apr-Dec 2025,night,variable,"",18,0.00472,0.00145,0.00157,0,0,257,55
+CM7,Apr-Dec 2025,night,missing wind,"",78,0.0204,0.0102,0.0135,0.00389,0,257,55
+CM8,Apr-Dec 2025,night,stagnation,"",1455,0.482,0.795,0.815,0.867,0.898,241,49
+CM8,Apr-Dec 2025,night,transport,"",1512,0.501,0.193,0.171,0.12,0.0816,241,49
+CM8,Apr-Dec 2025,night,variable,"",10,0.00331,0.00121,0.00151,0,0,241,49
+CM8,Apr-Dec 2025,night,missing wind,"",41,0.0136,0.0113,0.0123,0.0124,0.0204,241,49
+CM9,Apr-Dec 2025,night,stagnation,excluded from every estimate,1551,0.408,0.511,0.512,0.47,0.579,296,57
+CM9,Apr-Dec 2025,night,transport,excluded from every estimate,2151,0.566,0.466,0.463,0.507,0.386,296,57
+CM9,Apr-Dec 2025,night,variable,excluded from every estimate,18,0.00474,0.00283,0.00322,0.00338,0,296,57
+CM9,Apr-Dec 2025,night,missing wind,excluded from every estimate,78,0.0205,0.0203,0.0212,0.0203,0.0351,296,57
+CM10,Apr-Dec 2025,night,stagnation,"",1420,0.476,0.787,0.787,0.878,0.977,213,43
+CM10,Apr-Dec 2025,night,transport,"",1501,0.503,0.201,0.199,0.108,0.0233,213,43
+CM10,Apr-Dec 2025,night,variable,"",9,0.00302,0.000897,0.00111,0,0,213,43
+CM10,Apr-Dec 2025,night,missing wind,"",52,0.0174,0.011,0.0133,0.0141,0,213,43
