@@ -37,6 +37,7 @@ H <- rbind(H, H[site != "BIRCH" & t > as.POSIXct("2025-04-01", tz = TZ_MST)][, p
 H[, `:=`(enh0 = pmax(enh, 0), day = hr >= 8 & hr < 18)]; H[!is.finite(enh0), enh0 := 0]
 H[, `:=`(top5 = obs >= quantile(obs, .95), top1 = obs >= quantile(obs, .99)), by = .(site, period)]
 REG <- c("stagnation", "transport", "variable", "missing wind")
+saveRDS(H, file.path(INTERIM, "s106_hourly_frame.rds"))   # cache for steps 108 and 111 (not committed)
 met <- function(d) rbindlist(lapply(REG, function(r) { k <- d$regime == r; data.table(regime = r, hours = sum(k), share_of_hours = mean(k), share_of_conc = sum(d$obs[k])/sum(d$obs),
   share_of_enh = sum(d$enh0[k])/sum(d$enh0), share_of_top5 = sum(k & d$top5)/sum(d$top5), share_of_top1 = sum(k & d$top1)/sum(d$top1), n_top5 = sum(d$top5), n_top1 = sum(d$top1)) }))
 W <- list("all hours" = function(d) rep(TRUE, nrow(d)), "daytime 08-18" = function(d) d$day, "night" = function(d) !d$day)
