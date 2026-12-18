@@ -1,0 +1,20 @@
+code,N,variant
+"QG,CG",144949,ext
+QG,121275,ext
+"QG,AQ",105941,ext
+SX,49895,ext
+"AQ,QG",26159,ext
+"QG,SX",13388,ext
+AL,3517,ext
+"QG,XG",3016,ext
+"QG,AQ,AL",1720,ext
+"SX,QG,CG",1486,ext
+AN,1293,ext
+"XG,QG",524,ext
+AQ,386,ext
+"QG,CG, AL",229,ext
+"QG,CG,AL",97,ext
+XG,93,ext
+"SX,QG,XG",33,ext
+QC,7,ext
+"AL,QG",4,ext

@@ -1,0 +1,5 @@
+night,n_top,mt_threshold,mt_top_mean,h2s_at_top,ch4_at_top,benz_at_top,tol_at_top,hcn_at_top,dms_at_top,h2s_all_bins,ch4_all_bins,benz_all_bins,tol_all_bins,hcn_all_bins,dms_all_bins,share_suncor_birch,share_hite_birch,share_delgany_birch,share_unassigned_birch,share_suncor_van,share_hite_van,share_delgany_van,median_km_to_suncor,median_km_to_hite,median_km_to_delgany
+2025.12.08,28,0.2545,0.4134,1.946,44.53,0.4495,1.241,0.1571,0.08244,1.894,74.91,0.2426,0.4191,0.2328,0.05468,0,0,0,0.03571,0.07143,0,0,1.074,1.266,1.648
+2026.03.09,8,2.15,3.873,1.917,172.8,0.1771,0.6688,0.1313,113.7,3.136,174.4,0.2355,0.458,0.1916,103.3,0,0,0,0.25,0,0,0,1.242,1.274,1.588
+2026.06.08,29,3.183,3.81,168.9,661,0.5826,1.671,0.02586,0.5518,31.42,203,0.2962,0.6838,0.03962,0.11,0.6207,0,0,0.3448,0.03448,0,0.4828,1.391,0.3871,0.4542
+2026.08.24,32,6.623,8.069,64.2,2179,0.1398,0.4583,0.1177,1.511,17.72,408.3,0.1652,0.3021,0.1193,0.1386,0,0,0,1,0,0,0,1.606,0.4766,0.04398

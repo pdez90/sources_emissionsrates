@@ -1,0 +1,9 @@
+variant,item,value
+orig_readme,rows_read,2392325
+orig_readme,gps_removed,348235
+orig_readme,rows_after_gps,2044090
+orig_readme,dup_rows,19126
+orig_readme,br_with_value,0
+orig_readme,h2s_reported,1560688
+orig_readme,h2s_after_flags,1554089
+orig_readme,hq_rows_removed,48972

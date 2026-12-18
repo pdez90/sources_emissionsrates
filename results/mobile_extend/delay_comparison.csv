@@ -1,0 +1,122 @@
+quantity,wind,period,primary,readme,difference
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,Q4 2025..Q2 2026,1.438,0.1414,-1.297
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,all,1.438,0.1414,-1.297
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,new 2025-07..2026-06,1.438,0.1414,-1.297
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,new autumn,2.313,5.092,2.779
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,new spring,2.164,2.095,-0.069
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,new summer,-2.751,-2.751,0
+"step 54 Q implied by mean excess, t/yr (current model)",Birch,new winter,5.355,-1.855,-7.21
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,Q4 2025..Q2 2026,11.9,8.576,-3.324
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,all,10.75,8.993,-1.757
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,new 2025-07..2026-06,9.214,6.72,-2.494
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,new autumn,16.65,17.13,0.48
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,new spring,42.89,34.07,-8.82
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,new summer,-1.387,-1.259,0.128
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,new winter,10.93,5.312,-5.618
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,orig 2023-02..2025-06,11.19,10.08,-1.11
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,orig autumn,22.46,20.44,-2.02
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,orig spring,2.839,2.357,-0.482
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,orig summer,12.6,10.99,-1.61
+"step 54 Q implied by mean excess, t/yr (current model)",CM8,orig winter,19.16,18.39,-0.77
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,Q4 2025..Q2 2026,21.62,18.05,-3.57
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,all,17.42,14.48,-2.94
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,new 2025-07..2026-06,18.76,14.62,-4.14
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,new autumn,9.961,6.881,-3.08
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,new spring,2.334,2.116,-0.218
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,new summer,-15.68,-20.11,-4.43
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,new winter,42.88,34.27,-8.61
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,orig 2023-02..2025-06,15.8,13.98,-1.82
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,orig autumn,32.84,43.21,10.37
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,orig spring,6.228,6.448,0.22
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,orig summer,40.21,29.81,-10.4
+"step 54 Q implied by mean excess, t/yr (current model)",HRRR,orig winter,18.99,13.25,-5.74
+peak chain candidates flagged,Birch,Q4 2025..Q2 2026,3,2,-1
+peak chain candidates flagged,Birch,all,3,2,-1
+peak chain candidates flagged,Birch,new 2025-07..2026-06,3,2,-1
+peak chain candidates flagged,Birch,orig 2023-02..2025-06,0,0,0
+peak chain candidates flagged,CM8,Q4 2025..Q2 2026,9,9,0
+peak chain candidates flagged,CM8,all,53,54,1
+peak chain candidates flagged,CM8,new 2025-07..2026-06,9,9,0
+peak chain candidates flagged,CM8,orig 2023-02..2025-06,44,45,1
+peak chain candidates flagged,HRRR,Q4 2025..Q2 2026,4,4,0
+peak chain candidates flagged,HRRR,all,41,46,5
+peak chain candidates flagged,HRRR,new 2025-07..2026-06,4,4,0
+peak chain candidates flagged,HRRR,orig 2023-02..2025-06,37,42,5
+peak chain plumes retained,Birch,Q4 2025..Q2 2026,0,0,0
+peak chain plumes retained,Birch,all,0,0,0
+peak chain plumes retained,Birch,new 2025-07..2026-06,0,0,0
+peak chain plumes retained,Birch,orig 2023-02..2025-06,0,0,0
+peak chain plumes retained,CM8,Q4 2025..Q2 2026,1,1,0
+peak chain plumes retained,CM8,all,2,2,0
+peak chain plumes retained,CM8,new 2025-07..2026-06,1,1,0
+peak chain plumes retained,CM8,orig 2023-02..2025-06,1,1,0
+peak chain plumes retained,HRRR,Q4 2025..Q2 2026,0,0,0
+peak chain plumes retained,HRRR,all,4,5,1
+peak chain plumes retained,HRRR,new 2025-07..2026-06,0,0,0
+peak chain plumes retained,HRRR,orig 2023-02..2025-06,4,5,1
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",Birch,Q1-Q2 2026,29.02,30.12,1.1
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",Birch,Q4 2025..Q2 2026,29.02,30.12,1.1
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",Birch,all,29.02,30.12,1.1
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",Birch,new 2025-07..2026-06,29.02,30.12,1.1
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",CM8,Q1-Q2 2026,40.32,35.3,-5.02
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",CM8,Q4 2025..Q2 2026,40.32,35.3,-5.02
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",CM8,all,26.27,24.47,-1.8
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",CM8,new 2025-07..2026-06,40.32,35.3,-5.02
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",CM8,orig 2023-02..2025-06,16.08,16.03,-0.05
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",HRRR,Q1-Q2 2026,14.21,11.61,-2.6
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",HRRR,Q4 2025..Q2 2026,14.21,11.61,-2.6
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",HRRR,all,11.66,12.08,0.42
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",HRRR,new 2025-07..2026-06,14.21,11.61,-2.6
+"step 60 H2S sector estimate, 5-s bins with CH4, t/yr",HRRR,orig 2023-02..2025-06,8.939,11.41,2.471
+"step 60 H2S sector estimate, all 5-s bins, t/yr",Birch,Q1-Q2 2026,28.84,29.97,1.13
+"step 60 H2S sector estimate, all 5-s bins, t/yr",Birch,Q4 2025..Q2 2026,17.02,16.35,-0.67
+"step 60 H2S sector estimate, all 5-s bins, t/yr",Birch,all,17.02,16.35,-0.67
+"step 60 H2S sector estimate, all 5-s bins, t/yr",Birch,new 2025-07..2026-06,17.02,16.35,-0.67
+"step 60 H2S sector estimate, all 5-s bins, t/yr",CM8,Q1-Q2 2026,40.09,35.16,-4.93
+"step 60 H2S sector estimate, all 5-s bins, t/yr",CM8,Q4 2025..Q2 2026,27.93,27.03,-0.9
+"step 60 H2S sector estimate, all 5-s bins, t/yr",CM8,all,24.01,23.41,-0.6
+"step 60 H2S sector estimate, all 5-s bins, t/yr",CM8,new 2025-07..2026-06,30.76,30.02,-0.74
+"step 60 H2S sector estimate, all 5-s bins, t/yr",CM8,orig 2023-02..2025-06,15.14,15.07,-0.07
+"step 60 H2S sector estimate, all 5-s bins, t/yr",HRRR,Q1-Q2 2026,14.17,11.55,-2.62
+"step 60 H2S sector estimate, all 5-s bins, t/yr",HRRR,Q4 2025..Q2 2026,14.09,11.44,-2.65
+"step 60 H2S sector estimate, all 5-s bins, t/yr",HRRR,all,11.98,12.33,0.35
+"step 60 H2S sector estimate, all 5-s bins, t/yr",HRRR,new 2025-07..2026-06,15.64,13.62,-2.02
+"step 60 H2S sector estimate, all 5-s bins, t/yr",HRRR,orig 2023-02..2025-06,8.877,11.05,2.173
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",Birch,Q1-Q2 2026,957.6,937.2,-20.4
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",Birch,Q4 2025..Q2 2026,957.6,937.2,-20.4
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",Birch,all,957.6,937.2,-20.4
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",Birch,new 2025-07..2026-06,957.6,937.2,-20.4
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",CM8,Q1-Q2 2026,837.5,928.1,90.6
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",CM8,Q4 2025..Q2 2026,837.5,928.1,90.6
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",CM8,all,951,984.1,33.1
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",CM8,new 2025-07..2026-06,837.5,928.1,90.6
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",CM8,orig 2023-02..2025-06,867.2,872.4,5.2
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",HRRR,Q1-Q2 2026,1942,2034,92
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",HRRR,Q4 2025..Q2 2026,1942,2034,92
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",HRRR,all,1683,1719,36
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",HRRR,new 2025-07..2026-06,1942,2034,92
+"step 60 ch4 sector estimate, 5-s bins with CH4, t/yr",HRRR,orig 2023-02..2025-06,1496,1496,0
+sampling days,-,new 2025-07..2026-06 autumn,19,19,0
+sampling days,-,new 2025-07..2026-06 spring,20,20,0
+sampling days,-,new 2025-07..2026-06 summer,25,25,0
+sampling days,-,new 2025-07..2026-06 winter,21,21,0
+sampling days,-,orig 2023-02..2025-06 autumn,40,40,0
+sampling days,-,orig 2023-02..2025-06 spring,63,63,0
+sampling days,-,orig 2023-02..2025-06 summer,52,52,0
+sampling days,-,orig 2023-02..2025-06 winter,48,48,0
+step 55 peak chain on real data: candidates flagged,HRRR,orig 2023-02..2025-06,37,42,5
+step 55 peak chain on real data: plumes kept,HRRR,orig 2023-02..2025-06,4,5,1
+"step 55 peak chain on real data: mean Q, t/yr",HRRR,orig 2023-02..2025-06,1036,1412,376.2
+"step 55 peak chain on real data: median Q, t/yr",HRRR,orig 2023-02..2025-06,854.5,776.4,-78.09
+step 55 mean-plume ratio,HRRR,orig 2023-02..2025-06,133,133.7,0.7701
+"step 55 mean-plume ratio, off-axis corrected",HRRR,orig 2023-02..2025-06,4.608,4.972,0.3634
+"step 55 OSSE peak-chain ratio (median), scenario M0_perfect",HRRR,orig 2023-02..2025-06,3.944,4.098,0.154
+"step 55 OSSE peak-chain ratio (median), scenario M1_noise_quantised",HRRR,orig 2023-02..2025-06,26.16,25.26,-0.898
+"step 55 OSSE peak-chain ratio (median), scenario M2_wind_meander",HRRR,orig 2023-02..2025-06,27.65,26.96,-0.696
+"step 55 OSSE peak-chain ratio (median), scenario M3_filaments",HRRR,orig 2023-02..2025-06,26.78,26.86,0.082
+"step 55 OSSE peak-chain ratio (median), scenario M4_lognormal",HRRR,orig 2023-02..2025-06,31.55,33.07,1.517
+"step 55 OSSE peak-chain ratio (median), scenario M5_onoff20",HRRR,orig 2023-02..2025-06,35.52,36.82,1.296
+step 82 mean of the per-day zeros-retained (repo kernel),HRRR,orig 2023-02..2025-06,292.8,292.2,-0.57
+step 82 mean of the per-day mean-plume (off-axis corrected),HRRR,orig 2023-02..2025-06,-11.16,-5.742,5.421
+step 82 mean of the 10-min-mean P08 inversions,HRRR,orig 2023-02..2025-06,199.7,209.5,9.863
+step 82 share of no-source draws whose kept plume gives Q >= original (mean over encounters),HRRR,orig 2023-02..2025-06,0.1262,0.1175,-0.00875

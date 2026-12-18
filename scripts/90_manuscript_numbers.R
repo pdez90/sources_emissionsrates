@@ -184,6 +184,43 @@ add("Mobile-lab H2S mean excess", sprintf("%s (%s-%s)", fmt(mean(mc$Q_implied_by
 for (i in seq_len(nrow(h60))) add("Mobile-lab H2S mean excess", sprintf("%s (95%% %s to %s)", fmt(h60$Q_tpy[i]), fmt(h60$lo[i]), fmt(h60$hi[i])), paste("step 60 sector estimator, 5-s bins, Hite-only axis 0.3-3 km vs control > 60 deg,", h60$variant[i]), "methane/methane_hite_emission.csv")
 md(mv)
 
+# ================= extended mobile record and site positions (steps 91-96; sensitivity, the published values above are unchanged) =================
+w("## Extended CDPHE mobile record (Jul 2025 - Jun 2026) and site positions"); w("")
+w("Sensitivity and extension results. The published values in the sections above are unchanged. Periods: 'orig' = the 203 sampling days Feb 2023 - Jun 2025 of the published analysis; 'new' = Jul 2025 - Jun 2026 (85 days). Every row names its wind source.")
+w("Delays: primary H2S 21/17 s (CAT/EMU), aromatics 4/5 s, HCN 6/3 s, CH4 21/17 s, as in the Toxics build: delays supplied by CDPHE for the whole period (pers. comm. to P. deSouza); the quarterly read-mes list other values (2023 Q1 - 2025 Q2: H2S 9 s; Q3 2025 9 s; Q4 2025 10/9 s; Q1 2026 12/12 s; Q2 2026 21/17 s, CH4 24/25 s), tested as the *_readme sensitivity.")
+w("Build (step 91): the Toxics 02/03 build ported; the 'orig' variant reproduces the stored mobile.RData exactly (2,555,285 rows, every value of the 23 columns). GPS: any GPS-flagged row dropped (primary); 'xgonly' drops only null-coded rows. 2026 flag codes per the CDPHE 2026 codebook: HI informational and SX QA qualifier kept, XG null. The 2025-11-07 pre-dawn drive (03:00-06:59 MST) has every H2S value AL-flagged (null), so results with and without it are identical. EMU_20260116 (a separate file) is not included.")
+w("Methane: CDPHE Methane_ppm (x 1000) for Jan - Jun 2026 only; Jul - Dec 2025 has no methane; the 2026 CDPHE calibration differs from the Toxics-built methane (Picarro raw), and the two do not overlap in time (distributions below).")
+w("HRRR for the new days (step 93): NOAA HRRR analysis (fxx 0, sfc; noaa-hrrr-bdp-pds), fetched as in the Toxics P03/P04; the port reproduces the stored HRRR values of 10 original vehicle-days exactly (136,081 rows). 465 hours, 1,271,418 rows, 0 missing."); w("")
+tab("Step 91 denominators by quarter and variant", "mobile_extend/denominators_ext.csv", "step 91", cols = c("q", "rows", "sampling_days", "vehicle_days", "days_with_h2s", "h2s_values", "rows_before_07"))
+QA <- rbindlist(lapply(c("orig", "ext", "orig_readme", "ext_readme", "ext_xgonly"), function(v) rd(sprintf("mobile_extend/qa_counts_%s.csv", v))))
+w("**Step 91 QA counts by variant**  source: `mobile_extend/qa_counts_<variant>.csv` (step 91)"); w(""); md(dcast(QA, item ~ variant, value.var = "value")); w("")
+tab("Step 92/94 code validation against published rows", "mobile_extend/s92_validation.csv", "step 92")
+T4 <- "ext+ext_readme+orig_readme+ext_xgonly"
+tab("Step 54 mean excess, Q implied (t/yr), current model, by wind and period", sprintf("mobile_extend/s92_step54_excess_%s.csv", T4), "step 92", filter = "grepl('^current', model)",
+    cols = c("variant", "wind", "subset", "n_points", "n_days", "obs_excess_ppb", "Q_implied_by_excess"), note = "variant ext = primary delays on all 288 days; ext_readme = read-me delays; orig_readme = read-me delays on the 203 original days; ext_xgonly = XG-only GPS screen. 'orig' rows differ from the published 12.03 (CM8) because the baseline is recomputed on the rebuilt record; the stored-record path reproduces 12.03 (validation table).")
+tab("Step 60 sector estimate (t/yr), by wind, period and tracer", sprintf("mobile_extend/s92_step60_emission_%s.csv", T4), "step 92", cols = c("variant", "wind", "subset", "bins", "tracer", "Q_tpy", "lo", "hi", "days"))
+tab("Peak chain (P06-P08) counts", sprintf("mobile_extend/s92_peak_chain_%s.csv", T4), "step 92")
+tab("Sampling days by season", sprintf("mobile_extend/s92_day_season_%s.csv", T4), "step 92")
+tab("Methane distributions (ppb, 5-s)", sprintf("mobile_extend/s92_ch4_distribution_%s.csv", T4), "step 92")
+tab("HRRR coverage", sprintf("mobile_extend/s92_hrrr_coverage_%s.csv", T4), "step 92", note = "hrrr_from_neighbour: rows whose delay-shifted time has no stored HRRR row, filled from the nearest row in the same van-day and hour.")
+tab("Delay comparison: primary (CDPHE 21/17 s) vs read-me delays", "mobile_extend/delay_comparison.csv", "step 96", max_rows = 300)
+w("Site positions (step 95). Sources: CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026; CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed); CCND Trigger_CM2_20250721, site table p. 7 (as relayed). The repo positions (R/config.R) have no recorded source. Primary unchanged; the alternatives are sensitivities."); w("")
+tab("Site coordinates by source", "site_coordinates/coordinates.csv", "step 95")
+tab("2025 Hite network estimate (transport, CM8-scaled wind) with alternative positions", "site_coordinates/network_2025_by_position.csv", "step 95")
+tab("CM9 included (CM9 is excluded from every published estimate)", "site_coordinates/cm9_include.csv", "step 95")
+tab("CM9 2025 mean enhancement by wind sector vs modelled Hite at 20.7 t/yr from the old and new position", "site_coordinates/cm9_direction.csv", "step 95")
+tab("Quarterly H2S-rose peak direction per site (move search)", "site_coordinates/quarterly_rose.csv", "step 95", filter = "substr(quarter, 4, 7) >= '2024'")
+tab("Quarterly single-site Hite rate with each position (move search)", "site_coordinates/quarterly_rates.csv", "step 95", filter = "substr(quarter, 4, 7) >= '2024'")
+tab("Step 30/68/75/78 rerun with CM2 at the site-table position", "site_coordinates/cm2_web_reruns.csv", "step 30, 68, 75, 78 with EMIS_SITE_OVERRIDE")
+
+w("Methanethiol downwind of Suncor (step 97; night PTR unit-mass m/z 49, an upper bound on methanethiol: other ions at nominal mass 49 are not separated without the high-resolution fit). Wind: Birch 1-min (8 Dec, 9 Mar, 8 Jun), CM8-scaled (8 Dec, 9 Mar), the van's apparent wind (all nights; the only wind on 24 Aug). Detection limit: 3 x SD of 5-s methanethiol in control bins."); w("")
+tab("Night methanethiol detection limit by night", "night_mobile/night_methanethiol_dl.csv", "step 97")
+tab("Night sector excesses (methanethiol, H2S, benzene, toluene, HCN, CH4) and methanethiol:H2S", "night_mobile/night_methanethiol_sectors.csv", "step 97",
+    cols = c("wind", "night", "sector", "n_5s", "blocks", "n_mt", "mt_excess", "mt_lo", "mt_hi", "mt_minus_control", "h2s_excess", "h2s_minus_control", "benz_excess", "benz_minus_control", "tol_excess", "hcn_excess", "hcn_minus_control", "ch4_minus_control", "mt_h2s_ratio_of_means", "mt_h2s_slope", "mt_h2s_r", "mt_bins_above_dl"))
+tab("Suncor-sector bins split by distance from Hite", "night_mobile/night_methanethiol_suncor_by_hite_distance.csv", "step 97")
+tab("Top 1% methanethiol bins: co-located tracers and sector shares", "night_mobile/night_methanethiol_peaks.csv", "step 97")
+tab("Spearman correlation of 5-s methanethiol excess with other tracers", "night_mobile/night_methanethiol_cor.csv", "step 97")
+
 # ================= draft claims register (coordinator list, 2026-12-17) =================
 w("## Draft claims register"); w("")
 w("Each entry: the value as the code gives it, and its source. 'computed here' = a small computation in this script on committed inputs; 'no code' = no script in the repo produces it."); w("")

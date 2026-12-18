@@ -1,0 +1,13 @@
+code,N,variant
+QG,121207,orig_readme
+"QG,CG",116106,orig_readme
+"QG,AQ",91108,orig_readme
+"AQ,QG",15605,orig_readme
+"QG,AQ,AL",1720,orig_readme
+AN,1293,orig_readme
+AL,735,orig_readme
+"QG,CG, AL",229,orig_readme
+AQ,124,orig_readme
+"QG,CG,AL",97,orig_readme
+QC,7,orig_readme
+"AL,QG",4,orig_readme

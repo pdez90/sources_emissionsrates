@@ -1,0 +1,181 @@
+wind,subset,tracer,Q_tpy,lo,hi,n_axis,days,n_control,control_mean,bins,variant
+CM8,orig 2023-02..2025-06,H2S,15.14,0.2278,31.28,1596,54,35920,1.958,all 5-s bins,ext
+CM8,new 2025-07..2026-06,H2S,30.76,6.819,79.75,1311,32,16660,1.982,all 5-s bins,ext
+CM8,Q4 2025..Q2 2026,H2S,27.93,1.738,84.19,1065,25,11910,1.944,all 5-s bins,ext
+CM8,Q1-Q2 2026,H2S,40.09,5.133,162.6,628,15,6461,2.086,all 5-s bins,ext
+CM8,all,H2S,24.01,7.988,46.14,2907,86,52590,1.965,all 5-s bins,ext
+CM8,orig 2023-02..2025-06,ch4,867.2,270,1584,1552,47,35220,24.3,5-s bins with CH4,ext
+CM8,orig 2023-02..2025-06,H2S,16.08,-2.934,36.36,1359,46,30050,1.959,5-s bins with CH4,ext
+CM8,new 2025-07..2026-06,ch4,837.5,-554.6,2221,628,15,6462,45.04,5-s bins with CH4,ext
+CM8,new 2025-07..2026-06,H2S,40.32,5.235,152.4,628,15,6461,2.082,5-s bins with CH4,ext
+CM8,Q4 2025..Q2 2026,ch4,837.5,-536.9,2367,628,15,6462,45.04,5-s bins with CH4,ext
+CM8,Q4 2025..Q2 2026,H2S,40.32,5.388,150.7,628,15,6461,2.082,5-s bins with CH4,ext
+CM8,Q1-Q2 2026,ch4,837.5,-538.8,2191,628,15,6462,45.04,5-s bins with CH4,ext
+CM8,Q1-Q2 2026,H2S,40.32,4.002,153.6,628,15,6461,2.082,5-s bins with CH4,ext
+CM8,all,ch4,951,387.9,1542,2180,62,41690,27.51,5-s bins with CH4,ext
+CM8,all,H2S,26.27,7.536,53.43,1987,61,36510,1.981,5-s bins with CH4,ext
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,all 5-s bins,ext
+Birch,new 2025-07..2026-06,H2S,17.02,0.9336,49.02,890,25,17750,1.985,all 5-s bins,ext
+Birch,Q4 2025..Q2 2026,H2S,17.02,0.7897,51.65,890,25,17750,1.985,all 5-s bins,ext
+Birch,Q1-Q2 2026,H2S,28.84,7.032,63.36,658,19,12810,2.08,all 5-s bins,ext
+Birch,all,H2S,17.02,1.815,48.84,890,25,17750,1.985,all 5-s bins,ext
+Birch,orig 2023-02..2025-06,ch4,,,,0,0,,,5-s bins with CH4,ext
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,5-s bins with CH4,ext
+Birch,new 2025-07..2026-06,ch4,957.6,229.9,1716,658,19,12820,22.07,5-s bins with CH4,ext
+Birch,new 2025-07..2026-06,H2S,29.02,7.118,61.48,658,19,12810,2.077,5-s bins with CH4,ext
+Birch,Q4 2025..Q2 2026,ch4,957.6,244,1679,658,19,12820,22.07,5-s bins with CH4,ext
+Birch,Q4 2025..Q2 2026,H2S,29.02,7.483,63.52,658,19,12810,2.077,5-s bins with CH4,ext
+Birch,Q1-Q2 2026,ch4,957.6,256.9,1677,658,19,12820,22.07,5-s bins with CH4,ext
+Birch,Q1-Q2 2026,H2S,29.02,6.8,63.38,658,19,12810,2.077,5-s bins with CH4,ext
+Birch,all,ch4,957.6,261.8,1711,658,19,12820,22.07,5-s bins with CH4,ext
+Birch,all,H2S,29.02,7.913,64.91,658,19,12810,2.077,5-s bins with CH4,ext
+HRRR,orig 2023-02..2025-06,H2S,8.877,0.2784,18.22,1202,44,49180,1.977,all 5-s bins,ext
+HRRR,new 2025-07..2026-06,H2S,15.64,1.796,35.74,792,33,26280,2.038,all 5-s bins,ext
+HRRR,Q4 2025..Q2 2026,H2S,14.09,-0.3604,35.79,686,29,20300,2.021,all 5-s bins,ext
+HRRR,Q1-Q2 2026,H2S,14.17,-1.122,39.65,505,22,13650,2.108,all 5-s bins,ext
+HRRR,all,H2S,11.98,3.742,21.41,1994,77,75460,1.998,all 5-s bins,ext
+HRRR,orig 2023-02..2025-06,ch4,1496,634,2634,1135,40,49630,27.04,5-s bins with CH4,ext
+HRRR,orig 2023-02..2025-06,H2S,8.939,-1.568,19.63,1050,39,41620,1.979,5-s bins with CH4,ext
+HRRR,new 2025-07..2026-06,ch4,1942,692.6,3310,505,22,13650,31.03,5-s bins with CH4,ext
+HRRR,new 2025-07..2026-06,H2S,14.21,-0.2884,40.15,505,22,13650,2.105,5-s bins with CH4,ext
+HRRR,Q4 2025..Q2 2026,ch4,1942,769.3,3292,505,22,13650,31.03,5-s bins with CH4,ext
+HRRR,Q4 2025..Q2 2026,H2S,14.21,-0.5658,40.88,505,22,13650,2.105,5-s bins with CH4,ext
+HRRR,Q1-Q2 2026,ch4,1942,754,3191,505,22,13650,31.03,5-s bins with CH4,ext
+HRRR,Q1-Q2 2026,H2S,14.21,-0.7191,38.52,505,22,13650,2.105,5-s bins with CH4,ext
+HRRR,all,ch4,1683,952.8,2528,1640,62,63280,27.9,5-s bins with CH4,ext
+HRRR,all,H2S,11.66,2.947,23.55,1555,61,55260,2.01,5-s bins with CH4,ext
+CM8,orig 2023-02..2025-06,H2S,15.07,-0.926,32.42,1601,55,36080,1.948,all 5-s bins,ext_readme
+CM8,new 2025-07..2026-06,H2S,30.02,6.105,77.04,1306,32,16730,1.961,all 5-s bins,ext_readme
+CM8,Q4 2025..Q2 2026,H2S,27.03,0.4162,82.58,1060,25,11920,1.932,all 5-s bins,ext_readme
+CM8,Q1-Q2 2026,H2S,35.16,-0.04567,153.2,628,15,6463,2.071,all 5-s bins,ext_readme
+CM8,all,H2S,23.41,8.343,46.09,2907,87,52810,1.952,all 5-s bins,ext_readme
+CM8,orig 2023-02..2025-06,ch4,872.4,271,1633,1540,47,35080,24.28,5-s bins with CH4,ext_readme
+CM8,orig 2023-02..2025-06,H2S,16.03,-2.129,37.46,1354,47,29890,1.937,5-s bins with CH4,ext_readme
+CM8,new 2025-07..2026-06,ch4,928.1,-402.7,2351,628,15,6466,44.61,5-s bins with CH4,ext_readme
+CM8,new 2025-07..2026-06,H2S,35.3,-0.3308,142.9,628,15,6447,2.069,5-s bins with CH4,ext_readme
+CM8,Q4 2025..Q2 2026,ch4,928.1,-447.8,2544,628,15,6466,44.61,5-s bins with CH4,ext_readme
+CM8,Q4 2025..Q2 2026,H2S,35.3,-0.382,138.2,628,15,6447,2.069,5-s bins with CH4,ext_readme
+CM8,Q1-Q2 2026,ch4,928.1,-425.7,2365,628,15,6466,44.61,5-s bins with CH4,ext_readme
+CM8,Q1-Q2 2026,H2S,35.3,-0.5685,140.3,628,15,6447,2.069,5-s bins with CH4,ext_readme
+CM8,all,ch4,984.1,418,1610,2168,62,41550,27.44,5-s bins with CH4,ext_readme
+CM8,all,H2S,24.47,4.193,51.33,1982,62,36330,1.96,5-s bins with CH4,ext_readme
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,all 5-s bins,ext_readme
+Birch,new 2025-07..2026-06,H2S,16.35,-0.6559,49.63,892,25,17760,1.982,all 5-s bins,ext_readme
+Birch,Q4 2025..Q2 2026,H2S,16.35,-1.043,53.73,892,25,17760,1.982,all 5-s bins,ext_readme
+Birch,Q1-Q2 2026,H2S,29.97,6.385,67.7,658,19,12820,2.075,all 5-s bins,ext_readme
+Birch,all,H2S,16.35,0.05452,48.61,892,25,17760,1.982,all 5-s bins,ext_readme
+Birch,orig 2023-02..2025-06,ch4,,,,0,0,,,5-s bins with CH4,ext_readme
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,5-s bins with CH4,ext_readme
+Birch,new 2025-07..2026-06,ch4,937.2,210,1800,658,19,12820,22.12,5-s bins with CH4,ext_readme
+Birch,new 2025-07..2026-06,H2S,30.12,6.66,64.55,658,19,12790,2.073,5-s bins with CH4,ext_readme
+Birch,Q4 2025..Q2 2026,ch4,937.2,221.2,1821,658,19,12820,22.12,5-s bins with CH4,ext_readme
+Birch,Q4 2025..Q2 2026,H2S,30.12,6.939,67.7,658,19,12790,2.073,5-s bins with CH4,ext_readme
+Birch,Q1-Q2 2026,ch4,937.2,233.6,1791,658,19,12820,22.12,5-s bins with CH4,ext_readme
+Birch,Q1-Q2 2026,H2S,30.12,6.353,68.01,658,19,12790,2.073,5-s bins with CH4,ext_readme
+Birch,all,ch4,937.2,239.1,1820,658,19,12820,22.12,5-s bins with CH4,ext_readme
+Birch,all,H2S,30.12,7.853,69.8,658,19,12790,2.073,5-s bins with CH4,ext_readme
+HRRR,orig 2023-02..2025-06,H2S,11.05,0.4551,22.22,1209,44,49470,1.962,all 5-s bins,ext_readme
+HRRR,new 2025-07..2026-06,H2S,13.62,-0.2576,33.22,791,33,26370,2.028,all 5-s bins,ext_readme
+HRRR,Q4 2025..Q2 2026,H2S,11.44,-2.799,31.82,685,29,20310,2.017,all 5-s bins,ext_readme
+HRRR,Q1-Q2 2026,H2S,11.55,-2.949,35.87,505,22,13650,2.106,all 5-s bins,ext_readme
+HRRR,all,H2S,12.33,3.79,22.25,2000,77,75840,1.985,all 5-s bins,ext_readme
+HRRR,orig 2023-02..2025-06,ch4,1496,624.4,2639,1135,40,49450,27.06,5-s bins with CH4,ext_readme
+HRRR,orig 2023-02..2025-06,H2S,11.41,-1.673,23.96,1048,40,41450,1.962,5-s bins with CH4,ext_readme
+HRRR,new 2025-07..2026-06,ch4,2034,825.6,3395,505,22,13650,31.01,5-s bins with CH4,ext_readme
+HRRR,new 2025-07..2026-06,H2S,11.61,-3.098,36.74,505,22,13630,2.103,5-s bins with CH4,ext_readme
+HRRR,Q4 2025..Q2 2026,ch4,2034,892.1,3348,505,22,13650,31.01,5-s bins with CH4,ext_readme
+HRRR,Q4 2025..Q2 2026,H2S,11.61,-2.656,37.01,505,22,13630,2.103,5-s bins with CH4,ext_readme
+HRRR,Q1-Q2 2026,ch4,2034,885.9,3237,505,22,13650,31.01,5-s bins with CH4,ext_readme
+HRRR,Q1-Q2 2026,H2S,11.61,-3.665,35.27,505,22,13630,2.103,5-s bins with CH4,ext_readme
+HRRR,all,ch4,1719,992.6,2547,1640,62,63100,27.92,5-s bins with CH4,ext_readme
+HRRR,all,H2S,12.08,2.586,23.89,1553,62,55080,1.997,5-s bins with CH4,ext_readme
+CM8,orig 2023-02..2025-06,H2S,15.07,-0.926,32.42,1601,55,36080,1.948,all 5-s bins,orig_readme
+CM8,new 2025-07..2026-06,H2S,,,,0,0,,,all 5-s bins,orig_readme
+CM8,Q4 2025..Q2 2026,H2S,,,,0,0,,,all 5-s bins,orig_readme
+CM8,Q1-Q2 2026,H2S,,,,0,0,,,all 5-s bins,orig_readme
+CM8,all,H2S,15.07,-1.303,33.27,1601,55,36080,1.948,all 5-s bins,orig_readme
+CM8,orig 2023-02..2025-06,ch4,872.4,303.1,1547,1540,47,35080,24.28,5-s bins with CH4,orig_readme
+CM8,orig 2023-02..2025-06,H2S,16.03,-2.172,37.73,1354,47,29890,1.937,5-s bins with CH4,orig_readme
+CM8,new 2025-07..2026-06,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+CM8,new 2025-07..2026-06,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+CM8,Q4 2025..Q2 2026,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+CM8,Q4 2025..Q2 2026,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+CM8,Q1-Q2 2026,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+CM8,Q1-Q2 2026,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+CM8,all,ch4,872.4,272.8,1633,1540,47,35080,24.28,5-s bins with CH4,orig_readme
+CM8,all,H2S,16.03,-3.304,36.8,1354,47,29890,1.937,5-s bins with CH4,orig_readme
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,all 5-s bins,orig_readme
+Birch,new 2025-07..2026-06,H2S,,,,0,0,,,all 5-s bins,orig_readme
+Birch,Q4 2025..Q2 2026,H2S,,,,0,0,,,all 5-s bins,orig_readme
+Birch,Q1-Q2 2026,H2S,,,,0,0,,,all 5-s bins,orig_readme
+Birch,all,H2S,,,,0,0,,,all 5-s bins,orig_readme
+Birch,orig 2023-02..2025-06,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,new 2025-07..2026-06,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,new 2025-07..2026-06,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,Q4 2025..Q2 2026,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,Q4 2025..Q2 2026,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,Q1-Q2 2026,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,Q1-Q2 2026,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,all,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+Birch,all,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,orig 2023-02..2025-06,H2S,11.05,0.4286,22.53,1209,44,49470,1.962,all 5-s bins,orig_readme
+HRRR,new 2025-07..2026-06,H2S,,,,0,0,,,all 5-s bins,orig_readme
+HRRR,Q4 2025..Q2 2026,H2S,,,,0,0,,,all 5-s bins,orig_readme
+HRRR,Q1-Q2 2026,H2S,,,,0,0,,,all 5-s bins,orig_readme
+HRRR,all,H2S,11.05,-0.2464,22.59,1209,44,49470,1.962,all 5-s bins,orig_readme
+HRRR,orig 2023-02..2025-06,ch4,1496,651.5,2716,1135,40,49450,27.06,5-s bins with CH4,orig_readme
+HRRR,orig 2023-02..2025-06,H2S,11.41,-0.4659,24.24,1048,40,41450,1.962,5-s bins with CH4,orig_readme
+HRRR,new 2025-07..2026-06,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,new 2025-07..2026-06,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,Q4 2025..Q2 2026,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,Q4 2025..Q2 2026,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,Q1-Q2 2026,ch4,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,Q1-Q2 2026,H2S,,,,0,0,,,5-s bins with CH4,orig_readme
+HRRR,all,ch4,1496,644.4,2645,1135,40,49450,27.06,5-s bins with CH4,orig_readme
+HRRR,all,H2S,11.41,-1.571,24.35,1048,40,41450,1.962,5-s bins with CH4,orig_readme
+CM8,orig 2023-02..2025-06,H2S,19.56,4.497,36.27,1912,60,39980,1.939,all 5-s bins,ext_xgonly
+CM8,new 2025-07..2026-06,H2S,29.51,6.79,71.65,1369,33,17190,1.982,all 5-s bins,ext_xgonly
+CM8,Q4 2025..Q2 2026,H2S,28.39,2.279,87.46,1062,25,11970,1.939,all 5-s bins,ext_xgonly
+CM8,Q1-Q2 2026,H2S,40.72,5.483,155.9,628,15,6497,2.076,all 5-s bins,ext_xgonly
+CM8,all,H2S,24.94,10.38,44.92,3281,93,57170,1.952,all 5-s bins,ext_xgonly
+CM8,orig 2023-02..2025-06,ch4,868.2,271,1561,1559,47,35300,24.26,5-s bins with CH4,ext_xgonly
+CM8,orig 2023-02..2025-06,H2S,16.79,-1.654,36.05,1378,46,30450,1.952,5-s bins with CH4,ext_xgonly
+CM8,new 2025-07..2026-06,ch4,839.2,-596.7,2275,628,15,6477,44.98,5-s bins with CH4,ext_xgonly
+CM8,new 2025-07..2026-06,H2S,40.59,5.519,159.8,628,15,6476,2.078,5-s bins with CH4,ext_xgonly
+CM8,Q4 2025..Q2 2026,ch4,839.2,-510,2295,628,15,6477,44.98,5-s bins with CH4,ext_xgonly
+CM8,Q4 2025..Q2 2026,H2S,40.59,5.671,155.5,628,15,6476,2.078,5-s bins with CH4,ext_xgonly
+CM8,Q1-Q2 2026,ch4,839.2,-542.2,2231,628,15,6477,44.98,5-s bins with CH4,ext_xgonly
+CM8,Q1-Q2 2026,H2S,40.59,5.559,146.9,628,15,6476,2.078,5-s bins with CH4,ext_xgonly
+CM8,all,ch4,951.5,386.4,1526,2187,62,41770,27.48,5-s bins with CH4,ext_xgonly
+CM8,all,H2S,26.78,7.784,55.51,2006,61,36930,1.974,5-s bins with CH4,ext_xgonly
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,all 5-s bins,ext_xgonly
+Birch,new 2025-07..2026-06,H2S,16.8,1.646,49.48,893,25,17790,1.98,all 5-s bins,ext_xgonly
+Birch,Q4 2025..Q2 2026,H2S,16.8,0.8139,51.14,893,25,17790,1.98,all 5-s bins,ext_xgonly
+Birch,Q1-Q2 2026,H2S,29.23,8.362,66.25,658,19,12850,2.073,all 5-s bins,ext_xgonly
+Birch,all,H2S,16.8,1.318,47.86,893,25,17790,1.98,all 5-s bins,ext_xgonly
+Birch,orig 2023-02..2025-06,ch4,,,,0,0,,,5-s bins with CH4,ext_xgonly
+Birch,orig 2023-02..2025-06,H2S,,,,0,0,,,5-s bins with CH4,ext_xgonly
+Birch,new 2025-07..2026-06,ch4,958.1,282,1705,658,19,12840,22.06,5-s bins with CH4,ext_xgonly
+Birch,new 2025-07..2026-06,H2S,29.13,6.404,64.79,658,19,12830,2.075,5-s bins with CH4,ext_xgonly
+Birch,Q4 2025..Q2 2026,ch4,958.1,255.3,1693,658,19,12840,22.06,5-s bins with CH4,ext_xgonly
+Birch,Q4 2025..Q2 2026,H2S,29.13,7.958,63.61,658,19,12830,2.075,5-s bins with CH4,ext_xgonly
+Birch,Q1-Q2 2026,ch4,958.1,253.6,1696,658,19,12840,22.06,5-s bins with CH4,ext_xgonly
+Birch,Q1-Q2 2026,H2S,29.13,6.756,62.38,658,19,12830,2.075,5-s bins with CH4,ext_xgonly
+Birch,all,ch4,958.1,258.1,1725,658,19,12840,22.06,5-s bins with CH4,ext_xgonly
+Birch,all,H2S,29.13,7.496,61.02,658,19,12830,2.075,5-s bins with CH4,ext_xgonly
+HRRR,orig 2023-02..2025-06,H2S,13.12,0.266,28.9,1301,45,54840,1.966,all 5-s bins,ext_xgonly
+HRRR,new 2025-07..2026-06,H2S,15.43,1.938,36.77,801,35,27050,2.036,all 5-s bins,ext_xgonly
+HRRR,Q4 2025..Q2 2026,H2S,13.83,-1.116,34.42,689,30,20360,2.017,all 5-s bins,ext_xgonly
+HRRR,Q1-Q2 2026,H2S,14.36,-0.2632,39.76,505,22,13690,2.102,all 5-s bins,ext_xgonly
+HRRR,all,H2S,14.3,4.681,26.31,2102,80,81890,1.989,all 5-s bins,ext_xgonly
+HRRR,orig 2023-02..2025-06,ch4,1497,653.1,2628,1135,40,49740,27,5-s bins with CH4,ext_xgonly
+HRRR,orig 2023-02..2025-06,H2S,9.744,-1.025,20.7,1051,39,42210,1.973,5-s bins with CH4,ext_xgonly
+HRRR,new 2025-07..2026-06,ch4,1943,747.3,3286,505,22,13670,31.02,5-s bins with CH4,ext_xgonly
+HRRR,new 2025-07..2026-06,H2S,14.34,-0.8654,39.54,505,22,13660,2.103,5-s bins with CH4,ext_xgonly
+HRRR,Q4 2025..Q2 2026,ch4,1943,747.5,3264,505,22,13670,31.02,5-s bins with CH4,ext_xgonly
+HRRR,Q4 2025..Q2 2026,H2S,14.34,-0.3054,38.33,505,22,13660,2.103,5-s bins with CH4,ext_xgonly
+HRRR,Q1-Q2 2026,ch4,1943,812.7,3263,505,22,13670,31.02,5-s bins with CH4,ext_xgonly
+HRRR,Q1-Q2 2026,H2S,14.34,0.1532,41,505,22,13660,2.103,5-s bins with CH4,ext_xgonly
+HRRR,all,ch4,1684,956.8,2577,1640,62,63410,27.87,5-s bins with CH4,ext_xgonly
+HRRR,all,H2S,12.22,3.388,23.05,1556,61,55870,2.005,5-s bins with CH4,ext_xgonly

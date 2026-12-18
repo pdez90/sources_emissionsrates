@@ -29,6 +29,10 @@ SITES <- list(CM1 = c(39.80164, -104.90882), CM2 = c(39.79630, -104.95727), CM3 
               CM4 = c(39.82893, -104.93499), CM5 = c(39.81365, -104.92191), CM6 = c(39.78436, -104.95663),
               CM7 = c(39.80888, -104.91545), CM8 = c(39.81560, -104.94503), CM9 = c(39.78455, -104.96264),
               CM10 = c(39.820268, -104.936616))
+# Sensitivity only (default: none): EMIS_SITE_OVERRIDE="CM2=39.7960265,-104.9552282;CM8=39.81546,-104.94505" replaces site positions,
+# e.g. with the ccnd-air.com site table (GetCommunitySites, read 17 Dec 2026), which puts CM2 177 m east of the value above.
+local({ ov <- Sys.getenv("EMIS_SITE_OVERRIDE"); if (nzchar(ov)) for (p in strsplit(ov, ";")[[1]]) { kv <- strsplit(p, "=")[[1]]
+  SITES[[kv[1]]] <<- as.numeric(strsplit(kv[2], ",")[[1]]); message("site override: ", kv[1], " = ", kv[2]) } })
 SITE_LIST <- names(SITES)
 BIRCH     <- c(39.82811, -104.93644)                         # CDPHE MT GOAT Adams County Birch Street
 ALL_SITES <- c(SITES, list(BIRCH = BIRCH))

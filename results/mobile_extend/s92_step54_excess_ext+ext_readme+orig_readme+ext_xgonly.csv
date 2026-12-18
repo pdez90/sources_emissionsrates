@@ -1,0 +1,289 @@
+wind,subset,model,n_points,n_days,n_vehicle_days,obs_mean_ppb,obs_mean_offaxis_ppb,n_offaxis,obs_excess_ppb,model_ppb_per_tpy,Q_implied_by_ratio,Q_implied_by_excess,variant
+CM8,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",4033,45,45,2.141,1.777,32040,0.3636,0.03248,65.91,11.19,ext
+CM8,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4033,45,45,2.141,1.777,32040,0.3636,0.0264,81.07,13.77,ext
+CM8,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",4872,28,28,2.17,1.912,23370,0.2578,0.02797,77.57,9.214,ext
+CM8,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4872,28,28,2.17,1.912,23370,0.2578,0.02353,92.23,10.95,ext
+CM8,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",3663,20,20,2.269,1.927,17600,0.3417,0.02873,78.99,11.9,ext
+CM8,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3663,20,20,2.269,1.927,17600,0.3417,0.02481,91.47,13.78,ext
+CM8,all,"current (area split, H 3 m, z 3 m)",8905,73,73,2.157,1.834,55410,0.3226,0.03002,71.85,10.75,ext
+CM8,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",8905,73,73,2.157,1.834,55410,0.3226,0.02483,86.86,12.99,ext
+CM8,orig winter,"current (area split, H 3 m, z 3 m)",1701,19,19,2.333,1.715,8709,0.6181,0.03225,72.33,19.16,ext
+CM8,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1701,19,19,2.333,1.715,8709,0.6181,0.02782,83.87,22.22,ext
+CM8,new winter,"current (area split, H 3 m, z 3 m)",1822,11,11,2.457,2.118,10820,0.3387,0.03098,79.29,10.93,ext
+CM8,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1822,11,11,2.457,2.118,10820,0.3387,0.02774,88.56,12.21,ext
+CM8,orig spring,"current (area split, H 3 m, z 3 m)",1522,15,15,1.82,1.727,13930,0.0928,0.03268,55.68,2.839,ext
+CM8,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1522,15,15,1.82,1.727,13930,0.0928,0.02493,73.01,3.723,ext
+CM8,new spring,"current (area split, H 3 m, z 3 m)",271,2,2,2.79,1.901,2110,0.8887,0.02072,134.6,42.89,ext
+CM8,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",271,2,2,2.79,1.901,2110,0.8887,0.02011,138.7,44.19,ext
+CM8,orig summer,"current (area split, H 3 m, z 3 m)",638,6,6,2.273,1.844,4813,0.4289,0.03403,66.79,12.6,ext
+CM8,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",638,6,6,2.273,1.844,4813,0.4289,0.02723,83.47,15.75,ext
+CM8,new summer,"current (area split, H 3 m, z 3 m)",1182,7,7,1.899,1.935,4993,-0.03621,0.02612,72.7,-1.387,ext
+CM8,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1182,7,7,1.899,1.935,4993,-0.03621,0.01998,95.04,-1.813,ext
+CM8,orig autumn,"current (area split, H 3 m, z 3 m)",172,5,5,2.587,1.977,4588,0.6105,0.02719,95.17,22.46,ext
+CM8,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",172,5,5,2.587,1.977,4588,0.6105,0.02244,115.3,27.21,ext
+CM8,new autumn,"current (area split, H 3 m, z 3 m)",1597,8,8,1.939,1.487,5440,0.4519,0.02715,71.41,16.65,ext
+CM8,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1597,8,8,1.939,1.487,5440,0.4519,0.02193,88.4,20.61,ext
+Birch,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext
+Birch,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext
+Birch,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",4469,27,27,2.007,1.918,28360,0.08936,0.06213,32.31,1.438,ext
+Birch,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4469,27,27,2.007,1.918,28360,0.08936,0.05606,35.81,1.594,ext
+Birch,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",4469,27,27,2.007,1.918,28360,0.08936,0.06213,32.31,1.438,ext
+Birch,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4469,27,27,2.007,1.918,28360,0.08936,0.05606,35.81,1.594,ext
+Birch,all,"current (area split, H 3 m, z 3 m)",4469,27,27,2.007,1.918,28360,0.08936,0.06213,32.31,1.438,ext
+Birch,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4469,27,27,2.007,1.918,28360,0.08936,0.05606,35.81,1.594,ext
+Birch,orig winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext
+Birch,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext
+Birch,new winter,"current (area split, H 3 m, z 3 m)",1949,11,11,2.287,2.113,10800,0.1743,0.03255,70.28,5.355,ext
+Birch,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1949,11,11,2.287,2.113,10800,0.1743,0.03431,66.67,5.08,ext
+Birch,orig spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext
+Birch,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext
+Birch,new spring,"current (area split, H 3 m, z 3 m)",1130,10,10,2.035,1.869,10400,0.1661,0.07676,26.52,2.164,ext
+Birch,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1130,10,10,2.035,1.869,10400,0.1661,0.06247,32.58,2.659,ext
+Birch,orig summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext
+Birch,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext
+Birch,new summer,"current (area split, H 3 m, z 3 m)",348,2,2,1.259,1.96,1618,-0.7016,0.255,4.936,-2.751,ext
+Birch,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",348,2,2,1.259,1.96,1618,-0.7016,0.2225,5.658,-3.154,ext
+Birch,orig autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext
+Birch,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext
+Birch,new autumn,"current (area split, H 3 m, z 3 m)",1042,4,4,1.703,1.617,5546,0.08604,0.03719,45.8,2.313,ext
+Birch,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1042,4,4,1.703,1.617,5546,0.08604,0.0342,49.81,2.516,ext
+HRRR,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",3159,54,54,2.142,1.769,42370,0.3731,0.02361,90.72,15.8,ext
+HRRR,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3159,54,54,2.142,1.769,42370,0.3731,0.02071,103.4,18.01,ext
+HRRR,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",3214,34,34,2.323,1.914,38220,0.4093,0.02182,106.4,18.76,ext
+HRRR,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3214,34,34,2.323,1.914,38220,0.4093,0.02333,99.58,17.55,ext
+HRRR,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",2954,30,30,2.384,1.895,30680,0.4893,0.02264,105.3,21.62,ext
+HRRR,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",2954,30,30,2.384,1.895,30680,0.4893,0.02392,99.69,20.46,ext
+HRRR,all,"current (area split, H 3 m, z 3 m)",6373,88,88,2.233,1.838,80590,0.3957,0.02271,98.34,17.42,ext
+HRRR,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",6373,88,88,2.233,1.838,80590,0.3957,0.02203,101.4,17.96,ext
+HRRR,orig winter,"current (area split, H 3 m, z 3 m)",1233,20,20,2.171,1.725,12260,0.4464,0.0235,92.37,18.99,ext
+HRRR,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1233,20,20,2.171,1.725,12260,0.4464,0.02034,106.8,21.95,ext
+HRRR,new winter,"current (area split, H 3 m, z 3 m)",1595,11,11,2.693,1.967,12010,0.7268,0.01695,158.9,42.88,ext
+HRRR,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1595,11,11,2.693,1.967,12010,0.7268,0.0221,121.9,32.89,ext
+HRRR,orig spring,"current (area split, H 3 m, z 3 m)",1091,18,18,1.91,1.721,15500,0.1893,0.0304,62.83,6.228,ext
+HRRR,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1091,18,18,1.91,1.721,15500,0.1893,0.02399,79.62,7.893,ext
+HRRR,new spring,"current (area split, H 3 m, z 3 m)",1090,12,12,1.933,1.888,10330,0.04448,0.01906,101.4,2.334,ext
+HRRR,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1090,12,12,1.933,1.888,10330,0.04448,0.0166,116.4,2.679,ext
+HRRR,orig summer,"current (area split, H 3 m, z 3 m)",663,5,5,2.244,1.854,9781,0.3901,0.009702,231.3,40.21,ext
+HRRR,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",663,5,5,2.244,1.854,9781,0.3901,0.0119,188.7,32.8,ext
+HRRR,new summer,"current (area split, H 3 m, z 3 m)",309,4,4,1.641,1.96,8845,-0.3196,0.02038,80.52,-15.68,ext
+HRRR,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",309,4,4,1.641,1.96,8845,-0.3196,0.01682,97.55,-19,ext
+HRRR,orig autumn,"current (area split, H 3 m, z 3 m)",172,11,11,3.012,1.864,4827,1.148,0.03495,86.17,32.84,ext
+HRRR,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",172,11,11,3.012,1.864,4827,1.148,0.03665,82.18,31.32,ext
+HRRR,new autumn,"current (area split, H 3 m, z 3 m)",220,7,7,2.527,1.801,7041,0.7261,0.07289,34.67,9.961,ext
+HRRR,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",220,7,7,2.527,1.801,7041,0.7261,0.07468,33.84,9.722,ext
+CM8,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",4106,44,44,2.108,1.77,32050,0.3386,0.03361,62.74,10.08,ext_readme
+CM8,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4106,44,44,2.108,1.77,32050,0.3386,0.02702,78.03,12.53,ext_readme
+CM8,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",4879,28,28,2.108,1.92,23510,0.1884,0.02804,75.17,6.72,ext_readme
+CM8,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4879,28,28,2.108,1.92,23510,0.1884,0.0235,89.68,8.017,ext_readme
+CM8,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",3669,20,20,2.176,1.93,17660,0.2468,0.02878,75.62,8.576,ext_readme
+CM8,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3669,20,20,2.176,1.93,17660,0.2468,0.02478,87.83,9.96,ext_readme
+CM8,all,"current (area split, H 3 m, z 3 m)",8985,72,72,2.108,1.833,55550,0.275,0.03059,68.93,8.993,ext_readme
+CM8,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",8985,72,72,2.108,1.833,55550,0.275,0.02511,83.95,10.95,ext_readme
+CM8,orig winter,"current (area split, H 3 m, z 3 m)",1746,18,18,2.273,1.673,8506,0.5999,0.03262,69.67,18.39,ext_readme
+CM8,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1746,18,18,2.273,1.673,8506,0.5999,0.02815,80.75,21.31,ext_readme
+CM8,new winter,"current (area split, H 3 m, z 3 m)",1823,11,11,2.285,2.12,10840,0.1651,0.03108,73.52,5.312,ext_readme
+CM8,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1823,11,11,2.285,2.12,10840,0.1651,0.02773,82.41,5.954,ext_readme
+CM8,orig spring,"current (area split, H 3 m, z 3 m)",1477,14,14,1.811,1.728,13810,0.0831,0.03526,51.36,2.357,ext_readme
+CM8,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1477,14,14,1.811,1.728,13810,0.0831,0.02606,69.49,3.189,ext_readme
+CM8,new spring,"current (area split, H 3 m, z 3 m)",271,2,2,2.616,1.914,2112,0.7024,0.02062,126.9,34.07,ext_readme
+CM8,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",271,2,2,2.616,1.914,2112,0.7024,0.02006,130.4,35.01,ext_readme
+CM8,orig summer,"current (area split, H 3 m, z 3 m)",683,6,6,2.242,1.843,4891,0.3982,0.03624,61.86,10.99,ext_readme
+CM8,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",683,6,6,2.242,1.843,4891,0.3982,0.02919,76.8,13.64,ext_readme
+CM8,new summer,"current (area split, H 3 m, z 3 m)",1182,7,7,1.924,1.957,5075,-0.03304,0.02625,73.28,-1.259,ext_readme
+CM8,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1182,7,7,1.924,1.957,5075,-0.03304,0.01997,96.31,-1.654,ext_readme
+CM8,orig autumn,"current (area split, H 3 m, z 3 m)",200,6,6,2.415,1.985,4841,0.4296,0.02101,114.9,20.44,ext_readme
+CM8,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",200,6,6,2.415,1.985,4841,0.4296,0.01688,143.1,25.45,ext_readme
+CM8,new autumn,"current (area split, H 3 m, z 3 m)",1603,8,8,1.957,1.492,5481,0.4654,0.02717,72.03,17.13,ext_readme
+CM8,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1603,8,8,1.957,1.492,5481,0.4654,0.02189,89.4,21.26,ext_readme
+Birch,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_readme
+Birch,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_readme
+Birch,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",4475,27,27,1.927,1.918,28370,0.008796,0.0622,30.97,0.1414,ext_readme
+Birch,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4475,27,27,1.927,1.918,28370,0.008796,0.05621,34.27,0.1565,ext_readme
+Birch,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",4475,27,27,1.927,1.918,28370,0.008796,0.0622,30.97,0.1414,ext_readme
+Birch,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4475,27,27,1.927,1.918,28370,0.008796,0.05621,34.27,0.1565,ext_readme
+Birch,all,"current (area split, H 3 m, z 3 m)",4475,27,27,1.927,1.918,28370,0.008796,0.0622,30.97,0.1414,ext_readme
+Birch,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4475,27,27,1.927,1.918,28370,0.008796,0.05621,34.27,0.1565,ext_readme
+Birch,orig winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_readme
+Birch,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_readme
+Birch,new winter,"current (area split, H 3 m, z 3 m)",1947,11,11,2.061,2.121,10800,-0.0605,0.03262,63.18,-1.855,ext_readme
+Birch,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1947,11,11,2.061,2.121,10800,-0.0605,0.03465,59.48,-1.746,ext_readme
+Birch,orig spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_readme
+Birch,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_readme
+Birch,new spring,"current (area split, H 3 m, z 3 m)",1131,10,10,2.035,1.875,10400,0.1608,0.07674,26.52,2.095,ext_readme
+Birch,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1131,10,10,2.035,1.875,10400,0.1608,0.06243,32.6,2.575,ext_readme
+Birch,orig summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_readme
+Birch,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_readme
+Birch,new summer,"current (area split, H 3 m, z 3 m)",348,2,2,1.259,1.96,1618,-0.7016,0.255,4.936,-2.751,ext_readme
+Birch,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",348,2,2,1.259,1.96,1618,-0.7016,0.2225,5.658,-3.154,ext_readme
+Birch,orig autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_readme
+Birch,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_readme
+Birch,new autumn,"current (area split, H 3 m, z 3 m)",1049,4,4,1.782,1.591,5559,0.1908,0.03747,47.55,5.092,ext_readme
+Birch,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1049,4,4,1.782,1.591,5559,0.1908,0.03437,51.84,5.552,ext_readme
+HRRR,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",3179,54,54,2.101,1.768,42710,0.3333,0.02384,88.12,13.98,ext_readme
+HRRR,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3179,54,54,2.101,1.768,42710,0.3333,0.02073,101.3,16.08,ext_readme
+HRRR,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",3235,34,34,2.217,1.913,38380,0.3038,0.02079,106.6,14.62,ext_readme
+HRRR,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3235,34,34,2.217,1.913,38380,0.3038,0.02218,99.95,13.7,ext_readme
+HRRR,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",2972,30,30,2.279,1.89,30720,0.3888,0.02153,105.8,18.05,ext_readme
+HRRR,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",2972,30,30,2.279,1.89,30720,0.3888,0.02268,100.5,17.14,ext_readme
+HRRR,all,"current (area split, H 3 m, z 3 m)",6414,88,88,2.159,1.837,81090,0.3229,0.0223,96.83,14.48,ext_readme
+HRRR,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",6414,88,88,2.159,1.837,81090,0.3229,0.02146,100.6,15.05,ext_readme
+HRRR,orig winter,"current (area split, H 3 m, z 3 m)",1236,20,20,2.051,1.741,12290,0.3109,0.02346,87.44,13.25,ext_readme
+HRRR,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1236,20,20,2.051,1.741,12290,0.3109,0.02033,100.9,15.29,ext_readme
+HRRR,new winter,"current (area split, H 3 m, z 3 m)",1606,11,11,2.544,1.964,12020,0.5799,0.01692,150.3,34.27,ext_readme
+HRRR,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1606,11,11,2.544,1.964,12020,0.5799,0.02216,114.8,26.16,ext_readme
+HRRR,orig spring,"current (area split, H 3 m, z 3 m)",1088,18,18,1.91,1.712,15570,0.1982,0.03073,62.15,6.448,ext_readme
+HRRR,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1088,18,18,1.91,1.712,15570,0.1982,0.02405,79.41,8.238,ext_readme
+HRRR,new spring,"current (area split, H 3 m, z 3 m)",1089,12,12,1.926,1.886,10330,0.04027,0.01903,101.2,2.116,ext_readme
+HRRR,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1089,12,12,1.926,1.886,10330,0.04027,0.01662,115.9,2.422,ext_readme
+HRRR,orig summer,"current (area split, H 3 m, z 3 m)",667,5,5,2.13,1.835,9945,0.2957,0.009921,214.7,29.81,ext_readme
+HRRR,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",667,5,5,2.13,1.835,9945,0.2957,0.01168,182.5,25.33,ext_readme
+HRRR,new summer,"current (area split, H 3 m, z 3 m)",311,4,4,1.57,1.975,8961,-0.405,0.02014,77.95,-20.11,ext_readme
+HRRR,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",311,4,4,1.57,1.975,8961,-0.405,0.01679,93.47,-24.12,ext_readme
+HRRR,orig autumn,"current (area split, H 3 m, z 3 m)",188,11,11,3.431,1.879,4912,1.552,0.03592,95.51,43.21,ext_readme
+HRRR,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",188,11,11,3.431,1.879,4912,1.552,0.03629,94.55,42.78,ext_readme
+HRRR,new autumn,"current (area split, H 3 m, z 3 m)",229,7,7,2.179,1.786,7068,0.3927,0.05707,38.18,6.881,ext_readme
+HRRR,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",229,7,7,2.179,1.786,7068,0.3927,0.05599,38.92,7.014,ext_readme
+CM8,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",4106,44,44,2.108,1.77,32050,0.3386,0.03361,62.74,10.08,orig_readme
+CM8,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4106,44,44,2.108,1.77,32050,0.3386,0.02702,78.03,12.53,orig_readme
+CM8,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+CM8,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+CM8,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+CM8,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+CM8,all,"current (area split, H 3 m, z 3 m)",4106,44,44,2.108,1.77,32050,0.3386,0.03361,62.74,10.08,orig_readme
+CM8,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4106,44,44,2.108,1.77,32050,0.3386,0.02702,78.03,12.53,orig_readme
+CM8,orig winter,"current (area split, H 3 m, z 3 m)",1746,18,18,2.273,1.673,8506,0.5999,0.03262,69.67,18.39,orig_readme
+CM8,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1746,18,18,2.273,1.673,8506,0.5999,0.02815,80.75,21.31,orig_readme
+CM8,new winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+CM8,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+CM8,orig spring,"current (area split, H 3 m, z 3 m)",1477,14,14,1.811,1.728,13810,0.0831,0.03526,51.36,2.357,orig_readme
+CM8,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1477,14,14,1.811,1.728,13810,0.0831,0.02606,69.49,3.189,orig_readme
+CM8,new spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+CM8,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+CM8,orig summer,"current (area split, H 3 m, z 3 m)",683,6,6,2.242,1.843,4891,0.3982,0.03624,61.86,10.99,orig_readme
+CM8,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",683,6,6,2.242,1.843,4891,0.3982,0.02919,76.8,13.64,orig_readme
+CM8,new summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+CM8,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+CM8,orig autumn,"current (area split, H 3 m, z 3 m)",200,6,6,2.415,1.985,4841,0.4296,0.02101,114.9,20.44,orig_readme
+CM8,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",200,6,6,2.415,1.985,4841,0.4296,0.01688,143.1,25.45,orig_readme
+CM8,new autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+CM8,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,all,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+Birch,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",3179,54,54,2.101,1.768,42710,0.3333,0.02384,88.12,13.98,orig_readme
+HRRR,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3179,54,54,2.101,1.768,42710,0.3333,0.02073,101.3,16.08,orig_readme
+HRRR,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,all,"current (area split, H 3 m, z 3 m)",3179,54,54,2.101,1.768,42710,0.3333,0.02384,88.12,13.98,orig_readme
+HRRR,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3179,54,54,2.101,1.768,42710,0.3333,0.02073,101.3,16.08,orig_readme
+HRRR,orig winter,"current (area split, H 3 m, z 3 m)",1236,20,20,2.051,1.741,12290,0.3109,0.02346,87.44,13.25,orig_readme
+HRRR,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1236,20,20,2.051,1.741,12290,0.3109,0.02033,100.9,15.29,orig_readme
+HRRR,new winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,orig spring,"current (area split, H 3 m, z 3 m)",1088,18,18,1.91,1.712,15570,0.1982,0.03073,62.15,6.448,orig_readme
+HRRR,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1088,18,18,1.91,1.712,15570,0.1982,0.02405,79.41,8.238,orig_readme
+HRRR,new spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,orig summer,"current (area split, H 3 m, z 3 m)",667,5,5,2.13,1.835,9945,0.2957,0.009921,214.7,29.81,orig_readme
+HRRR,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",667,5,5,2.13,1.835,9945,0.2957,0.01168,182.5,25.33,orig_readme
+HRRR,new summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,orig autumn,"current (area split, H 3 m, z 3 m)",188,11,11,3.431,1.879,4912,1.552,0.03592,95.51,43.21,orig_readme
+HRRR,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",188,11,11,3.431,1.879,4912,1.552,0.03629,94.55,42.78,orig_readme
+HRRR,new autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,orig_readme
+HRRR,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,orig_readme
+CM8,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",4710,50,50,2.073,1.785,35100,0.2883,0.03049,67.99,9.453,ext_xgonly
+CM8,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4710,50,50,2.073,1.785,35100,0.2883,0.02515,82.43,11.46,ext_xgonly
+CM8,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",5206,29,29,2.157,1.906,24050,0.2508,0.0284,75.94,8.832,ext_xgonly
+CM8,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",5206,29,29,2.157,1.906,24050,0.2508,0.02384,90.47,10.52,ext_xgonly
+CM8,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",3663,20,20,2.269,1.932,17780,0.3371,0.02873,78.99,11.73,ext_xgonly
+CM8,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3663,20,20,2.269,1.932,17780,0.3371,0.02481,91.47,13.59,ext_xgonly
+CM8,all,"current (area split, H 3 m, z 3 m)",9916,79,79,2.117,1.834,59150,0.2829,0.02939,72.02,9.624,ext_xgonly
+CM8,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",9916,79,79,2.117,1.834,59150,0.2829,0.02446,86.55,11.57,ext_xgonly
+CM8,orig winter,"current (area split, H 3 m, z 3 m)",1732,18,18,2.406,1.678,9136,0.7284,0.0332,72.47,21.94,ext_xgonly
+CM8,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1732,18,18,2.406,1.678,9136,0.7284,0.02886,83.37,25.24,ext_xgonly
+CM8,new winter,"current (area split, H 3 m, z 3 m)",1822,11,11,2.457,2.119,10860,0.3381,0.03098,79.29,10.91,ext_xgonly
+CM8,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1822,11,11,2.457,2.119,10860,0.3381,0.02774,88.56,12.19,ext_xgonly
+CM8,orig spring,"current (area split, H 3 m, z 3 m)",1665,17,17,1.855,1.736,14490,0.1191,0.02984,62.15,3.993,ext_xgonly
+CM8,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1665,17,17,1.855,1.736,14490,0.1191,0.02217,83.67,5.375,ext_xgonly
+CM8,new spring,"current (area split, H 3 m, z 3 m)",271,2,2,2.79,1.901,2111,0.8887,0.02072,134.6,42.89,ext_xgonly
+CM8,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",271,2,2,2.79,1.901,2111,0.8887,0.02011,138.7,44.19,ext_xgonly
+CM8,orig summer,"current (area split, H 3 m, z 3 m)",1110,8,8,1.828,1.886,5836,-0.05809,0.02776,65.86,-2.093,ext_xgonly
+CM8,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1110,8,8,1.828,1.886,5836,-0.05809,0.02447,74.69,-2.373,ext_xgonly
+CM8,new summer,"current (area split, H 3 m, z 3 m)",1516,8,8,1.913,1.89,5505,0.02214,0.02799,68.33,0.791,ext_xgonly
+CM8,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1516,8,8,1.913,1.89,5505,0.02214,0.02182,87.64,1.015,ext_xgonly
+CM8,orig autumn,"current (area split, H 3 m, z 3 m)",203,7,7,2.369,1.982,5638,0.3875,0.02768,85.6,14,ext_xgonly
+CM8,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",203,7,7,2.369,1.982,5638,0.3875,0.02171,109.2,17.85,ext_xgonly
+CM8,new autumn,"current (area split, H 3 m, z 3 m)",1597,8,8,1.939,1.508,5571,0.4306,0.02715,71.41,15.86,ext_xgonly
+CM8,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1597,8,8,1.939,1.508,5571,0.4306,0.02193,88.4,19.64,ext_xgonly
+Birch,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",4469,27,27,2.007,1.924,28570,0.08353,0.06213,32.31,1.344,ext_xgonly
+Birch,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4469,27,27,2.007,1.924,28570,0.08353,0.05606,35.81,1.49,ext_xgonly
+Birch,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",4469,27,27,2.007,1.924,28570,0.08353,0.06213,32.31,1.344,ext_xgonly
+Birch,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4469,27,27,2.007,1.924,28570,0.08353,0.05606,35.81,1.49,ext_xgonly
+Birch,all,"current (area split, H 3 m, z 3 m)",4469,27,27,2.007,1.924,28570,0.08353,0.06213,32.31,1.344,ext_xgonly
+Birch,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",4469,27,27,2.007,1.924,28570,0.08353,0.05606,35.81,1.49,ext_xgonly
+Birch,orig winter,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,new winter,"current (area split, H 3 m, z 3 m)",1949,11,11,2.287,2.118,10860,0.1693,0.03255,70.28,5.203,ext_xgonly
+Birch,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1949,11,11,2.287,2.118,10860,0.1693,0.03431,66.67,4.936,ext_xgonly
+Birch,orig spring,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,new spring,"current (area split, H 3 m, z 3 m)",1130,10,10,2.035,1.871,10400,0.164,0.07676,26.52,2.136,ext_xgonly
+Birch,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1130,10,10,2.035,1.871,10400,0.164,0.06247,32.58,2.625,ext_xgonly
+Birch,orig summer,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,new summer,"current (area split, H 3 m, z 3 m)",348,2,2,1.259,1.96,1618,-0.7016,0.255,4.936,-2.751,ext_xgonly
+Birch,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",348,2,2,1.259,1.96,1618,-0.7016,0.2225,5.658,-3.154,ext_xgonly
+Birch,orig autumn,"current (area split, H 3 m, z 3 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",0,0,0,,,0,,,,,ext_xgonly
+Birch,new autumn,"current (area split, H 3 m, z 3 m)",1042,4,4,1.703,1.639,5699,0.06411,0.03719,45.8,1.724,ext_xgonly
+Birch,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1042,4,4,1.703,1.639,5699,0.06411,0.0342,49.81,1.875,ext_xgonly
+HRRR,orig 2023-02..2025-06,"current (area split, H 3 m, z 3 m)",3428,57,57,2.265,1.788,47290,0.4768,0.02371,95.51,20.11,ext_xgonly
+HRRR,orig 2023-02..2025-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3428,57,57,2.265,1.788,47290,0.4768,0.02103,107.7,22.67,ext_xgonly
+HRRR,new 2025-07..2026-06,"current (area split, H 3 m, z 3 m)",3236,34,34,2.316,1.915,39610,0.4003,0.0218,106.2,18.36,ext_xgonly
+HRRR,new 2025-07..2026-06,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",3236,34,34,2.316,1.915,39610,0.4003,0.02331,99.33,17.17,ext_xgonly
+HRRR,Q4 2025..Q2 2026,"current (area split, H 3 m, z 3 m)",2976,30,30,2.376,1.901,30850,0.4754,0.02261,105.1,21.03,ext_xgonly
+HRRR,Q4 2025..Q2 2026,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",2976,30,30,2.376,1.901,30850,0.4754,0.0239,99.41,19.89,ext_xgonly
+HRRR,all,"current (area split, H 3 m, z 3 m)",6664,91,91,2.289,1.846,86900,0.4435,0.02278,100.5,19.46,ext_xgonly
+HRRR,all,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",6664,91,91,2.289,1.846,86900,0.4435,0.02214,103.4,20.03,ext_xgonly
+HRRR,orig winter,"current (area split, H 3 m, z 3 m)",1250,20,20,2.133,1.738,13170,0.3948,0.02333,91.43,16.92,ext_xgonly
+HRRR,orig winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1250,20,20,2.133,1.738,13170,0.3948,0.02013,106,19.61,ext_xgonly
+HRRR,new winter,"current (area split, H 3 m, z 3 m)",1595,11,11,2.693,1.972,12070,0.7216,0.01695,158.9,42.57,ext_xgonly
+HRRR,new winter,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1595,11,11,2.693,1.972,12070,0.7216,0.0221,121.9,32.66,ext_xgonly
+HRRR,orig spring,"current (area split, H 3 m, z 3 m)",1125,18,18,1.887,1.722,16200,0.165,0.02997,62.96,5.505,ext_xgonly
+HRRR,orig spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1125,18,18,1.887,1.722,16200,0.165,0.02381,79.24,6.929,ext_xgonly
+HRRR,new spring,"current (area split, H 3 m, z 3 m)",1090,12,12,1.943,1.888,10330,0.05458,0.01906,101.9,2.864,ext_xgonly
+HRRR,new spring,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",1090,12,12,1.943,1.888,10330,0.05458,0.0166,117,3.287,ext_xgonly
+HRRR,orig summer,"current (area split, H 3 m, z 3 m)",881,8,8,2.768,1.909,12270,0.8593,0.01406,196.9,61.13,ext_xgonly
+HRRR,orig summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",881,8,8,2.768,1.909,12270,0.8593,0.0157,176.4,54.74,ext_xgonly
+HRRR,new summer,"current (area split, H 3 m, z 3 m)",309,4,4,1.641,1.945,10060,-0.3047,0.02038,80.52,-14.95,ext_xgonly
+HRRR,new summer,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",309,4,4,1.641,1.945,10060,-0.3047,0.01682,97.55,-18.12,ext_xgonly
+HRRR,orig autumn,"current (area split, H 3 m, z 3 m)",172,11,11,3.11,1.829,5648,1.281,0.03495,89,36.66,ext_xgonly
+HRRR,orig autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",172,11,11,3.11,1.829,5648,1.281,0.03665,84.88,34.96,ext_xgonly
+HRRR,new autumn,"current (area split, H 3 m, z 3 m)",242,7,7,2.368,1.817,7154,0.5508,0.06799,34.83,8.101,ext_xgonly
+HRRR,new autumn,"Toxics-paper-like (point, H 12.2 m, z 1.5 m)",242,7,7,2.368,1.817,7154,0.5508,0.06986,33.89,7.883,ext_xgonly

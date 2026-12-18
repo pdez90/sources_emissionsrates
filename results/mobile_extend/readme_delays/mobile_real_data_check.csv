@@ -1,0 +1,3 @@
+check,n_flagged,n_kept,Q_mean,Q_median,flag_agreement,median_abs_baseline_diff,mean_plume_ratio,mean_plume_offaxis_corrected,n_axis
+stored baseline/flags,42,5,1412.26676231606,776.417197825698,1,0,133.738832502388,4.9716761548908,37541
+recomputed baseline/flags,42,5,1412.26676231606,776.417197825698,1,0,,,

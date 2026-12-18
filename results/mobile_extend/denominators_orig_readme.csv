@@ -1,0 +1,12 @@
+q,rows,sampling_days,vehicle_days,asset_site_days,days_with_h2s,h2s_values,first_hour_mst,last_hour_mst,rows_before_07,rows_17_or_later,variant
+2023Q1,151755,10,10,10,10,28729,8,15,0,0,orig_readme
+2023Q2,267779,17,17,17,17,33291,7,15,0,0,orig_readme
+2023Q3,259462,20,20,20,20,29387,7,14,0,0,orig_readme
+2023Q4,238931,20,21,21,20,35163,8,15,0,0,orig_readme
+2024Q1,267929,24,24,24,22,47365,9,15,0,0,orig_readme
+2024Q2,295692,21,21,21,21,45727,8,14,0,0,orig_readme
+2024Q3,213669,22,22,22,22,42400,7,14,0,0,orig_readme
+2024Q4,266425,23,23,23,23,53818,8,16,0,0,orig_readme
+2025Q1,327454,22,22,22,22,65512,8,16,0,0,orig_readme
+2025Q2,369983,24,25,25,22,65836,7,16,0,0,orig_readme
+all,2659079,203,205,205,199,447228,7,16,0,0,orig_readme

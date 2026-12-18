@@ -1,0 +1,9 @@
+variant,item,value
+ext_xgonly,rows_read,3756893
+ext_xgonly,gps_removed,143012
+ext_xgonly,rows_after_gps,3570072
+ext_xgonly,dup_rows,20747
+ext_xgonly,br_with_value,0
+ext_xgonly,h2s_reported,2981021
+ext_xgonly,h2s_after_flags,2973667
+ext_xgonly,hq_rows_removed,155068

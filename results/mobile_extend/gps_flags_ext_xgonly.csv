@@ -1,0 +1,20 @@
+code,N,variant
+"QG,CG",144949,ext_xgonly
+QG,121275,ext_xgonly
+"QG,AQ",105941,ext_xgonly
+SX,49895,ext_xgonly
+"AQ,QG",26159,ext_xgonly
+"QG,SX",13388,ext_xgonly
+AL,3517,ext_xgonly
+"QG,XG",3016,ext_xgonly
+"QG,AQ,AL",1720,ext_xgonly
+"SX,QG,CG",1486,ext_xgonly
+AN,1293,ext_xgonly
+"XG,QG",524,ext_xgonly
+AQ,386,ext_xgonly
+"QG,CG, AL",229,ext_xgonly
+"QG,CG,AL",97,ext_xgonly
+XG,93,ext_xgonly
+"SX,QG,XG",33,ext_xgonly
+QC,7,ext_xgonly
+"AL,QG",4,ext_xgonly

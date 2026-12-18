@@ -1,0 +1,20 @@
+code,N,variant
+"QG,CG",144949,ext_readme
+QG,121275,ext_readme
+"QG,AQ",105941,ext_readme
+SX,49895,ext_readme
+"AQ,QG",26159,ext_readme
+"QG,SX",13388,ext_readme
+AL,3517,ext_readme
+"QG,XG",3016,ext_readme
+"QG,AQ,AL",1720,ext_readme
+"SX,QG,CG",1486,ext_readme
+AN,1293,ext_readme
+"XG,QG",524,ext_readme
+AQ,386,ext_readme
+"QG,CG, AL",229,ext_readme
+"QG,CG,AL",97,ext_readme
+XG,93,ext_readme
+"SX,QG,XG",33,ext_readme
+QC,7,ext_readme
+"AL,QG",4,ext_readme
