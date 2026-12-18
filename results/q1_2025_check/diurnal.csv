@@ -1,0 +1,17 @@
+mask,bin,Q,lo,hi,n_sites,n_steps
+primary_CM8_Q1_masked,00-03,18.65,12.25,25.25,8,5145
+primary_CM8_Q1_masked,03-06,25.04,17.33,31.81,8,5765
+primary_CM8_Q1_masked,06-09,15.85,11.87,19.05,8,8417
+primary_CM8_Q1_masked,09-12,74.71,38.72,96.96,7,9641
+primary_CM8_Q1_masked,12-15,48.38,34.86,65.79,8,10390
+primary_CM8_Q1_masked,15-18,21.03,15.36,28.23,8,10360
+primary_CM8_Q1_masked,18-21,20.39,15.77,26.18,8,7065
+primary_CM8_Q1_masked,21-24,21.05,16.52,25.7,8,5822
+Q1_2025_dropped_all_sites,00-03,18.65,12.25,25.25,8,5115
+Q1_2025_dropped_all_sites,03-06,24.46,16.61,32.01,8,4630
+Q1_2025_dropped_all_sites,06-09,17.18,11.88,20.69,8,6524
+Q1_2025_dropped_all_sites,09-12,90.28,57.1,107.3,6,7767
+Q1_2025_dropped_all_sites,12-15,46.95,33.46,62.15,8,8415
+Q1_2025_dropped_all_sites,15-18,20.63,13.55,25.95,8,8538
+Q1_2025_dropped_all_sites,18-21,20.39,14.86,26.23,8,7030
+Q1_2025_dropped_all_sites,21-24,21.05,16.52,25.7,8,5815
