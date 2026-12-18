@@ -1,0 +1,15 @@
+item,value
+"hours (Apr-Dec 2025, finite enhancement)",6490
+90th percentile enhancement (ppb),4.68
+"peak 10-deg sector (centre, deg)",5
+refined bearing (deg from N),4.14
+best-fit distance (m),250
+"best-fit distance, bootstrap 2.5%",250
+"best-fit distance, bootstrap 97.5%",256
+SSE reduction at best distance,0.146
+"implied rate at best distance (t/yr, 3 m point)",0.783
+"mean enhancement, wind from bearing +-30 (ppb)",2.58
+"mean enhancement, other transport directions (ppb)",0.736
+"mean enhancement, stagnant (ppb)",2.52
+share of enhancement-sum from bearing +-30,0.331
+share of hours from bearing +-30,0.215
