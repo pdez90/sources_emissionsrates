@@ -230,6 +230,11 @@ tab("EMU_20260116: methane distribution (ppb, 5-s)", "mobile_extend/s92_ch4_dist
 tab("Same period, Q4 2025 - Q2 2026: mobile lab vs fixed monitors (Hite, t/yr)", "mobile_extend/same_period_q4_2025_q2_2026.csv", "step 98",
     note = "CCND data end with Q1 2026, so Q2 2026 has the Birch receptor only; the network rows come from steps 53 (Birch-wind rerun) and 61 (Q1 2026 workbook).")
 
+w("## Attributable exposure at the community monitors (step 99)"); w("")
+w("Step 68 frame reused unchanged (and checked: hours and modelled Hite mean reproduce burden_attribution_by_site.csv at every site). CCND 2025 with CM8-scaled wind; Birch Oct 2025 - Jun 2026 with Birch wind. Eligible = 'transport' (hourly regional wind >= 0.8 m/s and within-hour direction SD <= 45 deg, step 68) or 'ws08' (>= 0.8 m/s only). Daytime 08:00-18:00 MST. Modelled shares use the primary 2025 rates (Hite 20.7, Suncor 7.32, asphalt 19.1 t/yr); 'unattributed' = 1 - (Hite + Suncor + asphalt)/observed. Shares of 'concentration' include each site's background and instrument offset; shares of 'enhancement' use the value above the q10_6h baseline."); w("")
+tab("Attributable exposure by site and time window", "community_burden/attributable_exposure_by_site.csv", "step 99")
+tab("Attributable exposure, network summary (8 primary CCND sites)", "community_burden/attributable_exposure_network.csv", "step 99")
+
 # ================= draft claims register (coordinator list, 2026-12-17) =================
 w("## Draft claims register"); w("")
 w("Each entry: the value as the code gives it, and its source. 'computed here' = a small computation in this script on committed inputs; 'no code' = no script in the repo produces it."); w("")

@@ -464,5 +464,10 @@
   },
   "night_methanethiol_sources": {
     "dl": "2025.12.08 0.212; 2026.03.09 2.07; 2026.06.08 1.02; 2026.08.24 0.155"
+  },
+  "attributable_exposure": {
+    "pooled_pct_conc_in_transport": 41.703803,
+    "pooled_hite_pct_of_conc": 3.072721,
+    "pooled_unattributed_pct_of_conc": 94.927608
   }
 }
