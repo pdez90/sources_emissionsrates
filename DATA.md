@@ -71,3 +71,8 @@
 ## Bottom-up inputs (methane step 73)
 - `data/reference/methane_hite_bottomup_inputs.csv`: Hite flow, population served, biogas production (public plant profile),
   assumed influent BOD, and emission factors (IPCC 2006/2019, Moore et al. 2023, Scheutz & Fredenslund 2019), each with its source.
+
+## AERMOD (step 127; added 2026-12-18)
+- Inputs (runstreams, AERMET SFC/PFL, dated receptors) and the footprints are committed in `data/aermod/`; see `data/aermod/README.md`.
+- The AERMOD v26135 executable is not committed. Build it from the EPA SCRAM source and point `AERMOD_EXE` at it.
+- Footprints use the dated analyser positions: CM2 and CM10 from 2025-01-01, CM9 from 2025-03-13.

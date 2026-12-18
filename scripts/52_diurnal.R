@@ -4,7 +4,7 @@
 #  2. model-free: mean enhancement at CM8 and Birch with wind from Hite (+/-20 deg) vs other sectors, by bin; Hite plume
 #     events per 100 Hite-downwind transport hours, by bin (2025 events of step 43, Q4 events of step 20).
 #  3. artefact baseline: a STEADY 20 t/yr Hite in the OSSE (R/osse.R) through the same binned estimator; AERMOD footprints
-#     (../aermod_package, CM8 met 2025) as an independent dispersion model.
+#     (data/aermod/aermod_footprints.csv.gz from step 127, CM8 met 2025, dated receptors) as an independent dispersion model.
 #  4. figure results/paper_figs/diurnal_hite.png + CSVs.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "osse.R"))
@@ -86,7 +86,7 @@ ARTs <- ART[, .(Q_steady_median = median(Q, na.rm = TRUE), Q_steady_p05 = quanti
 fwrite(ARTs[, lapply(.SD, function(x) if (is.numeric(x)) round(x, 3) else x)], file.path(OUT, "diurnal_steady_source_artefact.csv")); print(dcast(ARTs, bin ~ scenario + frame, value.var = "Q_steady_median", fun.aggregate = function(x) round(x, 1)))
 
 # ---- 3b. AERMOD footprints (CM8 met, 2025), hourly ------------------------------------------------------------------
-af <- file.path(PROJECT, "aermod_package", "aermod_footprints.csv"); AER <- NULL
+af <- AERMOD_FP; AER <- NULL
 if (file.exists(af)) {
   A <- fread(af)[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
   d <- sprintf("%08d", A$date_mst_hour_ending); A[, t := as.POSIXct(sprintf("20%s-%s-%s", substr(d, 1, 2), substr(d, 3, 4), substr(d, 5, 6)), tz = TZ_MST) + as.integer(substr(d, 7, 8))*3600]

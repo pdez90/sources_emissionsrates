@@ -13,7 +13,7 @@ t2 <- seq(as.POSIXct("2025-01-01 00:05:00", tz = TZ_MST), as.POSIXct("2026-01-01
 W2 <- regional_wind(P, t2); wf2 <- wind_from(W2$U, W2$V); ws2 <- sqrt(W2$U^2 + W2$V^2)
 
 # ---------------- Fig 1: site map + wind rose ----------------
-inp <- readLines(file.path(PROJECT, "aermod_package", "aermod_CM8_2025.inp")); a <- grep("LOCATION +[MN][0-9]+ +AREA", inp, value = TRUE)
+inp <- readLines(file.path(AERMOD_DIR, "aermod_CM8_2025.inp")); a <- grep("LOCATION +[MN][0-9]+ +AREA", inp, value = TRUE)
 cells <- rbindlist(lapply(strsplit(trimws(a), " +"), function(z) data.table(id = z[2], x = as.numeric(z[4]), y = as.numeric(z[5]))))
 cells[, group := fifelse(startsWith(id, "M"), "Hite main", "Hite north")]
 polys <- rbindlist(lapply(split(cells, cells$group), function(d) {

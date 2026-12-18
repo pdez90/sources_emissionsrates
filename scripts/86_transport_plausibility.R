@@ -25,7 +25,7 @@ P <- load_panel(gases = FALSE)
 t2 <- A$t; sp <- sqrt(A$U^2 + A$V^2); hr <- A$hr; day <- A$day; tr <- !is.na(sp) & sp >= TRANSPORT_MIN_WS
 s52 <- setdiff(SITE_LIST, c("CM6", "CM9")); E52 <- enhancement(P$h2s[match(as.numeric(t2), as.numeric(P$t)), s52])
 mask <- list(CM8 = !(t2 < as.POSIXct("2025-04-01", tz = TZ_MST)))
-AE <- fread(file.path(PROJECT, "aermod_package", "aermod_footprints.csv"))[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
+AE <- fread(AERMOD_FP)[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
 d <- sprintf("%08d", AE$date_mst_hour_ending)
 AE[, t := as.POSIXct(sprintf("20%s-%s-%s", substr(d, 1, 2), substr(d, 3, 4), substr(d, 5, 6)), tz = TZ_MST) + as.integer(substr(d, 7, 8))*3600]
 AE[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; AW <- dcast(AE, t + site ~ group, value.var = "ppb")

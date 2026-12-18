@@ -11,7 +11,7 @@
 source(file.path(REPO, "R", "osse.R"))
 OUT <- file.path(RESULTS, "osse"); NREP <- as.integer(envpath("OSSE_NREP", "20")); CORES <- as.integer(envpath("OSSE_CORES", "3")); T0 <- Sys.time()
 fr <- osse_frames(); A <- fr$A; sA <- A$sites
-AE <- fread(file.path(PROJECT, "aermod_package", "aermod_footprints.csv"))[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
+AE <- fread(AERMOD_FP)[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
 d <- sprintf("%08d", AE$date_mst_hour_ending)
 AE[, t := as.POSIXct(sprintf("20%s-%s-%s", substr(d, 1, 2), substr(d, 3, 4), substr(d, 5, 6)), tz = TZ_MST) + as.integer(substr(d, 7, 8))*3600]
 AE[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; AW <- dcast(AE, t + site ~ group, value.var = "ppb")

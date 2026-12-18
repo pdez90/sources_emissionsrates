@@ -28,7 +28,7 @@ mkF <- function(X, nm) { sp <- sqrt(X$U^2 + X$V^2); X$sp <- sp; X$base <- !is.na
 FA <- mkF(A, "2025"); FB <- mkF(list(t = B$t, U = B$U, V = B$V, hr = B$hr, day = B$day, sites = B$sites, FP = B$FP, site_mask = list()), "Q4_2025")
 FB$real <- B$real_pq$X$h2s[, FB$sites]
 # AERMOD footprints on the 2025 grid (as step 63)
-AE <- fread(file.path(PROJECT, "aermod_package", "aermod_footprints.csv"))[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
+AE <- fread(AERMOD_FP)[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
 d <- sprintf("%08d", AE$date_mst_hour_ending)
 AE[, t := as.POSIXct(sprintf("20%s-%s-%s", substr(d, 1, 2), substr(d, 3, 4), substr(d, 5, 6)), tz = TZ_MST) + as.integer(substr(d, 7, 8))*3600]
 AE[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; AW <- dcast(AE, t + site ~ group, value.var = "ppb"); he <- ceiling(as.numeric(A$t)/3600)*3600

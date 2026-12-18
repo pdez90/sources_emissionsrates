@@ -15,6 +15,8 @@ envpath   <- function(var, default) { v <- Sys.getenv(var); if (nzchar(v)) v els
 RAW_CCND  <- envpath("EMIS_RAW_CCND",  file.path(PROJECT, "ccnd_network"))
 RAW_BIRCH <- envpath("EMIS_RAW_BIRCH", file.path(PROJECT, "cdphe_birch_st_ADCO", "mtgoat"))
 RAW_DEN   <- envpath("EMIS_RAW_DEN",   file.path(PROJECT, "noaa_isd"))
+AERMOD_DIR <- file.path(REPO, "data", "aermod")                 # AERMOD inputs + dated footprints (step 127)
+AERMOD_FP  <- file.path(AERMOD_DIR, "aermod_footprints.csv.gz")
 RAW_NATIVE <- envpath("EMIS_RAW_NATIVE", file.path(PROJECT, "ccnd_native_5min"))   # Onterris native 5-min files (2024, 2025)
 RAW_MOBILE <- envpath("EMIS_RAW_MOBILE", file.path(dirname(dirname(PROJECT)), "Suncor", "mobile.RData"))   # CDPHE mobile labs (1 Hz, df_out)
 RAW_ROADS  <- envpath("EMIS_RAW_ROADS",  file.path(dirname(dirname(PROJECT)), "Suncor", "all_colorado_roads.RData"))  # TIGER roads (sf)

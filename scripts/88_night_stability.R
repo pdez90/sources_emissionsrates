@@ -1,7 +1,7 @@
 # Step 88: independent meteorological evidence on night-time stability (review follow-up to step 86's neutral-night kernel).
 # No H2S is used. Night = 20-06 MST; transport = hourly CM8-scaled wind >= 0.8 m/s (as the estimator). Three sources:
 #  (1) AERMET 2025 surface file (CM8 on-site wind at 3 m, Denver airport ASOS clouds/temperature, DNR sounding; the file AERMOD
-#      used; ../aermod_package/results_linux_build/CM8_2025/hite_CM8_2025.sfc): Monin-Obukhov length L, friction velocity u*,
+#      used; data/aermod/met/hite_CM8_2025.sfc): Monin-Obukhov length L, friction velocity u*,
 #      mechanical mixing height. Classes by L for z0 ~ 0.4 m (Golder 1972): 0 < L <= 50 m stable (E-F), 50 < L <= 200 slightly
 #      stable, |L| > 200 m near-neutral (D), L < 0 unstable. Also zm/L, the stability parameter at the 3-m receptor height.
 #      AERMET L is not independent of the base kernel's ideas (it rests on wind speed and cloud cover, as Turner does), but it is
@@ -16,7 +16,7 @@
 # Output: results/transport_plausibility/night_stability_evidence.csv
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "transport_plausibility")
-f <- file.path(PROJECT, "aermod_package", "results_linux_build", "CM8_2025", "hite_CM8_2025.sfc")
+f <- file.path(AERMOD_DIR, "met", "hite_CM8_2025.sfc")
 S <- fread(f, skip = 1, header = FALSE, fill = TRUE)
 setnames(S, 1:16, c("yr", "mo", "dy", "jd", "hr", "H", "ustar", "wstar", "vptg", "zic", "zim", "L", "z0", "bowen", "albedo", "ws"))
 S[, wd := V17][, zref := V18]

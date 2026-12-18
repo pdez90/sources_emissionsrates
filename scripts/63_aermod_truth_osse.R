@@ -1,5 +1,5 @@
 # Step 63: independent-transport OSSE ("inverse crime" test). Steps 50-51 generate the synthetic H2S with the same Gaussian
-# kernel the estimator uses. Here the truth comes from AERMOD (../aermod_package/aermod_footprints.csv: CM8 met, 2025, hourly,
+# kernel the estimator uses. Here the truth comes from AERMOD (data/aermod/aermod_footprints.csv.gz from step 127, dated receptors: CM8 met, 2025, hourly,
 # unit emission from HMAIN, HNORTH and SUNCOR at the 10 CCND sites) and is inverted with the unchanged Gaussian zeros-retained
 # estimator; and the reverse: Gaussian truth inverted with AERMOD footprints. Everything else is the realistic OSSE scenario
 # S5_bg_lognormal of R/osse.R (AR(1) noise, site offsets, gain 0.70 at the original sensors, flooring at 0, trailing-hour mean,
@@ -17,7 +17,7 @@ OUT <- file.path(RESULTS, "osse"); NREP <- as.integer(envpath("OSSE_NREP", "30")
 fr <- osse_frames(); A <- fr$A
 
 # ---- AERMOD footprints on the 2025 5-min grid (ppb per g/s) ----------------------------------------------------------
-AE <- fread(file.path(PROJECT, "aermod_package", "aermod_footprints.csv"))[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
+AE <- fread(AERMOD_FP)[met == "CM8" & year == 2025 & group %in% c("HMAIN", "HNORTH", "SUNCOR")]
 d <- sprintf("%08d", AE$date_mst_hour_ending)
 AE[, t := as.POSIXct(sprintf("20%s-%s-%s", substr(d, 1, 2), substr(d, 3, 4), substr(d, 5, 6)), tz = TZ_MST) + as.integer(substr(d, 7, 8))*3600]
 AE[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; AW <- dcast(AE, t + site ~ group, value.var = "ppb")
