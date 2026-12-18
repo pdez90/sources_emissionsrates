@@ -13,7 +13,7 @@
 OUT <- file.path(RESULTS, "community_burden")
 K <- jsonlite::fromJSON(file.path(RESULTS, "key_numbers.json"))$invert_2024_2025
 QH <- K$hite_2025_transport; QS <- K$suncor_2025_transport; QA <- K$asphalt_2025_transport
-P <- load_panel(); b1 <- birch_load_1min(); b5 <- birch_five_min(b1)
+P <- apply_conc_exclusions(load_panel()); b1 <- birch_load_1min(); b5 <- birch_five_min(b1)
 # ---- step 68 frame (copied unchanged from scripts/68_community_burden.R) ----
 circsd <- function(wf) { ok <- is.finite(wf); if (sum(ok) < 3) return(NA_real_); r <- sqrt(mean(sin(wf[ok]*pi/180))^2 + mean(cos(wf[ok]*pi/180))^2); sqrt(-2*log(max(r, 1e-9)))*180/pi }
 frame <- function(tt, sites, birch) {

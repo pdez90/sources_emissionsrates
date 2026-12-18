@@ -1,7 +1,7 @@
 # Step 40: descriptive statistics of every pollutant measured by CCND (published 1-h and native 5-min), Birch Street
 # (T101, 1-min) and the CDPHE mobile labs (1 Hz, study box).  Output: results/descriptive_*.csv
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-P <- load_panel(gases = TRUE)
+P <- apply_conc_exclusions(load_panel(gases = TRUE))
 D <- describe_panel(P); wcsv(D, file.path(RESULTS, "descriptive_ccnd_by_site_year.csv"))
 yr <- as.integer(format(P$t, "%Y", tz = TZ_MST)); keys <- SPECIES_INFO$sp[SPECIES_INFO$sp %in% names(P)]
 # network-wide summary by year (pooled over sites, 1-h values on the hour)
@@ -17,7 +17,7 @@ wcsv(rbindlist(lapply(keys, function(k) data.table(species = k, month = 1:12, me
      file.path(RESULTS, "descriptive_ccnd_monthly_2025.csv"))
 C <- species_correlation(P, keys, 2025); wcsv(data.table(species = rownames(C), C), file.path(RESULTS, "descriptive_ccnd_correlation_2025.csv")); print(round(C, 2))
 if (file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))) {
-  N <- load_native(); wcsv(describe_panel(N, keys = intersect(c("h2s", "so2", "no2", "co"), names(N)), years = 2024:2025), file.path(RESULTS, "descriptive_ccnd_native5_by_site_year.csv")) }
+  N <- apply_conc_exclusions(load_native()); wcsv(describe_panel(N, keys = intersect(c("h2s", "so2", "no2", "co"), names(N)), years = 2024:2025), file.path(RESULTS, "descriptive_ccnd_native5_by_site_year.csv")) }
 b1 <- birch_load_1min(); b1[, q := paste0(format(t, "%Y", tz = TZ_MST), "Q", (as.integer(format(t, "%m", tz = TZ_MST)) - 1) %/% 3 + 1)]
 B <- b1[is.finite(h2s), .(n_minutes = .N, mean = mean(h2s), median = median(h2s), p95 = quantile(h2s, .95), p99 = quantile(h2s, .99), max = max(h2s), frac_le0 = mean(h2s <= 0)), by = q]
 wcsv(B, file.path(RESULTS, "descriptive_birch_h2s_by_quarter.csv")); print(B)

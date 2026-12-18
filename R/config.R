@@ -60,6 +60,18 @@ site_gain <- function(site, t, scheme = GAIN_SCHEME) {
   if (scheme == "uniform") return(rep(CCND_GAIN, length(t)))
   ifelse(site %in% T101_SITES & t >= T101_START, 1, CCND_GAIN)
 }
+# Optional concentration-statistic exclusion (owner's review, 18 Dec 2026; scripts/116, 121): CM3 H2S from its restart on
+# 30 Dec 2024 to 31 Jan 2025 sits at daily medians of 6-23 ppb with a daytime peak, then steps to 1-3 ppb on 1 Feb 2025.
+# Whether this is an instrument fault or a real local source is not established (step 121), so it is OFF by default:
+# statistics are reported with and without January as a sensitivity. EMIS_CONC_EXCLUDE=1 applies it in scripts 40, 68,
+# 99, 106 and 115 (and 116 via the step-106 frame).
+CONC_EXCLUDE <- list(list(species = "h2s", site = "CM3", from = "2024-12-30 00:00:00", to = "2025-02-01 00:00:00"))
+CONC_EXCLUDE_ON <- envpath("EMIS_CONC_EXCLUDE", "0") == "1"
+apply_conc_exclusions <- function(P) {             # P: panel list with $t and species matrices (sites in columns)
+  if (!CONC_EXCLUDE_ON) return(P)
+  for (x in CONC_EXCLUDE) if (!is.null(P[[x$species]]) && x$site %in% colnames(P[[x$species]])) {
+    k <- P$t > as.POSIXct(x$from, tz = TZ_MST) & P$t <= as.POSIXct(x$to, tz = TZ_MST); P[[x$species]][k, x$site] <- NA }
+  P }
 CM8_SPEED_SCALE  <- 1/0.37   # CM8 5-min vector-mean speed -> Birch-equivalent (Q4 2025)
 BIRCH_CLOCK_CUT  <- as.POSIXct("2025-10-24 01:45:26", tz = TZ_MST)   # Birch H2S stamps before this are 6 h early
 TRANSPORT_MIN_WS <- 0.8      # m/s (regional wind); below = stagnation

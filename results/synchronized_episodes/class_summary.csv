@@ -28,6 +28,23 @@ Apr-Dec 2025,CM5,other,12,0.369,263,0.833,0.833,16.4
 Apr-Dec 2025,CM5,CM2 first,6,0.277,257,0.833,1,15
 Apr-Dec 2025,CM5,CM8 first,4,0.327,222,1,1,15.4
 Apr-Dec 2025,CM5,neighbouring,2,0.523,278,1,1,13.6
+Feb-Dec 2025,CM3,single site,9,2.42,269,0,0.889,20.2
+Feb-Dec 2025,CM3,other,9,1.78,29.3,0,1,17.9
+Feb-Dec 2025,CM3,neighbouring,2,0.31,328,0.5,1,18.7
+Feb-Dec 2025,CM3,CM2 first,1,,,0,1,19.2
+Feb-Dec 2025,CM3,regional,1,0.0297,185,1,1,15.9
+Feb-Dec 2025,CM4,CM8 first,14,0.397,194,0.929,1,24.5
+Feb-Dec 2025,CM4,other,10,0.486,230,0.8,1,22.1
+Feb-Dec 2025,CM4,regional,7,0.217,153,1,1,27.4
+Feb-Dec 2025,CM4,CM2 first,6,0.314,191,1,0.833,30.4
+Feb-Dec 2025,CM4,neighbouring,2,0.571,216,1,1,29.9
+Feb-Dec 2025,CM4,single site,1,0.728,188,1,1,22.7
+Feb-Dec 2025,CM5,regional,17,0.263,207,0.941,1,16.7
+Feb-Dec 2025,CM5,other,11,0.426,264,0.727,0.818,15.7
+Feb-Dec 2025,CM5,CM2 first,6,0.497,254,0.833,1,14.9
+Feb-Dec 2025,CM5,CM8 first,5,0.239,225,1,1,15.3
+Feb-Dec 2025,CM5,neighbouring,3,0.737,248,0.667,0.667,14
+Feb-Dec 2025,CM5,single site,3,5.75,313,0,0.667,13.5
 2025,CM3-CM5,other,33,0.386,225,0.758,0.606,28.5
 2025,CM3-CM5,neighbouring,19,1.75,63.8,0,0.316,72.2
 2025,CM3-CM5,CM8 first,18,0.397,192,0.889,1,24.2
@@ -40,3 +57,9 @@ Apr-Dec 2025,CM3-CM5,CM8 first,23,0.378,205,0.913,1,20.8
 Apr-Dec 2025,CM3-CM5,CM2 first,9,0.333,239,0.889,1,16.3
 Apr-Dec 2025,CM3-CM5,neighbouring,4,0.523,271,0.75,1,14.3
 Apr-Dec 2025,CM3-CM5,single site,3,1.54,174,0.333,1,12.4
+Feb-Dec 2025,CM3-CM5,other,30,0.553,274,0.533,0.933,19.3
+Feb-Dec 2025,CM3-CM5,regional,25,0.241,188,0.96,1,18.2
+Feb-Dec 2025,CM3-CM5,CM8 first,19,0.389,201,0.947,1,21.8
+Feb-Dec 2025,CM3-CM5,single site,13,2.42,264,0.0769,0.846,19.6
+Feb-Dec 2025,CM3-CM5,CM2 first,13,0.343,232,0.846,0.923,19.2
+Feb-Dec 2025,CM3-CM5,neighbouring,7,0.571,247,0.714,0.857,16.4

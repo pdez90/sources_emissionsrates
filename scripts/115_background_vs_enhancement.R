@@ -14,13 +14,16 @@
 #   mean enhancement, share of hours with enhancement > 2, 5, 10 ppb, maximum hourly enhancement; rank of each site per metric
 #   (1 = highest) among the 8 primary sites + CM6 and CM9 (Birch not ranked: Oct-Dec only).
 # Offset check: per month, each original-sensor site's 5th percentile minus the median 5th percentile of the T101 sites.
-# Outputs: results/background_vs_enhancement/{site_metrics.csv, site_ranks.csv, monthly_p05.csv, offset_check.csv}
+# Periods: 2025, Feb-Dec 2025 (sensitivity without January, for CM3 and CM5) and Apr-Dec 2025. CM3 from 30 Dec 2024 to 31 Jan 2025 is
+#   excluded only if EMIS_CONC_EXCLUDE=1 (R/config.R; off by default, so Feb-Dec 2025 is the without-January sensitivity); CM8 Q1 2025 masked as in steps 30 and 68.
+# Outputs: results/background_vs_enhancement/{site_metrics.csv, cm5_7ppb_check.csv, site_ranks.csv, monthly_p05.csv, offset_check.csv}
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "background_vs_enhancement"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 KN <- jsonlite::fromJSON(file.path(RESULTS, "key_numbers.json")); DI <- KN$validation$cm4_deming_int; DS <- KN$validation$cm4_deming_slope
 ORIG <- c("CM3", "CM4", "CM5", "CM9")
-P <- load_panel(); k <- P$t > as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST) & P$t <= as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST)
+P <- apply_conc_exclusions(load_panel()); k <- P$t > as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST) & P$t <= as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST)
 tt <- P$t[k]; M <- P$h2s[k, SITE_LIST, drop = FALSE]
+M[tt < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA   # CM8 Q1 2025 masked, as in every estimate and step 68
 b5 <- birch_five_min(birch_load_1min()); M <- cbind(M, BIRCH = series_at(b5$t, b5$h2s, tt))
 E <- pmax(enhancement(M), 0)
 hb <- bin_end(tt, 3600); rows <- list()
@@ -32,7 +35,7 @@ for (s in colnames(M)) {
     en  <- switch(v, raw = d$e, gain = d$e/g, deming = if (s %in% ORIG) d$e/DS else d$e)
     rows[[length(rows) + 1]] <- data.table(site = s, version = v, h = d$h, level = lev, enh = en) } }
 R <- rbindlist(rows); R[, month := format(h - 1, "%Y-%m", tz = TZ_MST)]
-PER <- list("2025" = c("2025-01", "2025-12"), "Apr-Dec 2025" = c("2025-04", "2025-12"))
+PER <- list("2025" = c("2025-01", "2025-12"), "Feb-Dec 2025" = c("2025-02", "2025-12"), "Apr-Dec 2025" = c("2025-04", "2025-12"))
 met <- rbindlist(lapply(names(PER), function(pn) { p <- PER[[pn]]
   R[month >= p[1] & month <= p[2], { mp <- .SD[, .(p05 = quantile(level, 0.05, names = FALSE)), by = month]
     fe <- is.finite(enh)
@@ -49,6 +52,9 @@ fwrite(mp[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], fil
 ref <- mp[site %in% setdiff(T101_SITES, "CM6"), .(t101_p05 = median(p05), t101_p25 = median(p25), t101_p50 = median(p50)), by = month]
 oc <- merge(mp[site %in% c(ORIG, "CM6", "BIRCH")], ref, by = "month")[, `:=`(offset_vs_t101 = p05 - t101_p05, p25_vs_t101 = p25 - t101_p25, p50_vs_t101 = p50 - t101_p50)]
 fwrite(oc[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "offset_check.csv"))
+# CM5 reports exactly 7.00 ppb unusually often from mid-January 2025: share of valid 5-min values equal to 7.00 per month
+CAP <- data.table(month = format(tt - 1, "%Y-%m", tz = TZ_MST), x = M[, "CM5"])[is.finite(x), .(valid_5min = .N, share_exactly_7 = mean(abs(x - 7) < 1e-9), share_ge_7 = mean(x >= 7 - 1e-9), max = max(x)), by = month]
+fwrite(CAP[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "cm5_7ppb_check.csv")); print(CAP)
 options(width = 220)
 print(met[period == "Apr-Dec 2025", lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)][order(version, -mean)])
 print(rk[period == "Apr-Dec 2025"][order(version, mean)])

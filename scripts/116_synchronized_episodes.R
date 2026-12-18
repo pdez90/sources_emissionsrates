@@ -11,15 +11,15 @@
 #   neighbouring    exactly one of the other two original-sensor sites (CM3/CM4/CM5) elevated, and at most one further monitor
 #   single site     no other monitor elevated
 #   other           anything else
-# Run for 2025 and for Apr-Dec 2025 (top-1% and 95th percentiles recomputed within each period): every CM3 top-1% hour of
+# Run for 2025, Feb-Dec 2025 (without January) and Apr-Dec 2025 (top-1% and 95th percentiles recomputed within each period): every CM3 top-1% hour of
 # 2025 falls in January 2025 (CCND Q1 2025 workbook; see step 104 and step 115's offset check).
 # Reported per class: count, median regional wind speed and direction at the peak, share of peaks in stagnation, share at night
 # (19-07 MST). Outputs: results/synchronized_episodes/{episodes.csv, class_summary.csv, lead_counts.csv}
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "synchronized_episodes"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 H0 <- readRDS(file.path(INTERIM, "s106_hourly_frame.rds"))[period == "2025" & site %in% SITE_LIST]
-ALLE <- list(); for (PN in c("2025", "Apr-Dec 2025")) {
-H <- if (PN == "2025") H0 else H0[t >= as.POSIXct("2025-04-01 01:00:00", tz = TZ_MST)]
+ALLE <- list(); for (PN in c("2025", "Feb-Dec 2025", "Apr-Dec 2025")) {
+H <- switch(PN, "2025" = H0, "Feb-Dec 2025" = H0[t >= as.POSIXct("2025-02-01 01:00:00", tz = TZ_MST)], H0[t >= as.POSIXct("2025-04-01 01:00:00", tz = TZ_MST)])
 W <- dcast(H, h ~ site, value.var = "obs"); hrs <- W$h; X <- as.matrix(W[, -1]); S <- colnames(X)
 MET <- unique(H[, .(h, ws, u = u, v = v, regime, hr)], by = "h")[match(hrs, h)]
 p95 <- apply(X, 2, quantile, 0.95, na.rm = TRUE); p99 <- apply(X, 2, quantile, 0.99, na.rm = TRUE)
