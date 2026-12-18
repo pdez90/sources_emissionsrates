@@ -487,5 +487,10 @@
     "hours": 76004,
     "night_coef_M0": 0.472,
     "night_coef_M3": 0.025
+  },
+  "cm9_hite_geometry": {
+    "nrep": 20,
+    "real_gain_other_c": 0.0554,
+    "runtime_min": 8.3
   }
 }
