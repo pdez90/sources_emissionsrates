@@ -1,0 +1,21 @@
+wind,config,dLL_total,ci95,frac_days_better,n_days
+CM8,rackNE,1814.3,1244.1 to 2312.5,0.703,539
+CM8,tanks,-1.3,-3.5 to 1.1,0.542,539
+CM8,rackNC,0.3,-0.4 to 1.0,0.519,539
+CM8,offsite(NuStar+Suncor),-1.6,-4.1 to 0.6,0.442,539
+CM8,full(rackNE),1814.6,1264.0 to 2356.0,0.703,539
+CM10,rackNE,2715.2,2160.8 to 3293.6,0.6,545
+CM10,tanks,-4.9,-16.8 to 6.3,0.494,545
+CM10,rackNC,0.1,-0.8 to 1.0,0.459,545
+CM10,offsite(NuStar+Suncor),1.0,-0.1 to 2.1,0.479,545
+CM10,full(rackNE),2708.2,2149.8 to 3256.0,0.604,545
+CM6,rackNE,698.4,499.6 to 917.4,0.645,544
+CM6,tanks,0.1,-3.2 to 3.2,0.48,544
+CM6,rackNC,0.3,-0.9 to 1.6,0.447,544
+CM6,offsite(NuStar+Suncor),4.6,-8.9 to 19.4,0.542,544
+CM6,full(rackNE),698.3,491.0 to 911.7,0.647,544
+CM6+15,rackNE,466.7,309.2 to 619.0,0.658,544
+CM6+15,tanks,1.0,-4.2 to 5.9,0.509,544
+CM6+15,rackNC,0.3,-0.7 to 1.3,0.487,544
+CM6+15,offsite(NuStar+Suncor),1.7,-5.5 to 10.0,0.515,544
+CM6+15,full(rackNE),466.7,309.1 to 624.1,0.658,544

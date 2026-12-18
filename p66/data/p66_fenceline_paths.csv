@@ -1,0 +1,7 @@
+path,length_m_FMP,analyzer_lat,analyzer_lon,reflector_lat_est,reflector_lon_est,location,length_m_from_coords,beam_height_m
+1,226,39.79737,-104.93726,39.7957,-104.939,"east fence, analyzer to SE corner",238.0,not published
+2,550,39.79573,-104.94551,39.7957,-104.93908,"south fence, SW corner eastward",550.0,not published
+3,165,39.79573,-104.94551,39.79722,-104.94545,"west fence, SW corner northward",166.0,not published
+4,315,39.79686,-104.94545,39.797,-104.94177,"north fence (west half), facing Suncor/asphalt plant",315.0,not published
+5,222,39.79811,-104.9387,39.797,-104.9412,"north fence (east half), facing Suncor",247.0,not published
+6,138,39.79737,-104.93726,39.79811,-104.9387,north-east corner,148.0,not published
