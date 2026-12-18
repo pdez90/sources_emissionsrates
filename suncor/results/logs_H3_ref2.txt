@@ -1,0 +1,111 @@
+methane replaced by ch4_refinery from fence_factor_ch4_k3_ref2.rds 
+Suncor area points: 75  stack/release height 3 m
+footprints...
+                                           case            period n_steps weeks
+                                         <char>            <char>   <int> <int>
+ 1:    E wind (60-120): west fence - east fence         all hours   19619    91
+ 2:    E wind (60-120): west fence - east fence   day (09-17 MST)    9303    91
+ 3:    E wind (60-120): west fence - east fence night (20-06 MST)    4783    90
+ 4:    E wind (60-120): west fence - east fence        transition    5533    91
+ 5:  N wind (330-30): south fence - north fence         all hours   32147    91
+ 6:  N wind (330-30): south fence - north fence   day (09-17 MST)   15797    91
+ 7:  N wind (330-30): south fence - north fence night (20-06 MST)    8879    91
+ 8:  N wind (330-30): south fence - north fence        transition    7471    91
+ 9: S wind (150-210): north fence - south fence         all hours   38243    91
+10: S wind (150-210): north fence - south fence   day (09-17 MST)    6397    91
+11: S wind (150-210): north fence - south fence night (20-06 MST)   22769    91
+12: S wind (150-210): north fence - south fence        transition    9077    91
+13:   W wind (240-300): east fence - west fence         all hours   12170    91
+14:   W wind (240-300): east fence - west fence   day (09-17 MST)    4076    91
+15:   W wind (240-300): east fence - west fence night (20-06 MST)    5017    91
+16:   W wind (240-300): east fence - west fence        transition    3077    91
+    dCH4_ppb dCH4_lo dCH4_hi  dBut     Q  Q_lo  Q_hi      dFH
+       <num>   <num>   <num> <num> <num> <num> <num>    <num>
+ 1:        5       5       6    36    29    26    33  2.8e-12
+ 2:        4       3       4    22    55    47    63  5.9e-12
+ 3:        6       6       7    49    21    19    24  6.4e-39
+ 4:        6       5       7    47    26    21    30  9.6e-39
+ 5:        1       0       1    12     2     1     3  3.9e+00
+ 6:        1       0       1    11     4     1     6  7.3e-01
+ 7:        1       0       2    13     1     0     3  7.9e+00
+ 8:        1       0       2    13     2     1     3  5.7e+00
+ 9:        5       4       6    45    12    10    13  2.0e-03
+10:        3       2       4    26    18    13    23  1.1e-02
+11:        6       5       6    51    11    10    13  5.7e-05
+12:        5       4       6    44    11     9    13  9.1e-05
+13:        2       2       3    25     4     3     5 -1.0e+01
+14:        2       1       3    15     9     6    13 -3.6e+00
+15:        3       2       4    34     3     2     4 -1.5e+01
+16:        2       2       3    25     3     2     5 -1.2e+01
+                                           case season n_steps  dCH4_ppb
+                                         <char> <char>   <int>     <num>
+ 1:    E wind (60-120): west fence - east fence    DJF    2427 6.5068714
+ 2:    E wind (60-120): west fence - east fence    MAM    4870 4.9530100
+ 3:    E wind (60-120): west fence - east fence    JJA    6606 4.3926414
+ 4:    E wind (60-120): west fence - east fence    SON    5716 5.5867195
+ 5:  N wind (330-30): south fence - north fence    DJF    3927 1.7553892
+ 6:  N wind (330-30): south fence - north fence    MAM    7554 1.3688435
+ 7:  N wind (330-30): south fence - north fence    JJA   11674 0.6648858
+ 8:  N wind (330-30): south fence - north fence    SON    8992 0.6019686
+ 9: S wind (150-210): north fence - south fence    DJF    7045 3.8551014
+10: S wind (150-210): north fence - south fence    MAM    9101 5.4596134
+11: S wind (150-210): north fence - south fence    JJA   11673 4.4723464
+12: S wind (150-210): north fence - south fence    SON   10424 5.9376492
+    dButane_ppb Q_suncor_tpy
+          <num>        <num>
+ 1:    45.97686    25.527937
+ 2:    35.70329    29.808967
+ 3:    29.59295    31.895785
+ 4:    38.51120    29.360863
+ 5:    12.90553     3.579216
+ 6:    10.19658     3.369462
+ 7:    13.72751     1.572157
+ 8:    10.98504     1.198642
+ 9:    38.91412     8.611870
+10:    43.93363    12.784684
+11:    41.96650    11.933648
+12:    53.33509    12.794839
+                                           case null_point  mean_dF_null
+                                         <char>     <char>         <num>
+ 1:    E wind (60-120): west fence - east fence      NullN  2.475878e-04
+ 2:    E wind (60-120): west fence - east fence      NullE -2.570508e-01
+ 3:    E wind (60-120): west fence - east fence     NullSE  2.771288e-02
+ 4:    E wind (60-120): west fence - east fence      NullS  9.028118e-07
+ 5:    E wind (60-120): west fence - east fence     NullSW  0.000000e+00
+ 6:  N wind (330-30): south fence - north fence      NullN -2.659814e-02
+ 7:  N wind (330-30): south fence - north fence      NullE  1.198343e-07
+ 8:  N wind (330-30): south fence - north fence     NullSE  2.338057e-63
+ 9:  N wind (330-30): south fence - north fence      NullS  0.000000e+00
+10:  N wind (330-30): south fence - north fence     NullSW  0.000000e+00
+11: S wind (150-210): north fence - south fence      NullN  0.000000e+00
+12: S wind (150-210): north fence - south fence      NullE  5.597501e-18
+13: S wind (150-210): north fence - south fence     NullSE  1.493197e-05
+14: S wind (150-210): north fence - south fence      NullS  9.772809e-02
+15: S wind (150-210): north fence - south fence     NullSW  1.293789e-02
+       Q_null_tpy
+            <num>
+ 1:  6.548476e+05
+ 2: -6.307402e+02
+ 3:  5.850430e+03
+ 4:  1.795859e+08
+ 5:           Inf
+ 6: -1.121525e+03
+ 7:  2.489310e+08
+ 8:  1.275866e+64
+ 9:           Inf
+10:           Inf
+11:           Inf
+12:  2.813021e+19
+13:  1.054508e+07
+14:  1.611194e+03
+15:  1.217037e+04
+                                                    method            period
+                                                    <char>            <char>
+1: two-way FE (step + path-week), Suncor area + Hite split         all hours
+2: two-way FE (step + path-week), Suncor area + Hite split   day (09-17 MST)
+3: two-way FE (step + path-week), Suncor area + Hite split night (20-06 MST)
+   H_sun_m Q_suncor_tpy Q_hite_tpy
+     <num>        <num>      <num>
+1:       3     1.694185 -0.8661618
+2:       3     5.563325 -5.7350259
+3:       3     1.611004 -0.9438866

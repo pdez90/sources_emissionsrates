@@ -1,0 +1,6 @@
+species,paired_days,median_diff_ppb,share_days_high_gt_low,sign_test_p
+Benzene_ppb,83,0.2,0.73,2.2e-05
+Toluene_ppb,82,0.33,0.76,3.7e-06
+Xylene_ppb,83,0.225,0.72,6e-05
+Trimethylbenzene_ppb,81,0.13,0.8,3.6e-08
+Hydrogen_Sulfide_ppb,86,0,0.42,0.16

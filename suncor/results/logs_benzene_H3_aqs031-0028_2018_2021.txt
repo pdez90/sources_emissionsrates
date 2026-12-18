@@ -1,0 +1,39 @@
+wind: aqs031-0028  steps: 33878  area points: 75  H: 3 
+sampler-periods: 1614  periods: 101 
+      model H_sun_m        wind     n periods Q_suncor_tpy   Q_lo  Q_hi
+     <char>   <num>      <char> <num>   <num>        <num>  <num> <num>
+1:       fS       3 aqs031-0028  1610     101        0.146 0.0606 0.228
+2:    fS+fP       3 aqs031-0028  1610     101        0.146 0.0000 0.240
+3: fS+fP+fH       3 aqs031-0028  1610     101        0.146 0.0000 0.235
+   Q_p66_tpy Q_hite_tpy shuffled_median shuffled_p95     fe r_within
+       <num>      <num>           <num>        <num> <char>    <num>
+1:        NA         NA               0       0.0888 twoway   0.0507
+2:         0         NA               0       0.0824 twoway   0.0507
+3:         0          0               0       0.0882 twoway   0.0507
+    year periods Q_suncor_tpy  Q_lo   Q_hi
+   <num>   <num>        <num> <num>  <num>
+1:  2018      25      0.23620     0 0.4305
+2:  2019      26      0.06163     0 0.3498
+3:  2020      26      0.05956     0 0.1910
+4:  2021      24      0.10690     0 0.2400
+    SamplerName  benz    fS     fP
+         <char> <num> <num>  <num>
+ 1:         FL7  3.01 12.20  3.640
+ 2:         FL8  2.95 12.80  4.300
+ 3:        FL10  2.91 12.50  1.410
+ 4:         FL6  2.70  7.41  5.390
+ 5:        FL16  1.95  7.73  0.745
+ 6:         FL1  1.94 10.20  0.670
+ 7:        FL12  1.61 12.80  0.914
+ 8:        FL11  1.56 13.30  1.010
+ 9:         FL3  1.33 12.90  1.520
+10:         FL2  1.29 10.90  0.923
+11:        FL13  1.21 14.10  0.778
+12:        FL15  1.19  5.43  0.703
+13:         FL4  1.16 15.80  3.280
+14:        FL14  1.10  7.03  0.702
+15:         FL5  1.00 59.60 13.000
+16:         FL9  0.99  8.35  1.710
+Warning message:
+In sprintf("_H%g_%s_%s%s%s", H_SUN, WIND, FE, if (nzchar(MIN_DATE)) paste0("_from",  :
+  one argument not used by format '_H%g_%s_%s%s%s'

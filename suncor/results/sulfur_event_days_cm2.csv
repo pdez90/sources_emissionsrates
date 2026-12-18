@@ -1,0 +1,114 @@
+day,src,h,dH2S,max_dH2S,dSO2
+2022-06-04,quarterly excess-emission reports,1,10.81,10.8,0
+2025-06-30,CEMS 3-h H2S > 162 ppmv,2,6.62,9.6,-0.4
+2024-03-10,Suncor monthly reports (user list),4,6.09,21,-0.61
+2025-06-25,Suncor monthly reports (user list),7,4.28,9.2,-0.28
+2023-07-03,quarterly excess-emission reports,6,3.76,11.2,
+2023-12-20,quarterly excess-emission reports,9,3.76,23.7,
+2023-06-24,quarterly excess-emission reports,5,3.24,13.2,0
+2023-12-17,quarterly excess-emission reports,10,2.98,14.7,
+2023-06-22,quarterly excess-emission reports,4,2.72,4.7,0
+2025-06-23,Suncor monthly reports (user list),10,2.62,9.2,-0.87
+2023-12-19,quarterly excess-emission reports,7,2.17,7.3,
+2025-07-04,CEMS 3-h H2S > 162 ppmv,4,1.93,4.4,-0.84
+2022-09-15,quarterly excess-emission reports,2,1.17,1.6,0
+2023-12-18,quarterly excess-emission reports,6,1.01,4.2,
+2023-12-23,quarterly excess-emission reports,2,0.99,1,
+2022-05-06,quarterly excess-emission reports,2,0.83,1.7,0
+2023-12-22,quarterly excess-emission reports,3,0.7,1.8,
+2024-01-14,quarterly excess-emission reports,10,0.7,5.9,-6.17
+2023-11-24,quarterly excess-emission reports,4,0.53,0.7,
+2024-01-06,quarterly excess-emission reports,2,0.48,0.9,-3.93
+2024-01-16,quarterly excess-emission reports,6,0.4,4.3,-5.14
+2023-04-02,quarterly excess-emission reports,5,0.37,1.2,0
+2023-12-25,quarterly excess-emission reports,13,0.23,3.3,
+2023-11-23,quarterly excess-emission reports,2,0.22,0.4,
+2023-12-21,quarterly excess-emission reports,3,0.18,0.5,
+2023-04-29,quarterly excess-emission reports,10,0.13,0.8,0
+2023-04-30,quarterly excess-emission reports,13,0.1,0.6,0
+2023-12-16,quarterly excess-emission reports,1,0.1,0.1,
+2022-09-30,quarterly excess-emission reports,5,0.09,0.4,0
+2023-05-24,quarterly excess-emission reports,3,0.09,0.3,0
+2025-06-24,Suncor monthly reports (user list),9,0.09,2.8,-0.72
+2023-12-14,quarterly excess-emission reports,1,0.07,0.1,
+2022-12-04,quarterly excess-emission reports,1,0.06,0.1,0
+2024-03-09,Suncor monthly reports (user list),9,0.06,0.5,-0.6
+2023-06-25,quarterly excess-emission reports,3,0.05,0.1,0
+2023-07-05,quarterly excess-emission reports,3,0.04,0.1,
+2023-07-04,quarterly excess-emission reports,3,0.03,0.1,
+2024-01-13,quarterly excess-emission reports,6,0.03,0.1,-5.02
+2023-06-29,quarterly excess-emission reports,2,0.02,0,0
+2023-03-11,quarterly excess-emission reports,4,0.01,0,0
+2023-06-23,quarterly excess-emission reports,5,0.01,0.1,0
+2021-11-18,quarterly excess-emission reports,1,0,0,0
+2021-12-08,quarterly excess-emission reports,2,0,0,0
+2021-12-09,quarterly excess-emission reports,2,0,0,0
+2021-12-17,quarterly excess-emission reports,1,0,0,0
+2022-02-03,quarterly excess-emission reports,3,0,0,0
+2022-02-14,quarterly excess-emission reports,1,0,0,0
+2022-02-15,quarterly excess-emission reports,1,0,0,0
+2022-02-16,quarterly excess-emission reports,5,0,0,0
+2022-02-17,quarterly excess-emission reports,1,0,0,0
+2022-02-24,quarterly excess-emission reports,2,0,0,0
+2022-02-25,quarterly excess-emission reports,1,0,0,0
+2022-03-17,quarterly excess-emission reports,3,0,0,0
+2022-03-22,quarterly excess-emission reports,1,0,0,0
+2022-06-01,quarterly excess-emission reports,6,0,0,0
+2022-06-03,quarterly excess-emission reports,1,0,0,0
+2022-09-06,quarterly excess-emission reports,2,0,0,0
+2022-09-26,quarterly excess-emission reports,3,0,0,0
+2022-10-01,quarterly excess-emission reports,1,0,0,0
+2022-11-11,quarterly excess-emission reports,1,0,0,0
+2022-11-17,quarterly excess-emission reports,10,0,0,0
+2022-11-18,quarterly excess-emission reports,3,0,0,0
+2022-11-30,quarterly excess-emission reports,4,0,0,0
+2022-12-05,quarterly excess-emission reports,2,0,0,0
+2022-12-22,quarterly excess-emission reports,8,0,0,0
+2022-12-23,quarterly excess-emission reports,12,0,0,0
+2022-12-24,quarterly excess-emission reports,2,0,0,-2.89
+2022-12-26,quarterly excess-emission reports,1,0,0,0
+2022-12-28,quarterly excess-emission reports,3,0,0,0
+2022-12-30,quarterly excess-emission reports,1,0,0,0
+2022-12-31,quarterly excess-emission reports,4,0,0,0
+2023-02-01,quarterly excess-emission reports,2,0,0,-0.05
+2023-02-23,quarterly excess-emission reports,8,0,0,0
+2023-02-26,quarterly excess-emission reports,3,0,0,0
+2023-03-10,quarterly excess-emission reports,6,0,0,0
+2023-03-12,quarterly excess-emission reports,6,0,0,0
+2023-03-13,quarterly excess-emission reports,4,0,0,0
+2023-03-22,quarterly excess-emission reports,2,0,0,0
+2023-04-03,quarterly excess-emission reports,5,0,0,0
+2023-04-23,quarterly excess-emission reports,2,0,0,0
+2023-06-13,quarterly excess-emission reports,6,0,0,0
+2023-06-26,quarterly excess-emission reports,6,0,0,0
+2023-07-06,quarterly excess-emission reports,4,0,0,
+2023-12-28,quarterly excess-emission reports,9,0,0,
+2024-01-07,quarterly excess-emission reports,1,0,0,-5.03
+2024-01-15,quarterly excess-emission reports,7,0,0,-5.78
+2024-03-05,Suncor monthly reports (user list),5,0,0,-0.58
+2024-03-08,Suncor monthly reports (user list),5,0,0,-1.67
+2024-11-17,Suncor monthly reports (user list),5,0,0,-0.13
+2022-03-23,quarterly excess-emission reports,1,-0.01,0,0
+2024-02-11,quarterly excess-emission reports,2,-0.01,0,-3.11
+2023-02-03,quarterly excess-emission reports,2,-0.1,-0.1,0.06
+2024-01-17,quarterly excess-emission reports,7,-0.38,0,-2.26
+2025-06-16,Suncor monthly reports (user list),6,-0.63,-0.6,
+2023-12-26,quarterly excess-emission reports,2,-0.94,-0.4,
+2025-07-03,CEMS 3-h H2S > 162 ppmv,1,-1.28,-1.3,-1.19
+2025-06-28,CEMS 3-h H2S > 162 ppmv,2,-2.02,-1.3,-5.83
+2021-08-17,quarterly excess-emission reports,1,-2.59,-2.6,1.02
+2025-03-08,Suncor monthly reports (user list),1,-4,-4,-4.86
+2022-10-14,quarterly excess-emission reports,1,-5,-5,0
+2021-08-18,quarterly excess-emission reports,4,-8.14,-1.7,-3.8
+2021-08-23,quarterly excess-emission reports,1,-11.7,-11.7,-7.84
+2025-02-19,Suncor monthly reports (user list),12,-22.41,-2.8,-2.2
+2025-06-19,Suncor monthly reports (user list),2,-43.48,-43.5,-0.73
+2022-08-31,quarterly excess-emission reports,1,,-Inf,
+2023-07-29,quarterly excess-emission reports,2,,-Inf,
+2025-04-21,CEMS 3-h H2S > 162 ppmv,4,,-Inf,
+2025-04-22,CEMS 3-h H2S > 162 ppmv,3,,-Inf,
+2025-06-15,Suncor monthly reports (user list),2,,-Inf,1.68
+2025-06-17,Suncor monthly reports (user list),8,,-Inf,
+2025-06-18,Suncor monthly reports (user list),1,,-Inf,-0.25
+2025-06-21,Suncor monthly reports (user list),2,,-Inf,-3.61
+2025-06-22,Suncor monthly reports (user list),2,,-Inf,-1.62

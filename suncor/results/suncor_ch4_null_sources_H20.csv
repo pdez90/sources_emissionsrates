@@ -1,0 +1,16 @@
+case,null_point,mean_dF_null,Q_null_tpy
+E wind (60-120): west fence - east fence,NullN,0.000262734757450065,2450920.3702369
+E wind (60-120): west fence - east fence,NullE,-0.277267870834507,-2322.45433654293
+E wind (60-120): west fence - east fence,NullSE,0.0254041902170358,25347.8644074946
+E wind (60-120): west fence - east fence,NullS,9.53622480575111e-07,675258796.977282
+E wind (60-120): west fence - east fence,NullSW,0,Inf
+N wind (330-30): south fence - north fence,NullN,-0.03009820364892,26099.5842418218
+N wind (330-30): south fence - north fence,NullE,1.35700609344483e-07,-5788850952.52848
+N wind (330-30): south fence - north fence,NullSE,2.16750007758898e-63,-3.62422409938856e+65
+N wind (330-30): south fence - north fence,NullS,0,-Inf
+N wind (330-30): south fence - north fence,NullSW,0,-Inf
+S wind (150-210): north fence - south fence,NullN,0,Inf
+S wind (150-210): north fence - south fence,NullE,5.13663069152824e-18,7.90387128435316e+20
+S wind (150-210): north fence - south fence,NullSE,1.52744032713326e-05,265799371.012339
+S wind (150-210): north fence - south fence,NullS,0.0880739170373738,46096.8118448323
+S wind (150-210): north fence - south fence,NullSW,0.0142362685855261,285181.946218472

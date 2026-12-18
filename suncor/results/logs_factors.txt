@@ -1,0 +1,46 @@
+path-steps used: 1533106  scale (ppb, p99): ch4 825  but 290  eth 20  benz 60  tol 110  nh3 20 
+
+k = 2  explained variance by species: ch4 0.31  but 0.15  eth 0.29  benz 0.39  tol 0.26  nh3 0.96
+       k factor   ch4      but   eth  benz   tol      nh3
+   <num>  <num> <num>    <num> <num> <num> <num>    <num>
+1:     2      1  40.8 4.58e+01 4.790  17.9 28.10 5.44e-08
+2:     2      2 206.0 2.50e-10 0.523   2.0  4.74 1.30e+01
+       F1   F2
+ch4  0.33 0.67
+but  1.00 0.00
+eth  0.96 0.04
+benz 0.96 0.04
+tol  0.94 0.06
+nh3  0.00 1.00
+
+k = 3  explained variance by species: ch4 0.31  but 0.19  eth 1  benz 0.54  tol 0.34  nh3 0.96
+       k factor   ch4      but      eth   benz   tol      nh3
+   <num>  <num> <num>    <num>    <num>  <num> <num>    <num>
+1:     3      1 211.0 2.06e-15 9.06e-05  1.820  4.58 1.34e+01
+2:     3      2  35.8 6.25e+01 3.83e-06 24.400 36.90 1.81e-06
+3:     3      3  52.6 4.00e-01 1.78e+01  0.602  3.86 1.32e-07
+       F1   F2   F3
+ch4  0.67 0.22 0.12
+but  0.00 1.00 0.00
+eth  0.00 0.00 1.00
+benz 0.04 0.95 0.01
+tol  0.06 0.91 0.04
+nh3  1.00 0.00 0.00
+
+k = 4  explained variance by species: ch4 0.31  but 0.4  eth 1  benz 1  tol 0.62  nh3 0.96
+       k factor   ch4      but      eth    benz   tol      nh3
+   <num>  <num> <num>    <num>    <num>   <num> <num>    <num>
+1:     4      1  53.6 4.56e-09 1.81e+01  0.0734  3.23 5.27e-06
+2:     4      2  12.4 2.13e-14 2.83e-03 55.2000  7.05 4.32e-04
+3:     4      3 218.0 9.40e-19 5.92e-07  0.0104  4.79 1.38e+01
+4:     4      4  52.2 1.15e+02 9.85e-04  0.2270 58.90 3.72e-10
+       F1   F2   F3   F4
+ch4  0.12 0.03 0.67 0.18
+but  0.00 0.00 0.00 1.00
+eth  1.00 0.00 0.00 0.00
+benz 0.00 0.99 0.00 0.01
+tol  0.03 0.08 0.06 0.83
+nh3  0.00 0.00 1.00 0.00
+
+chosen k = 3  refinery-gas factor(s): 2 3 
+mean CH4 enhancement: refinery factor 31.7 ppb, other 63.3 ppb (rows 1533106)

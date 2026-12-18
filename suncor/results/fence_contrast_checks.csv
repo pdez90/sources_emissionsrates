@@ -1,0 +1,19 @@
+contrast,period,n,dCH4_ppb,lo,hi
+E wind 60-120: west - east (Suncor contrast),all,23029,20.5,13.7,27.9
+E wind 60-120: west - east (Suncor contrast),day,10839,8.1,2.4,15.1
+E wind 60-120: west - east (Suncor contrast),night,5761,38.9,28.7,50.2
+S wind 150-180: north - south,all,9430,95.4,82.3,107.3
+S wind 150-180: north - south,day,2656,71.9,61.3,85.2
+S wind 150-180: north - south,night,4502,114.4,96.4,134.8
+S wind 180-210: north - south (Hite can reach A1 start),all,39831,134.1,116.9,151.7
+S wind 180-210: north - south (Hite can reach A1 start),day,6011,80.6,67.3,95.1
+S wind 180-210: north - south (Hite can reach A1 start),night,24204,154.6,136.4,175.1
+PLACEBO E wind 60-120: north - south,all,23311,15.1,4,26.6
+PLACEBO E wind 60-120: north - south,day,10878,-7.5,-14.1,-0.7
+PLACEBO E wind 60-120: north - south,night,5924,54.1,34,78
+PLACEBO S wind 150-210: west - east,all,47525,76.5,63.4,90
+PLACEBO S wind 150-210: west - east,day,8431,41.9,30.4,56.4
+PLACEBO S wind 150-210: west - east,night,27641,88.9,74.1,103.1
+PLACEBO N wind 330-30: west - east,all,43550,82.8,72.8,92.7
+PLACEBO N wind 330-30: west - east,day,21324,32.3,25,40.8
+PLACEBO N wind 330-30: west - east,night,12002,154.4,138.1,171.2

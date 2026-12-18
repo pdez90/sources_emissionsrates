@@ -1,0 +1,4 @@
+method,period,H_sun_m,Q_suncor_tpy,Q_hite_tpy
+"two-way FE (step + path-week), Suncor area + Hite split",all hours,3,-3.69419293087094,20.7313343514144
+"two-way FE (step + path-week), Suncor area + Hite split",day (09-17 MST),3,-13.1807681652011,69.100650702974
+"two-way FE (step + path-week), Suncor area + Hite split",night (20-06 MST),3,-2.41709676158129,20.5240263408026

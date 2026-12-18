@@ -1,0 +1,9 @@
+sector,var,event_h,event_days,mean_event,mean_other,diff_adj,lo,hi
+Suncor NE,dH2S,415,104,-0.25,-0.47,-0.16,-0.69,0.32
+Suncor NE,dSO2,333,89,-0.93,-0.5,-0.2,-0.43,0.02
+P66 E,dH2S,202,78,0.49,-0.38,0.24,-0.16,0.68
+P66 E,dSO2,166,65,-0.48,-0.5,0.08,-0.11,0.31
+other,dH2S,1774,190,-0.36,-1.31,0.04,-0.36,0.53
+other,dSO2,1532,165,-0.45,-0.28,-0.11,-0.22,0
+"Suncor NE, flare events only",dH2S,285,74,-0.55,-0.47,-0.18,-1.07,0.47
+"Suncor NE, flare events only",dSO2,254,67,-1.01,-0.5,-0.27,-0.54,-0.01

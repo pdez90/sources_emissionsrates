@@ -1,0 +1,33 @@
+wind: fence  steps: 126970  area points: 75  H: 3 
+sampler-periods: 512  periods: 32 
+      model H_sun_m   wind     n periods Q_suncor_tpy    Q_lo  Q_hi Q_p66_tpy
+     <char>   <num> <char> <num>   <num>        <num>   <num> <num>     <num>
+1:       fS       3  fence   512      32        0.492 0.13700 0.890        NA
+2:    fS+fP       3  fence   512      32        0.492 0.00506 0.849         0
+3: fS+fP+fH       3  fence   512      32        0.492 0.00000 0.920         0
+   Q_hite_tpy shuffled_median shuffled_p95     fe r_within
+        <num>           <num>        <num> <char>    <num>
+1:         NA          0.0159        0.275 twoway    0.139
+2:         NA          0.0000        0.226 twoway    0.139
+3:          0          0.0000        0.250 twoway    0.139
+    year periods Q_suncor_tpy  Q_lo   Q_hi
+   <num>   <num>        <num> <num>  <num>
+1:  2025      25       0.2753     0 0.8533
+    SamplerName  benz    fS    fP
+         <char> <num> <num> <num>
+ 1:         FL6  2.77  6.27 0.833
+ 2:        FL10  2.70  8.40 0.607
+ 3:         FL7  2.48  8.87 1.270
+ 4:         FL8  2.28 10.20 0.770
+ 5:        FL11  1.62  8.63 0.402
+ 6:        FL12  1.56  8.89 0.238
+ 7:        FL16  1.52  4.54 0.112
+ 8:         FL1  1.41  5.69 0.116
+ 9:        FL13  1.26 10.20 0.178
+10:         FL2  1.18  6.39 0.257
+11:         FL3  1.17  6.76 0.655
+12:         FL5  1.16 40.40 8.520
+13:        FL14  1.13  4.31 0.135
+14:         FL4  1.10  6.88 2.250
+15:         FL9  1.09 11.40 1.580
+16:        FL15  1.09  2.82 0.121
