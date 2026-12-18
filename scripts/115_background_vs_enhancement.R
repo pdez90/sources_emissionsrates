@@ -1,0 +1,57 @@
+# Step 115: background vs enhancement at every monitor (owner's review, 18 Dec 2026: are CM3-CM5 the most polluted
+# neighbourhoods, or do the original sensors carry an additive offset?).
+# Data: CCND 5-min H2S (load_panel), 2025 and Apr-Dec 2025; Birch St 5-min (Oct-Dec 2025, the only 2025 months it has).
+# Three versions of each series:
+#   raw       = reported values;
+#   gain      = raw / instrument gain (0.70 at the original sensors CM3, CM4, CM5, CM9; 1 at the T101 sites), as the paper;
+#   deming    = original sensors (raw - intercept) / slope with the CM4-vs-Birch Deming fit (results/key_numbers.json:
+#               validation.cm4_deming_int, cm4_deming_slope; 2.57 ppb, 0.72); T101 sites and Birch unchanged.
+#               The intercept is measured only at CM4; applying it to CM3, CM5, CM9 is an assumption, which the monthly
+#               5th-percentile comparison below tests.
+# Enhancement = 5-min value minus the centred 6-h 10th percentile (R/utils_ts.R enhancement(), as every estimate),
+#   floored at 0, then hourly means; an additive offset cancels in it, so gain and deming differ only by 1/0.70 vs 1/0.72.
+# Metrics per site (hourly means, hours with >= 9 of 12 5-min values): mean, median, median of the monthly 5th percentiles,
+#   mean enhancement, share of hours with enhancement > 2, 5, 10 ppb, maximum hourly enhancement; rank of each site per metric
+#   (1 = highest) among the 8 primary sites + CM6 and CM9 (Birch not ranked: Oct-Dec only).
+# Offset check: per month, each original-sensor site's 5th percentile minus the median 5th percentile of the T101 sites.
+# Outputs: results/background_vs_enhancement/{site_metrics.csv, site_ranks.csv, monthly_p05.csv, offset_check.csv}
+.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
+OUT <- file.path(RESULTS, "background_vs_enhancement"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+KN <- jsonlite::fromJSON(file.path(RESULTS, "key_numbers.json")); DI <- KN$validation$cm4_deming_int; DS <- KN$validation$cm4_deming_slope
+ORIG <- c("CM3", "CM4", "CM5", "CM9")
+P <- load_panel(); k <- P$t > as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST) & P$t <= as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST)
+tt <- P$t[k]; M <- P$h2s[k, SITE_LIST, drop = FALSE]
+b5 <- birch_five_min(birch_load_1min()); M <- cbind(M, BIRCH = series_at(b5$t, b5$h2s, tt))
+E <- pmax(enhancement(M), 0)
+hb <- bin_end(tt, 3600); rows <- list()
+for (s in colnames(M)) {
+  g <- if (s %in% ORIG) CCND_GAIN else 1
+  d <- data.table(h = hb, x = M[, s], e = E[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE), e = mean(e, na.rm = TRUE)), by = h][n >= 9]
+  for (v in c("raw", "gain", "deming")) {
+    lev <- switch(v, raw = d$x, gain = d$x/g, deming = if (s %in% ORIG) (d$x - DI)/DS else d$x)
+    en  <- switch(v, raw = d$e, gain = d$e/g, deming = if (s %in% ORIG) d$e/DS else d$e)
+    rows[[length(rows) + 1]] <- data.table(site = s, version = v, h = d$h, level = lev, enh = en) } }
+R <- rbindlist(rows); R[, month := format(h - 1, "%Y-%m", tz = TZ_MST)]
+PER <- list("2025" = c("2025-01", "2025-12"), "Apr-Dec 2025" = c("2025-04", "2025-12"))
+met <- rbindlist(lapply(names(PER), function(pn) { p <- PER[[pn]]
+  R[month >= p[1] & month <= p[2], { mp <- .SD[, .(p05 = quantile(level, 0.05, names = FALSE)), by = month]
+    fe <- is.finite(enh)
+    .(period = pn, hours = .N, mean = mean(level), median = median(level), monthly_p05_median = median(mp$p05), hours_enh = sum(fe), mean_enh = mean(enh[fe]),
+      frac_enh_gt2 = mean(enh[fe] > 2), frac_enh_gt5 = mean(enh[fe] > 5), frac_enh_gt10 = mean(enh[fe] > 10), max_enh = max(enh[fe])) }, by = .(site, version)] }))
+fwrite(met[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "site_metrics.csv"))
+MET <- c("mean", "median", "monthly_p05_median", "mean_enh", "frac_enh_gt2", "frac_enh_gt5", "frac_enh_gt10", "max_enh")
+rk <- met[site != "BIRCH"][, c(list(site = site), lapply(.SD, function(x) frank(-x, ties.method = "min"))), by = .(period, version), .SDcols = MET]
+fwrite(rk, file.path(OUT, "site_ranks.csv"))
+mp <- R[version == "raw", .(p05 = quantile(level, 0.05, names = FALSE), p25 = quantile(level, 0.25, names = FALSE), p50 = median(level), hours = .N), by = .(site, month)]
+fwrite(mp[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "monthly_p05.csv"))
+# the analyzers report 0 for a large share of hours, so the 5th percentile is 0 at most sites in most months; the 25th
+# percentile and median are compared as well (each is background + any offset + whatever local signal reaches that quantile)
+ref <- mp[site %in% setdiff(T101_SITES, "CM6"), .(t101_p05 = median(p05), t101_p25 = median(p25), t101_p50 = median(p50)), by = month]
+oc <- merge(mp[site %in% c(ORIG, "CM6", "BIRCH")], ref, by = "month")[, `:=`(offset_vs_t101 = p05 - t101_p05, p25_vs_t101 = p25 - t101_p25, p50_vs_t101 = p50 - t101_p50)]
+fwrite(oc[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "offset_check.csv"))
+options(width = 220)
+print(met[period == "Apr-Dec 2025", lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)][order(version, -mean)])
+print(rk[period == "Apr-Dec 2025"][order(version, mean)])
+print(dcast(oc, month ~ site, value.var = "offset_vs_t101", fun.aggregate = function(x) signif(x[1], 2)))
+print(oc[, .(p05_diff_median = median(offset_vs_t101), p25_diff_median = median(p25_vs_t101), p25_min = min(p25_vs_t101), p25_max = max(p25_vs_t101), p50_diff_median = median(p50_vs_t101), months = .N), by = site])
+print(mp[, .(share_zero_hours = NA)][0]); print(R[version == "raw" & month >= "2025-04", .(share_hours_le_0.05 = round(mean(level <= 0.05), 2)), by = site])
