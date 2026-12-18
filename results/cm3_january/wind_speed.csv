@@ -1,0 +1,24 @@
+w,spbin,hours,mean_ppb,median_ppb,slope_log_conc_on_log_speed,wind
+Feb-Mar,"[0,0.5)",329,2.33,1.17,0.212,CM3 vane
+Feb-Mar,"[0.5,1)",275,3.05,2.15,0.212,CM3 vane
+Feb-Mar,"[1,2)",161,3.25,1.55,0.212,CM3 vane
+Feb-Mar,"[2,3)",37,4.14,3,0.212,CM3 vane
+Feb-Mar,"[3,5)",15,4.18,2.52,0.212,CM3 vane
+Feb-Mar,"[5,Inf)",3,3.39,0.927,0.212,CM3 vane
+Jan (30 Dec-31 Jan),"[0,0.5)",307,19.9,14.1,-0.26,CM3 vane
+Jan (30 Dec-31 Jan),"[0.5,1)",91,22.5,15,-0.26,CM3 vane
+Jan (30 Dec-31 Jan),"[1,2)",59,23.6,16.3,-0.26,CM3 vane
+Jan (30 Dec-31 Jan),"[2,3)",9,7.41,5.96,-0.26,CM3 vane
+Jan (30 Dec-31 Jan),"[3,5)",3,4.9,4.43,-0.26,CM3 vane
+Feb-Mar,"[0,0.5)",230,2.32,1.54,0.292,regional (CM8-scaled)
+Feb-Mar,"[0.5,1)",110,1.99,0.624,0.292,regional (CM8-scaled)
+Feb-Mar,"[1,2)",181,2.77,1.46,0.292,regional (CM8-scaled)
+Feb-Mar,"[2,3)",132,3.13,2.01,0.292,regional (CM8-scaled)
+Feb-Mar,"[3,5)",107,4.01,3.01,0.292,regional (CM8-scaled)
+Feb-Mar,"[5,Inf)",59,4.39,2.52,0.292,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),"[0,0.5)",139,18.2,13.4,-0.255,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),"[0.5,1)",64,26.3,19.6,-0.255,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),"[1,2)",123,24.8,15,-0.255,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),"[2,3)",73,19.9,15,-0.255,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),"[3,5)",43,14.5,12.6,-0.255,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),"[5,Inf)",27,10.4,8.22,-0.255,regional (CM8-scaled)

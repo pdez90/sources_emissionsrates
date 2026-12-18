@@ -1,0 +1,3 @@
+w,hours,days,mean_excess_ppb,r_within_day_excess_temp,r_within_day_excess_rh,r_daily_excess_temp,r_daily_excess_rh,r_within_day_excess_hour_profile_vs_temp_profile
+Jan (30 Dec-31 Jan),772,33,16.5,0.319,-0.28,0.206,0.0354,0.727
+Feb-Mar,1407,59,2.05,-0.519,0.507,-0.0516,0.052,-0.88

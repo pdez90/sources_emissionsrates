@@ -1,0 +1,49 @@
+w,sector,hours,mean_ppb,median_ppb,cpf_above_p75,wind
+Feb-Mar,0,87,3.93,3.11,0.333,CM3 vane
+Feb-Mar,30,69,3.93,3.37,0.377,CM3 vane
+Feb-Mar,60,54,3.25,3.08,0.315,CM3 vane
+Feb-Mar,90,50,3.09,1.84,0.24,CM3 vane
+Feb-Mar,120,61,2.38,0.483,0.164,CM3 vane
+Feb-Mar,150,67,1.87,0.309,0.149,CM3 vane
+Feb-Mar,180,57,1.47,0.557,0.105,CM3 vane
+Feb-Mar,210,56,2.28,1.08,0.232,CM3 vane
+Feb-Mar,240,67,2.28,0.808,0.224,CM3 vane
+Feb-Mar,270,53,2.92,1.35,0.264,CM3 vane
+Feb-Mar,300,72,3.65,2.01,0.306,CM3 vane
+Feb-Mar,330,92,2.89,1.88,0.217,CM3 vane
+Jan (30 Dec-31 Jan),0,21,17.5,13.1,0.143,CM3 vane
+Jan (30 Dec-31 Jan),30,30,19.5,13.7,0.1,CM3 vane
+Jan (30 Dec-31 Jan),60,19,21.1,19.2,0.211,CM3 vane
+Jan (30 Dec-31 Jan),90,23,19.2,12.8,0.304,CM3 vane
+Jan (30 Dec-31 Jan),120,16,18.1,14.3,0.125,CM3 vane
+Jan (30 Dec-31 Jan),150,18,16.9,14,0.222,CM3 vane
+Jan (30 Dec-31 Jan),180,26,24.2,20,0.346,CM3 vane
+Jan (30 Dec-31 Jan),210,59,32,23.4,0.475,CM3 vane
+Jan (30 Dec-31 Jan),240,16,24.7,20.6,0.375,CM3 vane
+Jan (30 Dec-31 Jan),270,10,49.1,24.8,0.5,CM3 vane
+Jan (30 Dec-31 Jan),300,12,13.7,9.99,0.0833,CM3 vane
+Jan (30 Dec-31 Jan),330,13,18.9,10.4,0.231,CM3 vane
+Feb-Mar,0,106,4.15,2.9,0.302,regional (CM8-scaled)
+Feb-Mar,30,91,2.93,3,0.187,regional (CM8-scaled)
+Feb-Mar,60,47,4.84,4,0.511,regional (CM8-scaled)
+Feb-Mar,90,30,3.64,2.83,0.333,regional (CM8-scaled)
+Feb-Mar,120,38,3.83,0.746,0.316,regional (CM8-scaled)
+Feb-Mar,150,36,2.08,0.555,0.139,regional (CM8-scaled)
+Feb-Mar,180,74,1.47,0.268,0.108,regional (CM8-scaled)
+Feb-Mar,210,59,2,0.504,0.203,regional (CM8-scaled)
+Feb-Mar,240,53,2.24,1.03,0.208,regional (CM8-scaled)
+Feb-Mar,270,48,2.85,0.63,0.271,regional (CM8-scaled)
+Feb-Mar,300,29,1.87,0.892,0.172,regional (CM8-scaled)
+Feb-Mar,330,52,3.28,1.54,0.288,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),0,56,19.1,14.5,0.107,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),30,62,18.2,15.3,0.194,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),60,27,16.7,11.1,0.222,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),90,18,32.2,9.73,0.333,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),120,32,22.1,15.1,0.281,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),150,38,25.5,22.7,0.474,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),180,43,28.7,22.7,0.442,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),210,10,14.7,13.3,0.1,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),240,9,26.9,11.7,0.111,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),270,15,9.29,7.61,0,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),300,18,18.4,6.97,0.111,regional (CM8-scaled)
+Jan (30 Dec-31 Jan),330,27,23.8,13.7,0.37,regional (CM8-scaled)
