@@ -1,0 +1,5 @@
+flagged,placement,nearest_samplers,distance_m,sampler_mean_benzene_ugm3
+"T70, T75 (NOV: open sewer box; T70 rim-seal emissions)",Plant 1 south-east boundary (stormwater plan; approx.),"FL10, FL7","151, 181","2.92, 2.88"
+Plant 2 tanks east of Brighton Blvd (south tank farm),OSM cluster in_east (centroid),"FL6, FL8","176, 299","2.89, 2.63"
+"T777, T778 (NOV: rim-seal / vacuum-breaker emissions; open sewer box)",north of Plant 1 by Sand Creek (stormwater plan; approx.),"FL16, FL1","105, 177","1.70, 1.63"
+all 16 samplers (reference),"","","","median 1.53, range 1.09-2.92"
