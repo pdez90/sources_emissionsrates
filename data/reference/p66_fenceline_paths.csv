@@ -1,0 +1,8 @@
+# Phillips 66 Commerce City open-path fenceline paths (analyzer -> reflector), from the P66 fenceline monitoring plan, relayed as text by the project coordinator, 18 Dec 2026. Beam height not published.
+path,description,analyzer_lat,analyzer_lon,reflector_lat,reflector_lon
+1,east fence,39.79737,-104.93726,39.7957,-104.939
+2,south,39.79573,-104.94551,39.7957,-104.93908
+3,west,39.79573,-104.94551,39.79722,-104.94545
+4,"north, west half, facing Suncor",39.79686,-104.94545,39.797,-104.94177
+5,"north, east half",39.79811,-104.9387,39.797,-104.9412
+6,NE corner,39.79737,-104.93726,39.79811,-104.9387

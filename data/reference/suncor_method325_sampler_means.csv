@@ -1,0 +1,18 @@
+# Suncor Commerce City Method 325 (two-week passive) benzene sampler coordinates and means, ug/m3. Coordinates from the EIP Method 325 download supplied by P. deSouza; means for 2018-2026 and 2024-2025 computed by the project coordinator from that download (method325_benzene_2024_2025.csv, not on this Mac). Relayed as text, 18 Dec 2026; not checked here. Hotspot group FL6, FL7, FL8, FL10; low group FL1-FL5, FL9, FL13-FL15.
+sampler,lat,lon,mean_2018_2026_ugm3,mean_2024_2025_ugm3,group
+FL1,39.80831,-104.94728,1.73,1.51,low
+FL2,39.80719,-104.94453,1.32,1.26,low
+FL3,39.80556,-104.94269,1.36,1.30,low
+FL4,39.80342,-104.94081,1.17,1.12,low
+FL5,39.8,-104.93911,1.08,1.17,low
+FL6,39.80006,-104.94464,2.75,2.68,hotspot
+FL7,39.79853,-104.94711,2.89,2.74,hotspot
+FL8,39.79964,-104.94597,2.75,2.41,hotspot
+FL9,39.79628,-104.95036,1.03,1.06,low
+FL10,39.79922,-104.95058,2.92,2.93,hotspot
+FL11,39.80001,-104.95218,1.65,1.64,other
+FL12,39.80161,-104.95214,1.67,1.61,other
+FL13,39.80261,-104.95294,1.27,1.23,low
+FL14,39.80408,-104.953,1.13,1.09,low
+FL15,39.80536,-104.95192,1.18,1.08,low
+FL16,39.80692,-104.94972,1.80,1.58,other

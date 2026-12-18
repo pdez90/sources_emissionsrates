@@ -1,0 +1,23 @@
+# Tank clusters near the Suncor south fence, convex hulls of OpenStreetMap tank outlines (vertices lon, lat), compiled by the project coordinator, relayed as text 18 Dec 2026. Cluster b ownership is unresolved (Phillips 66 and/or Suncor's Commerce City Products Terminal). T-71 and T-75 have no coordinates (likely SE corner of cluster a).
+cluster,description,n_tanks,vertex,lon,lat
+a,"Plant 1 south tanks, inside Suncor fence west of Brighton Blvd",32,1,-104.95249,39.79917
+a,,32,2,-104.94801,39.79873
+a,,32,3,-104.94729,39.79878
+a,,32,4,-104.94653,39.79937
+a,,32,5,-104.94617,39.79978
+a,,32,6,-104.94591,39.80013
+a,,32,7,-104.94615,39.80114
+a,,32,8,-104.94917,39.80125
+a,,32,9,-104.95165,39.80112
+b,"Tanks outside Suncor fence south-east of the hotspot, ownership unclear",27,1,-104.94504,39.79608
+b,,27,2,-104.94423,39.79597
+b,,27,3,-104.94156,39.79587
+b,,27,4,-104.94100,39.79599
+b,,27,5,-104.94087,39.79669
+b,,27,6,-104.94273,39.79967
+b,,27,7,-104.94428,39.79967
+b,,27,8,-104.94483,39.79966
+c,"Plant 2 tanks inside fence east of Brighton (box)",14,1,-104.94471,39.80022
+c,,14,2,-104.94076,39.80022
+c,,14,3,-104.94076,39.80109
+c,,14,4,-104.94471,39.80109
