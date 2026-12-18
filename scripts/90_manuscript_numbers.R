@@ -274,6 +274,23 @@ w("Step 68 frame; stagnation = hourly regional wind < 0.8 m/s. Top 5%/1% ranked 
 tab("Stagnation share by site (all hours)", "community_burden/stagnation_by_site.csv", "step 106", filter = 'regime == "stagnation" & window == "all hours"')
 tab("Network (8 primary sites), by regime", "community_burden/stagnation_network.csv", "step 106")
 
+w("## Review steps 108-121 (18 Dec 2026)"); w("")
+w("CM3 30 Dec 2024 - 31 Jan 2025 is excluded from every concentration statistic (R/config.R CONC_EXCLUDE; suspected instrument malfunction, step 121); EMIS_CONC_EXCLUDE=0 gives the January-included sensitivity.")
+tab("Step 108: stagnation thresholds, pooled", "community_burden/stagnation_thresholds_pooled.csv", "step 108")
+tab("Step 109: reconciliation, benzene", "reconciliation/benzene.csv", "step 109")
+tab("Step 109: reconciliation, H2S", "reconciliation/h2s.csv", "step 109")
+tab("Step 111: P66 sensitivity, CV and bootstrap", "p66_h2s_sensitivity/cv_bootstrap.csv", "step 111")
+tab("Step 113: reverse dominance (H5/S20) vs observations", "three_facility_osse/reverse_dominance_vs_obs.csv", "step 113")
+tab("Step 115: background vs enhancement by site (gain-corrected)", "background_vs_enhancement/site_metrics.csv", "step 115", filter = 'version %in% c("gain", "raw", "deming")')
+tab("Step 115: site ranks", "background_vs_enhancement/site_ranks.csv", "step 115")
+tab("Step 116: synchronized episodes at CM3-CM5, by class", "synchronized_episodes/class_summary.csv", "step 116")
+tab("Step 119: CM9 directional signal", "cm9_signal/summary.csv", "step 119")
+tab("Step 121: CM3 January, monthly history", "cm3_january/history_monthly.csv", "step 121")
+tab("Step 121: CM3 January, temperature tests", "cm3_january/temperature.csv", "step 121")
+tab("Step 121: CM3 January, co-pollutants", "cm3_january/copollutants.csv", "step 121")
+tab("Step 121: weekday vs weekend", "cm3_january/weekday_weekend.csv", "step 121")
+tab("Step 121: exact 7.00 ppb readings by site and month", "cm3_january/exact7_by_site_month.csv", "step 121", cols = c("site", "month", "valid", "exactly_7", "share_exactly_7"), filter = "exactly_7 > 0")
+
 # ================= draft claims register (coordinator list, 2026-12-17) =================
 w("## Draft claims register"); w("")
 w("Each entry: the value as the code gives it, and its source. 'computed here' = a small computation in this script on committed inputs; 'no code' = no script in the repo produces it."); w("")

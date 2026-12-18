@@ -4,7 +4,8 @@
 # Three versions of each series:
 #   raw       = reported values;
 #   gain      = raw / instrument gain (0.70 at the original sensors CM3, CM4, CM5, CM9; 1 at the T101 sites), as the paper;
-#   deming    = original sensors (raw - intercept) / slope with the CM4-vs-Birch Deming fit (results/key_numbers.json:
+#   deming    = CM4 only: (raw - intercept) / slope (other original sensors as gain); deming_illustrative = the same applied to
+#               every original sensor (CM3, CM4, CM5, CM9), shown for illustration only. The Deming fit is with the CM4-vs-Birch Deming fit (results/key_numbers.json:
 #               validation.cm4_deming_int, cm4_deming_slope; 2.57 ppb, 0.72); T101 sites and Birch unchanged.
 #               The intercept is measured only at CM4; applying it to CM3, CM5, CM9 is an assumption, which the monthly
 #               5th-percentile comparison below tests.
@@ -21,18 +22,19 @@
 OUT <- file.path(RESULTS, "background_vs_enhancement"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 KN <- jsonlite::fromJSON(file.path(RESULTS, "key_numbers.json")); DI <- KN$validation$cm4_deming_int; DS <- KN$validation$cm4_deming_slope
 ORIG <- c("CM3", "CM4", "CM5", "CM9")
-P <- apply_conc_exclusions(load_panel()); k <- P$t > as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST) & P$t <= as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST)
-tt <- P$t[k]; M <- P$h2s[k, SITE_LIST, drop = FALSE]
+P0 <- load_panel(); P <- apply_conc_exclusions(P0); k <- P$t > as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST) & P$t <= as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST)
+tt <- P$t[k]; M <- P$h2s[k, SITE_LIST, drop = FALSE]; M <- cbind(M, CM3_with_Jan = P0$h2s[k, "CM3"])   # sensitivity: CM3 January included
 M[tt < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA   # CM8 Q1 2025 masked, as in every estimate and step 68
 b5 <- birch_five_min(birch_load_1min()); M <- cbind(M, BIRCH = series_at(b5$t, b5$h2s, tt))
 E <- pmax(enhancement(M), 0)
 hb <- bin_end(tt, 3600); rows <- list()
 for (s in colnames(M)) {
-  g <- if (s %in% ORIG) CCND_GAIN else 1
+  g <- if (s %in% c(ORIG, "CM3_with_Jan")) CCND_GAIN else 1
   d <- data.table(h = hb, x = M[, s], e = E[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE), e = mean(e, na.rm = TRUE)), by = h][n >= 9]
-  for (v in c("raw", "gain", "deming")) {
-    lev <- switch(v, raw = d$x, gain = d$x/g, deming = if (s %in% ORIG) (d$x - DI)/DS else d$x)
-    en  <- switch(v, raw = d$e, gain = d$e/g, deming = if (s %in% ORIG) d$e/DS else d$e)
+  for (v in c("raw", "gain", "deming", "deming_illustrative")) {
+    dm <- (v == "deming" && s == "CM4") || (v == "deming_illustrative" && s %in% c(ORIG, "CM3_with_Jan"))
+    lev <- switch(v, raw = d$x, gain = d$x/g, if (dm) (d$x - DI)/DS else d$x/g)
+    en  <- switch(v, raw = d$e, gain = d$e/g, if (dm) d$e/DS else d$e/g)
     rows[[length(rows) + 1]] <- data.table(site = s, version = v, h = d$h, level = lev, enh = en) } }
 R <- rbindlist(rows); R[, month := format(h - 1, "%Y-%m", tz = TZ_MST)]
 PER <- list("2025" = c("2025-01", "2025-12"), "Feb-Dec 2025" = c("2025-02", "2025-12"), "Apr-Dec 2025" = c("2025-04", "2025-12"))
@@ -43,7 +45,7 @@ met <- rbindlist(lapply(names(PER), function(pn) { p <- PER[[pn]]
       frac_enh_gt2 = mean(enh[fe] > 2), frac_enh_gt5 = mean(enh[fe] > 5), frac_enh_gt10 = mean(enh[fe] > 10), max_enh = max(enh[fe])) }, by = .(site, version)] }))
 fwrite(met[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "site_metrics.csv"))
 MET <- c("mean", "median", "monthly_p05_median", "mean_enh", "frac_enh_gt2", "frac_enh_gt5", "frac_enh_gt10", "max_enh")
-rk <- met[site != "BIRCH"][, c(list(site = site), lapply(.SD, function(x) frank(-x, ties.method = "min"))), by = .(period, version), .SDcols = MET]
+rk <- met[!site %in% c("BIRCH", "CM3_with_Jan")][, c(list(site = site), lapply(.SD, function(x) frank(-x, ties.method = "min"))), by = .(period, version), .SDcols = MET]
 fwrite(rk, file.path(OUT, "site_ranks.csv"))
 mp <- R[version == "raw", .(p05 = quantile(level, 0.05, names = FALSE), p25 = quantile(level, 0.25, names = FALSE), p50 = median(level), hours = .N), by = .(site, month)]
 fwrite(mp[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "monthly_p05.csv"))

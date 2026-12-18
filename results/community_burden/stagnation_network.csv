@@ -1,28 +1,28 @@
 summary,period,window,regime,hours,share_of_hours,share_of_conc,share_of_enh,share_of_top5,share_of_top1,n_top5,n_top1
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,stagnation,18583,0.296,0.427,0.484,0.579,0.662,3142,630
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,transport,36807,0.586,0.417,0.394,0.285,0.254,3142,630
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,variable,346,0.00551,0.00266,0.00311,0.00159,0,3142,630
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,missing wind,7031,0.112,0.153,0.119,0.135,0.0841,3142,630
-median over the 8 primary sites,2025,all hours,stagnation,,0.285,0.434,0.459,0.632,0.761,,
-median over the 8 primary sites,2025,all hours,transport,,0.588,0.428,0.413,0.262,0.175,,
-median over the 8 primary sites,2025,all hours,variable,,0.00554,0.00297,0.00294,0.00115,0,,
-median over the 8 primary sites,2025,all hours,missing wind,,0.12,0.116,0.105,0.101,0.0465,,
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,stagnation,5510,0.215,0.315,0.349,0.44,0.475,636,160
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,transport,19285,0.754,0.668,0.633,0.55,0.525,636,160
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,variable,219,0.00856,0.00462,0.00562,0.00157,0,636,160
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,missing wind,571,0.0223,0.013,0.0124,0.00786,0,636,160
-median over the 8 primary sites,2025,daytime 08-18,stagnation,,0.216,0.325,0.38,0.526,0.77,,
-median over the 8 primary sites,2025,daytime 08-18,transport,,0.752,0.663,0.607,0.447,0.23,,
-median over the 8 primary sites,2025,daytime 08-18,variable,,0.00858,0.00694,0.0076,0,0,,
-median over the 8 primary sites,2025,daytime 08-18,missing wind,,0.0233,0.0147,0.0141,0,0,,
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,stagnation,13073,0.352,0.467,0.531,0.614,0.726,2506,470
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,transport,17522,0.471,0.33,0.311,0.217,0.162,2506,470
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,variable,127,0.00342,0.00197,0.00224,0.0016,0,2506,470
-pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,missing wind,6460,0.174,0.202,0.156,0.168,0.113,2506,470
-median over the 8 primary sites,2025,night,stagnation,,0.333,0.484,0.505,0.655,0.754,,
-median over the 8 primary sites,2025,night,transport,,0.473,0.331,0.324,0.184,0.0898,,
-median over the 8 primary sites,2025,night,variable,,0.00355,0.00168,0.00171,0.00124,0,,
-median over the 8 primary sites,2025,night,missing wind,,0.189,0.147,0.13,0.111,0.0566,,
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,stagnation,18401,0.297,0.446,0.504,0.595,0.624,3105,623
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,transport,36556,0.589,0.42,0.395,0.274,0.233,3105,623
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,variable,346,0.00558,0.00301,0.00355,0.00161,0,3105,623
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,all hours,missing wind,6725,0.108,0.132,0.0974,0.13,0.143,3105,623
+median over the 8 primary sites,2025,all hours,stagnation,,0.286,0.434,0.459,0.632,0.761,,
+median over the 8 primary sites,2025,all hours,transport,,0.59,0.433,0.421,0.262,0.175,,
+median over the 8 primary sites,2025,all hours,variable,,0.00554,0.00297,0.00302,0.00115,0,,
+median over the 8 primary sites,2025,all hours,missing wind,,0.118,0.116,0.105,0.101,0.0465,,
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,stagnation,5384,0.213,0.281,0.305,0.451,0.489,452,94
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,transport,19106,0.756,0.695,0.669,0.535,0.511,452,94
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,variable,219,0.00866,0.00621,0.00807,0.00221,0,452,94
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,daytime 08-18,missing wind,571,0.0226,0.0175,0.0178,0.0111,0,452,94
+median over the 8 primary sites,2025,daytime 08-18,stagnation,,0.216,0.265,0.332,0.526,0.77,,
+median over the 8 primary sites,2025,daytime 08-18,transport,,0.754,0.712,0.639,0.447,0.23,,
+median over the 8 primary sites,2025,daytime 08-18,variable,,0.00859,0.007,0.00838,0,0,,
+median over the 8 primary sites,2025,daytime 08-18,missing wind,,0.0236,0.0147,0.0155,0,0,,
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,stagnation,13017,0.354,0.491,0.556,0.619,0.648,2653,529
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,transport,17450,0.475,0.343,0.324,0.229,0.183,2653,529
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,variable,127,0.00346,0.00212,0.00238,0.00151,0,2653,529
+pooled over the 8 primary CCND sites (each site's own top 5%/1%),2025,night,missing wind,6154,0.167,0.163,0.118,0.15,0.168,2653,529
+median over the 8 primary sites,2025,night,stagnation,,0.334,0.484,0.505,0.655,0.754,,
+median over the 8 primary sites,2025,night,transport,,0.474,0.366,0.348,0.198,0.12,,
+median over the 8 primary sites,2025,night,variable,,0.00356,0.00198,0.00189,0.00124,0,,
+median over the 8 primary sites,2025,night,missing wind,,0.188,0.147,0.13,0.111,0.0566,,
 pooled over the 8 primary CCND sites (each site's own top 5%/1%),Apr-Dec 2025,all hours,stagnation,15428,0.317,0.525,0.572,0.7,0.814,2436,490
 pooled over the 8 primary CCND sites (each site's own top 5%/1%),Apr-Dec 2025,all hours,transport,31762,0.653,0.451,0.404,0.281,0.176,2436,490
 pooled over the 8 primary CCND sites (each site's own top 5%/1%),Apr-Dec 2025,all hours,variable,346,0.00711,0.00398,0.00442,0.00164,0,2436,490
