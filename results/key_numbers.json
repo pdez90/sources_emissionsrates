@@ -469,5 +469,14 @@
     "pooled_pct_conc_in_transport": 41.703803,
     "pooled_hite_pct_of_conc": 3.072721,
     "pooled_unattributed_pct_of_conc": 94.927608
+  },
+  "three_facility_osse": {
+    "nrep": 30,
+    "suncor_grid_points": 75,
+    "runtime_min": 28.9
+  },
+  "q1_2025_check": {
+    "hite_q1_dropped": 21.163284,
+    "t101_q1_dropped": 16.212756
   }
 }

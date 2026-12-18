@@ -64,7 +64,7 @@ FWD <- rbindlist(lapply(names(INV), function(n) { pr <- fwd(INV[[n]]); rbind(dat
 fwrite(FWD[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "inventory_forward.csv"))
 CONTR <- rbindlist(lapply(c("P66_TRI", "P66_NEI", "NuStar", "Suncor_uniform_0.60", "Suncor_southtanks_0.60"), function(n) data.table(inventory = n, sampler = FM$sampler, ugm3 = fwd(INV[[n]]))))
 fwrite(dcast(CONTR, sampler ~ inventory, value.var = "ugm3")[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 3) else x)], file.path(OUT, "inventory_contributions.csv"))
-ffit <- function(cols, y) { X <- cbind(b0 = 1, as.matrix(FM[, cols, with = FALSE])); f <- nnls::nnls(X, y); p <- drop(X %*% f$x)
+ffit <- function(cols, y) { X <- cbind(b0 = 1, as.matrix(FM[, cols, with = FALSE])); f <- nnls::nnls(X, y); p <- setNames(drop(X %*% f$x), names(y))
   cv <- sapply(seq_along(y), function(i) { g <- nnls::nnls(X[-i, , drop = FALSE], y[-i]); sum(X[i, ]*g$x) })
   data.table(shapes = paste(cols, collapse = " + "), b0_ugm3 = f$x[1], t(setNames(f$x[-1]*TPY_PER_GS, paste0("Q_tpy_", cols))), R2 = 1 - sum((y - p)^2)/sum((y - mean(y))^2),
              RMSE = sqrt(mean((y - p)^2)), LOO_RMSE = sqrt(mean((y - cv)^2)), pred_hot_low_ratio = mean(p[hot])/mean(p[low])) }

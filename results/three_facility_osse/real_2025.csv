@@ -1,0 +1,19 @@
+geometry,estimator,target,Q_tpy,lo,hi,n_sites,CM2,by_site
+repo,zeros-retained (median over sites),Hite,20.67,17.8,22.5,8,20.1,CM1 21.2; CM2 20.1; CM3 43.6; CM4 21.5; CM5 44.8; CM7 16.5; CM8 15.9; CM10 14.0
+repo,zeros-retained (median over sites),Suncor,5.316,4.531,6.467,8,5.041,CM1 5.6; CM2 5.0; CM3 10.0; CM4 9.4; CM5 8.8; CM7 4.3; CM8 4.0; CM10 3.2
+repo,zeros-retained (median over sites),P66,7.579,6.652,9.714,8,1.897,CM1 7.6; CM2 1.9; CM3 23.3; CM4 21.6; CM5 18.2; CM7 5.5; CM8 7.5; CM10 7.5
+repo,zeros-retained (median over sites),Suncor + P66,7.707,6.662,9.17,8,3.811,CM1 9.7; CM2 3.8; CM3 22.9; CM4 12.3; CM5 17.8; CM7 5.7; CM8 4.1; CM10 5.0
+repo,NNLS,Hite,11.95,,,,,
+repo,NNLS,Suncor,3.155,,,,,
+repo,NNLS,P66,5.298,,,,,
+repo,NNLS,Suncor + P66,8.453,,,,,
+repo,NNLS,Asphalt,21.15,,,,,
+matched,zeros-retained (median over sites),Hite,19.59,18.11,23.3,8,19.65,CM1 32.2; CM2 19.7; CM3 45.6; CM4 19.4; CM5 48.3; CM7 19.5; CM8 14.0; CM10 12.6
+matched,zeros-retained (median over sites),Suncor,9.228,6.759,12.08,7,5.477,CM1 9.2; CM2 5.5; CM3 13.7; CM4 14.3; CM5 13.1; CM8 5.3; CM10 5.9
+matched,zeros-retained (median over sites),P66,8.874,7.584,11.03,8,1.246,CM1 8.2; CM2 1.2; CM3 22.7; CM4 22.8; CM5 18.2; CM7 5.5; CM8 9.5; CM10 8.1
+matched,zeros-retained (median over sites),Suncor + P66,6.978,6.008,8.256,8,3.896,CM1 7.8; CM2 3.9; CM3 23.7; CM4 14.8; CM5 18.1; CM7 5.6; CM8 5.1; CM10 6.1
+matched,NNLS,Hite,11.46,,,,,
+matched,NNLS,Suncor,5.77,,,,,
+matched,NNLS,P66,4.361,,,,,
+matched,NNLS,Suncor + P66,10.13,,,,,
+matched,NNLS,Asphalt,20.91,,,,,
