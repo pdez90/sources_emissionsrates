@@ -1,0 +1,108 @@
+group,lat,lon,n_devices,note,brg_from_cm9,dist_from_cm9
+Struct,39.803183,-104.956756,4,METERING FACILITY; MANHOLE; SIPHON INLET; SIPHON OUTLET,13.73,2120
+Struct,39.804751,-104.967575,1,MANHOLE,349.3,2273
+Struct,39.80154,-104.958364,1,MANHOLE,11.02,1913
+Struct,39.807133,-104.95832,1,MANHOLE,8.417,2523
+Struct,39.804029,-104.964056,1,MANHOLE,356.8,2157
+Struct,39.801786,-104.957604,2,MANHOLE,12.74,1953
+Struct,39.796404,-104.963365,1,MANHOLE,357.3,1312
+Struct,39.805359,-104.959542,1,MANHOLE,6.57,2315
+Struct,39.806864,-104.960257,3,DIVERSION STRUCTURE SIPHON INLET; STOP LOG,4.723,2475
+Struct,39.803716,-104.962795,1,MANHOLE,359.6,2119
+Struct,39.80746,-104.958446,5,DIVERSION STRUCTURE SIPHON OUTLET; METERING FACILITY; STOP LOG,8.06,2558
+Struct,39.805877,-104.960466,1,MANHOLE,4.508,2365
+Struct,39.808422,-104.958308,3,METERING FACILITY,7.991,2665
+Struct,39.802037,-104.957262,7,DIVERSION STRUCTURE SIPHON INLET; STOP LOG; SIPHON POINT OF INFLECTION,13.38,1987
+Struct,39.804936,-104.960843,1,MANHOLE,3.9,2259
+Struct,39.79497,-104.965039,1,MANHOLE,349.9,1170
+Struct,39.799612,-104.96105,1,MANHOLE,4.668,1671
+Struct,39.804271,-104.965073,1,MANHOLE,354.5,2190
+Struct,39.79755,-104.963346,1,MANHOLE,357.6,1438
+Struct,39.806525,-104.958005,1,CLEANOUT,9.268,2461
+Struct,39.804566,-104.966465,2,MANHOLE; METERING FACILITY,351.6,2237
+Struct,39.802715,-104.956296,1,CLEANOUT,15.12,2080
+Struct,39.802346,-104.957101,7,DIVERSION STRUCTURE SIPHON OUTLET; STOP LOG; SIPHON POINT OF INFLECTION,13.54,2023
+Struct,39.797809,-104.961697,1,MANHOLE,3.148,1468
+Struct,39.808838,-104.957615,2,SIPHON OUTLET,9.093,2719
+Struct,39.808754,-104.957864,2,METERING FACILITY,8.679,2706
+Struct,39.808722,-104.958246,1,BLIND CONNECTION,8.005,2698
+Struct,39.80698,-104.959922,2,SIPHON POINT OF INFLECTION,5.355,2490
+Struct,39.807186,-104.959313,4,SIPHON POINT OF INFLECTION,6.486,2518
+Struct,39.800532,-104.95922,7,STOP LOG; SIPHON POINT OF INFLECTION; DIVERSION STRUCTURE SIPHON OUTLET,9.4,1791
+Struct,39.809101,-104.954405,3,CLEANOUT; WEIR STRUCTURE; SIPHON POINT OF INFLECTION,14.55,2804
+Struct,39.799679,-104.959909,7,STOP LOG; DIVERSION STRUCTURE SIPHON INLET; SIPHON POINT OF INFLECTION,7.949,1689
+Struct,39.808838,-104.954285,1,SIPHON POINT OF INFLECTION,14.9,2778
+Struct,39.808775,-104.954869,1,SIPHON POINT OF INFLECTION,13.94,2759
+Struct,39.809147,-104.951951,3,SIPHON POINT OF INFLECTION; WEIR STRUCTURE; CLEANOUT,18.58,2868
+Struct,39.809113,-104.956092,3,WEIR STRUCTURE; SIPHON POINT OF INFLECTION; CLEANOUT,11.65,2772
+Struct,39.80731,-104.958944,4,SIPHON POINT OF INFLECTION,7.16,2536
+Struct,39.808273,-104.958595,1,MANHOLE,7.514,2645
+Struct,39.808421,-104.957858,1,BLIND CONNECTION,8.809,2670
+Struct,39.805234,-104.957164,1,MANHOLE,11.58,2334
+Struct,39.802648,-104.959627,1,MANHOLE,7.339,2017
+Struct,39.804266,-104.961698,1,MANHOLE,2.118,2181
+Line,39.76684,-104.994878,,"Platte River interceptor, 100 m element",234.6,3381
+Line,39.767121,-104.993881,,"Platte River interceptor, 100 m element",234.2,3294
+Line,39.767252,-104.992733,,"Platte River interceptor, 100 m element",233.4,3206
+Line,39.768087,-104.992295,,"Platte River interceptor, 100 m element",234.3,3121
+Line,39.768925,-104.991859,,"Platte River interceptor, 100 m element",235.3,3037
+Line,39.769694,-104.991244,,"Platte River interceptor, 100 m element",236.1,2946
+Line,39.770445,-104.990592,,"Platte River interceptor, 100 m element",236.9,2854
+Line,39.771236,-104.990039,,"Platte River interceptor, 100 m element",237.9,2767
+Line,39.771913,-104.989264,,"Platte River interceptor, 100 m element",238.5,2671
+Line,39.772591,-104.988489,,"Platte River interceptor, 100 m element",239.1,2576
+Line,39.773185,-104.987608,,"Platte River interceptor, 100 m element",239.5,2477
+Line,39.773772,-104.986718,,"Platte River interceptor, 100 m element",239.9,2379
+Line,39.774374,-104.985846,,"Platte River interceptor, 100 m element",240.5,2281
+Line,39.77498,-104.984977,,"Platte River interceptor, 100 m element",241,2184
+Line,39.7758,-104.984716,,"Platte River interceptor, 100 m element",242.9,2121
+Line,39.776458,-104.984373,,"Platte River interceptor, 100 m element",244.3,2063
+Line,39.776485,-104.983204,,"Platte River interceptor, 100 m element",243.1,1972
+Line,39.776501,-104.982035,,"Platte River interceptor, 100 m element",241.8,1882
+Line,39.776501,-104.980866,,"Platte River interceptor, 100 m element",240.3,1795
+Line,39.776923,-104.980218,,"Platte River interceptor, 100 m element",240.7,1723
+Line,39.777827,-104.980168,,"Platte River interceptor, 100 m element",243.6,1673
+Line,39.778014,-104.979078,,"Platte River interceptor, 100 m element",242.8,1580
+Line,39.778567,-104.978475,,"Platte River interceptor, 100 m element",244,1507
+Line,39.779447,-104.978205,,"Platte River interceptor, 100 m element",247,1446
+Line,39.78034,-104.978105,,"Platte River interceptor, 100 m element",250.6,1402
+Line,39.781244,-104.978152,,"Platte River interceptor, 100 m element",254.6,1376
+Line,39.781886,-104.977869,,"Platte River interceptor, 100 m element",257.3,1335
+Line,39.781909,-104.977167,,"Platte River interceptor, 100 m element",256.8,1276
+Line,39.781907,-104.978337,,"Platte River interceptor, 100 m element",257.7,1374
+Line,39.781904,-104.979506,,"Platte River interceptor, 100 m element",258.5,1472
+Line,39.781908,-104.980676,,"Platte River interceptor, 100 m element",259.3,1570
+Line,39.781915,-104.981845,,"Platte River interceptor, 100 m element",259.9,1668
+Line,39.781994,-104.982993,,"Platte River interceptor, 100 m element",260.8,1763
+Line,39.782008,-104.984158,,"Platte River interceptor, 100 m element",261.3,1861
+Line,39.782,-104.985328,,"Platte River interceptor, 100 m element",261.7,1960
+Line,39.781986,-104.986497,,"Platte River interceptor, 100 m element",262.1,2060
+Line,39.784174,-104.975909,,"Platte River interceptor, 100 m element",267.9,1135
+Line,39.785068,-104.97573,,"Platte River interceptor, 100 m element",272.9,1121
+Line,39.785962,-104.975552,,"Platte River interceptor, 100 m element",278,1115
+Line,39.786743,-104.975042,,"Platte River interceptor, 100 m element",282.9,1088
+Line,39.787447,-104.974308,,"Platte River interceptor, 100 m element",287.8,1048
+Line,39.788151,-104.973575,,"Platte River interceptor, 100 m element",293.1,1016
+Line,39.788749,-104.972699,,"Platte River interceptor, 100 m element",298.4,977.4
+Line,39.789357,-104.97189,,"Platte River interceptor, 100 m element",303.9,952.9
+Line,39.789969,-104.97103,,"Platte River interceptor, 100 m element",309.9,934.6
+Line,39.790577,-104.970163,,"Platte River interceptor, 100 m element",316,926.1
+Line,39.791179,-104.969291,,"Platte River interceptor, 100 m element",322.2,927.6
+Line,39.791818,-104.96848,,"Platte River interceptor, 100 m element",328.1,946
+Line,39.792624,-104.967948,,"Platte River interceptor, 100 m element",333,1001
+Line,39.793408,-104.967449,,"Platte River interceptor, 100 m element",337.2,1062
+Line,39.793574,-104.966379,,"Platte River interceptor, 100 m element",342.2,1048
+Line,39.7943,-104.965682,,"Platte River interceptor, 100 m element",346.4,1109
+Line,39.795022,-104.964978,,"Platte River interceptor, 100 m element",350.2,1175
+Line,39.795694,-104.964194,,"Platte River interceptor, 100 m element",353.8,1239
+Line,39.796365,-104.96341,,"Platte River interceptor, 100 m element",357.1,1308
+Line,39.797032,-104.96262,,"Platte River interceptor, 100 m element",0.07185,1380
+Line,39.797698,-104.961829,,"Platte River interceptor, 100 m element",2.732,1455
+Line,39.798418,-104.961121,,"Platte River interceptor, 100 m element",4.842,1538
+Line,39.799148,-104.960431,,"Platte River interceptor, 100 m element",6.678,1625
+Line,39.799853,-104.959769,,"Platte River interceptor, 100 m element",8.259,1709
+Line,39.800578,-104.959161,,"Platte River interceptor, 100 m element",9.531,1797
+Line,39.801339,-104.95853,,"Platte River interceptor, 100 m element",10.72,1889
+Line,39.801788,-104.957612,,"Platte River interceptor, 100 m element",12.71,1953
+Line,39.802347,-104.957117,,"Platte River interceptor, 100 m element",13.5,2023
+Line,39.803177,-104.956731,,"Platte River interceptor, 100 m element",13.79,2120

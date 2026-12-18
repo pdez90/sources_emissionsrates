@@ -1,0 +1,5 @@
+bearing_rotation_deg,days_in_sector,mean_in_sector,mean_other,diff
+0,2,0.5062,0.1454,0.3608
+90,4,0.1454,0.5062,-0.3608
+180,0,,0.2657,
+270,0,,0.2657,

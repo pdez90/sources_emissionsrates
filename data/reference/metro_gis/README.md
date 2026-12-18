@@ -18,5 +18,7 @@ Files (coded values decoded from the layers' subtype/field domains into *_name p
 - metro_sewer_devices.geojson: 871 points: 586 manholes, 79 stop logs, 54 siphon points of inflection, 34 metering
   facilities, 23 force-main points of inflection, 34 diversion structures, 19 weir structures, 1 lift station, others.
   No vent or odour-control layer is published.
-- metro_sewer_lines.geojson: 946 segments: 718 interceptor gravity mains, 109 siphon mains, 100 weirs, 19 force mains.
+- metro_sewer_lines.geojson: 946 segments (attributes only: the service returns no geometry for this layer, as
+  GeoJSON or Esri JSON, with or without maxAllowableOffset/quantization, rechecked 18 Dec 2026; step 122 traces the
+  Platte River interceptor through its devices instead): 718 interceptor gravity mains, 109 siphon mains, 100 weirs, 19 force mains.
 These are Metro's interceptors only; local collector sewers owned by Denver, Commerce City etc. are not in this service.

@@ -1,0 +1,15 @@
+model,source,t_per_yr,lo,hi
+a Hite,Suncor,2.17,1.315,2.981
+a Hite,Asphalt,3.685,0.7472,7.158
+a Hite,Hite,8.536,6.723,10.35
+b Struct,Suncor,2.243,1.41,3.055
+b Struct,Asphalt,0,0,2.078
+b Struct,Struct,15.49,13.18,17.89
+c Hite+Struct,Suncor,2.268,1.435,3.087
+c Hite+Struct,Asphalt,0,0,2.151
+c Hite+Struct,Hite,2.544,0.4813,4.777
+c Hite+Struct,Struct,14.16,11.25,17.19
+d Hite+Line,Suncor,2.184,1.344,2.994
+d Hite+Line,Asphalt,0,0,3.459
+d Hite+Line,Hite,5.954,4.201,7.965
+d Hite+Line,Line,19.42,15.11,23.28

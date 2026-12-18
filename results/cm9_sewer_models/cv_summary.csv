@@ -1,0 +1,21 @@
+variant,site,model,heldout_mse,skill_vs_baseline
+fit with CM9,CM9,0 baseline,9.862,0
+fit with CM9,other (pooled),0 baseline,3.087,0
+fit without CM9,CM9,0 baseline,11.48,0
+fit without CM9,other (pooled),0 baseline,3.086,0
+fit with CM9,CM9,a Hite,9.521,0.03454
+fit with CM9,other (pooled),a Hite,2.98,0.03487
+fit without CM9,CM9,a Hite,11.07,0.03592
+fit without CM9,other (pooled),a Hite,2.976,0.0356
+fit with CM9,CM9,b Struct,8.774,0.1103
+fit with CM9,other (pooled),b Struct,2.817,0.08755
+fit without CM9,CM9,b Struct,10.22,0.1099
+fit without CM9,other (pooled),b Struct,2.809,0.08965
+fit with CM9,CM9,c Hite+Struct,8.779,0.1098
+fit with CM9,other (pooled),c Hite+Struct,2.809,0.09029
+fit without CM9,CM9,c Hite+Struct,10.22,0.11
+fit without CM9,other (pooled),c Hite+Struct,2.801,0.0923
+fit with CM9,CM9,d Hite+Line,9.159,0.07125
+fit with CM9,other (pooled),d Hite+Line,2.915,0.05574
+fit without CM9,CM9,d Hite+Line,10.38,0.09625
+fit without CM9,other (pooled),d Hite+Line,2.911,0.05667

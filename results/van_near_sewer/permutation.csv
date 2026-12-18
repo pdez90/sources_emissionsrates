@@ -1,0 +1,3 @@
+target,control_discs,target_mean_day_enh,share_controls_ge_target,target_share_days_gt2,share_controls_ge_target_gt2,control_mean_day_enh_median
+CM9-bearing structures (250 m),1,0.2657,1,0,1,0.6582
+Platte interceptor elements (250 m),107,0.1985,0.1589,0.03922,0.04673,0.0318

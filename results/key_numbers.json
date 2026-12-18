@@ -478,5 +478,14 @@
   "q1_2025_check": {
     "hite_q1_dropped": 21.163284,
     "t101_q1_dropped": 16.212756
+  },
+  "calibration": {
+    "nrep": 1,
+    "runtime_min": 1.7
+  },
+  "boundary_layer": {
+    "hours": 76004,
+    "night_coef_M0": 0.472,
+    "night_coef_M3": 0.025
   }
 }
