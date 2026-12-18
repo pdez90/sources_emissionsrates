@@ -1,6 +1,6 @@
 # Model-free checks on the fence contrasts: S-wind split (Hite plume can reach the north fence from SSW),
 # crosswind placebo contrasts (fence pairs side by side relative to the wind), and wind-speed dependence.
-suppressMessages(library(data.table)); BASE <- Sys.getenv("SUNCOR_BASE", file.path(Sys.getenv("EMIS_REPO", getwd()), "suncor"))
+suppressMessages(library(data.table)); set.seed(4); BASE <- Sys.getenv("SUNCOR_BASE", file.path(Sys.getenv("EMIS_REPO", getwd()), "suncor"))
 W <- readRDS(file.path(BASE, "processed", "fenceline_5min.rds"))
 W[, `:=`(hr = as.POSIXlt(t_mst, tz = "UTC")$hour, day = as.Date(t_mst), ws = ws_mph*0.44704)][, wk := format(day, "%G-%V")]
 W[, period := fifelse(hr >= 9 & hr < 17, "day", fifelse(hr >= 20 | hr < 6, "night", "transition"))]

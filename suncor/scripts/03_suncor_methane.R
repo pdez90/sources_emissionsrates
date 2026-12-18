@@ -60,7 +60,7 @@ OFFW <- D[ws > 4 & hr >= 9 & hr < 17 & is.finite(dev), .(offw = median(dev), nw 
 OFFG <- D[ws > 4 & hr >= 9 & hr < 17 & is.finite(dev), .(offg = median(dev)), by = path]
 D <- merge(D, OFFW, by = c("path", "wk"), all.x = TRUE); D <- merge(D, OFFG, by = "path")
 D[, off := fifelse(!is.na(nw) & nw >= 24, offw, offg)][, y := ch4 - off]
-fwrite(D[, .(off_week_median = median(off), off_week_p10 = quantile(off, .1), off_week_p90 = quantile(off, .9), off_global = offg[1]), by = path], file.path(OUT, "path_offsets_ch4.csv"))
+fwrite(D[, .(off_week_median = median(off), off_week_p10 = quantile(off, .1), off_week_p90 = quantile(off, .9), off_global = offg[1]), by = path], file.path(OUT, sprintf("path_offsets_ch4_H%g%s.csv", H_SUN, if (is.null(ALT)) "" else paste0("_", sub("\\.rds$", "", ALT$file), "_", ALT$col))))   # run-specific file name: runs no longer overwrite each other
 D[, devb := but - median(but, na.rm = TRUE), by = t_unix]
 OB <- D[ws > 4 & hr >= 9 & hr < 17 & is.finite(devb), .(offb = median(devb)), by = .(path, wk)]
 D <- merge(D, OB, by = c("path", "wk"), all.x = TRUE); D[, yb := but - fifelse(is.na(offb), 0, offb)]
