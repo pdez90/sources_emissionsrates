@@ -1,111 +1,111 @@
 variant,site,model,heldout_mse,skill_vs_baseline
-fit with CM9,CM9,0 baseline,9.862,0
-fit with CM9,other (pooled),0 baseline,3.087,0
-fit with CM9,CM1,0 baseline,0.1208,0
-fit with CM9,CM10,0 baseline,1.832,0
-fit with CM9,CM2,0 baseline,7.259,0
+fit with CM9,CM9,0 baseline,9.877,0
+fit with CM9,other (pooled),0 baseline,3.084,0
+fit with CM9,CM1,0 baseline,0.1209,0
+fit with CM9,CM10,0 baseline,1.83,0
+fit with CM9,CM2,0 baseline,7.238,0
 fit with CM9,CM3,0 baseline,2.218,0
-fit with CM9,CM4,0 baseline,4.573,0
-fit with CM9,CM5,0 baseline,3.101,0
-fit with CM9,CM6,0 baseline,2.872,0
+fit with CM9,CM4,0 baseline,4.574,0
+fit with CM9,CM5,0 baseline,3.102,0
+fit with CM9,CM6,0 baseline,2.871,0
 fit with CM9,CM7,0 baseline,0.2447,0
-fit with CM9,CM8,0 baseline,5.785,0
-fit without CM9,CM9,0 baseline,11.48,0
-fit without CM9,other (pooled),0 baseline,3.086,0
-fit without CM9,CM1,0 baseline,0.1206,0
+fit with CM9,CM8,0 baseline,5.777,0
+fit without CM9,CM9,0 baseline,11.49,0
+fit without CM9,other (pooled),0 baseline,3.082,0
+fit without CM9,CM1,0 baseline,0.1205,0
 fit without CM9,CM10,0 baseline,1.825,0
-fit without CM9,CM2,0 baseline,7.278,0
+fit without CM9,CM2,0 baseline,7.259,0
 fit without CM9,CM3,0 baseline,2.219,0
-fit without CM9,CM4,0 baseline,4.567,0
+fit without CM9,CM4,0 baseline,4.565,0
 fit without CM9,CM5,0 baseline,3.099,0
-fit without CM9,CM6,0 baseline,2.895,0
-fit without CM9,CM7,0 baseline,0.2453,0
-fit without CM9,CM8,0 baseline,5.735,0
-fit with CM9,CM9,a Hite,9.521,0.03454
-fit with CM9,other (pooled),a Hite,2.98,0.03487
-fit with CM9,CM1,a Hite,0.1216,-0.006546
-fit with CM9,CM10,a Hite,1.696,0.0742
-fit with CM9,CM2,a Hite,6.988,0.03724
-fit with CM9,CM3,a Hite,2.223,-0.002159
-fit with CM9,CM4,a Hite,4.41,0.0357
-fit with CM9,CM5,a Hite,3.1,0.0003439
-fit with CM9,CM6,a Hite,2.808,0.02236
-fit with CM9,CM7,a Hite,0.2407,0.01661
-fit with CM9,CM8,a Hite,5.357,0.07391
-fit without CM9,CM9,a Hite,11.07,0.03592
-fit without CM9,other (pooled),a Hite,2.976,0.0356
-fit without CM9,CM1,a Hite,0.12,0.004901
-fit without CM9,CM10,a Hite,1.701,0.06813
-fit without CM9,CM2,a Hite,6.968,0.0426
-fit without CM9,CM3,a Hite,2.224,-0.002432
-fit without CM9,CM4,a Hite,4.42,0.03222
-fit without CM9,CM5,a Hite,3.098,0.0003122
-fit without CM9,CM6,a Hite,2.824,0.0244
-fit without CM9,CM7,a Hite,0.2401,0.02114
-fit without CM9,CM8,a Hite,5.314,0.07356
-fit with CM9,CM9,b Struct,8.774,0.1103
-fit with CM9,other (pooled),b Struct,2.817,0.08755
-fit with CM9,CM1,b Struct,0.1276,-0.05619
-fit with CM9,CM10,b Struct,1.737,0.05183
-fit with CM9,CM2,b Struct,5.823,0.1979
-fit with CM9,CM3,b Struct,2.227,-0.004006
-fit with CM9,CM4,b Struct,4.386,0.04092
-fit with CM9,CM5,b Struct,3.105,-0.001141
-fit with CM9,CM6,b Struct,2.826,0.01617
-fit with CM9,CM7,b Struct,0.247,-0.009157
-fit with CM9,CM8,b Struct,5.119,0.1151
-fit without CM9,CM9,b Struct,10.22,0.1099
-fit without CM9,other (pooled),b Struct,2.809,0.08965
-fit without CM9,CM1,b Struct,0.1243,-0.03104
-fit without CM9,CM10,b Struct,1.727,0.05383
-fit without CM9,CM2,b Struct,5.76,0.2087
-fit without CM9,CM3,b Struct,2.224,-0.002368
-fit without CM9,CM4,b Struct,4.401,0.03638
-fit without CM9,CM5,b Struct,3.1,-0.0004308
-fit without CM9,CM6,b Struct,2.796,0.03403
-fit without CM9,CM7,b Struct,0.2436,0.006823
-fit without CM9,CM8,b Struct,5.151,0.1018
-fit with CM9,CM9,c Hite+Struct,8.779,0.1098
-fit with CM9,other (pooled),c Hite+Struct,2.809,0.09029
-fit with CM9,CM1,c Hite+Struct,0.1292,-0.06918
-fit with CM9,CM10,c Hite+Struct,1.727,0.05705
-fit with CM9,CM2,c Hite+Struct,5.78,0.2038
-fit with CM9,CM3,c Hite+Struct,2.23,-0.005324
-fit with CM9,CM4,c Hite+Struct,4.375,0.04329
-fit with CM9,CM5,c Hite+Struct,3.11,-0.002583
-fit with CM9,CM6,c Hite+Struct,2.812,0.021
-fit with CM9,CM7,c Hite+Struct,0.2491,-0.01778
-fit with CM9,CM8,c Hite+Struct,5.104,0.1176
-fit without CM9,CM9,c Hite+Struct,10.22,0.11
-fit without CM9,other (pooled),c Hite+Struct,2.801,0.0923
-fit without CM9,CM1,c Hite+Struct,0.1255,-0.04118
-fit without CM9,CM10,c Hite+Struct,1.713,0.06143
-fit without CM9,CM2,c Hite+Struct,5.741,0.2111
-fit without CM9,CM3,c Hite+Struct,2.227,-0.003625
-fit without CM9,CM4,c Hite+Struct,4.385,0.03987
-fit without CM9,CM5,c Hite+Struct,3.104,-0.0017
-fit without CM9,CM6,c Hite+Struct,2.784,0.03819
-fit without CM9,CM7,c Hite+Struct,0.2452,0.000338
-fit without CM9,CM8,c Hite+Struct,5.116,0.1079
-fit with CM9,CM9,d Hite+Line,9.159,0.07125
-fit with CM9,other (pooled),d Hite+Line,2.915,0.05574
-fit with CM9,CM1,d Hite+Line,0.1211,-0.00247
-fit with CM9,CM10,d Hite+Line,1.671,0.08744
-fit with CM9,CM2,d Hite+Line,6.359,0.124
-fit with CM9,CM3,d Hite+Line,2.226,-0.00332
-fit with CM9,CM4,d Hite+Line,4.403,0.03736
-fit with CM9,CM5,d Hite+Line,3.103,-0.0005756
-fit with CM9,CM6,d Hite+Line,2.823,0.01699
-fit with CM9,CM7,d Hite+Line,0.2375,0.02949
-fit with CM9,CM8,d Hite+Line,5.54,0.04223
-fit without CM9,CM9,d Hite+Line,10.38,0.09625
-fit without CM9,other (pooled),d Hite+Line,2.911,0.05667
-fit without CM9,CM1,d Hite+Line,0.1196,0.007987
-fit without CM9,CM10,d Hite+Line,1.662,0.08925
-fit without CM9,CM2,d Hite+Line,6.402,0.1204
-fit without CM9,CM3,d Hite+Line,2.224,-0.002343
-fit without CM9,CM4,d Hite+Line,4.402,0.03618
-fit without CM9,CM5,d Hite+Line,3.099,4.469e-05
-fit without CM9,CM6,d Hite+Line,2.825,0.02421
-fit without CM9,CM7,d Hite+Line,0.2369,0.03435
-fit without CM9,CM8,d Hite+Line,5.447,0.05023
+fit without CM9,CM6,0 baseline,2.898,0
+fit without CM9,CM7,0 baseline,0.2454,0
+fit without CM9,CM8,0 baseline,5.72,0
+fit with CM9,CM9,a Hite,9.427,0.04553
+fit with CM9,other (pooled),a Hite,2.922,0.05259
+fit with CM9,CM1,a Hite,0.1229,-0.01629
+fit with CM9,CM10,a Hite,1.709,0.06581
+fit with CM9,CM2,a Hite,6.512,0.1003
+fit with CM9,CM3,a Hite,2.225,-0.002882
+fit with CM9,CM4,a Hite,4.396,0.03897
+fit with CM9,CM5,a Hite,3.103,-0.0004165
+fit with CM9,CM6,a Hite,2.81,0.02118
+fit with CM9,CM7,a Hite,0.2421,0.01061
+fit with CM9,CM8,a Hite,5.374,0.06974
+fit without CM9,CM9,a Hite,10.88,0.05345
+fit without CM9,other (pooled),a Hite,2.918,0.0531
+fit without CM9,CM1,a Hite,0.121,-0.004637
+fit without CM9,CM10,a Hite,1.714,0.06073
+fit without CM9,CM2,a Hite,6.516,0.1024
+fit without CM9,CM3,a Hite,2.227,-0.003584
+fit without CM9,CM4,a Hite,4.4,0.03625
+fit without CM9,CM5,a Hite,3.101,-0.0006299
+fit without CM9,CM6,a Hite,2.825,0.0255
+fit without CM9,CM7,a Hite,0.2414,0.01623
+fit without CM9,CM8,a Hite,5.309,0.0718
+fit with CM9,CM9,b Struct,8.417,0.1478
+fit with CM9,other (pooled),b Struct,2.853,0.07496
+fit with CM9,CM1,b Struct,0.13,-0.0751
+fit with CM9,CM10,b Struct,1.779,0.02792
+fit with CM9,CM2,b Struct,6.035,0.1661
+fit with CM9,CM3,b Struct,2.231,-0.005586
+fit with CM9,CM4,b Struct,4.379,0.04267
+fit with CM9,CM5,b Struct,3.113,-0.003596
+fit with CM9,CM6,b Struct,2.906,-0.0124
+fit with CM9,CM7,b Struct,0.2459,-0.004789
+fit with CM9,CM8,b Struct,5.106,0.1161
+fit without CM9,CM9,b Struct,9.674,0.1584
+fit without CM9,other (pooled),b Struct,2.845,0.07693
+fit without CM9,CM1,b Struct,0.1257,-0.04352
+fit without CM9,CM10,b Struct,1.761,0.03489
+fit without CM9,CM2,b Struct,6.008,0.1722
+fit without CM9,CM3,b Struct,2.227,-0.003623
+fit without CM9,CM4,b Struct,4.391,0.03811
+fit without CM9,CM5,b Struct,3.106,-0.002299
+fit without CM9,CM6,b Struct,2.848,0.01745
+fit without CM9,CM7,b Struct,0.2421,0.0136
+fit without CM9,CM8,b Struct,5.13,0.1032
+fit with CM9,CM9,c Hite+Struct,8.449,0.1445
+fit with CM9,other (pooled),c Hite+Struct,2.812,0.08808
+fit with CM9,CM1,c Hite+Struct,0.134,-0.1087
+fit with CM9,CM10,c Hite+Struct,1.763,0.03672
+fit with CM9,CM2,c Hite+Struct,5.769,0.2029
+fit with CM9,CM3,c Hite+Struct,2.236,-0.007765
+fit with CM9,CM4,c Hite+Struct,4.356,0.04769
+fit with CM9,CM5,c Hite+Struct,3.121,-0.006115
+fit with CM9,CM6,c Hite+Struct,2.868,0.0007666
+fit with CM9,CM7,c Hite+Struct,0.2514,-0.02723
+fit with CM9,CM8,c Hite+Struct,5.074,0.1217
+fit without CM9,CM9,c Hite+Struct,9.735,0.1531
+fit without CM9,other (pooled),c Hite+Struct,2.803,0.09042
+fit without CM9,CM1,c Hite+Struct,0.1291,-0.07163
+fit without CM9,CM10,c Hite+Struct,1.739,0.04711
+fit without CM9,CM2,c Hite+Struct,5.759,0.2066
+fit without CM9,CM3,c Hite+Struct,2.232,-0.005882
+fit without CM9,CM4,c Hite+Struct,4.36,0.04485
+fit without CM9,CM5,c Hite+Struct,3.113,-0.004551
+fit without CM9,CM6,c Hite+Struct,2.813,0.0295
+fit without CM9,CM7,c Hite+Struct,0.2468,-0.005686
+fit without CM9,CM8,c Hite+Struct,5.078,0.1123
+fit with CM9,CM9,d Hite+Line,8.907,0.09825
+fit with CM9,other (pooled),d Hite+Line,2.897,0.06064
+fit with CM9,CM1,d Hite+Line,0.1216,-0.00631
+fit with CM9,CM10,d Hite+Line,1.67,0.08746
+fit with CM9,CM2,d Hite+Line,6.186,0.1453
+fit with CM9,CM3,d Hite+Line,2.227,-0.003751
+fit with CM9,CM4,d Hite+Line,4.4,0.03814
+fit with CM9,CM5,d Hite+Line,3.103,-0.0003115
+fit with CM9,CM6,d Hite+Line,2.816,0.01893
+fit with CM9,CM7,d Hite+Line,0.2378,0.02832
+fit with CM9,CM8,d Hite+Line,5.588,0.03263
+fit without CM9,CM9,d Hite+Line,10.01,0.1295
+fit without CM9,other (pooled),d Hite+Line,2.891,0.06206
+fit without CM9,CM1,d Hite+Line,0.1198,0.005574
+fit without CM9,CM10,d Hite+Line,1.667,0.08637
+fit without CM9,CM2,d Hite+Line,6.258,0.1378
+fit without CM9,CM3,d Hite+Line,2.226,-0.003216
+fit without CM9,CM4,d Hite+Line,4.39,0.03826
+fit without CM9,CM5,d Hite+Line,3.099,9.756e-05
+fit without CM9,CM6,d Hite+Line,2.812,0.02972
+fit without CM9,CM7,d Hite+Line,0.2373,0.03319
+fit without CM9,CM8,d Hite+Line,5.442,0.04869

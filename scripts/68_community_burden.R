@@ -21,7 +21,7 @@ QH <- K$hite_2025_transport; QS <- K$suncor_2025_transport; QA <- K$asphalt_2025
 P <- apply_conc_exclusions(load_panel()); b1 <- birch_load_1min(); b5 <- birch_five_min(b1)
 circsd <- function(wf) { ok <- is.finite(wf); if (sum(ok) < 3) return(NA_real_); r <- sqrt(mean(sin(wf[ok]*pi/180))^2 + mean(cos(wf[ok]*pi/180))^2); sqrt(-2*log(max(r, 1e-9)))*180/pi }
 frame <- function(tt, sites, birch) {
-  W <- regional_wind(P, tt, birch5 = if (birch) b5 else NULL); hr <- mst_hour(tt); FP <- footprints(sites, W$U, W$V, hr)
+  W <- regional_wind(P, tt, birch5 = if (birch) b5 else NULL); hr <- mst_hour(tt); FP <- footprints(sites, W$U, W$V, hr, t = tt)
   M <- if (birch) matrix(series_at(b5$t, b5$h2s, tt), ncol = 1, dimnames = list(NULL, "BIRCH")) else P$h2s[match(as.numeric(tt), as.numeric(P$t)), sites, drop = FALSE]
   E <- enhancement(M)
   rbindlist(lapply(sites, function(s) { g <- site_gain(s, tt); h <- floor((as.numeric(tt) - 1)/3600)

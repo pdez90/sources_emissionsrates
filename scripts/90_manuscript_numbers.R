@@ -166,7 +166,13 @@ tab("Data coverage: CCND by site and year", "descriptive_ccnd_by_site_year.csv",
 tab("Data coverage: Birch by quarter", "descriptive_birch_h2s_by_quarter.csv", "scripts/40_descriptive.R")
 tab("Data coverage: mobile labs by year", "descriptive_mobile_by_year.csv", "scripts/40_descriptive.R")
 kn("validation"); kn("descriptive")
-w("Instruments: CCND (Onterris) electrochemical H2S, 5-min native / published trailing-hour; T101 analysers at T101_SITES from 2025; CDPHE MT GOAT Birch St (1-s, aggregated to 1 min); CDPHE mobile labs (H2S, BTEX, HCN, Picarro CH4); CU car (LI-COR CH4, Aeris C2H6); Carbon Mapper / EMIT scenes; KDEN ISD; AERMOD footprints (aermod_package)."); w("")
+w("Instruments: CCND (Onterris) H2S, 5-min native / published trailing-hour; SENSIT RAMP with ENVEA sensors, Teledyne T101 at CM1, CM2, CM6, CM7, CM10 from 1 Jan 2025 and CM8 from 2 Apr 2025 (data/reference/ccnd_site_history.csv, Onterris 18 Dec 2026); CDPHE MT GOAT Birch St (1-s, aggregated to 1 min); CDPHE mobile labs (H2S, BTEX, HCN, Picarro CH4); CU car (LI-COR CH4, Aeris C2H6); Carbon Mapper / EMIT scenes; KDEN ISD; AERMOD footprints (aermod_package)."); w("")
+
+w(""); w("**Site positions and instruments by date** (Onterris, relayed 18 Dec 2026; R/config.R reads data/reference/ccnd_site_history.csv; footprints use the analyser position valid at each time)"); w("")
+md(transform(SITE_HISTORY[SITE_HISTORY$component == "h2s", c("site", "from", "to", "lat", "lon", "instrument", "note")], lat = format(lat, nsmall = 5), lon = format(lon, nsmall = 5)))
+tab("Step 126: held values in the native 5-min H2S (T101 alternates H2S/SO2 about every 10 min and holds the last H2S value)", "held_values/signature.csv", "scripts/126_held_values.R")
+tab("Step 126: Hite ratio estimate (step 30 Part C) with trailing 10-min / 1-h concentration means", "held_values/hite_ratio.csv", "scripts/126_held_values.R")
+tab("Step 126: CM8 conditional probability (T101 era) at 5 min, 10 min, 1 h", "held_values/cm8_cpf.csv", "scripts/126_held_values.R", filter = "grepl(\"Hite|all\", sector)")
 
 # ================= multiple values =================
 w("## Quantities held more than once"); w("")

@@ -25,10 +25,18 @@ for (p in c(INTERIM, PROCESSED, RESULTS)) dir.create(p, showWarnings = FALSE, re
 
 TZ_MST <- "Etc/GMT+7"        # fixed Mountain Standard Time (UTC-7), used for every timestamp in the pipeline
 
-SITES <- list(CM1 = c(39.80164, -104.90882), CM2 = c(39.79630, -104.95727), CM3 = c(39.82736, -104.90193),
-              CM4 = c(39.82893, -104.93499), CM5 = c(39.81365, -104.92191), CM6 = c(39.78436, -104.95663),
-              CM7 = c(39.80888, -104.91545), CM8 = c(39.81560, -104.94503), CM9 = c(39.78455, -104.96264),
-              CM10 = c(39.820268, -104.936616))
+# Site positions and instruments by date (Onterris, relayed 18 Dec 2026): data/reference/ccnd_site_history.csv. SITES holds the
+# H2S-analyser position valid on SITE_REF_DATE (mid-2025, the primary analysis year); footprint(..., t = ) and site_ll(site, t)
+# use the position valid at each time. Before 18 Dec 2026 SITES held the pre-2025 CM2 (rooftop) and CM10 positions and the
+# pre-13 Mar 2025 CM9 position (48th & Race) for every date.
+SITE_HISTORY <- local({ h <- read.csv(file.path(REPO, "data", "reference", "ccnd_site_history.csv"), comment.char = "#", stringsAsFactors = FALSE, na.strings = "")
+  h$from_t <- as.POSIXct(ifelse(is.na(h$from), "1900-01-01", h$from), tz = TZ_MST); h$to_t <- as.POSIXct(ifelse(is.na(h$to), "2100-01-01", h$to), tz = TZ_MST); h })
+SITE_REF_DATE <- as.POSIXct("2025-07-01", tz = TZ_MST)
+site_hist <- function(site, component = "h2s") SITE_HISTORY[SITE_HISTORY$site == site & SITE_HISTORY$component == component, ]
+site_at <- function(site, t, component = "h2s") { h <- site_hist(site, component); j <- vapply(as.numeric(t), function(x) { k <- which(as.numeric(h$from_t) <= x & x < as.numeric(h$to_t)); if (length(k)) k[1] else NA_integer_ }, 1L); h[j, ] }
+site_ll <- function(site, t, component = "h2s") { h <- site_at(site, t, component); cbind(lat = h$lat, lon = h$lon) }
+SITES <- setNames(lapply(c("CM1", "CM2", "CM3", "CM4", "CM5", "CM6", "CM7", "CM8", "CM9", "CM10"), function(s) unname(site_ll(s, SITE_REF_DATE)[1, ])),
+                  c("CM1", "CM2", "CM3", "CM4", "CM5", "CM6", "CM7", "CM8", "CM9", "CM10"))
 # Sensitivity only (default: none): EMIS_SITE_OVERRIDE="CM2=39.7960265,-104.9552282;CM8=39.81546,-104.94505" replaces site positions,
 # e.g. with the ccnd-air.com site table (GetCommunitySites, read 17 Dec 2026), which puts CM2 177 m east of the value above.
 local({ ov <- Sys.getenv("EMIS_SITE_OVERRIDE"); if (nzchar(ov)) for (p in strsplit(ov, ";")[[1]]) { kv <- strsplit(p, "=")[[1]]
@@ -49,16 +57,18 @@ ASPHALT_SPLIT <- list(Trumbull = 5.44/9.30, DenverRoofing = 3.86/9.30)     # spl
 PPB_PER_UGM3     <- 1/1.19   # H2S at ~83.5 kPa, 15 C (ug/m3 = 1.19 x ppb)
 TPY_PER_GS       <- 31.536   # t/yr per g/s
 CCND_GAIN        <- 0.70     # CM4 enhancement gain vs Birch reference (Q4 2025): applies to the original CCND H2S sensors
-# Instrument history (Onterris, Nov 2026): from Q1 2025, CM1, CM2, CM6, CM7, CM8 and CM10 measure H2S/SO2 with a Teledyne
-# T101 (the same analyzer model as the Birch reference) -> no gain correction there. CM3, CM4, CM5, CM9 keep the original
-# sensors (decommissioned 2026-01-01) -> CCND_GAIN. Exact installation dates are pending; 2025-01-01 is assumed.
-T101_SITES <- c("CM1", "CM2", "CM6", "CM7", "CM8", "CM10")
-T101_START <- as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST)
+# Instrument history (Onterris, relayed 18 Dec 2026; data/reference/ccnd_site_history.csv): Teledyne T101 (the same analyser
+# model as the Birch reference; no gain correction) at CM1, CM2, CM6, CM7 and CM10 from 1 Jan 2025 and at CM8 from 2 Apr 2025;
+# SENSIT RAMP with ENVEA sensors (CCND_GAIN) before that, at CM8 until 2 Apr 2025, and at CM3, CM4, CM5 and CM9 throughout
+# (decommissioned Q1 2026). Before 18 Dec 2026 CM8 was treated as T101 from 1 Jan 2025.
+T101_SITES <- c("CM1", "CM2", "CM6", "CM7", "CM8", "CM10")      # sites with a T101 at some time
+T101_START <- as.POSIXct("2025-01-01 00:00:00", tz = TZ_MST)     # first T101 installation (CM8: 2025-04-02)
+site_instrument <- function(site, t) { if (site == "BIRCH") return(rep("T101", length(t))); site_at(site, t)$instrument }
 GAIN_SCHEME <- envpath("EMIS_GAIN_SCHEME", "instrument")   # "instrument" (default) or "uniform" (0.70 everywhere; earlier runs)
 site_gain <- function(site, t, scheme = GAIN_SCHEME) {
   if (site == "BIRCH") return(rep(1, length(t)))
   if (scheme == "uniform") return(rep(CCND_GAIN, length(t)))
-  ifelse(site %in% T101_SITES & t >= T101_START, 1, CCND_GAIN)
+  ifelse(site_instrument(site, t) == "T101", 1, CCND_GAIN)
 }
 # Concentration-statistic exclusion (owner's review, 18 Dec 2026; steps 116, 121): CM3 H2S from its restart on 30 Dec 2024 to
 # 31 Jan 2025 (daily medians 6-23 ppb, daytime peak, uncorrelated with the network) after reading exactly 0 for most of
@@ -66,7 +76,9 @@ site_gain <- function(site, t, scheme = GAIN_SCHEME) {
 # probably an artifact, a real local component not ruled out). Excluded in the primary concentration statistics (scripts 40,
 # 68, 99, 106, 115, and 116 via the step-106 frame); EMIS_CONC_EXCLUDE=0 gives the January-included sensitivity. The
 # emission-estimate scripts are not changed by this switch.
-CONC_EXCLUDE <- list(list(species = "h2s", site = "CM3", from = "2024-12-30 00:00:00", to = "2025-02-01 00:00:00"))
+# CM8 20 Feb - 3 Mar 2025 (RAMP period; Onterris: readings high whatever the wind) is excluded the same way.
+CONC_EXCLUDE <- list(list(species = "h2s", site = "CM3", from = "2024-12-30 00:00:00", to = "2025-02-01 00:00:00"),
+                     list(species = "h2s", site = "CM8", from = "2025-02-20 00:00:00", to = "2025-03-04 00:00:00"))
 CONC_EXCLUDE_ON <- envpath("EMIS_CONC_EXCLUDE", "1") == "1"
 apply_conc_exclusions <- function(P) {             # P: panel list with $t and species matrices (sites in columns)
   if (!CONC_EXCLUDE_ON) return(P)

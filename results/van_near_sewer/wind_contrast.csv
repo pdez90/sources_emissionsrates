@@ -1,4 +1,5 @@
 wind,days,mean_enh,median_enh,share_gt2
-other directions,4,0.1454,-0.06061,0
-structure upwind (facility not),2,0.5062,0.5062,0
-"TEST structure-upwind minus other: diff 0.36 ppb, permutation p 0.331, Wilcoxon p 0.533",,,,
+Hite or Suncor upwind,1,-0.4444,-0.4444,0
+other directions,14,0.02658,0.04035,0
+structure upwind (facility not),11,0.1004,-0.07963,0
+"TEST structure-upwind minus other: diff 0.07 ppb, permutation p 0.372, Wilcoxon p 0.851",,,,

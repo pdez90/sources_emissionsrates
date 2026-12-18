@@ -1,4 +1,4 @@
 set,days,seconds,mean_day_enh,median_day_enh,share_days_gt2,d_hite
-within 250 m of the CM9-bearing structures,6,141,0.2657,0.2188,0,791.4
+within 250 m of the CM9-bearing structures,26,815,0.03971,-0.07575,0,799.9
 within 250 m of the Platte interceptor elements,153,25830,0.1985,0.09273,0.03922,3790
 control discs (> 500 m from any Metro device): median over discs,128,2823,0.0328,0.01722,0.007634,4018

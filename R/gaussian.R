@@ -21,7 +21,14 @@ stab <- function(sp, hr) {
 }
 # concentration per unit emission (ppb per g/s) at `site` for wind U,V (m/s) and MST hour `hr`.
 # parts = named list source -> fraction of the emission
-footprint <- function(site, U, V, hr, parts, zr = 3, umin = 0.5) {
+# t (optional, POSIXct, same length as U): use the analyser position valid at each time (site_ll); without t, SITES (mid-2025).
+footprint <- function(site, U, V, hr, parts, zr = 3, umin = 0.5, t = NULL) {
+  if (!is.null(t) && site %in% names(SITES) && nrow(unique(site_hist(site)[, c("lat", "lon")])) > 1) {
+    ll <- site_ll(site, t); key <- paste(ll[, 1], ll[, 2]); out <- rep(NA_real_, length(U))
+    for (k in unique(key[!is.na(ll[, 1])])) { i <- which(key == k); old <- ALL_SITES[[site]]; ALL_SITES[[site]] <<- unname(ll[i[1], ])
+      out[i] <- tryCatch(footprint(site, U[i], V[i], hr[i], parts, zr, umin), finally = ALL_SITES[[site]] <<- old) }
+    return(out)
+  }
   n <- sqrt(U^2 + V^2); sp <- pmax(n, umin); wf <- wind_from(U, V); cls <- stab(sp, hr); out <- numeric(length(U))
   for (src in names(parts)) {
     s <- SOURCES[[src]]; bd <- bearing(ALL_SITES[[site]], s[1:2]); H <- s[3]

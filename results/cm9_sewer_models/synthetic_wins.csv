@@ -1,57 +1,53 @@
 truth,wind_error_deg,criterion,winner,N,share
-T0_Hite,0,held-out CM9,a Hite,23,0.575
-T0_Hite,0,held-out CM9,c Hite+Struct,16,0.4
-T0_Hite,0,held-out CM9,d Hite+Line,1,0.025
-T0_Hite,0,held-out all monitors,a Hite,20,0.5
-T0_Hite,0,held-out all monitors,c Hite+Struct,19,0.475
+T0_Hite,0,held-out CM9,a Hite,33,0.825
+T0_Hite,0,held-out CM9,c Hite+Struct,5,0.125
+T0_Hite,0,held-out CM9,d Hite+Line,2,0.05
+T0_Hite,0,held-out all monitors,a Hite,33,0.825
+T0_Hite,0,held-out all monitors,c Hite+Struct,6,0.15
 T0_Hite,0,held-out all monitors,d Hite+Line,1,0.025
-T0_Hite,0,held-out other monitors,a Hite,21,0.525
-T0_Hite,0,held-out other monitors,c Hite+Struct,17,0.425
-T0_Hite,0,held-out other monitors,d Hite+Line,2,0.05
-T0_Hite,15,held-out CM9,b Struct,21,0.525
-T0_Hite,15,held-out CM9,0 baseline,7,0.175
-T0_Hite,15,held-out CM9,c Hite+Struct,6,0.15
-T0_Hite,15,held-out CM9,a Hite,6,0.15
-T0_Hite,15,held-out all monitors,c Hite+Struct,38,0.95
-T0_Hite,15,held-out all monitors,d Hite+Line,2,0.05
-T0_Hite,15,held-out other monitors,c Hite+Struct,39,0.975
-T0_Hite,15,held-out other monitors,d Hite+Line,1,0.025
-T0_Hite,30,held-out CM9,b Struct,16,0.4
-T0_Hite,30,held-out CM9,d Hite+Line,7,0.175
+T0_Hite,0,held-out other monitors,a Hite,32,0.8
+T0_Hite,0,held-out other monitors,c Hite+Struct,5,0.125
+T0_Hite,0,held-out other monitors,d Hite+Line,3,0.075
+T0_Hite,15,held-out CM9,a Hite,13,0.325
+T0_Hite,15,held-out CM9,c Hite+Struct,10,0.25
+T0_Hite,15,held-out CM9,b Struct,10,0.25
+T0_Hite,15,held-out CM9,d Hite+Line,4,0.1
+T0_Hite,15,held-out CM9,0 baseline,3,0.075
+T0_Hite,15,held-out all monitors,c Hite+Struct,40,1
+T0_Hite,15,held-out other monitors,c Hite+Struct,40,1
+T0_Hite,30,held-out CM9,d Hite+Line,10,0.25
+T0_Hite,30,held-out CM9,a Hite,10,0.25
+T0_Hite,30,held-out CM9,0 baseline,7,0.175
+T0_Hite,30,held-out CM9,b Struct,7,0.175
 T0_Hite,30,held-out CM9,c Hite+Struct,6,0.15
-T0_Hite,30,held-out CM9,0 baseline,6,0.15
-T0_Hite,30,held-out CM9,a Hite,5,0.125
-T0_Hite,30,held-out all monitors,c Hite+Struct,33,0.825
-T0_Hite,30,held-out all monitors,b Struct,4,0.1
-T0_Hite,30,held-out all monitors,d Hite+Line,3,0.075
-T0_Hite,30,held-out other monitors,c Hite+Struct,34,0.85
-T0_Hite,30,held-out other monitors,b Struct,4,0.1
-T0_Hite,30,held-out other monitors,d Hite+Line,2,0.05
+T0_Hite,30,held-out all monitors,c Hite+Struct,35,0.875
+T0_Hite,30,held-out all monitors,b Struct,5,0.125
+T0_Hite,30,held-out other monitors,c Hite+Struct,37,0.925
+T0_Hite,30,held-out other monitors,b Struct,3,0.075
 T1_HiteLine,0,held-out CM9,d Hite+Line,40,1
 T1_HiteLine,0,held-out all monitors,d Hite+Line,40,1
 T1_HiteLine,0,held-out other monitors,d Hite+Line,40,1
 T1_HiteLine,15,held-out CM9,d Hite+Line,40,1
 T1_HiteLine,15,held-out all monitors,d Hite+Line,40,1
-T1_HiteLine,15,held-out other monitors,d Hite+Line,40,1
+T1_HiteLine,15,held-out other monitors,d Hite+Line,36,0.9
+T1_HiteLine,15,held-out other monitors,c Hite+Struct,4,0.1
 T1_HiteLine,30,held-out CM9,d Hite+Line,40,1
 T1_HiteLine,30,held-out all monitors,d Hite+Line,40,1
-T1_HiteLine,30,held-out other monitors,d Hite+Line,40,1
-T2_HiteStruct,0,held-out CM9,c Hite+Struct,21,0.525
-T2_HiteStruct,0,held-out CM9,b Struct,19,0.475
+T1_HiteLine,30,held-out other monitors,d Hite+Line,25,0.625
+T1_HiteLine,30,held-out other monitors,c Hite+Struct,10,0.25
+T1_HiteLine,30,held-out other monitors,b Struct,5,0.125
+T2_HiteStruct,0,held-out CM9,c Hite+Struct,40,1
 T2_HiteStruct,0,held-out all monitors,c Hite+Struct,40,1
 T2_HiteStruct,0,held-out other monitors,c Hite+Struct,40,1
-T2_HiteStruct,15,held-out CM9,b Struct,28,0.7
-T2_HiteStruct,15,held-out CM9,c Hite+Struct,12,0.3
-T2_HiteStruct,15,held-out all monitors,c Hite+Struct,31,0.775
-T2_HiteStruct,15,held-out all monitors,b Struct,9,0.225
-T2_HiteStruct,15,held-out other monitors,c Hite+Struct,31,0.775
-T2_HiteStruct,15,held-out other monitors,b Struct,9,0.225
-T2_HiteStruct,30,held-out CM9,b Struct,21,0.525
-T2_HiteStruct,30,held-out CM9,a Hite,7,0.175
-T2_HiteStruct,30,held-out CM9,d Hite+Line,6,0.15
-T2_HiteStruct,30,held-out CM9,c Hite+Struct,5,0.125
-T2_HiteStruct,30,held-out CM9,0 baseline,1,0.025
-T2_HiteStruct,30,held-out all monitors,b Struct,23,0.575
-T2_HiteStruct,30,held-out all monitors,c Hite+Struct,17,0.425
-T2_HiteStruct,30,held-out other monitors,b Struct,21,0.525
-T2_HiteStruct,30,held-out other monitors,c Hite+Struct,19,0.475
+T2_HiteStruct,15,held-out CM9,c Hite+Struct,35,0.875
+T2_HiteStruct,15,held-out CM9,b Struct,5,0.125
+T2_HiteStruct,15,held-out all monitors,c Hite+Struct,40,1
+T2_HiteStruct,15,held-out other monitors,c Hite+Struct,40,1
+T2_HiteStruct,30,held-out CM9,d Hite+Line,18,0.45
+T2_HiteStruct,30,held-out CM9,c Hite+Struct,13,0.325
+T2_HiteStruct,30,held-out CM9,b Struct,8,0.2
+T2_HiteStruct,30,held-out CM9,a Hite,1,0.025
+T2_HiteStruct,30,held-out all monitors,c Hite+Struct,37,0.925
+T2_HiteStruct,30,held-out all monitors,b Struct,3,0.075
+T2_HiteStruct,30,held-out other monitors,c Hite+Struct,37,0.925
+T2_HiteStruct,30,held-out other monitors,b Struct,3,0.075

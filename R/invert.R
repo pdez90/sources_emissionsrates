@@ -8,8 +8,8 @@
 # H2S sources: facilities that report H2S to an inventory (NEI 2020 or CDPHE TAC 2024), plus Hite (the study target).
 # Phillips 66 reports no H2S and is not an H2S source here; "Refinery" is Suncor alone.
 PARTS <- list(Hite = HITE_SPLIT, Suncor = list(Suncor = 1), Asphalt = ASPHALT_SPLIT)
-footprints <- function(sites, U, V, hr, parts = PARTS)
-  setNames(lapply(sites, function(s) lapply(parts, function(p) footprint(s, U, V, hr, p))), sites)
+footprints <- function(sites, U, V, hr, parts = PARTS, t = NULL)
+  setNames(lapply(sites, function(s) lapply(parts, function(p) footprint(s, U, V, hr, p, t = t))), sites)
 target_split <- function(F, target) {
   if (target == "Refinery") { rf <- intersect(c("Suncor", "P66"), names(F)); return(list(pt = Reduce(`+`, F[rf]), oth = Reduce(`+`, F[setdiff(names(F), rf)]))) }
   list(pt = F[[target]], oth = Reduce(`+`, F[setdiff(names(F), target)]))

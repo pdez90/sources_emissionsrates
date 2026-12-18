@@ -50,8 +50,8 @@ fwrite(data.table(wd_bin = (wf[m] %/% 15)*15, obs = enh[m, "CM9"]/CCND_GAIN, pre
 t2 <- seq(as.POSIXct("2024-01-01 00:05:00", tz = TZ_MST), as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST), by = 300)
 W2 <- regional_wind(P, t2); U2 <- W2$U; V2 <- W2$V; sp2 <- sqrt(U2^2 + V2^2); hr2 <- mst_hour(t2); day2 <- day_of(t2)
 enh2 <- enhancement(P$h2s[match(as.numeric(t2), as.numeric(P$t)), ]); sites2 <- setdiff(SITE_LIST, c("CM6", "CM9"))
-FP2 <- footprints(sites2, U2, V2, hr2)
-cm8q1 <- list(CM8 = !(t2 >= as.POSIXct("2025-01-01", tz = TZ_MST) & t2 < as.POSIXct("2025-04-01", tz = TZ_MST)))   # CM8 Q1 2025 excluded
+FP2 <- footprints(sites2, U2, V2, hr2, t = t2)                  # dated analyser positions (CM2, CM10 moved 1 Jan 2025)
+cm8q1 <- list(CM8 = !(t2 >= as.POSIXct("2025-01-01", tz = TZ_MST) & t2 < as.POSIXct("2025-04-01", tz = TZ_MST)))   # CM8 Q1 2025 excluded (RAMP until 2 Apr; 1 Apr kept with the RAMP gain)
 periods <- list("2024" = t2 < as.POSIXct("2025-01-01", tz = TZ_MST), "2025" = t2 >= as.POSIXct("2025-01-01", tz = TZ_MST), "Q4_2025" = t2 >= as.POSIXct("2025-10-01", tz = TZ_MST))
 for (pn in names(periods)) for (regime in c("transport", "all")) {
   base <- periods[[pn]] & !is.na(sp2) & (if (regime == "transport") sp2 >= TRANSPORT_MIN_WS else TRUE)
@@ -70,7 +70,7 @@ for (pn in names(periods)) for (regime in c("transport", "all")) {
 if (file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))) {
   N <- load_native(); i3 <- match(as.numeric(t2), as.numeric(N$t))
   W3 <- regional_wind(P, t2, smooth = 3); U3 <- W3$U; V3 <- W3$V; sp3 <- sqrt(U3^2 + V3^2)
-  enh3 <- enhancement(N$h2s[i3, ]); FP3 <- footprints(sites2, U3, V3, hr2)
+  enh3 <- enhancement(N$h2s[i3, ]); FP3 <- footprints(sites2, U3, V3, hr2, t = t2)
   for (pn in c("2025", "Q4_2025")) {
     base <- periods[[pn]] & !is.na(sp3) & sp3 >= TRANSPORT_MIN_WS
     for (tg in c("Hite", "Refinery")) { r <- ratio_by_site(enh3, FP3, tg, base, day2, t2, site_mask = cm8q1); ci <- boot_site_median(r$daily, nb = 300)

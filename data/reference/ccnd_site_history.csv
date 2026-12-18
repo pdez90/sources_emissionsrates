@@ -1,0 +1,38 @@
+# CCND (Onterris) site positions and H2S instruments by date. Source: Onterris (A. Tasoglou), answers to the owner's questions, relayed 18 Dec 2026.
+# component: h2s = H2S/SO2 analyser (used for footprints); met = anemometer (with CO, TVOC and canisters). from/to: MST, [from, to); blank = open.
+# instrument: T101 = Teledyne T101 (weekly Monday auto-calibration); RAMP = SENSIT RAMP with ENVEA H2S/SO2 sensors (monthly bump test and calibration).
+# Exact times of day are not given: moves and instrument changes are placed at 00:00 MST on the stated date. CM5's move ("Q4 2023") precedes all data used here and is placed at 2023-10-01.
+# CM3, CM4, CM5 and CM9 were decommissioned in Q1 2026 (no end time is set: their records simply stop).
+site,component,from,to,lat,lon,instrument,note
+CM1,h2s,,2025-01-01,39.80164,-104.90882,RAMP,
+CM1,h2s,2025-01-01,,39.80164,-104.90882,T101,
+CM1,met,,,39.80164,-104.90882,,
+CM2,h2s,,2025-01-01,39.79630,-104.95727,RAMP,rooftop
+CM2,h2s,2025-01-01,,39.79606,-104.95518,T101,parking lot
+CM2,met,,2025-02-04,39.79630,-104.95727,,rooftop
+CM2,met,2025-02-04,,39.79606,-104.95518,,parking lot
+CM3,h2s,,,39.82736,-104.90193,RAMP,
+CM3,met,,,39.82736,-104.90193,,
+CM4,h2s,,,39.82893,-104.93499,RAMP,
+CM4,met,,,39.82893,-104.93499,,
+CM5,h2s,,2023-10-01,39.81457,-104.91928,RAMP,before the Q4 2023 move
+CM5,h2s,2023-10-01,,39.81365,-104.92191,RAMP,
+CM5,met,,2023-10-01,39.81457,-104.91928,,before the Q4 2023 move
+CM5,met,2023-10-01,,39.81365,-104.92191,,
+CM6,h2s,,2025-01-01,39.78436,-104.95663,RAMP,
+CM6,h2s,2025-01-01,,39.78436,-104.95663,T101,
+CM6,met,,,39.78436,-104.95663,,
+CM7,h2s,,2025-01-01,39.80888,-104.91545,RAMP,
+CM7,h2s,2025-01-01,,39.80888,-104.91545,T101,
+CM7,met,,,39.80888,-104.91545,,
+CM8,h2s,,2025-04-02,39.81560,-104.94503,RAMP,power interruptions in April 2025
+CM8,h2s,2025-04-02,,39.81560,-104.94503,T101,
+CM8,met,,,39.81560,-104.94503,,
+CM9,h2s,,2025-03-13,39.78455,-104.96264,RAMP,48th & Race
+CM9,h2s,2025-03-13,,39.78936,-104.96308,RAMP,Riverside Cemetery
+CM9,met,,2025-03-13,39.78455,-104.96264,,48th & Race
+CM9,met,2025-03-13,,39.78936,-104.96308,,Riverside Cemetery
+CM10,h2s,,2025-01-01,39.820268,-104.936616,RAMP,
+CM10,h2s,2025-01-01,,39.82063,-104.93536,T101,
+CM10,met,,2025-02-04,39.820268,-104.936616,,
+CM10,met,2025-02-04,,39.82063,-104.93536,,
