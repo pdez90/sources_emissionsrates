@@ -143,7 +143,9 @@ tab("Car transects by drive", "descriptive_openair/car_transects_by_drive.csv", 
 # ================= health benchmarks =================
 w("## Health benchmarks (step 131)"); w("")
 tab("Benchmarks (primary sources)", "data/reference/health_benchmarks.csv", "data/reference/health_benchmarks.csv", cols = c("pollutant", "benchmark_name", "agency", "value", "unit", "value_ppb", "averaging_time", "health_based", "note"))
-tab("Measured values against benchmarks (like averaging times only)", "health_benchmarks/health_benchmark_comparison.csv", "scripts/131_health_benchmarks.R", max_rows = 400)
+tab("H2S 2025, T101 sites (CM8 from 2 Apr 2025) and Birch St, against benchmarks (hours with >= 9 of 12 5-min values; WHO odour guideline as rolling 30-min means)", "health_benchmarks/h2s_2025_t101_sites_vs_benchmarks.csv", "scripts/131_health_benchmarks.R", max_rows = 400)
+tab("H2S 2025, RAMP (original) sensors against benchmarks: UNRESOLVED ADDITIVE OFFSETS, not comparable with T101", "health_benchmarks/h2s_2025_ramp_sites_vs_benchmarks_UNRESOLVED_OFFSETS.csv", "scripts/131_health_benchmarks.R", max_rows = 400)
+tab("Benzene and methane against benchmarks (like averaging times only)", "health_benchmarks/health_benchmark_comparison.csv", "scripts/131_health_benchmarks.R", filter = 'pollutant != "H2S"', max_rows = 400)
 tab("H2S by site and year vs benchmarks (as reported and gain-corrected)", "health_benchmarks/h2s_site_year_vs_benchmarks.csv", "scripts/131_health_benchmarks.R")
 tab("Suncor Method 325 sampler annual means vs chronic benchmarks; implied lifetime risk (fenceline, not residential)", "health_benchmarks/benzene_m325_sampler_year.csv", "scripts/131_health_benchmarks.R")
 tab("Suncor Method 325 delta-c vs the 9 ug/m3 action level (not health-based)", "health_benchmarks/benzene_m325_deltac_vs_action_level.csv", "scripts/131_health_benchmarks.R")

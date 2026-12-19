@@ -1,4 +1,4 @@
-site,year,instrument,hours,coverage,mean_reported,mean_gain_corrected,hours_gt_acute_rel_reported,hours_gt_acute_rel_gain,hours_gt_who_odour_gain,max_hourly_gain,ratio_to_IRIS_RfC_gain,ratio_to_OEHHA_chronic_gain,flag
+site,year,instrument,hours,coverage,mean_reported,mean_gain_corrected,hours_gt_acute_rel_reported,hours_gt_acute_rel_gain,hours_gt_who_odour_gain_hourly_lower_bound,max_hourly_gain,ratio_to_IRIS_RfC_gain,ratio_to_OEHHA_chronic_gain,flag
 CM1,2021,RAMP,3145,0.359,0.5829,0.8328,0,3,158,32.41,0.5803,0.1161,"RAMP sensor: gain 0.70 applied, uncertain; held values and many exact zeros"
 CM1,2022,RAMP,8232,0.9397,0.1405,0.2007,0,0,83,29.91,0.1398,0.02797,"RAMP sensor: gain 0.70 applied, uncertain; held values and many exact zeros"
 CM1,2023,RAMP,8647,0.9871,0.1377,0.1967,0,1,94,36.41,0.1371,0.02742,"RAMP sensor: gain 0.70 applied, uncertain; held values and many exact zeros"

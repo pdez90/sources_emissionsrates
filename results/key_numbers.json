@@ -507,17 +507,20 @@
     "map_cells": 856
   },
   "health_benchmarks": {
-    "cm8_2025_hours_gt_oehha_acute": 57,
-    "birch_hours_gt_oehha_acute": 4,
-    "sites_2025_mean_gt_iris_rfc": 7,
-    "cm8_2025_share_hours_gt_who_odour": 0.161193,
-    "birch_share_hours_gt_who_odour": 0.093453,
+    "cm8_2025_hours_gt_oehha_acute": 47,
+    "birch_hours_gt_oehha_acute": 2,
+    "sites_2025_mean_gt_iris_rfc": 4,
     "m325_sampler_years": 144,
     "m325_sampler_years_gt_colorado_cancer": 144,
     "m325_max_sampler_year_ug": 3.652885,
     "m325_max_risk_high": 0.000028,
     "m325_rolling_deltac_max_ug": 3.510769,
-    "methane_max_over_lel": 0.000597
+    "methane_max_over_lel": 0.000597,
+    "cm8_2025_hours_t101": 4720,
+    "cm8_2025_coverage_year": 0.538813,
+    "cm8_2025_coverage_t101_period": 0.717762,
+    "cm8_2025_share_30min_gt_who_odour": 0.140356,
+    "birch_share_30min_gt_who_odour": 0.089809
   },
   "descriptive_openair": {
     "birch_h2s_hours": 5158,
