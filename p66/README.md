@@ -33,6 +33,8 @@ the optimizer start is checked by `04b_tobit_start_stability.py` (~1.5 h with 4 
 4b. `04b_tobit_start_stability.py` (~1.5 h) → `p66_tobit_start_stability.csv`, `p66_tobit_start_fits.csv`: the section 11 Tobit fits from five optimizer starts, with the best-of-starts held-out dLL.
 5. `05_location_map_heldout_job.py <WIND>` for WIND in CM8, CM10, CM6, CM6+15 (~30 min each, can run in parallel) → `results/locmap/<WIND>.npz`.
 6. `06_location_map_summary.py` → `p66_source_location_heldout_map.csv`, `p66_source_location_heldout_summary.csv`.
+7. `07_location_win_frequency.py` → `p66_source_location_win_frequency.csv` (share of 2,000 day-bootstrap draws in which each cell has the largest held-out gain); `07b_tobit_maps.R` → `p66_source_location_tobit_maps.png`.
+5b. `05b_location_map_multistart.py <WIND>` (~2.8 h each with one thread, the four in parallel) → `results/locmap_multistart/<WIND>.npz`: every section 12 Tobit fit from five optimizer starts (as 04b), keeping per fold the start with the best training fit. Then scripts 06, 07 and 07b with `P66_LOCMAP=locmap_multistart P66_SUFFIX=_multistart` → the same files with suffix `_multistart`.
 
 Reference outputs are in `results/`.
 
@@ -58,6 +60,16 @@ Model fits use fixed seeds, so ΔLL totals and "fraction of days better" should 
 | CM10 | 39.7975, −104.9381; 2418.1; 30 m; 1 cell | 39.7975, −104.9388; 1229.1; 38 m; 2 cells |
 | CM6 | 39.7975, −104.9388; 865.0; 38 m; 1 cell | 39.7965, −104.9395; 505.4; 159 m; 4 cells (38–249 m) |
 | CM6+15 | 39.7975, −104.9388; 485.0; 38 m; 2 cells | 39.7965, −104.9409; 575.8; 249 m; 3 cells (119–249 m) |
+
+**Section 12 Tobit from five optimizer starts (script 05b, best training fit per fold; `p66_source_location_heldout_summary_multistart.csv`).** The script-05 Tobit map uses one start, and section 11 showed that the Tobit optimizer stops at different solutions from different starts. Best cell; held-out ΔLL (95% CI); distance to plan rack; cells not distinguishable from best; bootstrap win frequency of the leading cells (`p66_source_location_win_frequency_multistart.csv`):
+| Wind | Tobit, five starts | script 05 (one start) |
+|---|---|---|
+| CM8 | 39.7980, −104.9388; 730.8 (328.7 to 1034.6); 52 m; 5 cells (30–80 m); wins 0.42 / 0.34 / 0.19 for the 38 m, 52 m and 30 m cells | 39.7975, −104.9388; 2886.5 (986.2 to 6429.7); 38 m; 109 cells (30–752 m) |
+| CM10 | 39.7975, −104.9388; 1220.4 (790.1 to 1624.5); 38 m; 2 cells; wins 0.96 | 1229.1; same cell |
+| CM6 | 39.7965, −104.9395; 505.8 (229.0 to 935.3); 159 m; 4 cells (38–249 m); wins 0.39 / 0.31 / 0.28 for the 159, 38 and 249 m cells | 505.4; same cell |
+| CM6+15 | 39.7965, −104.9409; 575.7 (212.1 to 1194.7); 249 m; 3 cells (119–249 m); wins 0.90 | 575.8; same cell |
+
+With five starts, the CM10, CM6 and CM6+15 maps are unchanged (best cells identical, ΔLL within 9). The CM8 map changes. The best-fitting background from five starts fits better than script 05's single-start background, so every cell's gain over it is smaller. The cells indistinguishable from the best drop from 109 (30–752 m from the rack) to 5 (30–80 m), all beside the plan rack. The CM8 single-start Tobit map (2886.5; 109 cells) therefore reflected the optimizer start, not the data. At CM8 and CM10 the five-start Tobit agrees with the lognormal model: the source is within about 80 m of the rack. At CM6 and CM6+15 the Tobit best cell is 159–249 m from the rack and the rack cell is not among the best (as with one start). Five starts do not guarantee the global optimum.
 
 ## Caveats
 Wind is off-site (CCND, 1–2 km away); P66's own 5-min Met 1 record is not public. Beam height (2 m) and reflector ends are assumed; Gaussian plume without downwash. Fitted rates are model-dependent and are not emission estimates.
