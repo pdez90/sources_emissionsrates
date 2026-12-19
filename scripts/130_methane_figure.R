@@ -5,8 +5,10 @@
 #      percentile within each lab-day (step 60's baseline), averaged in 200 m cells (>= 12 bins and >= 2 days per cell; cells
 #      only, no tracks); Hite outlines (results/paper_figs/fig1_hite_outlines.csv) and the Suncor fence polygon
 #      (data/reference/suncor_fence_polygon.csv). Inset: wind rose of the CM8-scaled regional wind (R/wind.R) in the 5-min
-#      intervals with van CH4 data in the study box. The car (LI-COR) transects are not mapped: their 1-Hz file is not on this
-#      machine (step 71 table only).
+#      intervals with van CH4 data in the study box. Car (LI-COR) transects: the downwind transects of step 71's primary variant
+#      ("split, Birch else CM8, min 0.8"; passes = car points within 3 km of the Hite parts, split at gaps > 120 s, as in
+#      R/methane_flux.R), drawn as tracks with their peak dCH4 point labelled by the transect's rate (kg/h); needs CAR_1HZ_FILE
+#      (merged_1hz.csv, rebuilt by car_methane/).
 #  (b) CH4 excess over the local baseline by downwind sector (Hite only, Suncor only, both, control): daytime labs pooled over
 #      2023-2025 (step 60, HRRR wind, hotspots + WNW masked; day-block 95% intervals) and each night survey (step 69, Birch wind;
 #      block bootstrap). Labels: daytime Hite-only and Suncor-only excess minus control (methane_contrast_vs_control.csv).
@@ -19,7 +21,7 @@
 #      against digester biogas composition (methane_reference_values.csv).
 # Output: results/paper_figs/fig_methane.png (300 dpi) and fig_methane_panel_{a..e}.csv.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
+suppressPackageStartupMessages({ library(ggplot2); library(patchwork) }); source(file.path(REPO, "R", "methane_common.R"))
 MD <- file.path(RESULTS, "methane"); NM <- file.path(RESULTS, "night_mobile"); FIG <- file.path(RESULTS, "paper_figs")
 rd <- function(...) fread(file.path(...)); wr <- function(d, p) fwrite(d[, lapply(.SD, function(x) if (is.double(x)) signif(x, 4) else x)], file.path(FIG, sprintf("fig_methane_panel_%s.csv", p)))
 th <- theme_bw(base_size = 9) + theme(plot.title = element_text(face = "bold", size = 9))
@@ -50,6 +52,21 @@ pa <- if (file.exists(mfile)) {
     annotate("text", x = mean(range(HO$lon)), y = max(HO$lat) + .003, label = "Hite", colour = "darkgreen", size = 3) +
     annotate("text", x = max(SF$lon) + .002, y = mean(range(SF$lat)), label = "Suncor", size = 3, hjust = 0) +
     coord_quickmap() + th + labs(x = NULL, y = NULL, title = "a. Daytime mobile-lab CH4 excess, 200 m cells (2023-2025)")
+  if (car_available()) {
+    CT <- rd(MD, "methane_car_flux_transects.csv")[variant == "split, Birch else CM8, min 0.8"]
+    K <- car_load()[is.finite(ch4_licor)]; GG <- hite_geometry("split"); K[, dist_km := dist_to_geom(GG, lat, lon)]; K <- K[dist_km <= 3][order(drive, sec)]
+    K[, pass := paste0(drive, "_p", cumsum(c(TRUE, diff(sec) > 120))), by = drive]
+    K[, time_mst := format(as.POSIXct(median(sec), origin = "1970-01-01", tz = TZ_MST), "%Y-%m-%d %H:%M"), by = pass]
+    K <- K[CT[, .(drive, time_mst, Q_kg_hr, ethane_free)], on = .(drive, time_mst), nomatch = 0]
+    stopifnot(uniqueN(K$pass) == nrow(CT))
+    PK <- K[, .SD[which.max(d_ch4)], by = pass][, lab := sprintf("%s\n%.0f kg/h%s", substr(time_mst, 6, 10), Q_kg_hr, ifelse(ethane_free, "", " (C2H6)"))]
+    wr(K[, .(n_1hz_points = .N, lon_min = min(lon), lon_max = max(lon), lat_min = min(lat), lat_max = max(lat), peak_dch4_ppb = max(d_ch4, na.rm = TRUE), Q_kg_hr = Q_kg_hr[1], ethane_free = ethane_free[1]), by = .(drive, time_mst)], "a_car"); message("panel a: ", nrow(PK), " car transects")
+    m <- m + geom_path(data = K, aes(lon, lat, group = pass), colour = "deepskyblue3", linewidth = .5) +
+      geom_point(data = PK, aes(lon, lat), colour = "deepskyblue4", size = 1.4) +
+      ggrepel::geom_label_repel(data = PK, aes(lon, lat, label = lab), size = 2, colour = "deepskyblue4", label.padding = unit(.08, "lines"),
+                                force = 3, box.padding = .4, min.segment.length = 0, segment.colour = "deepskyblue4", alpha = .85, seed = 1, xlim = c(-105.0, -104.96)) +
+      labs(caption = "blue: car downwind transects (Oct 2025, LI-COR), peak and rate (step 71)")
+  } else message("car 1-Hz file not found: car transects not mapped")
   m + inset_element(rose, 0.72, 0.68, 1.0, 1.0)
 } else { message("mobile_methane.csv not found: panel a left empty"); plot_spacer() }
 
