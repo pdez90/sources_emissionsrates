@@ -1,7 +1,7 @@
 # R ports of the P66 Python scripts
 
 Each Python script is kept until its R port reproduces the reference outputs in `results/`. The checks below were run on
-19 Dec 2026 against the Python 3.11 environment of `requirements.txt` (R 4.3.3, data.table 1.15).
+19 Dec 2026 against the Python 3.11 environment of `requirements.txt` (R 4.3.3, data.table 1.17.8).
 
 | Script | R port | Check | Result |
 |---|---|---|---|
