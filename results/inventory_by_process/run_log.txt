@@ -1,0 +1,50 @@
+NEI FF10 columns (77):
+country_cd, region_cd, tribal_code, facility_id, unit_id, rel_point_id, process_id, agy_facility_id, agy_unit_id, agy_rel_point_id, agy_process_id, scc, poll, ann_value, ann_pct_red, facility_name, erptype, stkhgt, stkdiam, stktemp, stkflow, stkvel, naics, longitude, latitude, ll_datum, horiz_coll_mthd, design_capacity, design_capacity_units, reg_codes, fac_source_type, unit_type_code, control_ids, control_measures, current_cost, cumulative_cost, projection_factor, submitter_id, calc_method, data_set_id, facil_category_code, oris_facility_code, oris_boiler_id, ipm_yn, calc_year, date_updated, fug_height, fug_width_xdim, fug_length_ydim, fug_angle, zipcode, annual_avg_hours_per_year, jan_value, feb_value, mar_value, apr_value, may_value, jun_value, jul_value, aug_value, sep_value, oct_value, nov_value, dec_value, jan_pctred, feb_pctred, mar_pctred, apr_pctred, may_pctred, jun_pctred, jul_pctred, aug_pctred, sep_pctred, oct_pctred, nov_pctred, dec_pctred, comment
+
+TAC 2024 columns (21):
+Data Source: Non-ONGAEIR vs ONGAEIR, Company Name, Facility Name, Facility AIRS ID, County Name, Point AIRS ID, CAS Number, TAC List Name, Estimated Emissions (lbs), Emission Estimation Method 1, Emission Estimation Method 2, Emission Estimation Method 3, Emission Estimation Method 4, Comments, NAICS Description, Latitude, Longitude, Division Comment, Facility Classification, Individual Pollutant in Pollutant Group, Version
+
+Totals vs step 07 (bottomup_inventory.csv):
+Key: <inventory, facility, pollutant>
+         inventory facility pollutant         t134          t07     rel_diff
+            <char>   <char>    <char>        <num>        <num>        <num>
+ 1: CDPHE TAC 2024      P66   benzene 2.612690e-01 2.612690e-01 0.000000e+00
+ 2: CDPHE TAC 2024   Suncor       H2S 2.267960e+00 2.267960e+00 0.000000e+00
+ 3: CDPHE TAC 2024   Suncor   benzene 1.814368e+00 1.814368e+00 0.000000e+00
+ 4:       NEI 2020      P66       SO2 3.356566e-03 3.356566e-03 0.000000e+00
+ 5:       NEI 2020      P66       VOC 1.301834e+02 1.301834e+02 2.183205e-16
+ 6:       NEI 2020      P66   benzene 1.247826e+00 1.247826e+00 0.000000e+00
+ 7:       NEI 2020   Suncor       H2S 2.211251e+00 2.211251e+00 0.000000e+00
+ 8:       NEI 2020   Suncor       SO2 2.077278e+02 2.077278e+02 0.000000e+00
+ 9:       NEI 2020   Suncor       VOC 4.055142e+02 4.055142e+02 4.205285e-16
+10:       NEI 2020   Suncor   benzene 2.450293e-01 2.450293e-01 1.132745e-16
+11:       NEI 2020   Suncor   methane 3.084484e+02           NA           NA
+
+Suncor benzene and H2S by category, metric t/yr:
+        inventory pollutant                                       category emissions_t_yr n_processes share
+           <char>    <char>                                         <char>          <num>       <int> <num>
+1: CDPHE TAC 2024       H2S facility total (TAC report not split by point)       2.268000          NA 1.000
+2: CDPHE TAC 2024   benzene facility total (TAC report not split by point)       1.814000          NA 1.000
+3:       NEI 2020       H2S                                           FCCU       1.784000           1 0.807
+4:       NEI 2020       H2S                                equipment leaks       0.427300           1 0.193
+5:       NEI 2020   benzene                                     wastewater       0.243600           1 0.994
+6:       NEI 2020   benzene                                          other       0.001451           1 0.006
+
+NEI calculation-method codes (the FF10 file has codes only, no descriptions):
+Key: <calc_method_code, pollutant>
+   calc_method_code pollutant  rows    t_yr
+              <int>    <char> <int>   <num>
+1:                2       H2S     2   2.211
+2:                2   methane     1 308.448
+3:                4   benzene     1   1.130
+4:                8       VOC    16 111.928
+5:                9       SO2    41 207.731
+6:                9       VOC   179 423.770
+7:                9   benzene     3   0.362
+
+TAC estimation methods (Suncor and P66, benzene/H2S/methane rows):
+   facility pollutant        method_1                               method_2                               method_3                               method_4
+     <char>    <char>          <char>                                 <char>                                 <char>                                 <char>
+1:   Suncor   benzene Emission factor                       Performance test                                  Other                           Gas Analysis
+2:   Suncor       H2S Emission factor                           Gas Analysis                                  Other No Emission Estimation Method Provided
+3:      P66   benzene Emission factor No Emission Estimation Method Provided No Emission Estimation Method Provided No Emission Estimation Method Provided
