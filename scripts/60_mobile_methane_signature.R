@@ -21,6 +21,10 @@ R[, t5 := as.POSIXct(floor(as.numeric(date)/5)*5, origin = "1970-01-01", tz = "U
 A <- R[, c(list(lat = mean(Latitude), lon = mean(Longitude), u = mean(u10), v = mean(v10), grp = AssetSiteDay[1]), lapply(.SD, function(x) mean(x, na.rm = TRUE))), by = .(Asset, t5), .SDcols = tox]
 rm(R); gc(); setnames(A, "H2S_raw", "H2S")
 J <- merge(A, M, by = c("Asset", "t5")); setorder(J, grp, t5)
+# CDPHE's note accompanying the methane data (relayed by the owner, 19 Dec 2026): CH4 within ~100 m of the ATOPs garage (39.785359, -105.104331) is
+# indoor air at the start of a deployment, not ambient. Dropped explicitly (none remain in mobile_methane.csv; the garage is 12.8 km
+# from Hite, outside every sector used here).
+J <- J[sqrt(((lon + 105.104331)*111320*cos(39.785359*pi/180))^2 + ((lat - 39.785359)*110540)^2) > 100]
 J[, tm := as.POSIXct(format(t5, "%Y-%m-%d %H:%M:%S", tz = "UTC"), tz = TZ_MST)][, hr := as.POSIXlt(t5, tz = "UTC")$hour]   # MST wall clock
 TR <- c("ch4", "H2S", intersect(c("Benzene", "Toluene", "HCN"), names(J)))
 # local baseline: rolling 20-min 10th percentile within each lab-day (same for every tracer); excess d<tracer>
