@@ -1,0 +1,23 @@
+site,segment,months_valid,span_months,first_month,last_month,fitted,note,slope_ppb_per_yr,lower,upper,p,flags
+CM1,RAMP start-2025-01-01,41,41,2021-08,2024-12,TRUE,"",-0.07847,-0.09858,-0.05793,0,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM1,T101 2025-01-01-end,12,12,2025-01,2025-12,FALSE,fewer than 24 valid months or span < 2 years,,,,,""
+CM10,RAMP start-2025-01-01,34,34,2022-03,2024-12,TRUE,"",0.2107,0.1719,0.2513,0,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM10,T101 2025-01-01-end,8,12,2025-01,2025-12,FALSE,fewer than 24 valid months or span < 2 years,,,,,""
+CM2,RAMP start-2025-01-01,40,41,2021-08,2024-12,TRUE,"",0.1712,0.08716,0.2754,0,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM2,T101 2025-01-01-end,12,12,2025-01,2025-12,FALSE,fewer than 24 valid months or span < 2 years,,,,,""
+CM3,RAMP start-end,52,53,2021-08,2025-12,TRUE,"",0.1763,0.02485,0.4316,0.01336,"RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; CM3 exactly 0 for most of Jun-Nov 2024; 30 Dec 2024 - 31 Jan 2025 excluded; includes 2025, when the RAMP baseline steps up (step 115): the slope reflects that step, not a gradual trend; see the to-2024 fit"
+CM4,RAMP start-end,53,53,2021-08,2025-12,TRUE,"",0.2583,0.09996,0.8026,0,"RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; includes 2025, when the RAMP baseline steps up (step 115): the slope reflects that step, not a gradual trend; see the to-2024 fit"
+CM5,RAMP start-2023-10-01,26,26,2021-08,2023-09,TRUE,"",-0.153,-0.1533,-0.1527,0,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM5,RAMP 2023-10-01-end,25,25,2023-12,2025-12,TRUE,"",2.546,2.543,2.549,0,"RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; CM5 reports exactly 7.00 ppb unusually often from Jan 2025 (step 115); includes 2025, when the RAMP baseline steps up (step 115): the slope reflects that step, not a gradual trend; see the to-2024 fit"
+CM6,RAMP start-2025-01-01,41,41,2021-08,2024-12,TRUE,"",0.139,0.09177,0.2084,0.003339,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; not used in any estimate
+CM6,T101 2025-01-01-end,9,9,2025-01,2025-09,FALSE,fewer than 24 valid months or span < 2 years,,,,,not used in any estimate
+CM7,RAMP start-2025-01-01,41,41,2021-08,2024-12,TRUE,"",-0.07236,-0.1334,-0.01313,0.03005,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM7,T101 2025-01-01-end,12,12,2025-01,2025-12,FALSE,fewer than 24 valid months or span < 2 years,,,,,""
+CM8,RAMP start-2025-04-02,44,44,2021-08,2025-03,TRUE,"",0.3866,0.0368,0.7783,0.03673,"RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; includes 2025, when the RAMP baseline steps up (step 115): the slope reflects that step, not a gradual trend; see the to-2024 fit"
+CM8,T101 2025-04-02-end,7,8,2025-05,2025-12,FALSE,fewer than 24 valid months or span < 2 years,,,,,CM8 20 Feb - 3 Mar 2025 excluded
+CM9,RAMP start-2025-03-13,40,40,2021-12,2025-03,TRUE,"",0.1337,0.0775,0.2247,0,"RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; not used in any estimate; includes 2025, when the RAMP baseline steps up (step 115): the slope reflects that step, not a gradual trend; see the to-2024 fit"
+CM9,RAMP 2025-03-13-end,10,10,2025-03,2025-12,FALSE,fewer than 24 valid months or span < 2 years,,,,,"RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; not used in any estimate; includes 2025, when the RAMP baseline steps up (step 115): the slope reflects that step, not a gradual trend; see the to-2024 fit"
+CM3,RAMP start-end (to 2024-12-31),41,41,2021-08,2024-12,TRUE,"",-0.01923,-0.02131,-0.01311,0,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; CM3 exactly 0 for most of Jun-Nov 2024; 30 Dec 2024 - 31 Jan 2025 excluded
+CM4,RAMP start-end (to 2024-12-31),41,41,2021-08,2024-12,TRUE,"",0.02996,-0.01648,0.08428,0.1035,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM8,RAMP start-2025-04-02 (to 2024-12-31),41,41,2021-08,2024-12,TRUE,"",-0.1449,-0.3435,0.1464,0.2003,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101
+CM9,RAMP start-2025-03-13 (to 2024-12-31),37,37,2021-12,2024-12,TRUE,"",-0.02337,-0.06308,0.03088,0.1603,RAMP/ENVEA sensor: held values and many exact zeros (step 126); reads ~0.70 of T101; not used in any estimate

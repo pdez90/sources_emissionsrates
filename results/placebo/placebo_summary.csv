@@ -1,22 +1,22 @@
 quantity,value
-Hite estimate (same code; t/yr),20.68
-Hite 95% day-bootstrap,17.8-22.5
+Hite estimate (same code; t/yr),21.4
+Hite 95% day-bootstrap,18.4-23.8
 grid nodes,437
 clean nodes with >= 3 sites,370
-placebo median (t/yr),11.98
-placebo 95th percentile,37.64
+placebo median (t/yr),12.03
+placebo 95th percentile,37.51
 placebo 99th percentile,49.39
 placebo maximum,54.27
-Hite percentile among clean placebos,79.7
-share of clean placebos > 5 t/yr (%),95.7
-share of clean placebos > 10 t/yr (%),61.6
-share of clean placebos >= Hite (%),20.3
+Hite percentile among clean placebos,80.5
+share of clean placebos > 5 t/yr (%),95.9
+share of clean placebos > 10 t/yr (%),64.6
+share of clean placebos >= Hite (%),19.5
 share of clean placebos whose 95% interval excludes 0 (%),100
-flagged nodes near Hite: median placebo (t/yr),9.17
+flagged nodes near Hite: median placebo (t/yr),9.28
 Hite median distance to the sites (m),2890
-distance-matched clean nodes (median site distance within 30% of Hite's),100
-distance-matched placebo median (t/yr),8.42
-distance-matched placebo 95th percentile,17.46
-Hite percentile among distance-matched placebos,98
-distance-matched share > 5 t/yr (%),91
-distance-matched share > 10 t/yr (%),34
+distance-matched clean nodes (median site distance within 30% of Hite's),98
+distance-matched placebo median (t/yr),8.69
+distance-matched placebo 95th percentile,17.61
+Hite percentile among distance-matched placebos,96.9
+distance-matched share > 5 t/yr (%),92.9
+distance-matched share > 10 t/yr (%),35.7

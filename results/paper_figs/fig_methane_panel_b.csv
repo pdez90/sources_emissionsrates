@@ -1,0 +1,16 @@
+survey,sector,n_5s,days,excess,lo,hi
+day labs 2023-2025 (pooled),Hite only,1135,40,78.78,49.93,125.2
+day labs 2023-2025 (pooled),Suncor only,2598,72,32.87,25.71,42.27
+day labs 2023-2025 (pooled),both,1242,72,47.38,35.09,64.21
+day labs 2023-2025 (pooled),control,49630,171,27.04,22.14,32.15
+night 2025-12-08,Hite only,178,9,198.1,160.7,253.3
+night 2025-12-08,Suncor only,30,2,229.1,209.4,231.3
+night 2025-12-08,control,1408,18,39.55,29.96,51.44
+night 2026-03-09,Hite only,190,10,250.3,119,421
+night 2026-03-09,Suncor only,35,2,199.7,166.3,215
+night 2026-03-09,both,48,4,235.5,203.3,429.1
+night 2026-03-09,control,969,16,133.8,75.43,202.8
+night 2026-06-08,Hite only,371,10,120.2,77.64,176.3
+night 2026-06-08,Suncor only,184,7,565.6,121.2,853.5
+night 2026-06-08,both,93,6,195.3,15.05,503.4
+night 2026-06-08,control,839,13,77.44,46.75,112.9

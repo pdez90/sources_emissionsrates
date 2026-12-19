@@ -13,6 +13,6 @@ fixed: Birch St only,"zeros-retained ratio, transport",Birch,Q1_2026,10.65,,,1 s
 fixed: Birch St only,"zeros-retained ratio, transport",Birch,Q2_2026,9.41,,,1 site
 fixed: Birch St only,"zeros-retained ratio, transport",Birch,H1_2026,10.26,,,1 site
 fixed: Birch St only,"zeros-retained ratio, transport",Birch,pooled_Q4_2025_Q2_2026,11.42,,,1 site
-fixed: CCND + Birch network,"zeros-retained ratio, site median, transport",Birch,Q4_2025,18.91,14.88,24.04,9 sites
-fixed: CCND + Birch network,"zeros-retained ratio, site median, transport",Birch,pooled_Q4_2025_Q2_2026,18.91,14.07,24.53,9 sites
-fixed: CCND + Birch network,"zeros-retained ratio, site median, transport (step 61)",Birch,Q1_2026,15.63,13.06,18.39,6 sites
+fixed: CCND + Birch network,"zeros-retained ratio, site median, transport",Birch,Q4_2025,18.91,15.18,25.67,9 sites
+fixed: CCND + Birch network,"zeros-retained ratio, site median, transport",Birch,pooled_Q4_2025_Q2_2026,18.91,14.67,25.27,9 sites
+fixed: CCND + Birch network,"zeros-retained ratio, site median, transport (step 61)",Birch,Q1_2026,15.63,13.38,18.48,6 sites

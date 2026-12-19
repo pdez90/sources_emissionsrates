@@ -1,0 +1,5 @@
+drive,time_mst,seconds,station,U,background_ppb,peak_dch4_ppb,crosses_axis,ethane_free,Q_kg_hr
+Sun_Oct26_morning,2025-10-26 09:41,1233,BIRCH,0.99,2398,533,TRUE,TRUE,860
+Thu_Oct23_evening,2025-10-23 19:25,1444,BIRCH,2.68,2415,525,TRUE,TRUE,435
+Tue_Oct21_evening,2025-10-21 18:42,975,BIRCH,2.19,2353,693,TRUE,TRUE,247
+Wed_Oct29_morning,2025-10-29 14:36,58,BIRCH,2.42,2073,23,FALSE,FALSE,33

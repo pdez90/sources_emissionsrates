@@ -1,13 +1,13 @@
 mask,target,site_median,ci_lo,ci_hi,t101_median,orig_sensor_median,n_sites
-primary_CM8_Q1_masked,Hite,20.68,17.8,22.5,16.55,43.62,8
-primary_CM8_Q1_masked,Suncor,7.318,6.274,8.989,6.085,23.1,8
-primary_CM8_Q1_masked,Refinery,7.318,6.274,8.989,6.085,23.1,8
-primary_CM8_Q1_masked,NNLS Hite,11.93,,,,,
-primary_CM8_Q1_masked,NNLS Suncor,3.906,,,,,
-primary_CM8_Q1_masked,NNLS Asphalt,21.62,,,,,
-Q1_2025_dropped_all_sites,Hite,21.16,18.03,23.64,16.21,30.7,8
-Q1_2025_dropped_all_sites,Suncor,7.575,6.438,9.914,5.589,15.39,8
-Q1_2025_dropped_all_sites,Refinery,7.575,6.438,9.914,5.589,15.39,8
-Q1_2025_dropped_all_sites,NNLS Hite,12.32,,,,,
-Q1_2025_dropped_all_sites,NNLS Suncor,3.894,,,,,
-Q1_2025_dropped_all_sites,NNLS Asphalt,21.62,,,,,
+primary_CM8_Q1_masked,Hite,21.4,18.36,23.75,16.55,43.62,8
+primary_CM8_Q1_masked,Suncor,7.697,6.55,9.177,6.089,23.1,8
+primary_CM8_Q1_masked,Refinery,7.697,6.55,9.177,6.089,23.1,8
+primary_CM8_Q1_masked,NNLS Hite,13.6,,,,,
+primary_CM8_Q1_masked,NNLS Suncor,3.676,,,,,
+primary_CM8_Q1_masked,NNLS Asphalt,21.42,,,,,
+Q1_2025_dropped_all_sites,Hite,21.76,18.61,24.6,16.21,30.7,8
+Q1_2025_dropped_all_sites,Suncor,7.621,6.566,9.49,6.227,15.39,8
+Q1_2025_dropped_all_sites,Refinery,7.621,6.566,9.49,6.227,15.39,8
+Q1_2025_dropped_all_sites,NNLS Hite,13.98,,,,,
+Q1_2025_dropped_all_sites,NNLS Suncor,3.689,,,,,
+Q1_2025_dropped_all_sites,NNLS Asphalt,21.28,,,,,

@@ -3,10 +3,10 @@ CM1,Suncor_south,-0.415,13
 CM1,Suncor_uniform,-0.469,13
 CM1,P66,-0.343,13
 CM1,NuStar,-0.393,13
-CM2,Suncor_south,0.403,13
-CM2,Suncor_uniform,0.721,13
-CM2,P66,-0.583,13
-CM2,NuStar,-0.204,13
+CM2,Suncor_south,0.838,13
+CM2,Suncor_uniform,0.898,13
+CM2,P66,-0.441,13
+CM2,NuStar,0.0115,13
 CM6,Suncor_south,-0.214,13
 CM6,Suncor_uniform,-0.222,13
 CM6,P66,-0.0143,13
@@ -19,7 +19,7 @@ CM8,Suncor_south,0.776,13
 CM8,Suncor_uniform,0.893,13
 CM8,P66,0.295,13
 CM8,NuStar,0.352,13
-CM10,Suncor_south,-0.0197,13
-CM10,Suncor_uniform,0.05,13
-CM10,P66,0.486,13
-CM10,NuStar,0.387,13
+CM10,Suncor_south,-0.18,12
+CM10,Suncor_uniform,-0.15,12
+CM10,P66,0.421,12
+CM10,NuStar,0.256,12

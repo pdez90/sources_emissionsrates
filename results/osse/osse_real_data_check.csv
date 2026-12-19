@@ -1,9 +1,9 @@
 estimator,Q_real
-ratio_transport_2025,20.68
-ratio_allhours_2025,14.01
-nnls_transport_2025,11.93
-ratio_transport_q4_birch,18.7
-plume_conditioned_q4,139.57
-peak_based_q4,230.15
-n_hite_events,34
+ratio_transport_2025,21.4
+ratio_allhours_2025,15.13
+nnls_transport_2025,13.6
+ratio_transport_q4_birch,19.95
+plume_conditioned_q4,145.84
+peak_based_q4,233.05
+n_hite_events,36
 n_events,290

@@ -1,25 +1,25 @@
 site,source,lat,lon,m_from_repo,km_to_hite,bearing_to_hite
 CM1,"R/config.R (repo, primary)",39.80164,-104.90882,0,4.10565,283.00781
-CM2,"R/config.R (repo, primary)",39.7963,-104.95727,0,1.52112,5.38702
+CM2,"R/config.R (repo, primary)",39.79606,-104.95518,0,1.54135,358.66481
 CM3,"R/config.R (repo, primary)",39.82736,-104.90193,0,4.97451,247.30898
 CM4,"R/config.R (repo, primary)",39.82893,-104.93499,0,2.73583,220.10566
 CM5,"R/config.R (repo, primary)",39.81365,-104.92191,0,2.90904,262.02764
 CM6,"R/config.R (repo, primary)",39.78436,-104.95663,0,2.83561,1.77998
 CM7,"R/config.R (repo, primary)",39.80888,-104.91545,0,3.43557,272.06517
 CM8,"R/config.R (repo, primary)",39.8156,-104.94503,0,1.09552,235.59437
-CM9,"R/config.R (repo, primary)",39.78455,-104.96264,0,2.87693,12.07865
-CM10,"R/config.R (repo, primary)",39.82027,-104.93662,0,1.98082,235.03971
+CM9,"R/config.R (repo, primary)",39.78936,-104.96308,0,2.36951,15.66096
+CM10,"R/config.R (repo, primary)",39.82063,-104.93536,0,2.09197,235.82712
 CM1,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.80164,-104.90882,0,4.10565,283.00781
-CM2,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.79603,-104.95523,177.19833,1.54496,358.82083
+CM2,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.79603,-104.95523,5.54089,1.54496,358.82083
 CM6,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.78436,-104.95663,0,2.83561,1.77998
 CM7,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.80888,-104.91545,0,3.43557,272.06517
 CM8,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.81546,-104.94505,15.56982,1.08543,236.21736
-CM10,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.82026,-104.93664,1.71618,1.97917,235.02587
-CM2,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.79606,-104.95518,180.68023,1.54135,358.66481
+CM10,"CCND public site table (ccnd-air.com GetCommunitySites), read 17 Dec 2026",39.82026,-104.93664,116.33178,1.97917,235.02587
+CM2,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.79606,-104.95518,0,1.54135,358.66481
 CM5,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.81457,-104.91928,246.82331,3.14664,260.76165
-CM9,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.78936,-104.96308,533.02703,2.36951,15.66096
-CM10,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.82063,-104.93536,114.6163,2.09197,235.82712
-CM2,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.7963,-104.95727,0,1.52112,5.38702
+CM9,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.78936,-104.96308,0,2.36951,15.66096
+CM10,"CCND Summa Canister Q4 2025, Table 1, p. 9 (as relayed)",39.82063,-104.93536,0,2.09197,235.82712
+CM2,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.7963,-104.95727,180.68023,1.52112,5.38702
 CM5,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.81365,-104.92191,0,2.90904,262.02764
-CM9,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.78936,-104.96308,533.02703,2.36951,15.66096
-CM10,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.82027,-104.93662,0,1.98082,235.03971
+CM9,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.78936,-104.96308,0,2.36951,15.66096
+CM10,"CCND Trigger_CM2_20250721, site table p. 7 (as relayed)",39.82027,-104.93662,114.6163,1.98082,235.03971

@@ -1,0 +1,17 @@
+facility,path,hours,first,last,mean_ppb,mean_ug,max_hourly_ppb,hours_gt_acute_rel,hours_lt_minus_acute_rel,risk_low,risk_high,note
+Suncor open path (FTIR),A1,18858,2024-10-11,2026-12-16,1.065,3.401,41.67,1308,443,7.483e-06,2.653e-05,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),A2,18646,2024-10-11,2026-12-16,0.2081,0.6647,70,2023,1840,1.462e-06,5.185e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),C1,18653,2024-10-11,2026-12-16,1.216,3.886,127.5,3966,3069,8.55e-06,3.031e-05,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),C2,18711,2024-10-11,2026-12-16,0.2307,0.7369,54.44,1137,872,1.621e-06,5.748e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),E1,18739,2024-10-11,2026-12-16,1.072,3.425,80,2488,1689,7.536e-06,2.672e-05,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),E2,18721,2024-10-11,2026-12-16,0.4209,1.345,56.67,856,553,2.958e-06,1.049e-05,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),B1,18212,2024-11-01,2026-12-16,-0.06603,-0.211,25,460,581,-4.641e-07,-1.645e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),B2,18139,2024-11-01,2026-12-16,-0.009028,-0.02884,116.7,1166,1219,-6.345e-08,-2.25e-07,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),D1,17906,2024-11-22,2026-12-16,1.139,3.638,99.17,2593,1581,8.003e-06,2.837e-05,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+Suncor open path (FTIR),D2,17811,2024-11-22,2026-12-16,0.2211,0.7062,320,388,279,1.554e-06,5.508e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+P66 open path (UV-DOAS),1,18772,2024-06-30,2026-09-29,0.04654,0.1487,25.21,2,0,3.271e-07,1.16e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+P66 open path (UV-DOAS),2,18711,2024-06-30,2026-09-29,0.004882,0.0156,8.8,1,0,3.431e-08,1.216e-07,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+P66 open path (UV-DOAS),3,19167,2024-06-30,2026-09-29,0.07026,0.2244,26.32,9,0,4.938e-07,1.751e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+P66 open path (UV-DOAS),4,19174,2024-06-30,2026-09-29,0.07426,0.2372,136.5,13,0,5.219e-07,1.85e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+P66 open path (UV-DOAS),5,17598,2024-06-30,2026-09-29,0.09378,0.2996,8.099,0,0,6.591e-07,2.337e-06,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained
+P66 open path (UV-DOAS),6,17645,2024-06-30,2026-09-29,0.5954,1.902,67.89,175,0,4.184e-06,1.484e-05,path-averaged fenceline (not residential); P66 below-MDL as 0; Suncor negative values retained

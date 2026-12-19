@@ -1,0 +1,6 @@
+n_sources,arrangement,rate_50pct_chance_kg_hr,rate_95pct_chance_kg_hr,scenes
+1,1 source: Main 1 x 100%,196,365,13
+2,"2 sources: Main 1 x 79%, North 1 x 21%",247,457,13
+3,"3 sources: Main 2 x 39%, North 1 x 21%",381,650,13
+6,"6 sources: Main 5 x 16%, North 1 x 21%",634,1035,13
+12,"12 sources: Main 9 x 9%, North 3 x 7%",1026,1641,13

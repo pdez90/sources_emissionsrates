@@ -1,16 +1,16 @@
 frame,month,downwind_h,in_plume_h,frac
-"2025, CM8-scaled wind (step 43 events)",2025-01,79.4,0,0
-"2025, CM8-scaled wind (step 43 events)",2025-02,84.6,1.6,0.0187
-"2025, CM8-scaled wind (step 43 events)",2025-03,162.1,0,0
-"2025, CM8-scaled wind (step 43 events)",2025-04,287.3,12.1,0.0421
-"2025, CM8-scaled wind (step 43 events)",2025-05,258.8,6.6,0.0254
-"2025, CM8-scaled wind (step 43 events)",2025-06,216.8,9.4,0.0434
-"2025, CM8-scaled wind (step 43 events)",2025-07,223.2,14.8,0.0665
-"2025, CM8-scaled wind (step 43 events)",2025-08,225.2,4.8,0.0211
-"2025, CM8-scaled wind (step 43 events)",2025-09,194.4,9.1,0.0467
-"2025, CM8-scaled wind (step 43 events)",2025-10,164.1,1.9,0.0117
-"2025, CM8-scaled wind (step 43 events)",2025-11,192.2,29.2,0.1522
-"2025, CM8-scaled wind (step 43 events)",2025-12,231.4,13.3,0.0576
-"Q4 2025, Birch wind (step 20 events)",2025-10,140,7.6,0.0542
-"Q4 2025, Birch wind (step 20 events)",2025-11,177.2,20,0.1128
-"Q4 2025, Birch wind (step 20 events)",2025-12,238.8,25.2,0.1054
+"2025, CM8-scaled wind (step 43 events)",2025-01,70.5,0,0
+"2025, CM8-scaled wind (step 43 events)",2025-02,73.1,1,0.0137
+"2025, CM8-scaled wind (step 43 events)",2025-03,155.9,0,0
+"2025, CM8-scaled wind (step 43 events)",2025-04,270.2,13,0.0481
+"2025, CM8-scaled wind (step 43 events)",2025-05,257.2,6.8,0.0266
+"2025, CM8-scaled wind (step 43 events)",2025-06,213.8,9.3,0.0437
+"2025, CM8-scaled wind (step 43 events)",2025-07,227.6,17.8,0.0784
+"2025, CM8-scaled wind (step 43 events)",2025-08,227.6,5.3,0.0234
+"2025, CM8-scaled wind (step 43 events)",2025-09,190.2,15.2,0.0798
+"2025, CM8-scaled wind (step 43 events)",2025-10,163.8,2.7,0.0163
+"2025, CM8-scaled wind (step 43 events)",2025-11,189.2,30.8,0.1625
+"2025, CM8-scaled wind (step 43 events)",2025-12,228.2,13.2,0.0577
+"Q4 2025, Birch wind (step 20 events)",2025-10,163.4,9,0.0551
+"Q4 2025, Birch wind (step 20 events)",2025-11,192.5,28.6,0.1485
+"Q4 2025, Birch wind (step 20 events)",2025-12,247.7,25.7,0.1036

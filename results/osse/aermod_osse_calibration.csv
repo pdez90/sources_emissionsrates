@@ -1,19 +1,19 @@
 id,pairing,inversion,estimator,intercept,slope,real_estimate,Q_true_implied,p05,p95
-GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",Gaussian,nnls_transport_2025,1.41,0.372,11.93,28.1,21.4,32.6
-GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",Gaussian,ratio_allhours_2025,4.35,0.431,14.01,22.7,20.8,25.1
-GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",Gaussian,ratio_transport_2025,6.59,0.577,20.68,24.9,20.8,31.5
-GG0,"Gaussian truth (no wind error), Gaussian inversion",Gaussian,nnls_transport_2025,1.08,0.534,11.93,20.4,17.7,22.1
-GG0,"Gaussian truth (no wind error), Gaussian inversion",Gaussian,ratio_allhours_2025,3.87,0.51,14.01,20.4,18,21.5
-GG0,"Gaussian truth (no wind error), Gaussian inversion",Gaussian,ratio_transport_2025,5.54,0.69,20.68,21.9,20.3,26.4
-AG,"AERMOD truth, Gaussian inversion",Gaussian,nnls_transport_2025,0.99,0.18,11.93,60.7,49.9,70
-AG,"AERMOD truth, Gaussian inversion",Gaussian,ratio_allhours_2025,2.85,0.117,14.01,96.6,84.8,120.8
-AG,"AERMOD truth, Gaussian inversion",Gaussian,ratio_transport_2025,5.19,0.331,20.68,47.6,37.8,56.5
-GA0,"Gaussian truth (no wind error), AERMOD inversion",AERMOD,nnls_transport_2025,1.4,1.23,36.51,28.5,26.1,33.1
-GA0,"Gaussian truth (no wind error), AERMOD inversion",AERMOD,ratio_allhours_2025,9.39,0.266,32.55,88.6,66.1,111.4
-GA0,"Gaussian truth (no wind error), AERMOD inversion",AERMOD,ratio_transport_2025,7.43,0.304,16.24,29.4,25.4,36.8
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",AERMOD,nnls_transport_2025,2.72,0.991,36.51,34.2,29.8,40.3
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",AERMOD,ratio_allhours_2025,9.09,0.286,32.55,78.2,60.5,99.9
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",AERMOD,ratio_transport_2025,7.61,0.304,16.24,27.7,19.7,40.2
-AA,"AERMOD truth, AERMOD inversion",AERMOD,nnls_transport_2025,1.7,0.975,36.51,35.8,28.4,40.2
-AA,"AERMOD truth, AERMOD inversion",AERMOD,ratio_allhours_2025,7.18,0.621,32.55,40.7,36.5,46.3
-AA,"AERMOD truth, AERMOD inversion",AERMOD,ratio_transport_2025,6.48,0.617,16.24,16.3,13.2,19.7
+GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",Gaussian,nnls_transport_2025,1.44,0.378,13.6,32.3,27.7,36.9
+GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",Gaussian,ratio_allhours_2025,4.29,0.428,15.13,25.5,23.1,28.1
+GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",Gaussian,ratio_transport_2025,6.62,0.56,21.4,26.3,21.9,32.6
+GG0,"Gaussian truth (no wind error), Gaussian inversion",Gaussian,nnls_transport_2025,1.1,0.532,13.6,23.5,21.4,25.8
+GG0,"Gaussian truth (no wind error), Gaussian inversion",Gaussian,ratio_allhours_2025,3.9,0.513,15.13,22.6,20.5,23.8
+GG0,"Gaussian truth (no wind error), Gaussian inversion",Gaussian,ratio_transport_2025,5.74,0.676,21.4,23.3,21.7,27.7
+AG,"AERMOD truth, Gaussian inversion",Gaussian,nnls_transport_2025,0.98,0.175,13.6,72.1,59.1,82.9
+AG,"AERMOD truth, Gaussian inversion",Gaussian,ratio_allhours_2025,2.83,0.115,15.13,106.6,93.7,133
+AG,"AERMOD truth, Gaussian inversion",Gaussian,ratio_transport_2025,5.25,0.314,21.4,52.1,41.8,63.8
+GA0,"Gaussian truth (no wind error), AERMOD inversion",AERMOD,nnls_transport_2025,2.06,1.142,36.45,30.2,28,34.1
+GA0,"Gaussian truth (no wind error), AERMOD inversion",AERMOD,ratio_allhours_2025,9.38,0.254,32.6,90.4,68.5,116.7
+GA0,"Gaussian truth (no wind error), AERMOD inversion",AERMOD,ratio_transport_2025,7.67,0.291,16.24,30.9,26.1,38.5
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",AERMOD,nnls_transport_2025,3.43,0.967,36.45,34.4,29.6,39.2
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",AERMOD,ratio_allhours_2025,8.98,0.286,32.6,80,61.8,101.7
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",AERMOD,ratio_transport_2025,7.73,0.302,16.24,28.1,20.4,40.9
+AA,"AERMOD truth, AERMOD inversion",AERMOD,nnls_transport_2025,1.7,0.975,36.45,35.8,28.4,40.1
+AA,"AERMOD truth, AERMOD inversion",AERMOD,ratio_allhours_2025,7.18,0.621,32.6,40.7,36.6,46.4
+AA,"AERMOD truth, AERMOD inversion",AERMOD,ratio_transport_2025,6.48,0.618,16.24,16.2,13.2,19.7

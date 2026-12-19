@@ -1,0 +1,404 @@
+date,lab_id,window,species,n_points,median,p95,max,source
+2023-02-16,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",519,2074,2142,2508,CDPHE mobile labs
+2023-02-24,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2654,2262,2326,3479,CDPHE mobile labs
+2023-03-01,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2306,2159,2312,5207,CDPHE mobile labs
+2023-03-08,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",560,2056,2082,2215,CDPHE mobile labs
+2023-03-09,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2441,1993,2034,4532,CDPHE mobile labs
+2023-03-13,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",3147,2047,2161,4789,CDPHE mobile labs
+2023-03-15,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",727,2002,2050,2414,CDPHE mobile labs
+2023-03-21,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",977,2000,2053,2925,CDPHE mobile labs
+2023-03-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1683,2080,2124,2859,CDPHE mobile labs
+2023-03-23,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",226,2031,2187,2313,CDPHE mobile labs
+2023-04-20,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2383,2002,2025,3920,CDPHE mobile labs
+2023-04-24,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",734,2035,2068,2275,CDPHE mobile labs
+2023-04-26,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2738,2068,2125,4247,CDPHE mobile labs
+2023-04-27,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",715,1980,2104,2548,CDPHE mobile labs
+2023-05-03,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",921,1994,2033,2339,CDPHE mobile labs
+2023-05-04,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2116,1998,2064,7524,CDPHE mobile labs
+2023-05-15,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2522,2112,2189,2660,CDPHE mobile labs
+2023-05-16,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",800,2004,2014,2054,CDPHE mobile labs
+2023-05-17,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2223,2042,2167,2625,CDPHE mobile labs
+2023-05-30,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2405,2025,2068,3041,CDPHE mobile labs
+2023-05-31,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1095,2024,2103,2517,CDPHE mobile labs
+2023-06-14,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",3010,2018,2068,2324,CDPHE mobile labs
+2023-06-15,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1246,2078,2145,2495,CDPHE mobile labs
+2023-06-16,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1288,2111,2164,2494,CDPHE mobile labs
+2023-06-21,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",595,2386,2434,2451,CDPHE mobile labs
+2023-06-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1932,1969,1990,2174,CDPHE mobile labs
+2023-06-23,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1074,2118,2130,2809,CDPHE mobile labs
+2023-07-11,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1901,1952,1982,2315,CDPHE mobile labs
+2023-07-12,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1205,2003,2068,2330,CDPHE mobile labs
+2023-07-13,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2441,1996,2060,2416,CDPHE mobile labs
+2023-07-17,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1735,1977,2023,2272,CDPHE mobile labs
+2023-07-18,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",547,1948,1964,2103,CDPHE mobile labs
+2023-07-20,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2517,2028,2107,3414,CDPHE mobile labs
+2023-07-21,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2485,2009,2053,2913,CDPHE mobile labs
+2023-08-02,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2456,2031,2085,3009,CDPHE mobile labs
+2023-08-03,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1093,1959,2042,3658,CDPHE mobile labs
+2023-08-08,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1938,2157,2282,3161,CDPHE mobile labs
+2023-08-10,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1162,2046,2125,2882,CDPHE mobile labs
+2023-08-14,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1219,2077,2108,2754,CDPHE mobile labs
+2023-08-15,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1845,2045,2092,2386,CDPHE mobile labs
+2023-09-05,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",123,2006,2011,2014,CDPHE mobile labs
+2023-09-06,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1641,2038,2129,3416,CDPHE mobile labs
+2023-09-07,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",892,2026,2224,3192,CDPHE mobile labs
+2023-09-20,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",651,1954,1992,2810,CDPHE mobile labs
+2023-09-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",927,2087,2183,2477,CDPHE mobile labs
+2023-09-27,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1748,1988,2091,2668,CDPHE mobile labs
+2023-10-04,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1750,1994,2023,3541,CDPHE mobile labs
+2023-10-05,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",564,2102,2127,2158,CDPHE mobile labs
+2023-10-06,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1737,2023,2068,3614,CDPHE mobile labs
+2023-10-17,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2028,2010,2108,4737,CDPHE mobile labs
+2023-10-18,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",635,2029,2063,2458,CDPHE mobile labs
+2023-10-19,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2031,2000,2080,7214,CDPHE mobile labs
+2023-10-20,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",987,2030,2088,4695,CDPHE mobile labs
+2023-10-27,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",465,2033,2069,2433,CDPHE mobile labs
+2023-10-31,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2015,2193,2294,15510,CDPHE mobile labs
+2023-11-01,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",919,2176,2418,10270,CDPHE mobile labs
+2023-11-02,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1742,1999,2103,3903,CDPHE mobile labs
+2023-11-14,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",315,2034,2056,3800,CDPHE mobile labs
+2023-11-15,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1442,2020,2105,4812,CDPHE mobile labs
+2023-11-16,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",792,1987,2139,2292,CDPHE mobile labs
+2023-12-05,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1302,2124,2200,12760,CDPHE mobile labs
+2023-12-08,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",279,2019,2344,3187,CDPHE mobile labs
+2023-12-08,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1350,2020,2085,3554,CDPHE mobile labs
+2023-12-13,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1389,2153,2210,4175,CDPHE mobile labs
+2023-12-14,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",505,2308,2420,6192,CDPHE mobile labs
+2023-12-19,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1980,1994,2066,7731,CDPHE mobile labs
+2023-12-28,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",377,2041,2155,2488,CDPHE mobile labs
+2024-01-11,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2170,2080,2125,4603,CDPHE mobile labs
+2024-01-12,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",799,2012,2133,6030,CDPHE mobile labs
+2024-01-19,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1938,2050,2126,5252,CDPHE mobile labs
+2024-01-26,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1710,2054,2152,3892,CDPHE mobile labs
+2024-01-30,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2419,1998,2108,9897,CDPHE mobile labs
+2024-01-31,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1132,2120,2370,6420,CDPHE mobile labs
+2024-02-01,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1870,2007,2067,8459,CDPHE mobile labs
+2024-02-02,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",802,2341,3156,5330,CDPHE mobile labs
+2024-02-07,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2431,2016,2320,5732,CDPHE mobile labs
+2024-02-08,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",753,2010,2124,2738,CDPHE mobile labs
+2024-02-09,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2049,2026,2067,6106,CDPHE mobile labs
+2024-02-13,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",801,2017,2050,2478,CDPHE mobile labs
+2024-02-14,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1500,2032,2168,4580,CDPHE mobile labs
+2024-02-15,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",475,2212,2255,3483,CDPHE mobile labs
+2024-02-22,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",234,2033,2054,2397,CDPHE mobile labs
+2024-03-05,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",597,2041,2092,6504,CDPHE mobile labs
+2024-03-08,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",763,2084,2127,3739,CDPHE mobile labs
+2024-03-19,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1939,1982,2052,5797,CDPHE mobile labs
+2024-03-20,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",649,2064,2095,2589,CDPHE mobile labs
+2024-03-26,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1865,2215,2372,5916,CDPHE mobile labs
+2024-03-29,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",893,2033,2059,2644,CDPHE mobile labs
+2024-04-03,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",598,1988,2042,3133,CDPHE mobile labs
+2024-04-04,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2206,1982,2041,5252,CDPHE mobile labs
+2024-04-05,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1249,2158,2339,5906,CDPHE mobile labs
+2024-04-11,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",775,2056,2072,2239,CDPHE mobile labs
+2024-04-12,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2372,1983,2025,4255,CDPHE mobile labs
+2024-04-16,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2134,1990,2025,4132,CDPHE mobile labs
+2024-04-18,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",762,2050,2085,2307,CDPHE mobile labs
+2024-04-19,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2262,2081,2122,5777,CDPHE mobile labs
+2024-04-23,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",794,2020,2040,2437,CDPHE mobile labs
+2024-04-30,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2803,2016,2040,4045,CDPHE mobile labs
+2024-05-03,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1116,2001,2048,3298,CDPHE mobile labs
+2024-05-09,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1839,2035,2067,3659,CDPHE mobile labs
+2024-05-10,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",986,2040,2070,10780,CDPHE mobile labs
+2024-05-29,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",835,1997,2071,4631,CDPHE mobile labs
+2024-05-30,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1865,2010,2081,2590,CDPHE mobile labs
+2024-05-31,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",831,2046,2063,2358,CDPHE mobile labs
+2024-06-06,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2588,2036,2692,4387,CDPHE mobile labs
+2024-06-07,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",67,2164,2194,2207,CDPHE mobile labs
+2024-06-18,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1983,2001,2031,3747,CDPHE mobile labs
+2024-06-24,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",742,1961,1977,2162,CDPHE mobile labs
+2024-06-28,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",285,1962,1980,2012,CDPHE mobile labs
+2024-07-17,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",965,2096,2139,2831,CDPHE mobile labs
+2024-07-18,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1860,2040,2080,5978,CDPHE mobile labs
+2024-07-19,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",58,2083,2487,2699,CDPHE mobile labs
+2024-07-23,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",771,2000,2020,2071,CDPHE mobile labs
+2024-07-24,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",241,2146,2203,2425,CDPHE mobile labs
+2024-07-25,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",523,1983,2025,5246,CDPHE mobile labs
+2024-07-26,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1585,2096,2177,4723,CDPHE mobile labs
+2024-08-08,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1913,2030,2068,3439,CDPHE mobile labs
+2024-08-09,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",752,2109,2254,19300,CDPHE mobile labs
+2024-08-13,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1546,2028,2074,2766,CDPHE mobile labs
+2024-08-14,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",362,1986,2059,2126,CDPHE mobile labs
+2024-08-15,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1637,1977,2000,4133,CDPHE mobile labs
+2024-08-16,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",675,2042,2073,2309,CDPHE mobile labs
+2024-08-20,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1700,1956,1982,4026,CDPHE mobile labs
+2024-08-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",684,2076,2142,3088,CDPHE mobile labs
+2024-08-30,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",808,2007,2051,2285,CDPHE mobile labs
+2024-09-05,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",380,1992,2005,2140,CDPHE mobile labs
+2024-09-06,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2059,1984,2004,5157,CDPHE mobile labs
+2024-09-13,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1537,2013,2030,3015,CDPHE mobile labs
+2024-09-18,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1070,1985,2005,5064,CDPHE mobile labs
+2024-10-02,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",312,2057,2279,2895,CDPHE mobile labs
+2024-10-03,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1675,2032,2056,5106,CDPHE mobile labs
+2024-10-04,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",498,2142,2163,2265,CDPHE mobile labs
+2024-10-09,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",638,2028,2128,3843,CDPHE mobile labs
+2024-10-17,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",265,2016,2132,2608,CDPHE mobile labs
+2024-10-18,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2102,2059,2108,7942,CDPHE mobile labs
+2024-10-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",598,2070,2107,2854,CDPHE mobile labs
+2024-10-24,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",596,2417,4172,6814,CDPHE mobile labs
+2024-10-25,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1491,2093,2136,3699,CDPHE mobile labs
+2024-10-29,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1695,2073,2372,3697,CDPHE mobile labs
+2024-10-31,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",790,2077,2131,2584,CDPHE mobile labs
+2024-11-01,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2289,2045,2402,8234,CDPHE mobile labs
+2024-11-13,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2376,2078,2164,4440,CDPHE mobile labs
+2024-11-14,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2449,2331,2725,9139,CDPHE mobile labs
+2024-11-15,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",720,2671,3145,9916,CDPHE mobile labs
+2024-11-21,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",805,2370,2446,2978,CDPHE mobile labs
+2024-11-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1888,2095,2558,10920,CDPHE mobile labs
+2024-12-06,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",556,2055,2112,4245,CDPHE mobile labs
+2024-12-12,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1381,2307,2782,5932,CDPHE mobile labs
+2024-12-13,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",924,2020,2285,3446,CDPHE mobile labs
+2024-12-17,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1973,2135,2619,5479,CDPHE mobile labs
+2024-12-18,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",739,2423,3163,5953,CDPHE mobile labs
+2024-12-19,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1910,2042,2138,4713,CDPHE mobile labs
+2025-01-02,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2411,2092,2572,5811,CDPHE mobile labs
+2025-01-03,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",355,2264,2353,3779,CDPHE mobile labs
+2025-01-14,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2373,2041,2122,6975,CDPHE mobile labs
+2025-01-16,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",665,2169,2341,3385,CDPHE mobile labs
+2025-01-17,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2455,2037,2183,2935,CDPHE mobile labs
+2025-01-22,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2790,2042,2123,2842,CDPHE mobile labs
+2025-01-24,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",845,2578,2775,3847,CDPHE mobile labs
+2025-01-28,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2517,2096,2177,7089,CDPHE mobile labs
+2025-01-29,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",430,2082,2311,2779,CDPHE mobile labs
+2025-01-31,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1692,1996,2058,6924,CDPHE mobile labs
+2025-02-06,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2400,2039,2135,4808,CDPHE mobile labs
+2025-02-07,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",918,2394,2987,3613,CDPHE mobile labs
+2025-02-13,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1016,2377,2484,7569,CDPHE mobile labs
+2025-02-14,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",1660,2042,2215,5050,CDPHE mobile labs
+2025-02-19,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",927,2194,2256,3706,CDPHE mobile labs
+2025-02-25,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",893,2023,2196,3226,CDPHE mobile labs
+2025-02-28,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",855,2025,2067,2775,CDPHE mobile labs
+2025-03-04,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2223,2043,2095,3029,CDPHE mobile labs
+2025-03-05,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",527,2036,2102,2553,CDPHE mobile labs
+2025-03-07,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2362,2071,2120,4937,CDPHE mobile labs
+2025-03-12,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",914,2072,2218,4055,CDPHE mobile labs
+2025-03-13,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2430,2014,2078,7020,CDPHE mobile labs
+2025-04-18,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2645,2047,2102,3360,CDPHE mobile labs
+2025-04-23,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",752,2062,2087,2450,CDPHE mobile labs
+2025-04-25,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2129,2076,2198,4026,CDPHE mobile labs
+2025-04-29,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2486,2020,2054,4266,CDPHE mobile labs
+2025-04-30,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",845,2035,2109,3119,CDPHE mobile labs
+2025-05-02,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",660,2021,2058,4836,CDPHE mobile labs
+2025-05-06,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2546,2050,2096,3303,CDPHE mobile labs
+2025-05-07,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",875,2043,2080,2334,CDPHE mobile labs
+2025-05-09,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2369,2045,2176,3657,CDPHE mobile labs
+2025-05-14,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",272,2029,2081,3161,CDPHE mobile labs
+2025-05-16,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",905,1995,2041,4981,CDPHE mobile labs
+2025-05-20,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2287,2001,2031,6021,CDPHE mobile labs
+2025-05-21,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",849,2123,2228,3608,CDPHE mobile labs
+2025-05-23,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",521,2099,2129,2366,CDPHE mobile labs
+2025-06-03,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2213,2052,2117,3762,CDPHE mobile labs
+2025-06-04,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",992,2074,2128,2993,CDPHE mobile labs
+2025-06-16,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",737,1990,2037,4452,CDPHE mobile labs
+2025-06-17,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2659,2007,2087,3875,CDPHE mobile labs
+2025-06-17,EMU,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",928,1994,2028,2399,CDPHE mobile labs
+2025-06-20,CAT,day,"CH4 (ppb, CDPHE Picarro, daytime labs)",2501,1954,2008,4938,CDPHE mobile labs
+2025-12-08,EMU,night survey,"CH4 (ppb, CDPHE night survey)",21390,2078,2702,9233,CDPHE night surveys
+2026-03-09,CAT,night survey,"CH4 (ppb, CDPHE night survey)",5926,2055,2496,29870,CDPHE night surveys
+2026-06-08,EMU,night survey,"CH4 (ppb, CDPHE night survey)",14670,2093,3247,11930,CDPHE night surveys
+2026-08-24,EMU,night survey,"CH4 (ppb, CDPHE night survey)",16344,2080,3860,13790,CDPHE night surveys
+2025-12-08,EMU,night survey,"H2S (ppb, CDPHE night survey)",18191,0,4,15,CDPHE night surveys
+2026-03-09,CAT,night survey,"H2S (ppb, CDPHE night survey)",5926,1,8,45,CDPHE night surveys
+2026-06-08,EMU,night survey,"H2S (ppb, CDPHE night survey)",14167,3,181,416,CDPHE night surveys
+2026-08-24,EMU,night survey,"H2S (ppb, CDPHE night survey)",16280,1,93,607,CDPHE night surveys
+2023-02-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",599,0.4,3.2,6,CDPHE mobile labs
+2023-02-24,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2055,2,4.86,9,CDPHE mobile labs
+2023-03-01,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2271,0.5,3,7.4,CDPHE mobile labs
+2023-03-08,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",559,0.4,3,6,CDPHE mobile labs
+2023-03-09,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2505,0.6,3.4,9,CDPHE mobile labs
+2023-03-13,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",3128,0.3333,3,9,CDPHE mobile labs
+2023-03-15,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",547,1.6,4.85,7,CDPHE mobile labs
+2023-03-21,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",971,0.75,4,7,CDPHE mobile labs
+2023-03-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1761,0.6,3.333,7.2,CDPHE mobile labs
+2023-03-23,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",256,1,4,5.4,CDPHE mobile labs
+2023-04-20,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1814,1,4,9,CDPHE mobile labs
+2023-04-24,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",546,1,4,8,CDPHE mobile labs
+2023-04-26,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1760,1,4,8,CDPHE mobile labs
+2023-04-27,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",511,1,4,13,CDPHE mobile labs
+2023-05-03,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",634,1,4,35,CDPHE mobile labs
+2023-05-04,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1395,1,4,8,CDPHE mobile labs
+2023-05-15,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1669,1,4,9,CDPHE mobile labs
+2023-05-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",670,1,4,7,CDPHE mobile labs
+2023-05-17,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1686,1,4,8,CDPHE mobile labs
+2023-05-30,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1614,1,4,9,CDPHE mobile labs
+2023-05-31,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",772,1,4,10.5,CDPHE mobile labs
+2023-06-14,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1899,1,4,9,CDPHE mobile labs
+2023-06-15,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",786,1,3,7,CDPHE mobile labs
+2023-06-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",714,1,3,6,CDPHE mobile labs
+2023-06-21,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",348,1,4,6,CDPHE mobile labs
+2023-06-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",885,1,4,8,CDPHE mobile labs
+2023-06-23,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",471,1,4,7,CDPHE mobile labs
+2023-07-11,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1456,0.8333,3.333,6.333,CDPHE mobile labs
+2023-07-12,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",699,1,3.35,7,CDPHE mobile labs
+2023-07-13,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1491,1,3.833,8,CDPHE mobile labs
+2023-07-17,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1010,1,4,8,CDPHE mobile labs
+2023-07-18,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",340,1,3.033,5,CDPHE mobile labs
+2023-07-20,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1065,0.5,3,8,CDPHE mobile labs
+2023-07-21,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1202,1,3,7,CDPHE mobile labs
+2023-08-02,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1271,1,3,9,CDPHE mobile labs
+2023-08-03,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",446,1,3,6,CDPHE mobile labs
+2023-08-08,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1082,1,3.5,9,CDPHE mobile labs
+2023-08-10,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",711,1,3.333,7,CDPHE mobile labs
+2023-08-14,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",683,1,4,7,CDPHE mobile labs
+2023-08-15,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1173,1,4,7,CDPHE mobile labs
+2023-08-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",544,1,4,6,CDPHE mobile labs
+2023-09-05,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",107,1.5,5,9,CDPHE mobile labs
+2023-09-06,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",746,1,3.5,6.667,CDPHE mobile labs
+2023-09-07,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",541,1,4,7,CDPHE mobile labs
+2023-09-20,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",415,1,4,7,CDPHE mobile labs
+2023-09-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",496,1,4,7,CDPHE mobile labs
+2023-09-27,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1069,1,4,6,CDPHE mobile labs
+2023-10-04,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1182,1,4,6,CDPHE mobile labs
+2023-10-05,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",346,1,3.833,9,CDPHE mobile labs
+2023-10-06,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1153,1,4,7,CDPHE mobile labs
+2023-10-17,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1397,1,4,8,CDPHE mobile labs
+2023-10-18,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",170,1,5,8,CDPHE mobile labs
+2023-10-19,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1360,1,4,9,CDPHE mobile labs
+2023-10-20,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",706,1.5,4,24,CDPHE mobile labs
+2023-10-27,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",457,1.5,5,13,CDPHE mobile labs
+2023-10-31,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1623,1.667,4.5,9,CDPHE mobile labs
+2023-11-01,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",717,1.333,4,7,CDPHE mobile labs
+2023-11-02,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1312,1,4,7,CDPHE mobile labs
+2023-11-14,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",288,1,4,8,CDPHE mobile labs
+2023-11-15,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1177,1.333,5,24,CDPHE mobile labs
+2023-11-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",668,1,4,13.5,CDPHE mobile labs
+2023-12-05,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1112,1,4,9,CDPHE mobile labs
+2023-12-08,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",184,2,5,7,CDPHE mobile labs
+2023-12-08,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1335,0.6667,3.2,7,CDPHE mobile labs
+2023-12-13,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",818,1.333,4,9.667,CDPHE mobile labs
+2023-12-14,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",373,1,5,18,CDPHE mobile labs
+2023-12-19,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1411,1.5,4,60,CDPHE mobile labs
+2023-12-28,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",371,0.4,3,4.4,CDPHE mobile labs
+2024-01-11,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1753,1.667,4.5,16.67,CDPHE mobile labs
+2024-01-12,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",793,0.6,3.6,8,CDPHE mobile labs
+2024-01-19,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1636,1.333,4,7,CDPHE mobile labs
+2024-01-26,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1685,0.4,3,6,CDPHE mobile labs
+2024-01-30,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2397,0.4,3,7,CDPHE mobile labs
+2024-01-31,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1122,0.8,3.8,9,CDPHE mobile labs
+2024-02-01,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1853,0.4,3,7,CDPHE mobile labs
+2024-02-02,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",794,0.6,3.27,7,CDPHE mobile labs
+2024-02-07,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2395,0.4,3,11,CDPHE mobile labs
+2024-02-08,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",745,0.4,3,6,CDPHE mobile labs
+2024-02-09,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2024,0.4,3,7,CDPHE mobile labs
+2024-02-13,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",763,0.2,3,6,CDPHE mobile labs
+2024-02-14,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1478,0.5,3.4,9.25,CDPHE mobile labs
+2024-02-15,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",403,1.333,4,6,CDPHE mobile labs
+2024-02-22,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",38,0,3.15,4,CDPHE mobile labs
+2024-03-05,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",590,0.4,3,6,CDPHE mobile labs
+2024-03-08,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",760,0.4,3,6,CDPHE mobile labs
+2024-03-19,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1898,0,3,7,CDPHE mobile labs
+2024-03-20,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",742,0.5,3,5,CDPHE mobile labs
+2024-03-22,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",152,0.25,3.29,5.4,CDPHE mobile labs
+2024-03-26,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1472,1.667,4,10,CDPHE mobile labs
+2024-03-29,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",623,1.333,4,6,CDPHE mobile labs
+2024-04-03,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",464,1.333,4,7,CDPHE mobile labs
+2024-04-04,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1680,1.667,4,7,CDPHE mobile labs
+2024-04-05,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1003,1.667,4,9,CDPHE mobile labs
+2024-04-11,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",543,1.5,4,7,CDPHE mobile labs
+2024-04-12,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1865,1.5,4,7,CDPHE mobile labs
+2024-04-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1606,1.667,4,7,CDPHE mobile labs
+2024-04-18,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",542,1.5,4,6,CDPHE mobile labs
+2024-04-19,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1629,1.5,4,7,CDPHE mobile labs
+2024-04-23,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",602,1,4,7,CDPHE mobile labs
+2024-04-30,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2078,1.5,4,11,CDPHE mobile labs
+2024-05-03,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",856,2,4.125,9,CDPHE mobile labs
+2024-05-09,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1277,1,4,8,CDPHE mobile labs
+2024-05-10,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",607,1,4,8,CDPHE mobile labs
+2024-05-29,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",778,0.6,3,6,CDPHE mobile labs
+2024-05-30,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1722,0.8,3,6,CDPHE mobile labs
+2024-05-31,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",757,1,3.42,7,CDPHE mobile labs
+2024-06-06,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2427,1,3.8,8,CDPHE mobile labs
+2024-06-07,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",62,0.9,3.19,4.6,CDPHE mobile labs
+2024-06-18,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1837,0.8,3,6.5,CDPHE mobile labs
+2024-06-24,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",493,1,3.6,7,CDPHE mobile labs
+2024-06-28,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",169,1,4,5.5,CDPHE mobile labs
+2024-07-17,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",951,0,2.708,5,CDPHE mobile labs
+2024-07-18,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1725,0,2.8,7,CDPHE mobile labs
+2024-07-19,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",52,0.4,2,2.4,CDPHE mobile labs
+2024-07-23,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",750,0,2.332,7,CDPHE mobile labs
+2024-07-24,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",238,0,2.8,6,CDPHE mobile labs
+2024-07-25,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",509,0,2.52,5,CDPHE mobile labs
+2024-07-26,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1550,0,2.8,8.2,CDPHE mobile labs
+2024-08-02,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1170,0,3,7,CDPHE mobile labs
+2024-08-06,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1255,-0.2,2.6,6,CDPHE mobile labs
+2024-08-08,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1785,-0.4,2,6,CDPHE mobile labs
+2024-08-09,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",709,0,3,20.6,CDPHE mobile labs
+2024-08-13,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1432,-0.4,2.2,5.4,CDPHE mobile labs
+2024-08-14,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",356,-0.2,2.4,4,CDPHE mobile labs
+2024-08-15,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1481,-0.25,2,5,CDPHE mobile labs
+2024-08-16,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",640,-0.25,2.4,5.5,CDPHE mobile labs
+2024-08-20,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1608,-0.5,2.667,6,CDPHE mobile labs
+2024-08-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",662,-0.5833,2.317,6,CDPHE mobile labs
+2024-08-29,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",968,1,4,7,CDPHE mobile labs
+2024-08-30,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",772,-0.5,2.333,5.667,CDPHE mobile labs
+2024-09-05,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",332,-1,2,6,CDPHE mobile labs
+2024-09-06,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1967,-0.3333,2.5,7,CDPHE mobile labs
+2024-09-18,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",963,0,2.65,6,CDPHE mobile labs
+2024-10-02,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",283,-0.3333,3,31,CDPHE mobile labs
+2024-10-03,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1630,0,3,6.667,CDPHE mobile labs
+2024-10-04,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",473,0,2.667,5,CDPHE mobile labs
+2024-10-09,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",597,0,3,15,CDPHE mobile labs
+2024-10-17,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",209,-0.5,3,6.667,CDPHE mobile labs
+2024-10-18,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2072,-0.3333,2.5,7,CDPHE mobile labs
+2024-10-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",587,-0.3333,2.333,5,CDPHE mobile labs
+2024-10-24,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",569,2,10.43,20,CDPHE mobile labs
+2024-10-25,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1436,0,3,7,CDPHE mobile labs
+2024-10-29,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1668,0,3,10,CDPHE mobile labs
+2024-10-31,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",748,0,3,17.5,CDPHE mobile labs
+2024-11-01,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2186,0.3333,5.333,12,CDPHE mobile labs
+2024-11-13,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2365,-0.3333,2.333,21.5,CDPHE mobile labs
+2024-11-14,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2356,0.3333,5.333,24,CDPHE mobile labs
+2024-11-15,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",702,3,9.658,14,CDPHE mobile labs
+2024-11-21,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",786,0,3,6,CDPHE mobile labs
+2024-11-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1880,0,3,18,CDPHE mobile labs
+2024-12-06,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",539,0.3333,3.667,7,CDPHE mobile labs
+2024-12-12,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1203,0,3,6.75,CDPHE mobile labs
+2024-12-13,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",876,0,2.6,5,CDPHE mobile labs
+2024-12-17,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1890,0,3,7,CDPHE mobile labs
+2024-12-18,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",718,0.6667,3.717,8,CDPHE mobile labs
+2024-12-19,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1903,0,2.6,7,CDPHE mobile labs
+2025-01-02,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2369,0,3,9.8,CDPHE mobile labs
+2025-01-03,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",306,0,2.8,4,CDPHE mobile labs
+2025-01-14,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2307,0,3,8,CDPHE mobile labs
+2025-01-16,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",637,0.2,3,6,CDPHE mobile labs
+2025-01-17,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2426,0,2.6,9.75,CDPHE mobile labs
+2025-01-22,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2722,0.25,3,6.4,CDPHE mobile labs
+2025-01-24,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",810,0.2,3,15.5,CDPHE mobile labs
+2025-01-28,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2436,0.4,3,9.8,CDPHE mobile labs
+2025-01-29,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",385,0.4,3.16,6.25,CDPHE mobile labs
+2025-01-31,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1576,0,2.5,5,CDPHE mobile labs
+2025-02-06,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2360,0,2.4,14,CDPHE mobile labs
+2025-02-07,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",906,0,3,10.6,CDPHE mobile labs
+2025-02-13,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",1008,1.4,5.33,9,CDPHE mobile labs
+2025-02-14,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2366,0,2.5,6,CDPHE mobile labs
+2025-02-19,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",916,0,2.6,5,CDPHE mobile labs
+2025-02-25,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",879,0.4,3.2,8.2,CDPHE mobile labs
+2025-02-28,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",848,-0.2,2.2,5.6,CDPHE mobile labs
+2025-03-04,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2195,0,3,9.6,CDPHE mobile labs
+2025-03-05,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",496,-0.2,2,4.25,CDPHE mobile labs
+2025-03-07,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2333,-0.2,2.5,6,CDPHE mobile labs
+2025-03-12,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",873,0,3,8.2,CDPHE mobile labs
+2025-03-13,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2388,-0.2,2.13,7,CDPHE mobile labs
+2025-04-18,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2607,0,2.6,8,CDPHE mobile labs
+2025-04-23,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",738,0,2.6,4.5,CDPHE mobile labs
+2025-04-25,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2066,-0.25,2,5,CDPHE mobile labs
+2025-04-29,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2366,-0.2,2.238,7.8,CDPHE mobile labs
+2025-04-30,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",838,0,2.5,5,CDPHE mobile labs
+2025-05-02,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",626,-0.2,2.25,5,CDPHE mobile labs
+2025-05-06,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2495,-0.4,2.06,9.5,CDPHE mobile labs
+2025-05-07,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",866,-0.6,2,4.75,CDPHE mobile labs
+2025-05-09,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2341,-0.2,2.5,5.8,CDPHE mobile labs
+2025-05-14,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",729,1,3.2,7,CDPHE mobile labs
+2025-05-16,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",895,-0.2,2.4,5,CDPHE mobile labs
+2025-05-20,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2138,0,2.4,6.4,CDPHE mobile labs
+2025-05-21,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",818,0,2.6,5,CDPHE mobile labs
+2025-05-23,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2513,-0.2,2.4,7,CDPHE mobile labs
+2025-05-30,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",673,1,4,7,CDPHE mobile labs
+2025-06-03,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",2047,-0.4,2.2,11.2,CDPHE mobile labs
+2025-06-04,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",968,-0.5,2,5,CDPHE mobile labs
+2025-06-11,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",1485,-2,-1,0,CDPHE mobile labs
+2025-06-16,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",534,1,4,10.2,CDPHE mobile labs
+2025-06-17,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2573,-1,2.4,108.6,CDPHE mobile labs
+2025-06-17,EMU,day,"H2S (ppb, CDPHE, 1 Hz)",889,-0.4,2,5.4,CDPHE mobile labs
+2025-06-20,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2472,0,2.8,6.2,CDPHE mobile labs
+2025-06-23,CAT,day,"H2S (ppb, CDPHE, 1 Hz)",2091,-0.6,2.4,10.8,CDPHE mobile labs

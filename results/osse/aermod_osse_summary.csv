@@ -1,55 +1,55 @@
 pairing,id,estimator,Q_true,n,median_ratio,p05,p95,median_Q
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,nnls_transport_2025,5,30,0.669,0.592,0.786,3.345
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,nnls_transport_2025,20,30,0.442,0.388,0.558,8.843
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,nnls_transport_2025,50,30,0.401,0.353,0.518,20.059
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_allhours_2025,5,30,1.291,1.139,1.359,6.456
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_allhours_2025,20,30,0.64,0.574,0.684,12.798
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_allhours_2025,50,30,0.519,0.477,0.551,25.931
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_transport_2025,5,30,1.923,1.665,2.086,9.616
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_transport_2025,20,30,0.878,0.745,1.009,17.562
-"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_transport_2025,50,30,0.703,0.596,0.791,35.136
-"Gaussian truth (no wind error), Gaussian inversion",GG0,nnls_transport_2025,5,30,0.758,0.712,0.843,3.789
-"Gaussian truth (no wind error), Gaussian inversion",GG0,nnls_transport_2025,20,30,0.582,0.54,0.664,11.646
-"Gaussian truth (no wind error), Gaussian inversion",GG0,nnls_transport_2025,50,30,0.555,0.512,0.635,27.737
-"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_allhours_2025,5,30,1.304,1.162,1.346,6.522
-"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_allhours_2025,20,30,0.691,0.652,0.747,13.825
-"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_allhours_2025,50,30,0.584,0.554,0.642,29.202
-"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_transport_2025,5,30,1.861,1.584,1.994,9.306
-"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_transport_2025,20,30,0.942,0.836,1.006,18.839
-"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_transport_2025,50,30,0.801,0.706,0.846,40.07
-"AERMOD truth, Gaussian inversion",AG,nnls_transport_2025,5,30,0.386,0.347,0.436,1.931
-"AERMOD truth, Gaussian inversion",AG,nnls_transport_2025,20,30,0.23,0.201,0.269,4.604
-"AERMOD truth, Gaussian inversion",AG,nnls_transport_2025,50,30,0.201,0.176,0.239,10.03
-"AERMOD truth, Gaussian inversion",AG,ratio_allhours_2025,5,30,0.699,0.608,0.753,3.493
-"AERMOD truth, Gaussian inversion",AG,ratio_allhours_2025,20,30,0.253,0.226,0.29,5.063
-"AERMOD truth, Gaussian inversion",AG,ratio_allhours_2025,50,30,0.172,0.152,0.191,8.589
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,nnls_transport_2025,5,30,0.674,0.623,0.743,3.368
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,nnls_transport_2025,20,30,0.443,0.397,0.508,8.865
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,nnls_transport_2025,50,30,0.407,0.359,0.468,20.339
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_allhours_2025,5,30,1.298,1.139,1.36,6.489
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_allhours_2025,20,30,0.635,0.588,0.684,12.702
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_allhours_2025,50,30,0.512,0.477,0.553,25.613
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_transport_2025,5,30,1.925,1.665,2.086,9.624
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_transport_2025,20,30,0.877,0.767,1.009,17.549
+"Gaussian truth (15 deg wind error), Gaussian inversion",GG15,ratio_transport_2025,50,30,0.693,0.597,0.791,34.626
+"Gaussian truth (no wind error), Gaussian inversion",GG0,nnls_transport_2025,5,30,0.762,0.702,0.816,3.809
+"Gaussian truth (no wind error), Gaussian inversion",GG0,nnls_transport_2025,20,30,0.584,0.535,0.635,11.679
+"Gaussian truth (no wind error), Gaussian inversion",GG0,nnls_transport_2025,50,30,0.555,0.51,0.607,27.762
+"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_allhours_2025,5,30,1.314,1.167,1.36,6.57
+"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_allhours_2025,20,30,0.682,0.655,0.737,13.635
+"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_allhours_2025,50,30,0.588,0.554,0.638,29.377
+"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_transport_2025,5,30,1.866,1.584,1.994,9.331
+"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_transport_2025,20,30,0.943,0.83,1.001,18.866
+"Gaussian truth (no wind error), Gaussian inversion",GG0,ratio_transport_2025,50,30,0.789,0.706,0.832,39.445
+"AERMOD truth, Gaussian inversion",AG,nnls_transport_2025,5,30,0.374,0.338,0.429,1.872
+"AERMOD truth, Gaussian inversion",AG,nnls_transport_2025,20,30,0.222,0.195,0.264,4.441
+"AERMOD truth, Gaussian inversion",AG,nnls_transport_2025,50,30,0.195,0.171,0.234,9.741
+"AERMOD truth, Gaussian inversion",AG,ratio_allhours_2025,5,30,0.699,0.609,0.753,3.493
+"AERMOD truth, Gaussian inversion",AG,ratio_allhours_2025,20,30,0.253,0.225,0.287,5.064
+"AERMOD truth, Gaussian inversion",AG,ratio_allhours_2025,50,30,0.171,0.152,0.19,8.556
 "AERMOD truth, Gaussian inversion",AG,ratio_transport_2025,5,30,1.396,1.138,1.509,6.978
-"AERMOD truth, Gaussian inversion",AG,ratio_transport_2025,20,30,0.575,0.499,0.661,11.492
-"AERMOD truth, Gaussian inversion",AG,ratio_transport_2025,50,30,0.431,0.379,0.514,21.554
-"Gaussian truth (no wind error), AERMOD inversion",GA0,nnls_transport_2025,5,30,1.539,1.366,1.649,7.697
-"Gaussian truth (no wind error), AERMOD inversion",GA0,nnls_transport_2025,20,30,1.294,1.12,1.404,25.887
-"Gaussian truth (no wind error), AERMOD inversion",GA0,nnls_transport_2025,50,30,1.259,1.089,1.372,62.962
-"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_allhours_2025,5,30,2.043,1.845,2.328,10.213
-"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_allhours_2025,20,30,0.765,0.667,0.875,15.307
-"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_allhours_2025,50,30,0.442,0.402,0.53,22.095
-"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_transport_2025,5,30,1.818,1.47,2.221,9.09
-"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_transport_2025,20,30,0.65,0.579,0.718,13.006
-"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_transport_2025,50,30,0.448,0.399,0.496,22.413
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,nnls_transport_2025,5,30,1.59,1.401,1.732,7.952
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,nnls_transport_2025,20,30,1.117,0.967,1.257,22.338
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,nnls_transport_2025,50,30,1.042,0.892,1.192,52.091
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_allhours_2025,5,30,2.021,1.796,2.414,10.107
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_allhours_2025,20,30,0.797,0.702,0.856,15.95
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_allhours_2025,50,30,0.484,0.415,0.563,24.198
+"AERMOD truth, Gaussian inversion",AG,ratio_transport_2025,20,30,0.555,0.479,0.636,11.106
+"AERMOD truth, Gaussian inversion",AG,ratio_transport_2025,50,30,0.417,0.361,0.494,20.846
+"Gaussian truth (no wind error), AERMOD inversion",GA0,nnls_transport_2025,5,30,1.581,1.441,1.69,7.906
+"Gaussian truth (no wind error), AERMOD inversion",GA0,nnls_transport_2025,20,30,1.228,1.098,1.321,24.562
+"Gaussian truth (no wind error), AERMOD inversion",GA0,nnls_transport_2025,50,30,1.18,1.051,1.271,58.995
+"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_allhours_2025,5,30,2.016,1.805,2.308,10.078
+"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_allhours_2025,20,30,0.748,0.667,0.854,14.964
+"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_allhours_2025,50,30,0.439,0.386,0.518,21.927
+"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_transport_2025,5,30,1.812,1.454,2.221,9.062
+"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_transport_2025,20,30,0.644,0.566,0.711,12.885
+"Gaussian truth (no wind error), AERMOD inversion",GA0,ratio_transport_2025,50,30,0.434,0.377,0.475,21.724
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,nnls_transport_2025,5,30,1.697,1.54,1.856,8.487
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,nnls_transport_2025,20,30,1.12,1.005,1.275,22.395
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,nnls_transport_2025,50,30,1.032,0.917,1.186,51.621
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_allhours_2025,5,30,2.015,1.783,2.414,10.077
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_allhours_2025,20,30,0.786,0.691,0.838,15.722
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_allhours_2025,50,30,0.481,0.409,0.557,24.066
 "Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_transport_2025,5,30,1.873,1.457,2.221,9.366
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_transport_2025,20,30,0.671,0.552,0.801,13.424
-"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_transport_2025,50,30,0.462,0.381,0.566,23.104
-"AERMOD truth, AERMOD inversion",AA,nnls_transport_2025,5,30,1.342,1.161,1.62,6.708
-"AERMOD truth, AERMOD inversion",AA,nnls_transport_2025,20,30,1.045,0.929,1.304,20.899
-"AERMOD truth, AERMOD inversion",AA,nnls_transport_2025,50,30,1.008,0.903,1.258,50.381
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_transport_2025,20,30,0.671,0.557,0.801,13.424
+"Gaussian truth (15 deg wind error), AERMOD inversion",GA15,ratio_transport_2025,50,30,0.461,0.373,0.55,23.073
+"AERMOD truth, AERMOD inversion",AA,nnls_transport_2025,5,30,1.341,1.159,1.619,6.704
+"AERMOD truth, AERMOD inversion",AA,nnls_transport_2025,20,30,1.045,0.928,1.303,20.894
+"AERMOD truth, AERMOD inversion",AA,nnls_transport_2025,50,30,1.007,0.904,1.257,50.371
 "AERMOD truth, AERMOD inversion",AA,ratio_allhours_2025,5,30,2.118,1.716,2.501,10.59
-"AERMOD truth, AERMOD inversion",AA,ratio_allhours_2025,20,30,0.941,0.863,1.045,18.816
-"AERMOD truth, AERMOD inversion",AA,ratio_allhours_2025,50,30,0.775,0.693,0.851,38.749
-"AERMOD truth, AERMOD inversion",AA,ratio_transport_2025,5,30,2.017,1.56,2.314,10.084
+"AERMOD truth, AERMOD inversion",AA,ratio_allhours_2025,20,30,0.941,0.863,1.045,18.812
+"AERMOD truth, AERMOD inversion",AA,ratio_allhours_2025,50,30,0.775,0.693,0.85,38.747
+"AERMOD truth, AERMOD inversion",AA,ratio_transport_2025,5,30,2.017,1.559,2.314,10.084
 "AERMOD truth, AERMOD inversion",AA,ratio_transport_2025,20,30,0.887,0.768,1.006,17.747
-"AERMOD truth, AERMOD inversion",AA,ratio_transport_2025,50,30,0.74,0.63,0.82,37.016
+"AERMOD truth, AERMOD inversion",AA,ratio_transport_2025,50,30,0.74,0.63,0.821,37.016

@@ -1,0 +1,15 @@
+group,label,central,lo,hi
+"van (CDPHE labs), zeros-retained",van: winter,260.4,66.6,452.4
+"van (CDPHE labs), zeros-retained",van: spring,71.63,11.94,148.9
+"van (CDPHE labs), zeros-retained",van: summer,244.2,-82.51,503.4
+"van (CDPHE labs), zeros-retained",van: autumn,774.9,-108.8,1574
+"van (CDPHE labs), zeros-retained",van: all 40 days,170.7,74.28,310.1
+car transects (LI-COR),"car: 3 ethane-free transects (median, range)",435,247,860
+bottom-up,"A. IPCC Tier 1, aerobic liquid train only",96,9,309
+bottom-up,"B. Measured US whole-plant factors (median, 10th-90th pct)",181,29,566
+bottom-up,"B'. Measured US whole-plant factors, mean (0.057)",303,279,326
+bottom-up,C. Digester gas loss only (EIA-923 digester CH4),106,5,232
+bottom-up,A + C. Inventory liquid train plus digester gas loss,202,14,540
+bottom-up,C'. Digester gas loss only (third-party profile biogas; sensitivity),107,4,273
+aircraft (cited),aircraft inversion: Hite + Suncor combined,600,,
+for scale,"digester CH4 burned in CHP, EIA-923 2023-2025",1309,1287,1323

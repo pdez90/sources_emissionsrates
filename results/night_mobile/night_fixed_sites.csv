@@ -1,8 +1,8 @@
 night,window,wind,regime,network_Q,lo,hi,n_sites,CM8_Q,BIRCH_Q,sites,mean_speed
 2025.12.08,17:40-22:00,birch,transport,22.85,16.39,35.02,3,0,,"CM3,CM5,CM8",2.56
 2025.12.08,17:40-22:00,birch,all,22.85,16.39,35.02,3,0,,"CM3,CM5,CM8",2.56
-2025.12.08,17:40-22:00,cm8,transport,0.01,0,0.07,2,0,,"CM8,CM10",2.68
-2025.12.08,17:40-22:00,cm8,all,0.01,0,0.07,2,0,,"CM8,CM10",2.68
+2025.12.08,17:40-22:00,cm8,transport,0.02,0,0.08,2,0,,"CM8,CM10",2.68
+2025.12.08,17:40-22:00,cm8,all,0.02,0,0.08,2,0,,"CM8,CM10",2.68
 2025.12.08,17:00-00:00,birch,transport,45.39,27.19,66.08,4,21.85,,"CM3,CM5,CM7,CM8",3.02
 2025.12.08,17:00-00:00,birch,all,45.39,27.19,66.08,4,21.85,,"CM3,CM5,CM7,CM8",3.02
 2025.12.08,17:00-00:00,cm8,transport,25.89,14.75,42.44,4,28.88,,"CM5,CM7,CM8,CM10",2.94
@@ -13,14 +13,14 @@ night,window,wind,regime,network_Q,lo,hi,n_sites,CM8_Q,BIRCH_Q,sites,mean_speed
 2026.03.09,18:50-22:20,cm8,all,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (CM1: 11),1.4
 2026.06.08,18:25-23:00,birch,transport,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (BIRCH: 0),1.17
 2026.06.08,18:25-23:00,birch,all,,,,0,,,no site with >= 20 Hite-downwind 5-min steps (BIRCH: 2),1.17
-step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport","",20.39,15.78,26.18,8,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport","",21.05,16.52,25.7,8,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, all hours","",15.88,12.61,19.2,8,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, all hours","",15.05,12.8,18.78,8,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport, weekdays","",23.25,15.49,29.43,8,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport, weekdays","",23.56,16.49,28.08,8,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport, weekends","",16.45,11.23,24.12,7,,,,
-step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport, weekends","",18.67,11.97,28.23,6,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport","",21.1,13.94,26.12,8,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport","",21.05,16.17,26.55,8,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, all hours","",17.02,12.78,20.2,8,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, all hours","",17.17,13.95,20.23,8,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport, weekdays","",24,15.74,31.55,8,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport, weekdays","",23.22,17.19,27.1,8,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"2025 CM8 wind, transport, weekends","",16.45,10.68,24.91,7,,,,
+step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"2025 CM8 wind, transport, weekends","",20.42,11.79,31.15,6,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"Q4 2025-Q2 2026 Birch wind+receptor, transport","",12.16,5.36,18.83,1,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"Q4 2025-Q2 2026 Birch wind+receptor, transport","",7.33,5.1,8.7,1,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"Q4 2025-Q2 2026 Birch wind+receptor, all hours","",6.85,5.29,8.84,1,,,,
@@ -29,5 +29,5 @@ step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"Q4 2025-Q2 2026 Birch, transport, we
 step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"Q4 2025-Q2 2026 Birch, transport, weekdays","",7.54,5.43,9.04,1,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),18-21,"Q4 2025-Q2 2026 Birch, transport, weekends","",,,,0,,,,
 step 52 (all 2025 / Q4 2025-Q2 2026),21-24,"Q4 2025-Q2 2026 Birch, transport, weekends","",,,,0,,,,
-"step 52, steady-source artefact corrected",18-21,"2025 CM8 wind, transport",S5 factor,30.11,23.3,38.67,,,,,
-"step 52, steady-source artefact corrected",21-24,"2025 CM8 wind, transport",S5 factor,29.04,22.79,35.46,,,,,
+"step 52, steady-source artefact corrected",18-21,"2025 CM8 wind, transport",S5 factor,33,21.8,40.86,,,,,
+"step 52, steady-source artefact corrected",21-24,"2025 CM8 wind, transport",S5 factor,31.76,24.39,40.05,,,,,

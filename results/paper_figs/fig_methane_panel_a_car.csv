@@ -1,0 +1,5 @@
+drive,time_mst,n_1hz_points,lon_min,lon_max,lat_min,lat_max,peak_dch4_ppb,Q_kg_hr,ethane_free
+Sun_Oct26_morning,2025-10-26 09:41,1233,-105,-104.9,39.78,39.82,391,860,TRUE
+Thu_Oct23_evening,2025-10-23 19:25,1444,-105,-104.9,39.78,39.82,514.8,435,TRUE
+Tue_Oct21_evening,2025-10-21 18:42,975,-105,-104.9,39.79,39.83,676.3,247,TRUE
+Wed_Oct29_morning,2025-10-29 14:36,58,-105,-104.9,39.78,39.78,35.58,33,FALSE

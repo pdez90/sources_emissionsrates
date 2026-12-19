@@ -1,6 +1,6 @@
 variant,site_median,ci_lo,ci_hi,n_sites,cm9_rate
-CM9 excluded (primary),20.68,17.8,22.5,8,
-"CM9 included, repo position",21.27,18.29,24.06,9,78.01
-"CM9 included, new position all 2025",21.27,18.29,24.06,9,61.48
-"CM9 included, old until 2025-04-01 then new",21.27,18.29,24.06,9,62.33
-"CM9 included, old until 2025-07-01 then new",21.27,18.29,24.06,9,66.67
+CM9 excluded (primary),21.4,18.36,23.75,8,
+"CM9 included, repo position",21.54,18.68,25.17,9,61.48
+"CM9 included, new position all 2025",21.54,18.68,25.17,9,61.48
+"CM9 included, old until 2025-04-01 then new",21.54,18.68,25.17,9,61.48
+"CM9 included, old until 2025-07-01 then new",21.54,18.68,25.17,9,61.48
