@@ -26,6 +26,9 @@ md5 25db9d71515506f477111da88b332b92) has the same 292,390 rows, 34 drives, time
 2025-10-31T17:29:27Z) and the same raw columns (sums of lat, lon, ch4_licor, ch4_aeris, c2h6 and co2 agree to floating-point
 precision). Only the background-dependent columns differ (d_ch4, d_c2h6, d_co2, plume_id: 934 plumes vs 852).
 With PLUME_BG_BLOCK_S=300 the rebuild reproduces the original's d_ch4 and d_c2h6 sums and its 852 plumes (file 56,880,262 bytes).
+Line-by-line check (19 Dec 2026): the 300 s rebuild differs from the original only in speed_kmh, in about 20 rows, from the
+10th significant digit on (largest difference 4.4e-9 km/h; floating-point output of the GPS speed calculation, which depends on
+the machine and library versions). Every other field, including d_ch4, d_c2h6, d_co2 and plume_id, is identical in every row.
 Step 71 uses its own per-pass background for CH4, so its rates are the same with either file (435 kg/h, 247-860); only the
 transect C2H6:CH4 column moves (<= 0.007) and no transect changes ethane class.
 Background window, version of record: 300 s (decision 19 Dec 2026). It matches the original file and the 5-minute windows of
