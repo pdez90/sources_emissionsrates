@@ -49,8 +49,13 @@
   `data/processed/road_points.csv` (committed). Divided highways appear as two lines.
 
 ## Bottom-up inventories
-- NEI 2020 point inventory (FF10), Adams County (08001) rows: Suncor Energy - Denver Refinery, Phillips 66 Pipeline -
-  Denver Terminal, Metro Wastewater Reclamation Dist/Trigen, Sinclair - Denver Products Terminal. Short tons x 0.90718.
+- NEI 2020 point inventory (FF10), `data/external/nei2020_adams_denver.csv` (5.9 MB, committed; public EPA data): the
+  header row and every Adams (08001) and Denver (08031) County row of the EPA 2020 NEI nonEGU point file used by the 2020ha2
+  modeling platform (`nonegu_2020NEI_POINT_20230128_stack_update_17apr2023_v2.csv`, #INVENTORY_VERSION=General Purpose
+  Release, created 28 Jan 2023), unchanged (checked byte for byte, 19 Dec 2026). Rebuild:
+  `grep -E '^(country_cd|"US","08001|"US","08031)' <FF10 file>`. Used by steps 07 and 134 (EMIS_RAW_NEI overrides).
+  Facilities used: Suncor Energy - Denver Refinery, Phillips 66 Pipeline - Denver Terminal, Metro Wastewater Reclamation
+  Dist/Trigen, Sinclair - Denver Products Terminal. Short tons x 0.90718.
 - CDPHE HB22-1244 toxic air contaminant report CY2024 (`TAC_Rpt_Data_2024__1-1-2026.xlsx`), AIRS 001-0003 (Suncor),
   001-0015 (P66), 001-0097 (Hite and ENGIE cogeneration). Pounds x 0.000453592.
 - Summary: `data/reference/bottomup_inventory.csv` (step 07).

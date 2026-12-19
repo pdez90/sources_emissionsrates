@@ -1,6 +1,6 @@
 # Step 134: process-level reported emissions for Suncor (Commerce City refinery, both plants: one NEI facility and one
 # CDPHE AIRS ID, 001-0003) and the Phillips 66 Denver Terminal (AIRS 001-0015), from the raw inventory files of step 07.
-#   NEI 2020 point inventory, FF10 format (EMIS_RAW_NEI: the FF10 point file or its Adams/Denver County extract). It has
+#   NEI 2020 point inventory, FF10 format (data/external/nei2020_adams_denver.csv, the Adams/Denver County rows; EMIS_RAW_NEI overrides). It has
 #     unit, process, release point and SCC ids and the EIS calculation-method code, but no SCC description and no
 #     description of the method code.
 #   CDPHE TAC report for CY2024 (EMIS_RAW_TAC). It has one row per facility and TAC: "Point AIRS ID" lists all points of
@@ -12,7 +12,7 @@
 # Totals by facility and pollutant are checked against data/reference/bottomup_inventory.csv (step 07): stop if > 1% apart.
 # Out: results/inventory_by_process/{nei2020_by_process.csv, tac2024_by_point.csv, summary_by_category.csv}
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R"))
-RAW_NEI <- envpath("EMIS_RAW_NEI", ""); RAW_TAC <- envpath("EMIS_RAW_TAC", file.path(PROJECT, "docs", "TAC_Rpt_Data_2024__1-1-2026.xlsx"))
+RAW_NEI <- envpath("EMIS_RAW_NEI", file.path(REPO, "data", "external", "nei2020_adams_denver.csv")); RAW_TAC <- envpath("EMIS_RAW_TAC", file.path(PROJECT, "docs", "TAC_Rpt_Data_2024__1-1-2026.xlsx"))
 RAW_SCC <- envpath("EMIS_RAW_SCCDESC", "")
 stopifnot("NEI file not found (EMIS_RAW_NEI)" = file.exists(RAW_NEI), "TAC file not found (EMIS_RAW_TAC)" = file.exists(RAW_TAC),
           "SCC description file not found (EMIS_RAW_SCCDESC)" = file.exists(RAW_SCC))

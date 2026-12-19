@@ -76,7 +76,7 @@ tests/expected.json   regression targets for 99_vet.R
 | CCND native 5-min (`2024 Historical Data.xlsx`, `2025 Historical Data.xlsx`) | `../ccnd_native_5min/` | Onterris, on request (Nov 2026) |
 | CDPHE mobile labs, 1 Hz (`mobile.RData`, data frame `df_out`) | `../../Suncor/` | CDPHE (CAT/EMU vans), 2023-02 to 2025-06 |
 | TIGER roads (`all_colorado_roads.RData`, sf) | `../../Suncor/` | US Census TIGER/Line |
-| NEI 2020 point file (FF10) and CDPHE TAC CY2024 workbook | `EMIS_RAW_NEI`; `docs/` | EPA; CDPHE HB22-1244 |
+| NEI 2020 point file (FF10), Adams and Denver County rows (committed); CDPHE TAC CY2024 workbook | `data/external/nei2020_adams_denver.csv` (`EMIS_RAW_NEI` overrides); `docs/` | EPA 2020 NEI; CDPHE HB22-1244 |
 | AMMBEC car survey, Oct 2025, 1 Hz (`merged_1hz.csv`: LI-COR CH4, Aeris C2H6) | `CAR_1HZ_FILE` (default `~/Downloads/Methane_Raw_Data/plume_outputs/merged_1hz.csv`) | AMMBEC methane campaign car pipeline |
 
 Override these locations with `EMIS_RAW_CCND`, `EMIS_RAW_BIRCH`, `EMIS_RAW_DEN`, `EMIS_RAW_NATIVE`, `EMIS_RAW_MOBILE`, `EMIS_RAW_ROADS`, `EMIS_RAW_NEI` and `EMIS_RAW_TAC`.

@@ -1,9 +1,10 @@
 # Step 7: bottom-up inventories for the study facilities -> data/reference/bottomup_inventory.csv (metric t/yr).
-#   NEI 2020 point inventory (EMIS_RAW_NEI: the FF10 point file, or an extract of its Adams and Denver County rows) and the
+#   NEI 2020 point inventory (data/external/nei2020_adams_denver.csv, the Adams and Denver County rows of the FF10 file;
+#   EMIS_RAW_NEI overrides) and the
 #   CDPHE toxic-air-contaminant report for CY2024 (EMIS_RAW_TAC: TAC_Rpt_Data_2024__1-1-2026.xlsx).
 #   NOx is reported as NO2 mass; VOC is total VOC mass.  Skips (keeps the committed file) if either input is absent.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-RAW_NEI <- envpath("EMIS_RAW_NEI", ""); RAW_TAC <- envpath("EMIS_RAW_TAC", file.path(PROJECT, "docs", "TAC_Rpt_Data_2024__1-1-2026.xlsx"))
+RAW_NEI <- envpath("EMIS_RAW_NEI", file.path(REPO, "data", "external", "nei2020_adams_denver.csv")); RAW_TAC <- envpath("EMIS_RAW_TAC", file.path(PROJECT, "docs", "TAC_Rpt_Data_2024__1-1-2026.xlsx"))
 if (!file.exists(RAW_NEI) || !file.exists(RAW_TAC)) { message("NEI or TAC input not found; keeping data/reference/bottomup_inventory.csv"); quit(save = "no") }
 n <- fread(cmd = sprintf("grep -E \"^(country_cd|\\\"US\\\",\\\"08001|08031\\\")\" %s", shQuote(RAW_NEI)))
 map <- c(SO2="so2",NOX="no2",CO="co",VOC="tvoc","7783064"="h2s","71432"="benz","108883"="tol","100414"="ebz","1330207"="xyl")
