@@ -8,10 +8,11 @@ Raw data: Methane_Raw_Data.zip (LI-COR LI-7810 .data, Aeris MIRA Ultra, NMEA COM
 It is private and stays out of git; ask Priyanka for it.
 
     cd car_methane
-    export PLUME_DATA_DIR=/path/to/Methane_Raw_Data PLUME_OUT_DIR=/path/outside/git PLUME_GRA2PES=none
-    Rscript scripts/01_read_raw.R && Rscript scripts/02_align_merge.R && Rscript scripts/03_plumes.R && Rscript scripts/06_write_merged_1hz.R
+    Rscript run_car_methane.R /path/to/Methane_Raw_Data /path/outside/git
+    # -> <out>/bg300/merged_1hz.csv (version of record), <out>/bg60/merged_1hz.csv (sensitivity)
 
-Then point the main pipeline at it: CAR_1HZ_FILE=$PLUME_OUT_DIR/merged_1hz.csv (step 71).
+Then point the main pipeline at the version of record: CAR_1HZ_FILE=<out>/bg300/merged_1hz.csv (steps 71 and 130).
+run_car_methane.R sets PLUME_BG_BLOCK_S (300 or 60) and PLUME_GRA2PES=none; the vendored config.R is not edited.
 
 Time alignment (02): the LI-COR is shifted by the mean bump-test response (10, 8, 7, 8, 7 s -> 8 s), then by a per-drive
 lag found by cross-correlating high-passed LI-COR and Aeris CH4 (a clock difference of minutes, not a tube delay; written to
@@ -27,4 +28,12 @@ precision). Only the background-dependent columns differ (d_ch4, d_c2h6, d_co2, 
 With PLUME_BG_BLOCK_S=300 the rebuild reproduces the original's d_ch4 and d_c2h6 sums and its 852 plumes (file 56,880,262 bytes).
 Step 71 uses its own per-pass background for CH4, so its rates are the same with either file (435 kg/h, 247-860); only the
 transect C2H6:CH4 column moves (<= 0.007) and no transect changes ethane class.
-Decision (owner, 19 Dec 2026): the rebuild with the current settings (60 s) is the version of record.
+Background window, version of record: 300 s (decision 19 Dec 2026). It matches the original file and the 5-minute windows of
+the mobile-survey literature: Weller, Yang and von Fischer (2019, PLoS ONE; median of CH4 within +/-2.5 min), Maazallahi et
+al. (2020, ACP 20, 14717; median of +/-2.5 min for CH4, 5th percentile for CO2) and Tettenborn et al. (2025, AMT 18, 3569;
+10th percentile in a centred 5-min moving window). The statistic here differs from all three: the 5th percentile in fixed
+300 s blocks, smoothed with a 3-block running median and interpolated to each second (block_bg() in R/functions.R).
+The 60 s window (the pipeline default since 30 Sep 2026; 934 plumes) is kept as a sensitivity. The rebuild is deterministic:
+run_car_methane.R gives md5 31abb15e895d851ce45746336ebe08e6 (300 s) and 25db9d71515506f477111da88b332b92 (60 s) on every run.
+Step 71 on the 300 s file reproduces its pre-rebuild tables exactly; transect C2H6:CH4 (300 s / 60 s): 26 Oct -0.0040 / -0.0016,
+23 Oct -0.0179 / -0.0112, 21 Oct 0.0018 / 0.0059, 29 Oct 0.0433 / 0.0459 (ethane classes unchanged).
