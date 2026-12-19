@@ -1,0 +1,22 @@
+tank,airs_point,roof,volume_gal,product,benzene_PTE_t_yr_TRD2023
+T201,023,IFR (fixed roof + VCU until Aug 2025),801486,Gasoline/Distillate,0.12
+T501,009,IFR,1953658,Gasoline/Distillate,0.05
+T601,003,IFR,2493414,Gasoline/Distillate,0.07
+T203,036,IFR,806820,Gasoline/Distillate,0.04
+T1301,037,IFR,5460000,Gasoline/Distillate,0.06
+T102,038,IFR,396509,Gasoline/Distillate,0.03
+T002,024,Fixed roof,17774,Additive,0.0
+T003,024,Fixed roof,17774,Additive,0.01
+T051,035,Fixed roof,171850,Distillate,0.01
+T052,006,Fixed roof,171950,Distillate,0.01
+T053,008,Fixed roof,172032,Distillate,0.0
+T103,025,Fixed roof,384426,Distillate,0.01
+T104,025,Fixed roof,384342,Distillate,0.01
+T106,025,Fixed roof,384342,Distillate,0.01
+T107,031,Fixed roof,384300,Distillate,0.01
+T202,031,Fixed roof,806484,Distillate,0.01
+T204,031,Fixed roof,806214,Distillate,0.01
+T301,004,Fixed roof,1220016,Distillate,0.01
+T054,034,IFR,172032,Ethanol,0.0
+T101,039,IFR,396509,Ethanol,0.0
+T105,040,IFR,396509,Ethanol,0.0

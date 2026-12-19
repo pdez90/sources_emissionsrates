@@ -1,0 +1,27 @@
+chemical,medium,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025
+"1,2,4-Trimethylbenzene",AIR FUG,82,91,83,84,83,110,140,140,140,130,160
+"1,2,4-Trimethylbenzene",AIR STACK,150,160,140,130,140,140,160,170,150,130,130
+Benzene,AIR FUG,233,242,209,230,200,280,220,240,240,240,240
+Benzene,AIR STACK,660,863,514,540,470,370,320,370,360,330,320
+"Benzo[g,h,i]perylene",AIR FUG,0,0,0,0,0,0,0,0,0,0,0
+"Benzo[g,h,i]perylene",AIR STACK,0,0,0,0,0,0,0,0,0,0,0
+Certain glycol ethers,AIR FUG,0,0,0,0,0,0,0,0,0,0,0
+Certain glycol ethers,AIR STACK,0,0,0,1,1,0,1,0,0,0,0
+Cumene,AIR FUG,,,16,16,16,16,10,10,10,10,10
+Cumene,AIR STACK,,,8,8,8,8,7,7,8,7,7
+Ethylbenzene,AIR FUG,55,55,53,55,55,57,160,68,68,68,87
+Ethylbenzene,AIR STACK,69,62,56,54,47,43,41,48,46,42,42
+Lead compounds,AIR FUG,0.2,0.2,0.2,0.1,,,,,,,
+Lead compounds,AIR STACK,0,0,0,0,,,,,,,
+Manganese,AIR FUG,,,,,,0,,,,,
+Manganese,AIR STACK,,,,,,,,,,,
+Naphthalene,AIR FUG,14,15,14,15,17,17,19,19,19,19,19
+Naphthalene,AIR STACK,6,4,3,3,3,2,3,3,3,3,3
+Polycyclic aromatic compounds,AIR FUG,0.1,0.1,0,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
+Polycyclic aromatic compounds,AIR STACK,0,0,0,0,0,0,0,0,0,0,0
+Toluene,AIR FUG,425,436,398,420,390,490,550,520,510,510,520
+Toluene,AIR STACK,848,793,661,680,630,490,440,520,500,450,440
+Xylene (mixed isomers),AIR FUG,270,273,263,300,330,330,610,350,350,350,470
+Xylene (mixed isomers),AIR STACK,413,405,370,340,350,320,320,360,330,290,290
+n-Hexane,AIR FUG,333,347,293,310,250,400,320,360,350,350,360
+n-Hexane,AIR STACK,1446,1039,847,890,780,620,520,610,600,540,540

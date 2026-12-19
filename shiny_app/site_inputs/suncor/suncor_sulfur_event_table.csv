@@ -1,0 +1,1130 @@
+source,unit,pollutant,start_mst,end_mst,magnitude,note
+quarterly excess-emission reports,Plant 2 Flare,Flow,2018-04-12 00:00,2018-04-13 17:00,5240,"A flow rate exceedance resulted from startup activities, following completion of the Plant 2 Turnaround."
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-13 23:00,2018-04-14 02:00,256,Elevated levels of H2S in flare gas were the result of the planned startup of Plant 2.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-14 22:00,2018-04-15 09:00,319,"During startup of Plant 2, the No. 3 SRU thermal reactor tripped offline. In order to avoid unsafe operating conditions,"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2018-04-14 22:00,2018-04-15 01:00,274,"Exceedances resulted from the planned startup of Plant 2, following completion of the 2018 Turnaround maintenance event."
+quarterly excess-emission reports,Plant 2 Flare,SO2,2018-04-15 05:00,2018-04-16 01:00,629,"During startup of Plant 2, the No. 3 SRU thermal reactor tripped offline. In order to avoid unsafe operating conditions,"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-15 18:00,2018-04-16 17:00,319,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,SRU (B011),SO2,2018-04-15 19:00,2018-04-16 09:00,2.12,"Exceedances resulted due to liquid carryover to the amine system during the planned startup of Plant 2, following comple"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2018-04-16 01:00,2018-04-16 17:00,300,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Flare,SO2,2018-04-16 02:00,2018-04-16 03:00,518,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-16 19:00,2018-04-16 22:00,205,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2018-04-16 19:00,2018-04-16 21:00,183,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2018-04-18 22:00,2018-04-19 04:00,300,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-19 03:00,2018-04-19 10:00,330,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2018-04-19 06:00,2018-04-19 10:00,249,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Flare,SO2,2018-04-19 07:00,2018-04-20 02:00,609,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-19 19:00,2018-04-20 05:00,330,"During the Plant 2 startup process, a series of power failures occurred in the substation supplying power to the No. 2 C"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-20 06:00,2018-04-20 15:00,311,"Process instability during the Plant 2 startup, resulted in elevated levels of H2S in the flare."
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-21 16:00,2018-04-21 21:00,329,"Process instability during the Plant 2 startup, resulted in elevated levels of H2S in the flare."
+quarterly excess-emission reports,Plant 2 Flare,H2S,2018-04-23 08:00,2018-04-23 17:00,329,Exceedances resulted due to liquid carryover to the amine system during the Plant 2 startup process.
+quarterly excess-emission reports,Plant 2 Flare,SO2,2018-04-23 09:00,2018-04-24 11:00,1611,Exceedances resulted due to liquid carryover to the amine system during the Plant 2 startup process.
+quarterly excess-emission reports,GBR Unit Flare,VOC,2018-11-30 00:00,2018-11-30 23:59,15.53,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-01-31 00:00,2019-01-31 23:59,15.92,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-02-28 00:00,2019-02-28 23:59,16.66,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-03-30 23:00,2019-03-31 22:59,17.510000000000002,
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-04-03 01:00,2019-04-03 23:00,300,"During the planned slartup of the No. 2 FCC, elevated levels of H2S were present in the flare header."
+quarterly excess-emission reports,Plant 2 Flare,SO2,2019-04-03 08:00,2019-04-04 14:00,1855,"During the planned startup of the No. 2 FCC, elevated levels of H2S were present in the flare header."
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-04-04 15:00,2019-04-04 19:00,300,Elevated levels of H2S in flare gas were determined to be caused by a leaking seal on the inner cooler pump P-2528. The 
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-04-08 03:00,2019-04-08 08:00,287,"Elevated levels of H2S in flare gas were determined to be caused by a leaking seal on the Inner cooler pumps P-252A, P-2"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-04-08 09:00,2019-04-08 13:00,225,High levels of H2S were measured in the Plant 2 Flare gas as Operations worked to troubleshoot the leaking inner cooler 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-09 22:00,2019-04-10 08:00,300,"On April 9, 2019. the No. 1 FCC experienced an emergency shutdown due to a ruptured airline which allo'Ned oil soaked ca"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-12 16:00,2019-04-13 01:00,300,"On April 9, 2019. the No. 1 FCC experienced an emergency shutdown due to a ruptured airline which allo'Ned oil soaked ca"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-13 16:00,2019-04-13 21:00,300,"On April 9, 2019. the No. 1 FCC experienced an emergency shutdown due to a ruptured airline which allo'Ned oil soaked ca"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-14 11:00,2019-04-14 12:00,166,"On April 9, 2019. the No. 1 FCC experienced an emergency shutdown due to a ruptured airline which allo'Ned oil soaked ca"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-15 01:00,2019-04-15 21:00,300,The Plant 1 Main Flare experienced elevated levels of H2S in flare gas during the startup of the Hydrogen Plant and No. 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-17 14:00,2019-04-20 15:00,300,The Plant 1 Main Flare experienced elevated levels of H2S in flare gas during the startup of the Hydrogen Plant and No. 
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-04-17 20:00,2019-04-17 23:00,193,High levels of H2S were measured in the Plant 2 Flare gas as Operations worked to troubleshoot the leaking inner cooler 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-04-23 11:00,2019-04-23 12:00,31.54,Drum 0- 7706 alarmed on high level which tripped the booster blower. These events hindered acid gas flow from the No. 1 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-24 07:00,2019-04-24 13:00,278,"During the planned startup of the No. 1 FCC, the flare gas recovery system was taken offline due instability throughout "
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-04-24 08:00,2019-04-24 09:00,30.66,"Following the booster blower trip on April 23, 2019, Operations attempted to switch a bypass valve back to normal mode w"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-24 17:00,2019-04-24 21:00,260,"During the planned startup of the No. 1 FCC, the flare gas recovery system was taken offline due instability throughout "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-25 13:00,2019-04-26 03:00,281,"During the planned startup of the No. 1 FCC, the flare gas recovery system was taken offline due instability throughout "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-26 04:00,2019-04-26 09:00,284,"During the planned startup of the No. 1 FCC, the flare gas recovery system was taken offline due instability throughout "
+quarterly excess-emission reports,Plant 1 Flare,SO2,2019-04-26 05:00,2019-04-26 12:00,512,"During the plannedstartup of the No. 1 FCC, the flare gas recovery system was taken offline due instability throughout v"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-28 23:00,2019-04-29 05:00,286,"During the Startup of the No. 3 HOS and No. 1 SRU, elevated levels of H2S were present in the Plant 1 Main Flare header."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-04-28 23:00,2019-05-01 19:00,603,"Beginning on April 28, 2019, Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-04-29 06:00,2019-05-01 01:00,19 .72,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-04-29 10:00,2019-04-29 13:00,286,"During the Startup of the No. 3 HOS and No. 1 SRU, elevated levels of H2S were present in the Plant 1 Main Flare header."
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-04-29 23:00,2019-04-30 22:59,17.8,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-01 02:00,2019-05-01 06:00,17.600000000000001,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-01 07:00,2019-05-01 09:00,16.149999999999999,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-04 12:00,2019-05-04 13:00,27.7,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-04 15:00,2019-05-05 18:00,387,"Beginning on April 28, 2019, Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-04 16:00,2019-05-04 17:00,17.71,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,Plant 3 Flare,H2S,2019-05-05 04:00,2019-05-05 07:00,237,The Plant 3 flare seal drum experienced a breakthroughof waste gas. due to a loss in compressor capacity. The break in t
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-05 04:00,2019-05-05 05:00,16,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-05 07:00,2019-05-05 09:00,30.68,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-05 23:00,2019-05-06 02:00,33.229999999999997,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-06 00:00,2019-05-06 13:00,384,"Beginning on April 28, 2019, Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-05-06 17:00,2019-05-06 22:00,292,The No. 1 FCC experienced a brief upset due to a feed pump tripping offline. Upset conditions in the No. 1 FCC required 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-06 22:00,2019-05-06 23:00,25.21,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-07 00:00,2019-05-07 01:00,17.010000000000002,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-07 01:00,2019-05-07 14:00,372,"Beginning on April 28, 2019, Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-07 05:00,2019-05-07 07:00,19.07,"Beginning on April 28, 2019. Operations initiated the planned startup of the No. 1 SRU and No. 3 HOS. Startup activities"
+quarterly excess-emission reports,Plant 3 Flare,H2S,2019-05-07 18:00,2019-05-07 19:00,170,"The Plant 3 flare seal drum experienced a breakthrough of waste gas, due to blockage in the compressor suction. This all"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-14 12:00,2019-05-14 13:00,79.86,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-14 12:00,2019-05-16 05:00,2180,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-14 12:00,2019-05-16 05:00,2180,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Flare,SO2,2019-05-14 12:00,2019-05-15 14:00,5490,The No. 3 HOS Unitexperienced a foaming event Which resulted in liquid hydrocarbon being carried over the Sulfur Recover
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-14 14:00,2019-05-14 16:00,17.149999999999999,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-05-14 16:00,2019-05-15 12:00,300,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-15 04:00,2019-05-15 06:00,89.3,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-15 07:00,2019-05-15 09:00,23.12,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-15 11:00,2019-05-15 12:00,20.22,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-05-15 13:00,2019-05-15 16:00,165,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-15 13:00,2019-05-15 14:00,20.239999999999998,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-15 16:00,2019-05-15 21:00,23.31,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-05-16 03:00,2019-05-16 05:00,164,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-16 14:00,2019-05-17 18:00,1195.48,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-16 14:00,2019-05-19 20:00,8052,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-16 14:00,2019-05-19 20:00,8052,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-16 15:00,2019-05-17 03:00,300,"The No. 1 and No. 2 Sulfur Recovery Units (SRU's) tripped offiine, following an upset in the No. 3 HOS Unit. Foaming in "
+quarterly excess-emission reports,Plant 1 Flare,SO2,2019-05-16 17:00,2019-05-18 16:00,46518,The No. 3 HOS Unitexperienced a foaming event Which resulted in liquid hydrocarbon being carried over the Sulfur Recover
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-17 04:00,2019-05-18 04:00,300,"The No. 1 and No. 2 Sulfur Recovery Units (SRU's) tripped offiine, following an upset in the No. 3 HOS Unit. Foaming in "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-05-17 11:00,2019-05-18 00:00,300,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-18 03:00,2019-05-18 04:00,16.37,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-05-18 06:00,2019-05-18 12:00,300,The No. 3 HOS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-18 22:00,2019-05-19 02:00,264,The refinery fuel gas system experienced brief periods of instability following process upset conditions in the Sulfur R
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-19 00:00,2019-05-19 01:00,20.13,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-19 04:00,2019-05-19 07:00,286,The refinery fuel gas system experienced brief periods of instability following process upset conditions in the Sulfur R
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-19 04:00,2019-05-19 09:00,45.17,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-19 12:00,2019-05-19 16:00,245,The refinery fuel gas system experienced brief periods of instability following process upset conditions in the Sulfur R
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-20 01:00,2019-05-20 07:00,275,The refinery fuel gas system experienced brief periods of instability following process upset conditions in the Sulfur R
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2019-05-20 14:00,2019-05-20 17:00,254,The refinery fuel gas system experienced brief periods of instability following process upset conditions in the Sulfur R
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-05-24 15:00,2019-05-24 18:00,201,A process unit upset occurred in the No. 2 FCC during introduction of the slurry recycle circuit. Elevated levels of H2S
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-05-25 05:00,2019-05-25 10:00,281,A process unit upset occurred in the No. 2 FCC during introduction of the slurry recycle circuit. Elevated levels of H2S
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-05-26 11:00,2019-05-26 12:00,26.12,The No. 3 HDS Unit experienced a foaming event which resulted in liquid hydrocarbon being carried over the Sulfur Recove
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-05-30 23:00,2019-05-31 22:59,18.329999999999998,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2019-06-13 18:00,2019-06-13 19:00,24.52,A brief spike in S02 emissions from the tail gas incinerator H-25 resulted from a foaming event in the No. 3 HOS. Gases 
+quarterly excess-emission reports,Plant 3 Flare,H2S,2019-06-16 19:00,2019-06-16 23:00,300,The Plant 3 Flare CEMS detected an increase in H2 S  concentrat        ion   s .  The increase in H2S corresponded with 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-06-28 10:00,2019-06-28 11:00,166,Due to elevated ambient temperatures. the fuel gas mix drum 0-193experienced a sudden increase in pressure and relieved 
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-06-29 23:00,2019-06-30 22:59,19.809999999999999,
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2019-07-02 16:00,2019-07-02 19:00,282,"On July 2, 2019, a significant rainstorm event caused the No. 3 SRU incinerator to lose flame and shutdown unexpectedly."
+quarterly excess-emission reports,Plant 3 Flare,H2S,2019-07-13 17:00,2019-07-13 19:00,203,"On July 13, 2019, the Plant 3 flare skid tripped offiine due to a high alarm on the D- 005 waler level separator. Sour g"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2019-07-14 16:00,2019-07-14 17:00,163,The Plant 2 fuel gas system experienced an increase in H2S concentrationsdue to instability in the sulfur recovery unit.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-07-16 07:00,2019-07-16 09:00,224,"Prior to performing scheduled maintenance on a pump associated with the flare gas recovery system, Operations was tasked"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-07-17 15:00,2019-07-17 16:00,165,Elevated ambient temperatures caused a pressure increase in the fuel gas drum 0 -193. This pressure spike resulted in ex
+quarterly excess-emission reports,Plant 1 Flare,NHVcz,2019-07-19 19:30,2019-07-19 21:15,,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-07-30 23:00,2019-07-31 22:59,20.72,
+quarterly excess-emission reports,Plant 1 Flare,Visible,2019-08-02 16:59,2019-08-02 17:08,,
+quarterly excess-emission reports,Plant 2 Flare,Visible,2019-08-20 09:11,2019-08-20 10:11,,
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2019-08-20 11:00,2019-08-20 12:00,174,"The process boilers B-504 and B-505 both tripped offline due to a loss of fuel pressure, caused by debris in the city ga"
+quarterly excess-emission reports,GBR Unit Flare,NHVcz,2019-08-28 09:45,2019-08-28 10:30,,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-08-30 23:00,2019-08-31 22:59,21.78,
+quarterly excess-emission reports,Plant 3 Flare,H2S,2019-09-01 13:00,2019-09-01 17:00,272,Plant 3 flare skid tripped offiine following a decrease in the D-2 water level. Sour gases were vented to the flare whil
+quarterly excess-emission reports,Plant 3 Flare,H2S,2019-09-02 09:00,2019-09-02 12:00,252,Plant 3 flare skid tripped offiine following a decrease in the D-2 water level. Sour gases were vented to the flare whil
+quarterly excess-emission reports,Plant 1 Flare,Visible,2019-09-21 10:32,2019-09-21 10:45,,
+quarterly excess-emission reports,Plant 1 Flare,Visible,2019-09-24 23:05,2019-09-25 00:35,,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-09-29 23:00,2019-09-30 22:59,23.27,
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2019-10-04 13:00,2019-10-04 13:15,,
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-10-20 18:00,2019-10-20 20:00,167,"During the planned shutdown of the No. 1 Reformer and No. 2 HOS units, excess gases were vented to the Main Plant Flare "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-10-21 00:00,2019-10-21 19:00,300,"During the planned shutdown of the No. 1 Reformer and No. 2 HOS units, excess gases were vented to the Main Plant Flare "
+quarterly excess-emission reports,Plant 1 Flare,SO2,2019-10-21 06:00,2019-10-22 07:00,1043,"During the planned shutdown of the No. 1 Reformer and No. 2 HDS units, excess gases were vented to the Main Plant Flare "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2019-10-23 13:00,2019-10-23 16:00,266,"During the planned shutdown of the No. 1 Reformer and No. 2 HOS units, excess gases were vented to the Main Plant Flare "
+quarterly excess-emission reports,GBR Unit Flare,NHVcz,2019-10-27 05:45,2019-10-27 06:00,,
+quarterly excess-emission reports,GBR Unit Flare,NHVcz,2019-10-27 06:15,2019-10-27 06:45,,
+quarterly excess-emission reports,GBR Unit Flare,VOC,2019-10-30 23:00,2019-10-31 22:59,24.68,
+quarterly excess-emission reports,Plant 1 Flare,Visible,2019-11-13 11:44,2019-11-13 13:44,,
+quarterly excess-emission reports,Plant 2 Flare,Visible,2019-11-27 07:11,2019-11-27 11:11,,
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2019-11-27 08:00,2019-11-27 21:00,300,"The instrument air compressor C-503 tripped offiine, which then caused the conditions were experienced throughout the fa"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-11-27 09:00,2019-11-27 10:00,167,"The instrument air compressor C-503 tripped offline, which then caused the Plant 2 boilers to shut down. Upset condition"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-11-27 13:00,2019-11-27 17:00,207,"The instrument air compressor C-503 tripped offline, which then caused the Plant 2 boilers to shut down. Upset condition"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2019-11-28 03:00,2019-11-28 04:00,163,"The instrument air compressor C-503 tripped offiine, which then caused the conditions were experienced throughout the fa"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2019-11-28 03:00,2019-11-28 09:00,300,"The instrument air compressor C-503 tripped offline, which then caused the Plant 2 boilers to shut down. Upset condition"
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2019-12-17 21:15,2019-12-17 21:30,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-01-16 17:00,2020-01-16 19:00,63.02,The booster blower in the Tail Gas Unit (TGU) tripped off line when the level indication in the knock out drum D-7706 we
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-01-16 18:00,2020-01-17 05:00,315,The booster blower in the Tail Gas Unit (TGU) tripped off line when the level indication in the knock out drum 0 -7706 w
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-01-16 18:00,2020-01-17 05:00,315,The booster blower in the Tail Gas Unit (TGU) tripped off line when the level indication in the knock out drum 0 -7706 w
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2020-01-19 11:30,2020-01-19 12:30,,
+quarterly excess-emission reports,Plant 1 Flare,Visible,2020-01-25 13:30,2020-01-25 15:30,,
+quarterly excess-emission reports,Plant 1 Flare,Visible,2020-01-26 08:14,2020-01-26 10:14,,
+quarterly excess-emission reports,Plant 3 Flare,Visible,2020-03-02 09:45,2020-03-02 10:31,,
+quarterly excess-emission reports,Plant 3 Flare,H2S,2020-03-02 11:00,2020-03-02 14:00,299,"On March 2, 2020, electricians were conducting planned preventative maintenance on a UPS and experienced  an unexpected "
+quarterly excess-emission reports,Plant 2 Flare,H2S,2020-03-17 18:00,2020-03-18 04:00,300,"On March 17, 2020, the No. 2 FCC blower C-201 shut down unexpectedly  resulting in the emergency shutdown of the unit, a"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-04-08 09:00,2020-04-08 12:00,243,"Following a loss of feed in the No. 1 FCC and VRU units, the subsequent startup resulted in sour gases being routed to t"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-04-29 20:00,2020-04-30 15:00,300,The flare gas recovery system (FGRS) required an outage to remove obstructions from the strainer devices located on the 
+quarterly excess-emission reports,Plant 1 Flare,SO2,2020-04-30 07:00,2020-05-01 00:00,748,The flare gas recovery system (FGRS) required an outage to remove obstructions from the strainer devices located on the 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-05-05 06:00,2020-05-05 07:00,181,"The second stage of the flare gas recovery system experienced periodic pressure increases, which resulted in a brief per"
+quarterly excess-emission reports,Plant 1 Flare,Visible,2020-05-17 07:39,2020-05-17 11:18,,
+quarterly excess-emission reports,Plant 2 Flare,Visible,2020-05-17 07:49,2020-05-17 08:40,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-17 08:00,2020-05-17 09:00,22.44,"At approximately  08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. "
+quarterly excess-emission reports,Plant 3 Flare,SO2,2020-05-17 08:00,2020-05-18 08:00,1941,"At approximately 08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. T"
+quarterly excess-emission reports,Plant 3 Flare,H2S,2020-05-17 09:00,2020-05-17 15:00,300,"At approximately 08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds . "
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-17 09:00,2020-05-24 09:00,20118,"At approximately 08:30 on March 17, 2020 the refinery experienced  a power loss for an estimated duration of 5 seconds. "
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-17 09:00,2020-05-24 09:00,20118,"At approximately 08:30 on March 17, 2020 the refinery experienced  a power loss for an estimated duration of 5 seconds ."
+quarterly excess-emission reports,Plant 1 Flare,SO2,2020-05-17 09:00,2020-05-19 11:00,2456,"At approximately 08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. T"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-17 10:00,2020-05-23 02:00,1323.37,"At approximately  08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-05-17 11:00,2020-05-19 20:00,300,"At approximately 08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. T"
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2020-05-18 21:00,2020-05-19 00:00,231,"At approximately  08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-05-20 00:00,2020-05-20 17:00,273,"At approximately 08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. T"
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2020-05-20 20:00,2020-05-22 05:00,300,"At approximately  08:30 on March 17, 2020 the refinery experienced a power loss for an estimated duration of 5 seconds. "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-05-22 01:00,2020-05-22 05:00,233,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process unit s.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-05-22 07:00,2020-05-22 08:00,185,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process unit s.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2020-05-22 13:00,2020-05-23 02:00,726,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process units.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-05-22 14:00,2020-05-23 00:00,300,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process unit s.
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2020-05-22 15:00,2020-05-23 00:00,300,"During the planned startup following the March 17, 2020 power loss, the Plant 1 fuel gas system experienced periods of e"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-28 20:00,2020-05-28 21:00,33.24,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-28 20:00,2020-05-29 08:00,280,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-05-28 20:00,2020-05-29 08:00,280,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-07 07:00,2020-06-07 08:00,22.93,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-07 08:00,2020-06-07 18:00,262,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-07 08:00,2020-06-07 18:00,262,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-08 13:00,2020-06-08 15:00,19.62,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-08 15:00,2020-06-09 01:00,279,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-08 15:00,2020-06-09 01:00,279,Brief periods of elevated SO2 emissions from H- 25 resulted from the startup and stabilizing of the sulfur recovery unit
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-11 18:00,2020-06-11 20:00,305.14999999999998,"H-25 briefly tripped offline, due to abnormal feed composition from the Amine Unit. Operations personnel took quick acti"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-11 18:00,2020-06-12 06:00,789,"H-25 briefly tripped offline, due to abnormal feed composition from the Amine Unit. Operations personnel took quick acti"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-11 18:00,2020-06-12 06:00,789,"H-25 briefly tripped offline, due to abnormal feed composition from the Amine Unit. Operations personnel took quick acti"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-18 18:00,2020-06-20 12:00,397.23,"Operations made the decision to safely shut down the TGU, so that repairs could be made to leaking pipe that was rapidly"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-18 18:00,2020-06-20 23:00,8943,"Operations made the decision to safely shut down the TGU, so that repairs could be made to leaking pipe that was rapidly"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-06-18 18:00,2020-06-20 23:00,8943,"On June 18, 2020, Operations made the decision to safely shut down the tail gas unit, so that repairs could be made to l"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2020-08-01 10:00,2020-08-01 18:00,291,"During the startup of the Plant 2 Crude Unit, the Plant 2 fuel gas system experienced periods of elevated H2S. Following"
+quarterly excess-emission reports,Plant 1 Flare,Visible,2020-08-13 07:39,2020-08-13 11:18,,
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2020-08-13 14:00,2020-08-13 15:00,176,"On August 13, 2020, a signal failure of the Boiler 4 (B-4) & Boiler 8 (B-8) steam drum level tripped B-4 & B-8 offline, "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-08-13 15:00,2020-08-13 16:00,194,"On August 13, 2020, a signal failure of the Boiler 4 (B-4) & Boiler 8 (B-8) steam drum level tripped B-4 & B-8 offiine, "
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2020-08-27 17:00,2020-08-27 19:00,196,"During the planned startup of the No. 3 SRU, the Plant 2 fuel gas system experienced brief periods of instability which "
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2020-08-28 08:00,2020-08-28 10:00,181,"During the planned startup of the No. 3 SRU, the Plant 2 fuel gas system experienced brief periods of instability which "
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2020-08-29 01:00,2020-08-29 19:00,300,"During the startup of Plant 2, the amine system was overloaded with acid gas feed, and was unable to regenerate as desig"
+quarterly excess-emission reports,Plant 3 Flare,H2S,2020-09-25 19:00,2020-09-25 21:00,206,The Plant 3 flare gas recovery experienced a sudden increase in pressure resulting in sour materials breaking through th
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-19 16:00,2020-10-19 19:00,256,"On October 19, 2020, the Tail Gas Unit (TGU) experienced a process upset in the reduced gas generator (RGG) resulting in"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-19 16:00,2020-10-19 19:00,256,"On October 19, 2020, the Tail Gas Unit (TGU) experienced a process upset in the reduced gas generator (RGG) resulting in"
+quarterly excess-emission reports,Plant 1 Flare,Visible,2020-10-21 14:58,2020-10-21 18:58,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-21 15:00,2020-10-21 16:00,16.97,"On October 21, 2020, a portion of the Plant 1 electrical system experienced a disturbance at multiple substations result"
+quarterly excess-emission reports,Plant 1 Flare,SO2,2020-10-21 16:00,2020-10-22 16:00,946,"On October 21, 2020, a portion of the Plant 1 electrical system experienced a disturbance at multiple substations result"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-21 17:00,2020-10-22 13:00,3669,"On October 21, 2020, a portion of the Plant 1 electrical system experienced a disturbance at multiple substations result"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-10-21 18:00,2020-10-22 11:00,300,"On October 21, 2020, a portion of the Plant 1 electrical system experienced a disturbance at multiple substations result"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-21 22:00,2020-10-22 03:00,407.74,"On October 21, 2020, a portion of the Plant 1 electrical system experienced a disturbance at multiple substations result"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-26 15:00,2020-10-31 07:00,63.9,The Plant 1 tail gas unit was taken offline to allow for a planned maintenance event which included replacing the cataly
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-10-26 16:00,2020-11-04 02:00,3324,The Plant 1 tail gas unit was taken offline to allow for a planned maintenance event which included replacing the cataly
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-01 08:00,2020-11-01 10:00,16.420000000000002,The Plant 1 tail gas unit was taken offline to allow for a planned maintenance event which included replacing the cataly
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-01 15:00,2020-11-01 16:00,15.85,The Plant 1 tail gas unit was taken offline to allow for a planned maintenance event which included replacing the cataly
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-01 23:00,2020-11-02 00:00,16.57,The Plant 1 tail gas unit was taken offline to allow for a planned maintenance event which included replacing the cataly
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-03 10:00,2020-11-03 15:00,235.6,Periodic episodes of elevated S02 emissions from the H-25 tail gas incinerator resulted from the various stages bringing
+quarterly excess-emission reports,Plant 2 Flare,H2S,2020-11-05 00:00,2020-11-06 11:00,300,Elevated levels of H2S in the Plant 2 flare gas resulted from the startup following the emergency shutdown of the No. 2 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-05 07:00,2020-11-05 17:00,322,Periodic episodes of elevated S0 2 emissions from the  H-25 tail gasincinerator resulted from the various stages bringin
+quarterly excess-emission reports,Plant 2 Flare,H2S,2020-11-06 15:00,2020-11-06 21:00,300,Elevated levels of H2S in the Plant 2 flare gas resulted from the startup following the emergency shutdown of the No. 2 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-11-07 05:00,2020-11-07 12:00,300,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process units.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2020-11-07 15:00,2020-11-07 17:00,207,Elevated levels of H2S in the Plant 2 flare gas resulted from the startup following the emergency shutdown of the No. 2 
+quarterly excess-emission reports,Plant 2 Flare,H2S,2020-11-07 15:00,2020-11-07 17:00,207,Elevated levels of H2S in the Plant 2 flare gas resulted from the startup following the emergency shutdown of the No. 2 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-11-09 20:00,2020-11-09 22:00,200,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process units.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-11-10 08:00,2020-11-10 09:00,173,Periodic episodes of elevated H2S in flare gas were detected during the startup of the Plant 1 process units.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-10 10:00,2020-11-10 13:00,102.57,Periodic episodes of elevated S02 emissions from the H-25 tail gas incinerator resulted from the various stages bringing
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2020-11-10 11:00,2020-11-11 00:00,511,Periodic episodes of elevated S0 2 emissions from the  H-25 tail gasincinerator resulted from the various stages bringin
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-11-13 02:00,2020-11-13 03:00,178,The flare gas recovery system tripped offline due to low pressure on the 2nd  stage compressor suction. The low pressure
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-11-20 12:00,2020-11-20 13:00,193,"During the plannedstartup of the No. 1 FCC and the vapor recovery unit, various processes were purged to the Plant 1 mai"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2020-11-21 15:00,2020-11-21 17:00,193,"A level increase in the sour waste surge drum caused a relief valve to lift,which routedsour material to the Plant 2 fla"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2020-11-26 10:00,2020-11-26 12:00,213,"On the morning of November 26, 2020 the Plant 2 boilers tripped offline causing various units to be shut down. The loss "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2020-12-17 21:00,2020-12-18 17:00,300,The flare gas recovery system (FGRS) required an outage to remove obstructions from the strainer devices located on the 
+quarterly excess-emission reports,Plant 1 Flare,SO2,2020-12-18 03:00,2020-12-19 05:00,1099,The flare gas recovery system (FGRS) required an outage to remove obstructions from the strainer devices located on the 
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-01-26 19:00,2021-01-27 19:00,669,The pilot line to the 0-1704 relief valve froze causing it to open to the flare gas recovery system. The pressure imbala
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-01-26 20:00,2021-01-26 22:00,269,The pilot line to the D-1704 relief valve froze causing it to open to the flare gas recovery system. The pressure imbala
+quarterly excess-emission reports,GBR Unit Flare,NHVcz,2021-02-14 03:00,2021-02-14 04:00,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-14 13:00,2021-02-14 16:00,62.05,A significant weather event presenting sub-zero temperatures resulted in operational failures throughout the refinery. A
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-14 14:00,2021-02-15 02:00,361,A significant weather event presenting sub-zero temperatures resulted in operational failures
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-14 14:00,2021-02-15 02:00,361,A significant weather event presenting sub-zero temperatures resulted in operational failures
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-14 23:00,2021-02-15 00:00,25.96,A significant weather event presenting sub-zero temperatures resulted in operational failures throughout the refinery. A
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-02-15 00:00,2021-02-15 02:00,187,A significant weather event presenting sub-zero temperatures resulted in operational failures throughout the refinery. A
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-15 10:00,2021-02-15 14:00,32.22,A significant weather event presenting sub-zero temperatures resulted in operational failures throughout the refinery. A
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-15 12:00,2021-02-16 13:00,2095,A significant weather event presenting sub-zero temperatures resulted in operational failures
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-15 12:00,2021-02-16 13:00,2095,A significant weather event presenting sub-zero temperatures resulted in operational failures
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-15 17:00,2021-02-16 02:00,451.6,A significant weather event presenting sub-zero temperatures resulted in operational failures throughout the refinery. A
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-02-16 09:00,2021-02-16 10:00,15.95,A significant weather event presenting sub-zero temperatures resulted in operational failures throughout the refinery. A
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-02-20 17:00,2021-02-21 17:00,828,"At  approximately 17:00 hours on February 20, 2021, the Plant 1 flare gas recovery system (FGRS) tripped offtine. The fl"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-02-20 18:00,2021-02-21 01:00,300,"At approximately 17:00 hours on February 20, 2021, the Plant1 flare gas recovery system (FGRS) tripped offtine. The flar"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-03-15 22:00,2021-03-16 09:00,300,"On March 15, 2021, the primary air supply fan associated the Hydrogen Plant heater H-2101 tripped, causing the emergency"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2021-03-19 04:00,2021-03-19 05:00,170,The No. 2 FCC Regen slide valve differential pressure caused the automated emergency shutdown device (ESD) to trip the u
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2021-03-19 06:00,2021-03-19 11:00,236,The No. 2 FCC Regen slide valve differential pressure caused the automated emergency shutdown device (ESD) to trip the u
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-03-30 20:00,2021-03-31 16:00,300,The flare gas recovery system (FGRS) required an outage to remove obstructions from the strainer devices located on the 
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-03-31 13:00,2021-03-31 19:00,527,The flare gas recovery system (FGRS) required an outage to remove obstructions from the strainer devices located on the 
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-04-13 21:00,2021-04-13 22:00,170,"On April 12, 2021, the No. 2 FCCU experienced a trip event, which resulted in the emergency shutdown of the unit. The re"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-04-18 11:00,2021-04-18 13:00,187,"Periodic episodes of elevated H,S at the Plant 1 Main Flare occurred during the planned shutdown of Plant 1, prior to th"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-04-19 19:00,2021-04-19 21:00,188,"Periodic episodes of elevated H,S at the Plant 1 Main Flare occurred during the planned shutdown of Plant 1, prior to th"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-04-20 08:00,2021-04-20 11:00,237,"Periodic episodes of elevated H,S at the Plant 1 Main Flare occurred during the planned shutdown of Plant 1, prior to th"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-20 16:00,2021-04-20 19:00,228.58,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to the Turn"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-20 16:00,2021-04-21 06:00,1774,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to theTurna"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-04-21 02:00,2021-04-21 03:00,184,"Periodic episodes of elevated H,S at the Plant 1 Main Flare occurred during the planned shutdown of Plant 1, prior to th"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-21 22:00,2021-04-21 23:00,55.96,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to the Turn"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-21 22:00,2021-04-22 10:00,471,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to theTurna"
+quarterly excess-emission reports,Plant 3 Flare,NHVcz,2021-04-23 19:15,2021-04-23 19:30,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-29 14:00,2021-04-29 16:00,57.4,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to the Turn"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-29 14:00,2021-05-01 19:00,2905,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to theTurna"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-04-29 19:00,2021-04-30 08:00,77.239999999999995,"Periodic episodes of elevated SO2 emissions from H-25 occurred during the planned shutdown of Plant 1, prior to the Turn"
+quarterly excess-emission reports,SRU (B011),SO2,2021-05-19 08:00,2021-05-19 10:00,1.29,"On the evening of May 18, 2021, the thermal reactor associated with the No. 3 sulfur recovery unit (No. 3 SRU) experienc"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-06-09 09:00,2021-06-09 09:00,175,A level indication failure in the Unsat Unit resulted in an increase of sour hydrocarbon routing to the sour water strip
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-12 08:00,2021-06-13 07:00,735,Elevated SO2 emissions from theH-25 tail gas incinerator resulted during the startup of the No. 1 SRU.
+quarterly excess-emission reports,Plant 1 Flare,NHVcz,2021-06-13 12:00,2021-06-13 12:15,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-14 05:00,2021-06-14 06:00,29.13,"Elevated SO, emissions from theH-25 tail gas incinerator occurred during the startup of the No. 1 SRU."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-14 06:00,2021-06-15 08:00,655,Elevated SO2 emissions from theH-25 tail gas incinerator resulted during the startup of the No. 1 SRU.
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2021-06-14 12:00,2021-06-14 13:00,207,"Periods of elevated H2S in  fuel gas occurred during various periods of the Plant 1 startup, following the Turnaround ma"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-14 13:00,2021-06-14 14:00,25.11,"Elevated SO, emissions from theH-25 tail gas incinerator occurred during the startup of the No. 1 SRU."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-16 16:00,2021-06-18 06:00,453,Elevated SO2 em issions  from the H-25 tail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-06-17 08:00,2021-06-17 23:00,300,Periodic episodes of elevated H2S at the  Plant 1 Main Flare occurred during the planned startup of Plant 1.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-06-17 13:00,2021-06-18 18:00,2136,Increased S02 emissions from the Plant 1 Main Flare occurred during the planned startup of Plant 1.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-17 14:00,2021-06-17 17:00,27.7,Elevated SO2 emissions from the H-25 tail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-17 16:00,2021-06-17 19:00,453,Elevated SO2 em issions  from the H-25 tail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2021-06-17 19:00,2021-06-18 02:00,300,"Periods of elevated H2S in  fuel gas occurred during various periods of the Plant 1 startup, following the Turnaround ma"
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2021-06-19 02:00,2021-06-19 17:00,300,"Periods of elevated H2S in  fuel gas occurred during various periods of the Plant 1 startup, following the Turnaround ma"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-06-20 05:00,2021-06-20 06:00,15.99,Elevated SO2 emissions from the H-25 tail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-06-20 09:00,2021-06-20 14:00,291,Periodic episodes of elevated H2S at the  Plant 1 Main Flare occurred during the planned startup of Plant 1.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-06-26 10:00,2021-06-26 12:00,226,Periodic episodes of elevated H2S at the  Plant 1 Main Flare occurred during the planned startup of Plant 1.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-06-27 18:00,2021-06-27 23:00,300,Periodic episodes of elevated H2S at the  Plant 1 Main Flare occurred during the planned startup of Plant 1.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-07-01 06:00,2021-07-01 08:00,173,"Elevated levels of H,S in flare gas were detected during the startup of Plant 1, following the turnaround maintenance ev"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-01 19:00,2021-07-01 22:00,348,"Instability following startup of the sulfur recovery units resulted in elevated SO2 emissions at H-25,"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-01 19:00,2021-07-02 09:00,1430,Instability following startup of the sulfur recovery units resulted in elevated SO2 emissions at H-25.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-08 03:00,2021-07-08 04:00,45.32,Elevated SO2 emissions from the H-25 tail gas incinerator occurred following the No. 2 SRU tripping offline.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-08 03:00,2021-07-09 11:00,709,Elevated SO2 emissions from the H-25 tail gas incinerator occurred following the No. 2 SRU tripping offline.
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2021-07-08 05:00,2021-07-08 15:00,300,Elevated H2S in the refinery fuel gas system occurred during the startup of A Plant 1 following the turnaround maintenan
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-07-08 06:00,2021-07-08 17:00,300,"Elevated levels of H,S in flare gas were detected during the startup of Plant 1, following the turnaround maintenance ev"
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-07-08 06:00,2021-07-09 14:00,12701,"Elevated levels of S0 2 in  flar  e  gas   were detected during the startup of Plant 1, following the turnaround mainten"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-08 08:00,2021-07-08 09:00,17.649999999999999,Elevated SO2 emissions from the H-25 tail gas incinerator occurred following the No. 2 SRU tripping offline.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-09 12:00,2021-07-10 01:00,302,Elevated SO2 emissions from the H-25 tail gas incinerator occurred following the No. 2 SRU tripping offline.
+quarterly excess-emission reports,Plant 1 Flare,Visible,2021-07-12 14:25,2021-07-12 14:52,,
+quarterly excess-emission reports,Plant 1 Flare,NHVcz,2021-07-14 09:15,2021-07-14 09:30,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-14 11:00,2021-07-15 01:00,258,Elevated SO2 emissions from the H-25 tail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-15 11:00,2021-07-17 14:00,2248,Elevated SO2 emissions from the H-25 tail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-15 21:00,2021-07-16 09:00,106.26,Elevated SO2 emissions from the H-25 t ail gas incinerator occurred during the startup of the No. 2 SRU.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-16 12:00,2021-07-16 14:00,21.43,Elevated SO2 emissions from theH-25 tail gas incinerator occurred during the startup of the No.  2 SRU.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-16 22:00,2021-07-17 04:00,146.41999999999999,Elevated SO2 emissions from theH-25 tail gas incinerator occurred during the startup of the No.  2 SRU.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-07-20 08:00,2021-07-20 09:00,38.380000000000003,"While increasing rate on the No, 4 HDS, an analyzer failure in the sulfur recovery units caused instability in the proce"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-07-27 08:00,2021-07-27 13:00,300,"The No. 3 HOS tripped offline due to a low level indication at 0 -337, which resulted in H2S-laden gases being vented to"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2021-08-17 10:00,2021-08-18 19:00,300,Hydrocarbon carryover from the Sat Unit to the Amine system caused upset conditions in the sulfur recovery unit and Plan
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-08-17 10:00,2021-08-17 19:00,300,Hydrocarbon  carryover from theSat Unit to the Amine system caused upset conditions in the sulfur recovery unit and Plan
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-08-18 12:00,2021-08-18 20:00,300,Hydrocarbon  carryover from theSat Unit to the Amine system caused upset conditions in the sulfur recovery unit and Plan
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-08-23 02:00,2021-08-23 03:00,"18,44","The No. 1 sulfur recovery unit (SRU) was brought into service, resulting in a brief period of elevated SO2 at the H-25 i"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-08-23 14:00,2021-08-23 20:00,300,"The hydrogen plant PSA skid tripped offline, which caused the flare gas recovery system to trip and the No. 2 HOS to ven"
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-08-23 16:00,2021-08-24 13:00,656,"The hydrogen plant PSA skid tripped offline, which caused the flare gas recovery system to trip andtheNo.2 HOS to vent t"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-09-10 20:00,2021-09-11 02:00,300,Periods of elevated H2S in  the  Plant 2 flare gas due to residual sour material that had accumulated in the flare heade
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-09-15 05:00,2021-09-15 10:00,257,Periods of elevated H2S in  the  Plant 2 flare gas due to residual sour material that had accumulated in the flare heade
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-09-15 18:00,2021-09-15 21:00,183,Periods of elevated H2S in  the  Plant 2 flare gas due to residual sour material that had accumulated in the flare heade
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-09-18 20:00,2021-09-18 23:00,182,Periods of elevated H2S in  the  Plant 2 flare gas due to residual sour material that had accumulated in the flare heade
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-09-25 19:00,2021-09-25 20:00,33.380000000000003,"The No. 4 HDS compressor, C-1714, tripped offline causing the instability throughout the facility. As a result, the No. "
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-09-25 19:00,2021-09-26 07:00,303,"The No. 4 HDS compressor, C-1714, tripped offline causing the instability throughout the facility. A!, a result, the No."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-09-25 19:00,2021-09-26 07:00,303,"The No. 4 HDS compressor, C-1714, tripped offline causing the instability throughout the facility. A!, a result, the No."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-09-25 21:00,2021-09-25 23:00,303,"The No. 4 HDS compressor, C-1714, tripped offline causing the instability throughout the facility. As a result, the No. "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-10-08 14:00,2021-10-08 20:00,300,"While performing maintenance on the hydrogen plant PSA valves, the PSA skid tripped offline. This event resulted in the "
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-10-29 03:00,2021-10-29 06:00,196.35,The reducing gas generator (RGG) tripped offline causing upset conditions in the No. 1 & No. 2 sulfur recovery units. Th
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-10-29 03:00,2021-10-29 17:00,1180,The reducing gas generator (RGG) tripped offiine causing upset conditions in the No. 1 & No. 2 sulfur recovery units. Th
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-11-02 22:00,2021-11-03 08:00,300,"On November 2, 2021, the No. 2 FCC main air blower tripped offline due a power disruption stemming from annual maintenan"
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2021-11-03 04:30,2021-11-03 04:45,,
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-11-18 09:00,2021-11-18 12:00,243,Elevated H2S in the  Plant 2 flare gas resulted from the startup of the No. 2 FCC.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2021-11-19 06:00,2021-11-19 15:00,300,Elevated H2S in the  Plant 2 flare gas resulted from the startup of the No. 2 FCC.
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2021-11-19 07:00,2021-11-19 10:00,279,A brief period of elevated H2S fuel gas occurred during the startup of the No. 2 FCC.
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2021-11-28 23:15,2021-11-28 23:45,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-12-07 14:00,2021-12-07 22:00,96.84,A planned outage of the Plant 1 tail gas unit was required to repair a plugged spool piece that was impacting normal ope
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-12-07 15:00,2021-12-09 22:00,3812,A pl anned outage of the Plant 1 tail gas unit wasrequired to repair a plugged spool piece that wasimpacting normal oper
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-12-07 23:00,2021-12-08 07:00,150.54,A planned outage of the Plant 1 tail gas unit was required to repair a plugged spool piece that was impacting normal ope
+quarterly excess-emission reports,Sulfur Pit (T-2005),H2S/SO2,2021-12-08 13:44,2021-12-09 09:41,,
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-12-08 17:00,2021-12-09 13:00,300,A planned outage of the Plant 1 tail gas unit was required to repair a plugged spool piece that was impacting normal ope
+quarterly excess-emission reports,Plant 1 Flare,SO2,2021-12-08 18:00,2021-12-10 07:00,2740,A planned outage of the Plant 1 tail gasunit was required to repair a plugged spool piece that was impacting normal oper
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-12-09 10:00,2021-12-09 11:00,21.62,"Brief periods of elevated SO, occurred during the startup of the Plant 1 tail gasunit."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2021-12-09 21:00,2021-12-09 22:00,16.2,"Brief periods of elevated SO, occurred during the startup of the Plant 1 tail gasunit."
+quarterly excess-emission reports,Plant 1 Flare,Visible,2021-12-17 09:30,2021-12-17 10:15,,
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-12-17 11:00,2021-12-17 13:00,177,The hydrogen plant tripped offline dueto a malfunction that occurred while calibrating transmitters. This initially caus
+quarterly excess-emission reports,Plant 1 Flare,H2S,2021-12-17 18:00,2021-12-18 02:00,300,The hydrogen plant tripped offline dueto a malfunction that occurred while calibrating transmitters. This initially caus
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-01-25 22:00,2022-01-26 00:00,196,A failed pressure indication resulted in a loss of fuel gaspressure to the Plant 2 boilers which resulted in the trip of
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-01-26 03:00,2022-01-26 05:00,170,A failed pressure indication resulted in a loss of fuel gas pressure to the Plant 2 boilers which resulted in the trip o
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-01-28 17:00,2022-01-29 00:00,267,"During the planned startup of the No. 2 FCC, elevated levels of H2S were detected in the Plant 2 flare gas system due to"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-02-03 02:00,2022-02-03 09:00,300,The emergency shutdown of the No. 3 sulfur recovery unit wasinitiated after a failed isolation valve allowed a release o
+quarterly excess-emission reports,Sulfur Pit (T-2005),H2S/SO2,2022-02-14 10:38,2022-02-15 21:44,,
+quarterly excess-emission reports,Sulfur Pit (T-2005),H2S/SO2,2022-02-15 21:47,2022-02-18 15:44,,
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-02-24 07:00,2022-02-24 11:00,300,"An alarm indicating a potential leak at the main compressor for the No. 4 Hydrodesulfurization Unit (#4 HOS), caused the"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-02-24 07:00,2022-02-24 08:00,19.2,"An  alarm indicating a potential leak at the main compressor for the No. 4 HDS, caused the unit to trip offline. With th"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-02-24 11:00,2022-02-26 15:00,628,"An  alarm indicating a potential leak at the main compressor for the No. 4 HOS, caused the unitto trip offline. With the"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-02-24 12:00,2022-02-24 13:00,26.21,"An  alarm indicating a potential leak at the main compressor for the No. 4 HDS, caused the unit to trip offline. With th"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-02-24 16:00,2022-02-25 00:00,37.729999999999997,"An  alarm indicating a potential leak at the main compressor for the No. 4 HDS, caused the unit to trip offline. With th"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-02-25 02:00,2022-02-25 10:00,37.1,"An  alarm indicating a potential leak at the main compressor for the No. 4 HDS, caused the unit to trip offline. With th"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-02-25 10:00,2022-02-26 04:00,300,"On the morning of February 25, a leak was detected on the 2nd  stage suction side of the  Plant 1 flare gas recovery sys"
+quarterly excess-emission reports,Plant 3 Flare,H2S,2022-02-25 11:00,2022-02-25 12:00,180,"On the morning of February 25, a leak was detected on the 2nd  stage suction side of the Plant 1 flare gas recovery syst"
+quarterly excess-emission reports,Plant 3 Flare,H2S,2022-02-25 15:00,2022-02-25 20:00,264,"On the morning of February 25, a leak was detected on the 2nd  stage suction side of the Plant 1 flare gas recovery syst"
+quarterly excess-emission reports,Plant 1 Flare,SO2,2022-02-25 15:00,2022-02-26 22:00,1444,"OnFebruary 25, 2022, a leak was detected on the 2""d  stage suction side of the Plant 1 flare gas recovery system. After "
+quarterly excess-emission reports,Plant 3 Flare,SO2,2022-02-25 19:00,2022-02-26 08:00,544,"On the morning of February 25, a leak was detected on the 2nd stage suction side of the Plant 1 flare gas recovery syste"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-02-26 05:00,2022-02-26 22:00,300,"On the morning of February 25, a leak was detected on the 2nd  stage suction side of the  Plant 1 flare gas recovery sys"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-02-27 12:00,2022-02-27 15:00,287,"On the morning of February 25, a leak was detected on the 2nd  stage suction side of the  Plant 1 flare gas recovery sys"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-02-28 10:00,2022-02-28 13:00,241,"The Plant 1 Hydrogen Unit was shut down to allow for preventative maintenance.  During the shutdown, the Flare Gas Recov"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-03-02 05:00,2022-03-02 08:00,222,"While purging the Unsaturated gas unit to prepare for maintenance work, residual sour gases from theunit were routed to "
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-03-12 01:00,2022-03-12 04:00,248,The #4 HOS unit wasrequired to be shut down to make the necessary repairs to the main compressor.  This work was related
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-17 00:00,2022-03-17 02:00,156.01,"On March 17, 2022, an electrical failure in PDC- 41 impacted Sub 100, and ultimately resulted in a power loss throughout"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-17 00:00,2022-03-17 13:00,2212,"On March 17, 2022, an electrical failure in POC- 41 impacted Sub 100, and ultimately resulted in a power loss throughout"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-03-17 12:00,2022-03-19 20:00,300,"On March 17, 2022, an electrical failure in PDC- 41 impacting Sub 100, and ultimately resulting in a power loss througho"
+quarterly excess-emission reports,Sulfur Pit (T-2005),H2S/SO2,2022-03-17 20:31,2022-03-19 06:05,,
+quarterly excess-emission reports,GBR Unit Flare,NHVcz,2022-03-18 20:00,2022-03-18 20:15,,
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-18 23:00,2022-03-20 00:00,561,Elevated S02 emissions at H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-19 09:00,2022-03-19 12:00,23.03,Elevated SO2 emissions from H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2022-03-19 09:00,2022-03-20 10:00,1174,"On March 17, 2022, an electrical failure in PDC- 41 impacting Sub 100, and ultimately resulting in a power loss througho"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-19 20:00,2022-03-19 22:00,499,Elevated S02 emissions at H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-21 22:00,2022-03-22 03:00,263,Elevated S02 emissions at H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-21 23:00,2022-03-22 01:00,262,Elevated S02 emissions at H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-03-22 07:00,2022-03-23 15:00,300,"During the planned refinery startup, periods of elevated H,S in flare gas occurred while various processes were returned"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-22 09:00,2022-03-23 03:00,442,Elevated S02 emissions at H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2022-03-23 05:00,2022-03-24 01:00,624,"During the planned refinery startup, periods of elevated H2S in  f lare  gas occurred while various"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-03-23 12:00,2022-03-24 01:00,288,Elevated S02 emissions at H-25 occurred during the planned startup of the No. 2 sulfur recovery unit.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-03-24 00:00,2022-03-24 19:00,300,"During the planned refinery startup, periods of elevated H,S in flare gas occurred while various processes were returned"
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-03-29 00:34,2022-03-29 01:57,,
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-04-05 03:00,2022-04-05 05:00,177,Elevated H2S in  the  Pl ant  2 flare gas system occurred during the planned startup of the No. 2 FCC.
+quarterly excess-emission reports,Sulfur Pit (T-2005),H2S/SO2,2022-05-04 09:56,2022-05-04 10:17,1.4,
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-05-06 08:00,2022-05-06 12:00,267,"On  May   6, 2022, an electrical failure caused several pumps to trip offline in the No. 3 SRU. Instability throughout t"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-05-06 09:00,2022-05-06 17:00,300,"On May 6, 2022, an electrical failure caused several pumps to trip offline in the No. 3 SRU. Instability throughout the "
+quarterly excess-emission reports,Plant 2 Flare,SO2,2022-05-06 12:00,2022-05-07 12:00,990,"On May  6, 2022, an electrical failure caused several pumps to trip offline in the No. 3 SRU. Instability throughout the"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-05-09 15:00,2022-05-09 18:00,217,"On May 9, 2021, No. 1 FCC production rates were reduced to account for an unexpected shutdown of Boiler B-8. When B-8 wa"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-05-22 05:00,2022-05-22 11:00,300,"On May 22, 2022, the programmable logic controller (PLC) associated with the No.3 SRU failed, caused the SRU thermal rea"
+quarterly excess-emission reports,Plant 2 Flare,SO2,2022-05-22 07:00,2022-05-23 04:00,597,"On  May   22, 2022, the programmable logic controller (PLC) associated with theNo.3 SRU failed, caused the SRU thermal r"
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-06-01 13:00,2022-06-01 21:00,300,"On June 1, 2022, a fuel gascontrol in the No. 3 SRU failed to a closed position, causing the incinerator to trip offline"
+quarterly excess-emission reports,Plant 2 Flare,Visible,2022-06-03 03:58,2022-06-03 04:22,,
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-06-03 04:15,2022-06-03 08:30,,
+quarterly excess-emission reports,Plant 2 Flare,Visible,2022-06-03 04:59,2022-06-03 07:24,,
+quarterly excess-emission reports,Plant 2 Flare,Visible,2022-06-03 10:54,2022-06-03 13:15,,
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-06-03 11:15,2022-06-03 17:30,,
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2022-06-03 18:00,2022-06-03 22:00,176,"Elevated H,S in the Plant 1 fuel gas system occurred during the planned startup of the No. 1 FCC."
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-06-03 18:00,2022-06-03 18:30,,
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-06-03 22:30,2022-06-03 23:00,,
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-06-04 16:00,2022-06-04 19:00,265,"Elevated H,S in the Plant 1 flare gas system occurred during the plannedstartup of the No. 1 FCC"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-07-26 19:00,2022-07-26 22:00,222,An unexpected loss of slurry flow to the FCC triggered the shutdown of the unit. Instability throughout the plant result
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-08-15 22:00,2022-08-16 07:00,300,"The No. 3 SRU tripped offline due to a failed control valve, which resulted in instability in the amine unit and fuel ga"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-08-25 13:00,2022-08-25 15:00,224,"While adjusting operation in the Hydrogen Plant Pressure Swing Adsorber (PSA) skid, the purge gas oscillated causing a l"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-08-31 11:00,2022-08-31 17:00,330,The Plant 1 Hydrogen Unit tripped offline resulting in the flare gas recovery system tripping as well. With the FGRS off
+quarterly excess-emission reports,Plant 3 Flare,H2S,2022-08-31 16:00,2022-08-31 18:00,242,Loss of steam production bounced the #3 Crude and ultimately gas broke through the water seal on the flare drum sending 
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2022-09-06 09:00,2022-09-06 13:00,202,"High H2S in fuel gas due to low caustic strength in Cat-Poly treating W-52, which caused more recycle to reactors and th"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-09-15 21:00,2022-09-16 09:00,318,"Level-indicating device failed, resulting in a process upset in Catalytic Polymerization Unit that required venting of g"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-09-26 13:00,2022-09-26 15:00,20.6,Redundant Program Logic Controller power supplies for the H2 Plant failed.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-09-26 14:00,2022-09-26 15:00,204,Hydrogen Plant PSA tripped resulting in H2S venting to Plant 1 Flare.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-09-28 15:00,2022-10-01 16:00,325,"Fuel gas leak to D-193 on piping, causing a unit upset. Environmental exceedances related to the maintenance activity fo"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-09-28 15:00,2022-10-01 16:00,325,Fuel gas leak to D-193 on  piping.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2022-09-29 04:00,2022-09-30 03:00,717,"Fuel gas leak to D-193 on piping, causing a unit upset. Environmental exceedances related to the maintenance activity fo"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-10-11 17:00,2022-10-11 22:00,316,Surge In pressure to the flare skid suddenly stopped and pressure downstream of the inlet filter dipped low enough to tr
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-10-14 19:00,2022-10-15 13:00,319,Flare gas  recovery system planned maintenance for plugged strainers.
+quarterly excess-emission reports,Plant 3 Flare,NHVcz,2022-11-11 05:15,2022-11-11 05:30,,
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-11-17 12:00,2022-11-18 03:00,300,#3 SRU tripped due to thermal reactor fire eye maintenance. Loose connection of wires caused loss of power to incinerato
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-11-30 20:00,2022-12-01 00:00,276,#3 SRU upset due to a hydrocarbon carryover from previous event that left the thermal reactor burner pressure at higher-
+quarterly excess-emission reports,SRU (B011),SO2,2022-12-04 14:00,2022-12-04 20:00,1.29,#3 SRU upset due to a hydrocarbon carryove r from previous event that left the the rmal reactor burner pressure at highe
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2022-12-05 15:00,2022-12-05 16:00,167,#3 SRU upset due to a hydrocarbon carryover from previous event that left the thermal reactor burner pressure at higher-
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-12-21 20:00,2022-12-24 14:00,323,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,Plant 3 Flare,H2S,2022-12-21 23:00,2022-12-22 01:00,191,Due to cold weather upsets and process unit shutdowns.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2022-12-21 23:00,2022-12-25 01:00,1716,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-22 07:00,2022-12-22 10:00,169,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 1 Flare,Flow,2022-12-22 08:00,2022-12-29 14:00,8112,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-22 11:00,2022-12-22 18:00,274,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-22 12:00,2022-12-26 04:00,8975,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-22 12:00,2022-12-26 04:00,8975,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2022-12-22 13:00,2022-12-22 21:00,300,Due to  usually cold weather Plant 1 had numerous upsets which ultimately led to  all  process units within the refinery
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-22 19:00,2022-12-23 01:00,658,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-23 11:00,2022-12-23 14:00,51,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-23 16:00,2022-12-23 19:00,34,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-23 23:00,2022-12-24 02:00,41,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2022-12-24 02:00,2022-12-24 04:00,201,Due to  usually cold weather Plant 1 had numerous upsets which ultimately led to  all  process units within the refinery
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2022-12-24 03:00,2022-12-27 16:00,245,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-24 18:00,2022-12-25 04:00,295,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 1 Flare,H2S,2022-12-25 00:00,2022-12-25 03:00,180,Due to cold weather upsets and process unit shutdowns.
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-12-25 04:45,2022-12-25 08:30,,
+quarterly excess-emission reports,Plant 2 Flare,NHVcz,2022-12-25 12:00,2022-12-25 16:30,,
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-27 07:00,2022-12-27 08:00,169,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-27 12:00,2022-12-27 13:00,176,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-27 16:00,2022-12-27 19:00,195,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-28 11:00,2022-12-28 13:00,188,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 2 Flare,H2S,2022-12-28 16:00,2022-12-29 12:00,277,Due to unusually cold weather the refinery had  numerous upsets which ultimately led to all process units within the  re
+quarterly excess-emission reports,Plant 2 Flare,SO2,2022-12-29 12:00,2022-12-30 12:00,901,Due to cold weather upsets and process unit shutdowns.
+quarterly excess-emission reports,Plant 1 Flare,Flow,2022-12-30 16:00,2023-01-01 00:00,4667,Due to unusually cold weather the refinery had numerous upsets which ultimately led to all process units within the refi
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-01-11 01:00,2023-01-11 07:00,255,Event occurred after all sulfur producing refinery process units were offline. Small quantities of sulfur compounds from
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-01-11 01:00,2023-01-11 07:00,255,"Event occurred after all sulfur producing refinery pr,ocessunitswere offline. Small quantities ,of sulfur com pounds fro"
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-01-20 09:00,2023-01-20 11:00,219,"The cause of this exceedance, which ls still under Investigation, was an internal leak of a valve between the Unsaturate"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-02-01 18:00,2023-02-02 02:00,212,Limit exceeded during maintenance work performed on the Amine Unit. During the process of de-invent orying contami nated
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-02-03 11:00,2023-02-03 18:00,226,Limit exceeded during maintenance work performed on the Amine Unit. During the process of de-invent orying contami nated
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-02-23 03:00,2023-02-23 05:00,223,No. 2 FCC shutdown due to high liquid level In w et gas compressor knock-out drum. Operators first attempted to punlP ou
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-02-23 08:00,2023-02-23 16:00,328,No. 2 FCC shutdown due to high liquid level In w et gas compressor knock-out drum. Operators first attempted to punlP ou
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-02-26 08:00,2023-02-26 10:00,197,The flare gas H2S limit was exceeded during the feed introduction to the No. 2 FCC. These exceedances are typic al durin
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-02-26 13:00,2023-02-26 16:00,198,The flare gas H2S limit was exceeded during the feed introduction to the No. 2 FCC. These exceedances are typic al durin
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-01 20:00,2023-03-02 05:00,358,"Exceedanc,e due to the  presence of small amounts o·f residual sulfur compounds in piping, base, burner, and stackof H-2"
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-10 10:00,2023-03-11 04:00,761,"During startup of No. 1 SRU, SO2 exceedances occurred in  H- 25 during the warm-up phase until it stabilized."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-10 15:00,2023-03-10 17:00,28.99,Elevated SO;  em issions at H-25 occurred during the planned startup of the No. 1 SRU.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-03-10 19:00,2023-03-11 00:00,307,Startup activit ies of Plant 1 process units resulted in various permit exceedance.sGases with elevated concentrations o
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-03-11 10:00,2023-03-11 22:00,320,Startup activit ies of Plant 1 process units resulted in various permit exceedance.sGases with elevated concentrations o
+quarterly excess-emission reports,Plant 1 Flare,SO2,2023-03-11 18:00,2023-03-12 15:00,837,Startup actiities of Plant 1 process units resulted in various permit exceedance. Gases with elevated concentrations of 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-11 23:00,2023-03-12 00:00,253,"During startup of No. 1 SRU, SO2 exceedances occurred in  H- 25 during the warm-up phase until it stabilized."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-13 08:00,2023-03-14 06:00,303,"During startup of No. 1 SRU, SO2 exceedances occurred in  H- 25 during the warm-up phase until it stabilized."
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-03-22 09:00,2023-03-22 11:00,219,Startup activit ies of Plant 1 process units resulted in various permit exceedance.sGases with elevated concentrations o
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-03-24 02:00,2023-03-24 08:00,289,Startup activit ies of Plant 1 process units resulted in various permit exceedance.sGases with elevated concentrations o
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-30 19:00,2023-03-31 11:00,255,Elevated  S02 emissions occurred during the No. 2 SRU w arm-up phase when sulfur entrapped in the unit was burned off.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-31 00:00,2023-03-31 01:00,16.75,Elevated S0 2 emissions occurred during the No. 2 SRU w arm-up phase when sulfur entrapped in the unit wasbumed off.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-03-31 00:00,2023-03-31 02:00,264,Elevated  S02 emissions occurred during the No. 2 SRU w arm-up phase when sulfur entrapped in the unit was burned off.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-01 18:00,2023-04-03 15:00,2121,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-01 18:00,2023-04-03 15:00,2121,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-02 04:00,2023-04-02 10:00,119.77,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-04-02 10:00,2023-04-03 14:00,324,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-02 11:00,2023-04-02 12:00,36.950000000000003,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-02 14:00,2023-04-02 15:00,16.63,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-02 20:00,2023-04-03 05:00,28.69,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units.
+quarterly excess-emission reports,Plant 1 Flare,SO2,2023-04-03 00:00,2023-04-04 02:00,1176,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-04-03 16:00,2023-04-03 20:00,214,Unexpected power outage caused by Xcel Energy triggered a safety shutdown of several units
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-12 04:00,2023-04-12 11:00,545.28,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to level indicator and shut down/Process Equipment was repaired 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-12 05:00,2023-04-13 15:00,28949,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to level indicator and shut down/Process Equipment was repaired 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-12 05:00,2023-04-13 15:00,28949,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to level indicator and shut down/Process Equipment was repaired 
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2023-04-12 07:00,2023-04-12 21:00,300,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to level indicator and shut down/Process Equipment was repaired 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-04-12 07:00,2023-04-13 11:00,322,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to level indicator and shut down/Process Equipment was repaired 
+quarterly excess-emission reports,Plant 1 Flare,SO2,2023-04-12 07:00,2023-04-13 09:00,3722,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to level indicator and shut down/Process Equipment was repaired 
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-04-16 23:00,2023-04-17 02:00,216,Begin shut down activities for 2023 Turn Around with venting from No. 2 FCCU to flare.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-04-22 14:00,2023-04-22 21:00,318,Malfunction in valves of the Hydrogen Plant resulted in excess flaring as designed/Repairs to valves and flaring reduced
+quarterly excess-emission reports,Plant 1 Flare,Flow,2023-04-23 09:00,2023-04-23 13:00,3718,Malfunction in valves of the Hydrogen Plant resulted in excess flaring as designed/Repairs to valves and flaring reduced
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-28 21:00,2023-04-29 02:00,1150.07,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to air supply and shut down/Process Equipment was repaired and u
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-28 22:00,2023-04-29 17:00,5528,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to air supply and shut down/Process equipment was repaired and u
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2023-04-29 00:00,2023-04-30 06:00,300,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to air supply and shut down/Process Equipment was repaired and u
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-04-29 00:00,2023-04-29 01:00,5528,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to air supply and shut down/Process Equipment was repaired and u
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-04-29 02:00,2023-04-29 21:00,329,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to air supply and shut down/Process Equipment was repaired and u
+quarterly excess-emission reports,Plant 1 Flare,Flow,2023-04-29 17:00,2023-05-01 07:00,4209,Tail Gas Unit and No 2 Sulfur Recovery Unit Tripped due to air supply and shut down/Process Equipment was repaired and u
+quarterly excess-emission reports,Plant 1 Flare,Flow,2023-05-03 23:00,2023-05-04 11:00,3752,PSA unit at the Hydrogen Plant tripped and excessive flaring occurred. PSA unit was returned to normal operations
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-05-04 00:00,2023-05-04 07:00,321,PSA unit at the Hydrogen Plant tripped and excessive flaring occurred. PSA unit was returned to normal operations
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-05-24 11:00,2023-05-24 13:00,29.44,Planned Start-up of No. 1 SRU
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-05-24 11:00,2023-05-24 23:00,313,Planned startup of No. 1 SRU
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-05-24 17:00,2023-05-25 04:00,319,PSA unit at the Hydrogen Plant tripped and excessive flaring occurred. PSA unit was returned to normal operations
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2023-06-12 23:00,2023-06-13 22:59,300,
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-06-13 07:00,2023-06-14 01:00,318,Plant 2 Reformer start up following turn around activities
+quarterly excess-emission reports,Plant 2 Flare,Flow,2023-06-22 00:00,2023-06-23 01:00,2944,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2023-06-22 14:00,2023-06-22 16:00,213,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2023-06-23 08:00,2023-06-23 20:00,300,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-06-23 08:00,2023-06-23 16:00,321,Plant 2 Reformer start up following turn around activities
+quarterly excess-emission reports,Plant 2 Flare,Flow,2023-06-23 13:00,2023-06-27 08:00,3596,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-06-23 17:00,2023-06-24 02:00,329,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Plant 2 Flare,SO2,2023-06-23 23:00,2023-06-24 16:00,588,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Sulfur Pit (T-2005),H2S/SO2,2023-06-23 23:00,2023-06-24 22:59,,
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-06-25 10:00,2023-06-25 11:00,169,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-06-26 13:00,2023-06-26 14:00,176,Malfunction in the No 3 SRU during start up procedures caused excess sulfur in the fuel and flare units.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-06-29 15:00,2023-06-30 01:00,260,"Due to hailstorm, Plant 1 air compressor tripped causing excess sulfur constituent to enter the sulfur complex and H-25 "
+quarterly excess-emission reports,Plant 2 Flare,Flow,2023-07-02 13:00,2023-07-05 11:00,2942,Facility was in startup mode from the turn around activities.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-07-05 22:00,2023-07-05 23:00,172,Facility was in startup mode from the turn around activities.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-07-06 02:00,2023-07-06 05:00,231,Facility was in startup mode from the turn around activities.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-07-06 08:00,2023-07-06 09:00,164,Facility was in startup mode from the turn around activities.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-07-14 14:00,2023-07-14 19:00,328,PSA tripped in the hydrogen plant causing the flare gas recovery system to open and send gas to the flare.  PSA was brou
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-07-29 02:00,2023-07-29 04:00,192,PSA tripped in the hydrogen plant causing the flare gas recovery system to open and send gas to the flare.  PSA was brou
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-08-30 16:00,2023-08-30 19:00,216,Malfunction of the Flare Gas compressor which was brought back on-line by operations.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-11-19 05:00,2023-11-19 07:00,209,#4HDS experienced a malfunction that resulted elevated H2S concentrations in the Plant 1 Main Flare
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-11-23 07:00,2023-11-23 10:00,245,The startup of the #1FCCU following the #4HDS malfunction resulted in elevated H2S concentrations in the flare
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-11-23 23:00,2023-11-24 03:00,241,The startup of the #1FCCU following the #4HDS malfunction resulted in elevated H2S concentrations in the flare
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-12-01 07:00,2023-12-01 09:00,174,Maintenance was performed on the #4HDS unit during transition from hot stand-by to startup resulted in elevated H2S conv
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-14 09:00,2023-12-14 10:00,30.51,Sudden change in flow rate to the sour water stripper resulter in an imbalance of acid gas to #2SRU
+quarterly excess-emission reports,Plant 1 Flare,SO2,2023-12-16 00:00,2023-12-17 12:00,1982,Plantwide power outage caused shutdown of process units with subsequent startup of process units causing high levels of 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-12-16 01:00,2023-12-18 14:00,320,Plantwide power outage caused shutdown of process units with subsequent startup of process units causing high levels of 
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2023-12-16 01:00,2023-12-16 03:00,235,Plantwide power outage cuased shutdown process units causing high levels of H2S in the fuel gas
+quarterly excess-emission reports,Plant 2 Flare,H2S,2023-12-16 01:00,2023-12-17 23:00,321,Plantwide power outage caused shutdown of process units causing high levels of H2S in the flare gas
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-16 10:00,2023-12-16 15:00,1950,Plantwide power outage caused shutdown and subsequent startup of process units. The shutdown of the process units result
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2023-12-16 17:00,2023-12-16 23:00,284,Full plantwide power oetage caused shutdown with subsequent startups of process units resulting in high levels of H2S in
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-16 18:00,2023-12-16 19:00,16.68,Plantwide power outage caused shutdown of and subseqent startup of process units. The shutdown of the process units resu
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-16 18:00,2023-12-19 05:00,2346,Plantwide power outage caused shutdown and subsequent startup of process units. The shutdown of the process units result
+quarterly excess-emission reports,Plant 2 Fuel Gas Monitor,H2S,2023-12-16 18:00,2023-12-17 06:00,299,Plantwide power outage cuased shutdown process units causing high levels of H2S in the fuel gas
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-16 23:00,2023-12-17 00:00,16.52,Plantwide power outage caused shutdown of and subseqent startup of process units. The shutdown of the process units resu
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-17 02:00,2023-12-27 04:00,34.31,Plantwide power outage caused shutdown of and subseqent startup of process units. The shutdown of the process units resu
+quarterly excess-emission reports,Plant 1 Flare,SO2,2023-12-17 23:00,2023-12-18 12:00,551,Plantwide power outage caused shutdown of process units with subsequent startup of process units causing high levels of 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-18 11:00,2023-12-18 14:00,38.04,Startup of H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-18 15:00,2023-12-18 19:00,188.91,Startup of H-25
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-12-19 11:00,2023-12-19 12:00,194,Plantwide power outage caused shutdown of process units with subsequent startup of process units causing high levels of 
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-12-21 10:00,2023-12-21 13:00,245,Plantwide power outage caused shutdown of process units with subsequent startup of process units causing high levels of 
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-21 16:00,2023-12-21 17:00,17.7,Startup of H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-21 17:00,2023-12-22 12:00,442,Startup of H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-21 21:00,2023-12-21 22:00,17.48,Startup of H-25
+quarterly excess-emission reports,Plant 1 Flare,H2S,2023-12-22 05:00,2023-12-22 19:00,290,shutdown of the #3HDS unit resulted in elevated concentration H2S to be routed to the flare
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-22 14:00,2023-12-23 13:00,4726,Shutdown of the #3HDS unit resulted in elevated H2S concentrations to be routed to H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-22 15:00,2023-12-23 02:00,334.55,The shutdown of the #3HDS unit resulted in elevated H2S concentrations to be routed to H-25
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2023-12-22 17:00,2023-12-22 21:00,258,The shutdown of #3HDS resulted in elevated H2S in the fuel gas system
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-27 13:00,2023-12-28 15:00,879,Startup of the #4HDS from the power outage resulted in exceedences in H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-27 14:00,2023-12-27 16:00,57.79,#4HDS was in the process of strating up from the power outage resulting in exceedances in H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2023-12-28 02:00,2023-12-28 04:00,260.31,#4HDS was in the process of strating up from the power outage resulting in exceedances in H-25
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-06 14:00,2024-01-07 03:00,165.57,"Event is related to a malfunction that occurred within the
+No. 4 HDS Unit, but Incident is still under investigation."
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-06 14:59,2024-01-07 02:59,470.42,"Event is related to a malfunction that occurred within the
+No. 4 HDS Unit, but Incident is still under investigation."
+quarterly excess-emission reports,Plant 1 Flare,H2S,2024-01-13 08:00,2024-01-13 12:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 3 Flare,H2S,2024-01-13 09:00,2024-01-13 12:00,321,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-13 19:00,2024-01-15 06:00,,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-13 19:00,2024-01-15 12:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2024-01-14 02:00,2024-01-14 22:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2024-01-14 03:00,2024-01-15 17:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 1 Fuel Gas Monitor,H2S,2024-01-14 16:00,2024-01-15 18:00,300,Event is currently under investigation.
+quarterly excess-emission reports,Plant 2 Flare,H2S,2024-01-15 02:00,2024-01-15 16:00,,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-15 14:00,2024-01-17 17:00,,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-16 00:00,2024-01-16 02:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 1 Flare,NHVcz,2024-01-16 00:45,2024-01-16 10:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2024-01-16 02:00,2024-01-16 12:00,,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-16 03:00,2024-01-16 04:00,,Event is currently under investigation.
+quarterly excess-emission reports,GBR Unit Flare,NHVcz,2024-01-16 03:15,2024-01-16 03:30,,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-01-17 03:00,2024-01-18 00:00,,Event is currently under investigation.
+quarterly excess-emission reports,Plant 1 Flare,H2S,2024-02-11 05:00,2024-02-11 14:00,320,"Planned startup of the No. 2 Hydrodesulfurization (HDS) Unit in
+Plant 1 after the unit was shutdown in late January for"
+quarterly excess-emission reports,Plant 1 Flare,NHVcz,2024-02-25 07:15,2024-02-25 07:30,219,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-02-25 20:00,2024-02-25 21:00,,Event is currently under investigation.
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-02-26 05:00,2024-02-26 06:00,,Event is currently under investigation.
+Suncor monthly reports (user list),Plant 1 Flare,H2S,2024-03-05 00:00,2024-03-05 23:59,308,"max flare gas H2S, ppmv"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2024-03-05 15:00,2024-03-05 20:00,308,"Plant shutdown of the No. 2 Reformenr, No. 3 Crude Unit, and the No. 4 HDS units within the Commerce City Refinery for p"
+Suncor monthly reports (user list),Plant 1 Flare,H2S,2024-03-08 00:00,2024-03-10 22:59,319,"max flare gas H2S, ppmv"
+quarterly excess-emission reports,Plant 1 Flare,H2S,2024-03-08 19:00,2024-03-10 14:00,319,Planned startup of the hydrogen Unit in Plant 1
+quarterly excess-emission reports,SRU (Heater H-25),SO2,2024-03-24 16:00,2024-03-24 17:00,17.25,Planned startup of the No. 1 Hydrodesulfurization (HDS) Unit in Plant 1 after the unit was shutdown for planned maintena
+Suncor monthly reports (user list),Plant 2 Flare,H2S,2024-11-17 00:00,2024-11-17 23:59,260,"max flare gas H2S, ppmv"
+Suncor monthly reports (user list),Plant 1 Flare,H2S,2025-02-19 00:00,2025-02-19 23:59,169,"max flare gas H2S, ppmv"
+Suncor monthly reports (user list),Plant 1 Flare,H2S,2025-03-08 00:00,2025-03-08 23:59,166,"max flare gas H2S, ppmv"
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 13:59,2025-04-21 14:59,162.28,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 14:59,2025-04-21 15:59,272.06,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 15:59,2025-04-21 16:59,329.18,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 16:59,2025-04-21 17:59,327.2,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 17:59,2025-04-21 18:59,315.46,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 18:59,2025-04-21 19:59,312.66,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 19:59,2025-04-21 20:59,310.82,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 20:59,2025-04-21 21:59,318.59,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 21:59,2025-04-21 22:59,318.26,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 22:59,2025-04-21 23:59,317.45,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-21 23:59,2025-04-22 00:59,304.82,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 00:59,2025-04-22 01:59,304.78,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 01:59,2025-04-22 02:59,305.34,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 02:59,2025-04-22 03:59,299.5,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 03:59,2025-04-22 04:59,270.27,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 04:59,2025-04-22 05:59,239.32,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 05:59,2025-04-22 06:59,226.68,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 06:59,2025-04-22 07:59,243.27,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 07:59,2025-04-22 08:59,266.05,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 08:59,2025-04-22 09:59,295.03,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 09:59,2025-04-22 10:59,309.39,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 10:59,2025-04-22 11:59,319.89,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 11:59,2025-04-22 12:59,323.99,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 12:59,2025-04-22 13:59,324.54,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 13:59,2025-04-22 14:59,325.32,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 14:59,2025-04-22 15:59,325.66,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 15:59,2025-04-22 16:59,325.07,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 16:59,2025-04-22 17:59,316.87,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-04-22 17:59,2025-04-22 18:59,216.35,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-06-14 14:59,2025-06-14 15:59,239.86,""
+Suncor monthly reports (user list),Plant 1 Flare (C-3910 trip),H2S,2025-06-14 15:00,2025-06-14 18:00,259,"max flare gas H2S, ppmv"
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-06-14 15:59,2025-06-14 16:59,258.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2025-06-14 16:59,2025-06-14 17:59,187.35,""
+Suncor monthly reports (user list),Plant 2 Flare,H2S,2025-06-14 23:00,2025-06-25 22:59,330,"max flare gas H2S, ppmv"
+CEMS 3-h H2S > 162 ppmv,P2FG_CEMS_H2SVDF,H2S,2025-06-15 01:59,2025-06-15 02:59,201.83,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 08:59,2025-06-15 09:59,197.53,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 09:59,2025-06-15 10:59,255.53,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 10:59,2025-06-15 11:59,219.99,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 14:59,2025-06-15 15:59,181.51,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 15:59,2025-06-15 16:59,291.51,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 16:59,2025-06-15 17:59,330.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 17:59,2025-06-15 18:59,330.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 18:59,2025-06-15 19:59,329.6,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 19:59,2025-06-15 20:59,328.14,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 20:59,2025-06-15 21:59,317.14,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 21:59,2025-06-15 22:59,315.27,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 22:59,2025-06-15 23:59,314.34,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-15 23:59,2025-06-16 00:59,322.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 00:59,2025-06-16 01:59,322.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 01:59,2025-06-16 02:59,322.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 02:59,2025-06-16 03:59,322.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 03:59,2025-06-16 04:59,322.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 04:59,2025-06-16 05:59,322.82,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 05:59,2025-06-16 06:59,321.78,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 06:59,2025-06-16 07:59,321.48,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 07:59,2025-06-16 08:59,251.79,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 13:59,2025-06-16 14:59,182.42,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 14:59,2025-06-16 15:59,246.13,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 15:59,2025-06-16 16:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 16:59,2025-06-16 17:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 17:59,2025-06-16 18:59,293.78,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 18:59,2025-06-16 19:59,292.72,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 19:59,2025-06-16 20:59,290.88,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-16 20:59,2025-06-16 21:59,227.92,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 00:59,2025-06-17 01:59,178.62,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 01:59,2025-06-17 02:59,170.95,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 11:59,2025-06-17 12:59,162.64,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 12:59,2025-06-17 13:59,269.29,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 13:59,2025-06-17 14:59,301.57,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 14:59,2025-06-17 15:59,301.13,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 15:59,2025-06-17 16:59,302.42,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 16:59,2025-06-17 17:59,321.93,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 17:59,2025-06-17 18:59,322.6,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 18:59,2025-06-17 19:59,299.2,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 19:59,2025-06-17 20:59,191.74,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 22:59,2025-06-17 23:59,173.11,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-17 23:59,2025-06-18 00:59,217.24,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 00:59,2025-06-18 01:59,216.27,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 06:59,2025-06-18 07:59,279.85,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 07:59,2025-06-18 08:59,186.57,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 10:59,2025-06-18 11:59,181.93,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 11:59,2025-06-18 12:59,291.93,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 12:59,2025-06-18 13:59,329.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 13:59,2025-06-18 14:59,330.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 14:59,2025-06-18 15:59,330.06,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 15:59,2025-06-18 16:59,330.06,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 16:59,2025-06-18 17:59,330.03,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 17:59,2025-06-18 18:59,330.01,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 18:59,2025-06-18 19:59,329.6,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 19:59,2025-06-18 20:59,327.78,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 20:59,2025-06-18 21:59,325.3,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 21:59,2025-06-18 22:59,322.9,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 22:59,2025-06-18 23:59,279.83,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-18 23:59,2025-06-19 00:59,265.79,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 00:59,2025-06-19 01:59,237.72,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 01:59,2025-06-19 02:59,261.01,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 02:59,2025-06-19 03:59,209.71,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 06:59,2025-06-19 07:59,234.82,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 07:59,2025-06-19 08:59,304.51,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 08:59,2025-06-19 09:59,301.11,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 09:59,2025-06-19 10:59,202.64,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 10:59,2025-06-19 11:59,168.68,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 11:59,2025-06-19 12:59,184.8,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 12:59,2025-06-19 13:59,294.83,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 13:59,2025-06-19 14:59,330.09,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 14:59,2025-06-19 15:59,330.05,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 15:59,2025-06-19 16:59,330,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 16:59,2025-06-19 17:59,330,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 17:59,2025-06-19 18:59,330,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 18:59,2025-06-19 19:59,330.01,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 19:59,2025-06-19 20:59,329.56,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 20:59,2025-06-19 21:59,328.34,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 21:59,2025-06-19 22:59,326.55,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 22:59,2025-06-19 23:59,324.74,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-19 23:59,2025-06-20 00:59,323.35,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 00:59,2025-06-20 01:59,322.24,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 01:59,2025-06-20 02:59,321.42,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 02:59,2025-06-20 03:59,320.85,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 03:59,2025-06-20 04:59,320.52,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 04:59,2025-06-20 05:59,320.39,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 05:59,2025-06-20 06:59,321.07,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 06:59,2025-06-20 07:59,321.83,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 07:59,2025-06-20 08:59,324.32,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 08:59,2025-06-20 09:59,328.4,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 09:59,2025-06-20 10:59,328.95,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 10:59,2025-06-20 11:59,330.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 11:59,2025-06-20 12:59,330.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 12:59,2025-06-20 13:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 13:59,2025-06-20 14:59,297,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 14:59,2025-06-20 15:59,291.96,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 15:59,2025-06-20 16:59,291.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 16:59,2025-06-20 17:59,324.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 17:59,2025-06-20 18:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 18:59,2025-06-20 19:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 19:59,2025-06-20 20:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 20:59,2025-06-20 21:59,329.83,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 21:59,2025-06-20 22:59,328.72,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 22:59,2025-06-20 23:59,326.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-20 23:59,2025-06-21 00:59,324.97,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 00:59,2025-06-21 01:59,323.52,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 01:59,2025-06-21 02:59,322.46,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 02:59,2025-06-21 03:59,321.65,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 03:59,2025-06-21 04:59,321.06,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 04:59,2025-06-21 05:59,320.77,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 05:59,2025-06-21 06:59,320.82,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 06:59,2025-06-21 07:59,281.67,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 07:59,2025-06-21 08:59,268.05,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 08:59,2025-06-21 09:59,271.03,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 09:59,2025-06-21 10:59,271.85,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 10:59,2025-06-21 11:59,301.66,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 11:59,2025-06-21 12:59,301.66,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 12:59,2025-06-21 13:59,330.08,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 13:59,2025-06-21 14:59,328.17,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 14:59,2025-06-21 15:59,320.38,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 15:59,2025-06-21 16:59,320.38,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 16:59,2025-06-21 17:59,322.21,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 17:59,2025-06-21 18:59,330.06,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 18:59,2025-06-21 19:59,330.06,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 19:59,2025-06-21 20:59,329.62,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 20:59,2025-06-21 21:59,328.51,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 21:59,2025-06-21 22:59,327.13,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 22:59,2025-06-21 23:59,325.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-21 23:59,2025-06-22 00:59,325.21,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 00:59,2025-06-22 01:59,324.58,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 01:59,2025-06-22 02:59,323.97,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 02:59,2025-06-22 03:59,323.22,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 03:59,2025-06-22 04:59,322.53,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 04:59,2025-06-22 05:59,322.2,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 05:59,2025-06-22 06:59,321.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 06:59,2025-06-22 07:59,322.74,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 07:59,2025-06-22 08:59,323.49,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 08:59,2025-06-22 09:59,325.47,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 09:59,2025-06-22 10:59,327.67,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 10:59,2025-06-22 11:59,329.34,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 11:59,2025-06-22 12:59,330,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 12:59,2025-06-22 13:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 13:59,2025-06-22 14:59,330.09,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 14:59,2025-06-22 15:59,330.09,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 15:59,2025-06-22 16:59,330.07,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 16:59,2025-06-22 17:59,330,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 17:59,2025-06-22 18:59,330.01,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 18:59,2025-06-22 19:59,328.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 19:59,2025-06-22 20:59,326.35,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 20:59,2025-06-22 21:59,323.28,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 21:59,2025-06-22 22:59,321.16,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 22:59,2025-06-22 23:59,320.36,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-22 23:59,2025-06-23 00:59,319.92,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 00:59,2025-06-23 01:59,319.54,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 01:59,2025-06-23 02:59,319.17,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 02:59,2025-06-23 03:59,318.89,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 03:59,2025-06-23 04:59,318.63,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 04:59,2025-06-23 05:59,318.49,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 05:59,2025-06-23 06:59,318.45,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 06:59,2025-06-23 07:59,318.55,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 07:59,2025-06-23 08:59,318.89,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 08:59,2025-06-23 09:59,319.33,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 09:59,2025-06-23 10:59,319.85,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 10:59,2025-06-23 11:59,320.96,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 11:59,2025-06-23 12:59,322.5,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 12:59,2025-06-23 13:59,324.39,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 13:59,2025-06-23 14:59,325.33,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 14:59,2025-06-23 15:59,325.75,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 15:59,2025-06-23 16:59,314.67,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 16:59,2025-06-23 17:59,314.32,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 17:59,2025-06-23 18:59,313.1,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 18:59,2025-06-23 19:59,320.57,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 19:59,2025-06-23 20:59,319.01,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 20:59,2025-06-23 21:59,318.13,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 21:59,2025-06-23 22:59,319.46,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 22:59,2025-06-23 23:59,319.23,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-23 23:59,2025-06-24 00:59,319.23,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 00:59,2025-06-24 01:59,319.32,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 01:59,2025-06-24 02:59,319.34,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 02:59,2025-06-24 03:59,319.16,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 03:59,2025-06-24 04:59,318.86,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 04:59,2025-06-24 05:59,318.57,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 05:59,2025-06-24 06:59,318.64,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 06:59,2025-06-24 07:59,319.17,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 07:59,2025-06-24 08:59,319.96,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 08:59,2025-06-24 09:59,312.28,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 09:59,2025-06-24 10:59,308.87,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 10:59,2025-06-24 11:59,307.09,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 11:59,2025-06-24 12:59,303.01,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 12:59,2025-06-24 13:59,299.87,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 13:59,2025-06-24 14:59,304.5,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 14:59,2025-06-24 15:59,319.9,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 15:59,2025-06-24 16:59,327.42,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 16:59,2025-06-24 17:59,318.68,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 17:59,2025-06-24 18:59,300.09,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 18:59,2025-06-24 19:59,293.16,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 19:59,2025-06-24 20:59,289.31,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 20:59,2025-06-24 21:59,286.31,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 21:59,2025-06-24 22:59,271.58,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 22:59,2025-06-24 23:59,258.33,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-24 23:59,2025-06-25 00:59,244.71,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 00:59,2025-06-25 01:59,230.58,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 01:59,2025-06-25 02:59,214.94,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 02:59,2025-06-25 03:59,206.9,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 03:59,2025-06-25 04:59,201.11,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 04:59,2025-06-25 05:59,199.85,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 05:59,2025-06-25 06:59,202.94,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 06:59,2025-06-25 07:59,207.46,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-25 07:59,2025-06-25 08:59,194.19,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-28 13:59,2025-06-28 14:59,194.68,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-28 14:59,2025-06-28 15:59,214.1,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-29 20:59,2025-06-29 21:59,174.8,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-29 21:59,2025-06-29 22:59,281.27,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-29 22:59,2025-06-29 23:59,317.27,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-29 23:59,2025-06-30 00:59,310.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-06-30 00:59,2025-06-30 01:59,244.46,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 06:59,2025-07-03 07:59,173.1,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 15:59,2025-07-03 16:59,189.4,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 16:59,2025-07-03 17:59,167.03,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 18:59,2025-07-03 19:59,226.51,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 19:59,2025-07-03 20:59,301.48,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 20:59,2025-07-03 21:59,327.05,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 21:59,2025-07-03 22:59,325.12,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 22:59,2025-07-03 23:59,324.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-03 23:59,2025-07-04 00:59,323.39,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-04 00:59,2025-07-04 01:59,242.84,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-04 01:59,2025-07-04 02:59,185.8,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-04 16:59,2025-07-04 17:59,169.28,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2025-07-04 18:59,2025-07-04 19:59,166.2,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2025-12-13 14:59,2025-12-13 15:59,209.15,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2025-12-13 15:59,2025-12-13 16:59,294.97,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2025-12-13 16:59,2025-12-13 17:59,213.07,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 07:59,2026-01-14 08:59,235.9,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 08:59,2026-01-14 09:59,315.2,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 09:59,2026-01-14 10:59,314.82,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 10:59,2026-01-14 11:59,317.93,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 11:59,2026-01-14 12:59,317.76,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 12:59,2026-01-14 13:59,317.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 13:59,2026-01-14 14:59,318.08,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 14:59,2026-01-14 15:59,318.15,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 15:59,2026-01-14 16:59,318.12,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 16:59,2026-01-14 17:59,317.93,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 17:59,2026-01-14 18:59,317.72,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 18:59,2026-01-14 19:59,317.59,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 19:59,2026-01-14 20:59,297.32,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 20:59,2026-01-14 21:59,223.03,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-14 23:59,2026-01-15 00:59,197.5,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 00:59,2026-01-15 01:59,286.96,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 01:59,2026-01-15 02:59,310.36,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 02:59,2026-01-15 03:59,238.89,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 03:59,2026-01-15 04:59,198.28,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 04:59,2026-01-15 05:59,200.12,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 05:59,2026-01-15 06:59,271.33,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 06:59,2026-01-15 07:59,317.97,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 07:59,2026-01-15 08:59,313.38,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 08:59,2026-01-15 09:59,252.4,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-15 09:59,2026-01-15 10:59,190.88,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-23 12:59,2026-01-23 13:59,162.77,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-23 13:59,2026-01-23 14:59,178.95,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-23 14:59,2026-01-23 15:59,210.27,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 08:59,2026-01-25 09:59,257.31,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 09:59,2026-01-25 10:59,306.8,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 10:59,2026-01-25 11:59,247.88,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 11:59,2026-01-25 12:59,203.98,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 12:59,2026-01-25 13:59,170.16,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 13:59,2026-01-25 14:59,240.42,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 14:59,2026-01-25 15:59,285.19,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 15:59,2026-01-25 16:59,320.84,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 16:59,2026-01-25 17:59,322.8,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 17:59,2026-01-25 18:59,323.29,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 18:59,2026-01-25 19:59,322.48,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 19:59,2026-01-25 20:59,308.82,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 20:59,2026-01-25 21:59,307.7,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 21:59,2026-01-25 22:59,282.22,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 22:59,2026-01-25 23:59,294.47,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-25 23:59,2026-01-26 00:59,255.8,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 00:59,2026-01-26 01:59,232.23,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 01:59,2026-01-26 02:59,231.86,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 02:59,2026-01-26 03:59,270.17,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 03:59,2026-01-26 04:59,318.22,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 04:59,2026-01-26 05:59,318.05,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 05:59,2026-01-26 06:59,318.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 06:59,2026-01-26 07:59,318.11,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 07:59,2026-01-26 08:59,318.03,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 08:59,2026-01-26 09:59,317.92,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 09:59,2026-01-26 10:59,318.08,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 10:59,2026-01-26 11:59,318.55,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 11:59,2026-01-26 12:59,319.32,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 12:59,2026-01-26 13:59,319.66,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 13:59,2026-01-26 14:59,287.07,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-26 14:59,2026-01-26 15:59,198,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-31 17:59,2026-01-31 18:59,169.56,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-31 18:59,2026-01-31 19:59,216.67,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-31 19:59,2026-01-31 20:59,255.1,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-01-31 20:59,2026-01-31 21:59,223.93,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-01 08:59,2026-02-01 09:59,242.14,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-01 09:59,2026-02-01 10:59,261,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-01 10:59,2026-02-01 11:59,278.66,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-01 11:59,2026-02-01 12:59,179.35,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-01 14:59,2026-02-01 15:59,210.06,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-01 15:59,2026-02-01 16:59,221.1,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-03 09:59,2026-02-03 10:59,190.76,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-02-03 10:59,2026-02-03 11:59,193.74,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-04 22:59,2026-04-04 23:59,188.97,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-04 23:59,2026-04-05 00:59,195.11,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 12:59,2026-04-14 13:59,167.5,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 13:59,2026-04-14 14:59,207.78,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 14:59,2026-04-14 15:59,166.73,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 15:59,2026-04-14 16:59,211.34,""
+CEMS 3-h H2S > 162 ppmv,P2FG_CEMS_H2SVDF,H2S,2026-04-14 16:59,2026-04-14 17:59,185.02,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 16:59,2026-04-14 17:59,275.61,""
+CEMS 3-h H2S > 162 ppmv,P2FG_CEMS_H2SVDF,H2S,2026-04-14 17:59,2026-04-14 18:59,241.21,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 17:59,2026-04-14 18:59,318.74,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 18:59,2026-04-14 19:59,319.69,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 19:59,2026-04-14 20:59,320.31,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 20:59,2026-04-14 21:59,319.77,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 21:59,2026-04-14 22:59,318.91,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 22:59,2026-04-14 23:59,318.31,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-14 23:59,2026-04-15 00:59,317.99,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 00:59,2026-04-15 01:59,317.89,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 01:59,2026-04-15 02:59,317.95,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 02:59,2026-04-15 03:59,318.07,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 03:59,2026-04-15 04:59,318.19,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 04:59,2026-04-15 05:59,318.25,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 05:59,2026-04-15 06:59,318.19,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 06:59,2026-04-15 07:59,317.96,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 07:59,2026-04-15 08:59,317.89,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 08:59,2026-04-15 09:59,318.22,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 09:59,2026-04-15 10:59,291.55,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 10:59,2026-04-15 11:59,208.23,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 17:59,2026-04-15 18:59,217.77,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 18:59,2026-04-15 19:59,266.36,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-04-15 19:59,2026-04-15 20:59,298.11,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 19:59,2026-04-15 20:59,318.46,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 20:59,2026-04-15 21:59,317.58,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 21:59,2026-04-15 22:59,317.81,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 22:59,2026-04-15 23:59,301.51,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-15 23:59,2026-04-16 00:59,257.66,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-16 00:59,2026-04-16 01:59,215.48,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-04-16 01:59,2026-04-16 02:59,163.96,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-04-30 17:59,2026-04-30 18:59,189.27,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-04-30 18:59,2026-04-30 19:59,166.7,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-01 03:59,2026-05-01 04:59,189.1,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-03 17:59,2026-05-03 18:59,208.69,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-03 18:59,2026-05-03 19:59,193.64,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-03 23:59,2026-05-04 00:59,204.99,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-04 00:59,2026-05-04 01:59,268.42,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-04 01:59,2026-05-04 02:59,317.86,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-04 02:59,2026-05-04 03:59,314.89,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-04 03:59,2026-05-04 04:59,214.81,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 10:59,2026-05-05 11:59,222.63,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 11:59,2026-05-05 12:59,290.65,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 12:59,2026-05-05 13:59,299.88,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 13:59,2026-05-05 14:59,295.8,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 14:59,2026-05-05 15:59,228.87,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-05 19:59,2026-05-05 20:59,191.25,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-05 20:59,2026-05-05 21:59,277.73,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-05 21:59,2026-05-05 22:59,278.5,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 22:59,2026-05-05 23:59,182.4,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-05 22:59,2026-05-05 23:59,294.17,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-05 23:59,2026-05-06 00:59,243.3,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-05 23:59,2026-05-06 00:59,201.13,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-06 00:59,2026-05-06 01:59,278.83,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-06 01:59,2026-05-06 02:59,299.75,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-06 02:59,2026-05-06 03:59,299.86,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 02:59,2026-05-06 03:59,216.8,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-06 03:59,2026-05-06 04:59,299.87,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 03:59,2026-05-06 04:59,284.32,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-06 04:59,2026-05-06 05:59,221.45,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 04:59,2026-05-06 05:59,283.83,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 05:59,2026-05-06 06:59,283.66,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 06:59,2026-05-06 07:59,280.39,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 07:59,2026-05-06 08:59,278.44,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 08:59,2026-05-06 09:59,279.02,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 09:59,2026-05-06 10:59,316.35,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 10:59,2026-05-06 11:59,318.56,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 11:59,2026-05-06 12:59,318.01,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 12:59,2026-05-06 13:59,317.55,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-06 13:59,2026-05-06 14:59,239.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-07 18:59,2026-05-07 19:59,250.7,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-07 19:59,2026-05-07 20:59,271.23,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-07 20:59,2026-05-07 21:59,239.96,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-07 21:59,2026-05-07 22:59,252.05,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-07 22:59,2026-05-07 23:59,269.91,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-07 23:59,2026-05-08 00:59,290.76,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 00:59,2026-05-08 01:59,245.09,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 01:59,2026-05-08 02:59,165.06,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 09:59,2026-05-08 10:59,163.8,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 09:59,2026-05-08 10:59,184.82,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 10:59,2026-05-08 11:59,261.97,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 10:59,2026-05-08 11:59,271.03,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 11:59,2026-05-08 12:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 11:59,2026-05-08 12:59,316.45,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 12:59,2026-05-08 13:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 12:59,2026-05-08 13:59,295.33,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 13:59,2026-05-08 14:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-08 13:59,2026-05-08 14:59,204.35,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 14:59,2026-05-08 15:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 15:59,2026-05-08 16:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 16:59,2026-05-08 17:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 17:59,2026-05-08 18:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 18:59,2026-05-08 19:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 19:59,2026-05-08 20:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 20:59,2026-05-08 21:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 21:59,2026-05-08 22:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 22:59,2026-05-08 23:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-08 23:59,2026-05-09 00:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 00:59,2026-05-09 01:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 01:59,2026-05-09 02:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 02:59,2026-05-09 03:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 03:59,2026-05-09 04:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 04:59,2026-05-09 05:59,266.61,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 05:59,2026-05-09 06:59,266.61,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 06:59,2026-05-09 07:59,266.61,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 07:59,2026-05-09 08:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 08:59,2026-05-09 09:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 09:59,2026-05-09 10:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 10:59,2026-05-09 11:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 11:59,2026-05-09 12:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 12:59,2026-05-09 13:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 13:59,2026-05-09 14:59,298.52,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-09 14:59,2026-05-09 15:59,239.2,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-10 22:59,2026-05-10 23:59,241.12,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-10 23:59,2026-05-11 00:59,226.69,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 11:59,2026-05-11 12:59,183.91,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 12:59,2026-05-11 13:59,293.81,""
+CEMS 3-h H2S > 162 ppmv,F2_CEMS_H2SVDF,H2S,2026-05-11 12:59,2026-05-11 13:59,222.23,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-11 12:59,2026-05-11 13:59,223.09,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 13:59,2026-05-11 14:59,330.05,""
+CEMS 3-h H2S > 162 ppmv,F2_CEMS_H2SVDF,H2S,2026-05-11 13:59,2026-05-11 14:59,183.35,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-11 13:59,2026-05-11 14:59,302.48,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 14:59,2026-05-11 15:59,330.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-11 14:59,2026-05-11 15:59,274.96,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-11 15:59,2026-05-11 16:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 15:59,2026-05-11 16:59,330.02,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-11 16:59,2026-05-11 17:59,299.94,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 16:59,2026-05-11 17:59,330.01,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-11 17:59,2026-05-11 18:59,265.99,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 17:59,2026-05-11 18:59,329.23,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-11 18:59,2026-05-11 19:59,195.86,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 18:59,2026-05-11 19:59,327.31,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 19:59,2026-05-11 20:59,324.75,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 20:59,2026-05-11 21:59,322.51,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 21:59,2026-05-11 22:59,321.1,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 22:59,2026-05-11 23:59,320.04,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-11 23:59,2026-05-12 00:59,319.26,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 00:59,2026-05-12 01:59,318.72,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 01:59,2026-05-12 02:59,318.41,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 02:59,2026-05-12 03:59,318.19,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 03:59,2026-05-12 04:59,318.03,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 04:59,2026-05-12 05:59,317.92,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 05:59,2026-05-12 06:59,318.02,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 06:59,2026-05-12 07:59,318.59,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 07:59,2026-05-12 08:59,319.7,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 08:59,2026-05-12 09:59,321.1,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 09:59,2026-05-12 10:59,322.58,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 10:59,2026-05-12 11:59,324.04,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 11:59,2026-05-12 12:59,325.57,""
+CEMS 3-h H2S > 162 ppmv,F2_CEMS_H2SVDF,H2S,2026-05-12 11:59,2026-05-12 12:59,198.65,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 12:59,2026-05-12 13:59,326.99,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 13:59,2026-05-12 14:59,327.08,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 14:59,2026-05-12 15:59,326.11,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 15:59,2026-05-12 16:59,319.98,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 16:59,2026-05-12 17:59,319.25,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 17:59,2026-05-12 18:59,314.7,""
+CEMS 3-h H2S > 162 ppmv,F2_CEMS_H2SVDF,H2S,2026-05-12 17:59,2026-05-12 18:59,200.14,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 18:59,2026-05-12 19:59,313.31,""
+CEMS 3-h H2S > 162 ppmv,F2_CEMS_H2SVDF,H2S,2026-05-12 18:59,2026-05-12 19:59,227.37,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 19:59,2026-05-12 20:59,287.59,""
+CEMS 3-h H2S > 162 ppmv,F2_CEMS_H2SVDF,H2S,2026-05-12 19:59,2026-05-12 20:59,190.03,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 20:59,2026-05-12 21:59,245.33,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-12 21:59,2026-05-12 22:59,186.64,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-13 14:59,2026-05-13 15:59,170,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-13 15:59,2026-05-13 16:59,236.13,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-13 16:59,2026-05-13 17:59,327.08,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-13 17:59,2026-05-13 18:59,278.49,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-13 18:59,2026-05-13 19:59,205.92,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-13 21:59,2026-05-13 22:59,169.16,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-13 22:59,2026-05-13 23:59,187.71,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-13 23:59,2026-05-14 00:59,174.86,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-05-14 20:59,2026-05-14 21:59,200.02,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-15 19:59,2026-05-15 20:59,165.32,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 01:59,2026-05-16 02:59,180.81,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 02:59,2026-05-16 03:59,210.79,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 03:59,2026-05-16 04:59,225.08,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 04:59,2026-05-16 05:59,204.37,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 05:59,2026-05-16 06:59,205.99,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 06:59,2026-05-16 07:59,217.32,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 07:59,2026-05-16 08:59,258.27,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 08:59,2026-05-16 09:59,262.2,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 09:59,2026-05-16 10:59,270.34,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 10:59,2026-05-16 11:59,270.84,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 11:59,2026-05-16 12:59,276.88,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 12:59,2026-05-16 13:59,276.3,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 13:59,2026-05-16 14:59,267.4,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 14:59,2026-05-16 15:59,265.15,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 15:59,2026-05-16 16:59,257.62,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 16:59,2026-05-16 17:59,257.17,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-16 17:59,2026-05-16 18:59,222.19,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-17 08:59,2026-05-17 09:59,186.38,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-17 09:59,2026-05-17 10:59,245.18,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-17 10:59,2026-05-17 11:59,247.49,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-05-17 11:59,2026-05-17 12:59,200.89,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-18 23:59,2026-05-19 00:59,170.34,""
+CEMS 3-h H2S > 162 ppmv,P1FG_CEMS_H2SVDF,H2S,2026-05-19 00:59,2026-05-19 01:59,167.17,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-07-28 10:59,2026-07-28 11:59,165.04,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-08-01 05:59,2026-08-01 06:59,214.62,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-08-01 06:59,2026-08-01 07:59,251.87,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-08-01 07:59,2026-08-01 08:59,173.4,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-08-01 16:59,2026-08-01 17:59,244.32,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-08-01 17:59,2026-08-01 18:59,325.7,""
+CEMS 3-h H2S > 162 ppmv,C005_CEMS_H2SVDF,H2S,2026-08-01 18:59,2026-08-01 19:59,229.89,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-26 23:59,2026-10-27 00:59,166.57,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 00:59,2026-10-27 01:59,272.28,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 01:59,2026-10-27 02:59,318.48,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 02:59,2026-10-27 03:59,317.71,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 03:59,2026-10-27 04:59,317.71,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 04:59,2026-10-27 05:59,317.69,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 05:59,2026-10-27 06:59,317.67,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 06:59,2026-10-27 07:59,317.63,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 07:59,2026-10-27 08:59,317.58,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 08:59,2026-10-27 09:59,317.55,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 09:59,2026-10-27 10:59,317.64,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 10:59,2026-10-27 11:59,317.9,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 11:59,2026-10-27 12:59,318.28,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 12:59,2026-10-27 13:59,318.91,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 13:59,2026-10-27 14:59,319.47,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 14:59,2026-10-27 15:59,320,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 15:59,2026-10-27 16:59,320.05,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 16:59,2026-10-27 17:59,319.54,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 17:59,2026-10-27 18:59,318.72,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 18:59,2026-10-27 19:59,317.98,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 19:59,2026-10-27 20:59,317.7,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 20:59,2026-10-27 21:59,317.62,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 21:59,2026-10-27 22:59,317.58,""
+CEMS 3-h H2S > 162 ppmv,F1_CEMS_H2SVDF,H2S,2026-10-27 22:59,2026-10-27 23:59,237.56,""
