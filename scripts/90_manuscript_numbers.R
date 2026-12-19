@@ -128,6 +128,28 @@ tab("Car flux per transect", "methane/methane_car_flux_transects.csv", "scripts/
 tab("Van CH4 by season", "methane/methane_hite_emission_by_season.csv", "scripts/60_mobile_methane_signature.R")
 tab("Satellite non-detection (step 83)", "methane/satellite_nondetection_summary.csv", "scripts/83_satellite_nondetection.R")
 tab("Car intensity with the October 2025 DMR (step 74)", "methane/hite_intensity_car_oct_dmr.csv", "scripts/74_methane_benchmark.R")
+w("### Methane figure (step 130): data behind each panel"); w("")
+for (p in c("b", "c", "d", "e")) tab(sprintf("Methane figure panel %s", p), sprintf("paper_figs/fig_methane_panel_%s.csv", p), "scripts/130_methane_figure.R")
+tab("Methane figure panel a (wind rose, survey intervals)", "paper_figs/fig_methane_panel_a_windrose.csv", "scripts/130_methane_figure.R"); kn("methane_figure")
+# ================= descriptive statistics (openair) =================
+w("## Descriptive statistics (openair, step 129)"); w("")
+tab("H2S hourly by site, instrument segment and year", "descriptive_openair/h2s_hourly_by_site_segment_year.csv", "scripts/129_descriptive_openair.R",
+    cols = c("site", "segment", "year", "n_hours", "completeness", "mean", "median", "p95", "p99", "max", "share_exact_zero", "flags"))
+tab("H2S Theil-Sen trends within segments (deseasonalised monthly)", "descriptive_openair/h2s_theilsen_by_segment.csv", "scripts/129_descriptive_openair.R")
+tab("H2S by regional wind sector (30 deg; calm < 0.8 m/s as NA)", "descriptive_openair/h2s_by_wind_sector.csv", "scripts/129_descriptive_openair.R", max_rows = 400)
+tab("Fenceline open-path benzene, hourly, by path and year", "descriptive_openair/fenceline_benzene_hourly_by_path_year.csv", "scripts/129_descriptive_openair.R")
+tab("Mobile surveys summary (per survey day statistics)", "descriptive_openair/mobile_survey_summary.csv", "scripts/129_descriptive_openair.R")
+tab("Car transects by drive", "descriptive_openair/car_transects_by_drive.csv", "scripts/129_descriptive_openair.R"); kn("descriptive_openair")
+# ================= health benchmarks =================
+w("## Health benchmarks (step 131)"); w("")
+tab("Benchmarks (primary sources)", "data/reference/health_benchmarks.csv", "data/reference/health_benchmarks.csv", cols = c("pollutant", "benchmark_name", "agency", "value", "unit", "value_ppb", "averaging_time", "health_based", "note"))
+tab("Measured values against benchmarks (like averaging times only)", "health_benchmarks/health_benchmark_comparison.csv", "scripts/131_health_benchmarks.R", max_rows = 400)
+tab("H2S by site and year vs benchmarks (as reported and gain-corrected)", "health_benchmarks/h2s_site_year_vs_benchmarks.csv", "scripts/131_health_benchmarks.R")
+tab("Suncor Method 325 sampler annual means vs chronic benchmarks; implied lifetime risk (fenceline, not residential)", "health_benchmarks/benzene_m325_sampler_year.csv", "scripts/131_health_benchmarks.R")
+tab("Suncor Method 325 delta-c vs the 9 ug/m3 action level (not health-based)", "health_benchmarks/benzene_m325_deltac_vs_action_level.csv", "scripts/131_health_benchmarks.R")
+tab("CCND benzene by site and year", "health_benchmarks/benzene_ccnd_site_year.csv", "scripts/131_health_benchmarks.R")
+tab("Open-path fenceline benzene by path", "health_benchmarks/benzene_open_path_by_path.csv", "scripts/131_health_benchmarks.R"); kn("health_benchmarks")
+
 
 # ================= 3.6 =================
 w("## 3.6 Reconciling with facility records"); w("")
