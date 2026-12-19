@@ -1,0 +1,3 @@
+algorithm,n_plumes,lpm_p10,lpm_median,lpm_p90,kg_h_median,share_over_120_lpm,plumes_in_file,note
+Weller 2019 (max enhancement),67,0.6136,0.8859,2.122,0.03804,0,853,car plumes with GPS whose peak is narrower than 160 m; no source attribution
+Tettenborn 2025 (peak area),59,0.4428,2.031,3.905,0.08723,0,853,car plumes with GPS whose peak is narrower than 160 m; no source attribution

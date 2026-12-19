@@ -149,6 +149,10 @@ tab("Suncor Method 325 sampler annual means vs chronic benchmarks; implied lifet
 tab("Suncor Method 325 delta-c vs the 9 ug/m3 action level (not health-based)", "health_benchmarks/benzene_m325_deltac_vs_action_level.csv", "scripts/131_health_benchmarks.R")
 tab("CCND benzene by site and year", "health_benchmarks/benzene_ccnd_site_year.csv", "scripts/131_health_benchmarks.R")
 tab("Open-path fenceline benzene by path", "health_benchmarks/benzene_open_path_by_path.csv", "scripts/131_health_benchmarks.R"); kn("health_benchmarks")
+# ================= street-leak algorithms on the car data (out-of-range comparison) =================
+w("## Street-leak algorithms on the car data, out of their calibration range (step 132; NOT Hite estimates)"); w("")
+tab("Hite car transects: Weller 2019 and Tettenborn 2025 street-leak algorithms beside step 71's mass balance", "car_leak_algorithms/hite_transects.csv", "scripts/132_car_leak_algorithms.R")
+tab("Context: both algorithms over car plumes narrower than 160 m (no source attribution)", "car_leak_algorithms/plume_distribution.csv", "scripts/132_car_leak_algorithms.R"); kn("car_leak_algorithms")
 
 
 # ================= 3.6 =================
