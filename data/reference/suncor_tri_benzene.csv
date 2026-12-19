@@ -1,0 +1,7 @@
+trifid,facility_name,reporting_year,form_doc_ctrl_num,medium,form_r_section,release_lb,source_url,retrieved_date
+80022CNCDN5801B,SUNCOR ENERGY COMMERCE CITY REFINERY,2022,1322221083278,fugitive air,5.1,2413,https://data.epa.gov/efservice/tri.tri_release_qty/doc_ctrl_num/equals/1322221083278/JSON,2026-12-19
+80022CNCDN5801B,SUNCOR ENERGY COMMERCE CITY REFINERY,2022,1322221083278,stack air,5.2,2917,https://data.epa.gov/efservice/tri.tri_release_qty/doc_ctrl_num/equals/1322221083278/JSON,2026-12-19
+80022CNCDN5801B,SUNCOR ENERGY COMMERCE CITY REFINERY,2023,1323221917608,fugitive air,5.1,3565,https://data.epa.gov/efservice/tri.tri_release_qty/doc_ctrl_num/equals/1323221917608/JSON,2026-12-19
+80022CNCDN5801B,SUNCOR ENERGY COMMERCE CITY REFINERY,2023,1323221917608,stack air,5.2,2145,https://data.epa.gov/efservice/tri.tri_release_qty/doc_ctrl_num/equals/1323221917608/JSON,2026-12-19
+80022CNCDN5801B,SUNCOR ENERGY COMMERCE CITY REFINERY,2024,1324222953275,fugitive air,5.1,2361,https://data.epa.gov/efservice/tri.tri_release_qty/doc_ctrl_num/equals/1324222953275/JSON,2026-12-19
+80022CNCDN5801B,SUNCOR ENERGY COMMERCE CITY REFINERY,2024,1324222953275,stack air,5.2,2433,https://data.epa.gov/efservice/tri.tri_release_qty/doc_ctrl_num/equals/1324222953275/JSON,2026-12-19

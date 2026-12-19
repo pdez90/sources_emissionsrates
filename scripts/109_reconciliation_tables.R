@@ -8,6 +8,7 @@
 # (fn. 4: the 2022 NEI H2S is CDPHE's submittal augmented with two TRI records); nearby sources within 3.5 miles, excluding
 # Suncor: benzene 2.17, H2S 0. Verified 18 Dec 2026 against ~/Downloads/CDPHE REFINERY  ERG RPT__4_10_2026.pdf (not in the
 # repo). NEI tons are US short tons; they are converted to metric t/yr here (x 0.90718) to compare with the estimates.
+# TRI: data/reference/suncor_tri_benzene.csv (EPA Envirofacts TRI REST API, retrieved 19 Dec 2026; URL per row).
 # Output: results/reconciliation/benzene.csv, h2s.csv.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R"))
 OUT <- file.path(RESULTS, "reconciliation"); dir.create(OUT, FALSE)
@@ -114,5 +115,14 @@ H[, why := c(
  "Single near-field site with its own wind; agrees with the near-site values.",
  "Height sensitivity at CM2.",
  "Uses all CM2 transport hours rather than dominant steps only.")]
+# TRI Form R benzene air releases (EPA Envirofacts, data/reference/suncor_tri_benzene.csv; one TRI facility, 80022CNCDN5801B; the
+# site's earlier ID 80022CLRDR5800B, Colorado Refining Co, last reported in 2004). Pounds -> metric t.
+TRI <- fread(file.path(REPO, "data", "reference", "suncor_tri_benzene.csv")); LB <- 0.45359237e-3
+TRI <- rbind(TRI[, .(reporting_year, what = medium, t = release_lb*LB, url = source_url, trifid)],
+             TRI[, .(what = "total air (fugitive + stack)", t = sum(release_lb)*LB, url = source_url[1], trifid = trifid[1]), by = reporting_year])
+B[, year := NA_integer_]
+B <- rbind(B, TRI[order(reporting_year, what), .(quantity = sprintf("Suncor benzene, TRI Form R %s, reporting year %d", what, reporting_year), value = round(t, 3), lo = NA_real_, hi = NA_real_,
+  unit = "t/yr", estimator = "inventory (TRI Form R, facility estimate)", data = as.character(reporting_year), geometry = "", wind = "", background = "", receptors = "",
+  source = sprintf("EPA Envirofacts TRI, TRIFID %s: %s", trifid, url), why = "Facility-reported estimate (basis code O, other approaches); not a measurement.", year = reporting_year)], fill = TRUE)
 fwrite(B, file.path(OUT, "benzene.csv")); fwrite(H, file.path(OUT, "h2s.csv"))
 options(width = 250); print(B[, .(quantity, value, lo, hi, unit, geometry, wind)]); print(H[, .(quantity, value, lo, hi, geometry, wind, receptors)])
