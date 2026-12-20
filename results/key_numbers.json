@@ -681,13 +681,13 @@
     "percentile_nohite": 100
   },
   "suncor_detection": {
-    "replicates": 100,
-    "threshold": 8.04347,
-    "detection_limit_80": 28.26087,
-    "p_real": 0.09,
-    "power_7p7": 0.33,
-    "detection_limit_80_realbg": 28.095238,
-    "threshold_realbg": 16.57605,
+    "replicates": 300,
+    "threshold": 8.217595,
+    "detection_limit_80": 30.909091,
+    "p_real": 0.08,
+    "power_7p7": 0.31,
+    "detection_limit_80_realbg": 35.384615,
+    "threshold_realbg": 17.1452,
     "p_real_realbg": 1,
     "naive_false_positive": 1
   }
