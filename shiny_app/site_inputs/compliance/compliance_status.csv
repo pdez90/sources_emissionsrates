@@ -1,0 +1,12 @@
+facility,law,current_status,quarters_in_noncompliance,quarters_in_significant_noncompliance,inspections_5yr,last_inspection,informal_actions_5yr,formal_actions_5yr,penalties
+Suncor refinery,CAA,High Priority Violation,12,12,3,05/20/2024,5,2,2272200
+Suncor refinery,CERCLA,,,,,,,,8000
+Suncor refinery,CWA,Significant/Category I Noncompliance,12,9,,06/24/2021,4,,0
+Suncor refinery,EPCRA,,,,2,10/20/2023,,,25000
+Suncor refinery,RCRA,Violation,12,0,4,12/11/2025,,,0
+Metro Water Recovery (Hite),CAA,No Violation Identified,0,0,8,07/23/2025,,,0
+Metro Water Recovery (Hite),CWA,Violation Identified,8,0,6,09/19/2024,,,0
+Metro Water Recovery (Hite),RCRA,No Violation Identified,0,0,,,,,0
+Phillips 66 Denver terminal,CAA,No Violation Identified,0,0,5,07/16/2026,1,1,19250
+Phillips 66 Denver terminal,CWA,No Violation Identified,0,0,,11/18/2011,,,0
+Phillips 66 Denver terminal,RCRA,No Violation Identified,0,0,1,01/25/2023,,,0

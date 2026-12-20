@@ -73,6 +73,24 @@ overview_ui <- page(
   WORKING)
 
 # ============================== Benzene ==============================
+# action level and health benchmarks answer different questions (used on the Benzene and Health pages); numbers from step 131
+UGM3 <- HTML("&micro;g/m&sup3;")
+bz_two_questions <- function(id) { BH <- SITE$benz_health; if (is.null(BH$ccnd) || is.null(BH$deltac)) return(NULL)
+  cc <- BH$ccnd[coverage >= 0.75]
+  card(card_header("Two different questions: the refinery action level and health benchmarks"), card_body(
+    p("EPA's refinery fenceline rule compares the ", tags$em("difference"), " between the highest and lowest Method 325 samplers,",
+      " averaged over a rolling year, with an action level of 9 ", UGM3, ". That difference has never come close: the highest",
+      " rolling-year value since 2018 is ", sprintf("%.1f ", max(BH$deltac$max_rolling26, na.rm = TRUE)), UGM3,
+      ". The action level is a trigger for finding and fixing leaks, not a health limit."),
+    p("Health screening asks a different question: how much benzene people breathe over time, from all sources together. At the ",
+      nrow(cc), " community monitors with at least 75% of 2025 hours, annual mean benzene was ", sprintf("%.1f to %.1f ", min(cc$mean_ug), max(cc$mean_ug)), UGM3,
+      ". Breathed for a lifetime, that corresponds to an extra cancer risk of roughly ", sprintf("%.0f to %.0f", 1e6 * min(cc$risk_low), 1e6 * max(cc$risk_high)),
+      " in a million, using EPA's inhalation unit risk (2.2 to 7.8 in a million per ", UGM3, "), above the one-in-a-million level",
+      " often used to flag concentrations for a closer look. These measurements include traffic and every other benzene source, so",
+      " they cannot be attributed to the refinery alone."),
+    p("So a refinery can stay well below its fenceline action level while the surrounding air still warrants health-risk evaluation."),
+    tableOutput(paste0(id, "_tab")))) }
+
 benzene_ui <- page(
   h3("Benzene: fenceline monitoring finds a persistent hotspot, but not the equipment behind it"),
   intro("Benzene is a carcinogen found in crude oil, gasoline and refinery streams. Here it is measured four ways: Suncor's EPA",
@@ -95,8 +113,15 @@ benzene_ui <- page(
   card(card_header("Phillips 66 fenceline: benzene detections by month"), plotlyOutput("bz_p66", height = "360px"),
     note("Share of valid 5-min values above the detection limit. Dashed line: August 2025, when tank T201 was taken off the vapor",
       " combustion unit and the analyser software changed. ", goto("More on Phillips 66", "P66"))),
+  card(card_header("What the fence samplers cannot see"), card_body(
+    p("The Method 325 samplers sit about 1 to 2 m above the ground, so they mostly measure near-ground releases such as tank",
+      " and equipment leaks. Hot or tall releases from flares, heaters, the catalytic cracker and other stacks rise above them and",
+      " reach the ground farther away, often a kilometre or more downwind. Fenceline-based estimates therefore describe",
+      " near-ground sources only, and larger elevated plumes are missed. Suncor's TRI report puts about half of its benzene",
+      " (1.10 of 2.17 t in 2024) in stack releases."))),
+  bz_two_questions("bzq"),
   card(card_header("Community monitors, 2025"), DTOutput("bz_ccnd"),
-    note("Published 1-h means. Compare with health benchmarks on the ", goto("Health benchmarks", "Health"), " page.")),
+    note("Published 1-h means, ppb. Compare with health benchmarks on the ", goto("Health benchmarks", "Health"), " page.")),
   WORKING)
 
 # ============================== Methane ==============================
@@ -191,7 +216,10 @@ suncor_ui <- page(
     tableOutput("su_alerts")),
   step(5, "EPA Method 325 benzene",
     p("Federal refinery rules require two-week passive benzene samplers around the fence. The four south samplers have read",
-      " above the rest in every period since 2018 (about twice as high). ", goto("See the benzene page", "Benzene"), ".")),
+      " above the rest in every period since 2018 (about twice as high). ", goto("See the benzene page", "Benzene"), "."),
+    p("The samplers stand about 1 to 2 m above the ground, so they mainly catch near-ground leaks. Larger, elevated plumes from",
+      " flares, heaters and stacks pass over them and come down farther away, so the fenceline estimate is a partial (near-ground)",
+      " figure, not the refinery's total.")),
   step(6, "What the community monitors see",
     p(sprintf("Using CCND monitor CM2 as a downwind site in north-east winds, Suncor's H2S comes out at %s t/yr (%s-%s), well above what fictitious sources in empty directions produce. The network-wide inversion gives about %s t/yr. Suncor reports about 2.3 t/yr (CDPHE 2024) and 2.6 t/yr (NEI 2023).",
       f0(CM2H$Q_tpy, 1), f0(CM2H$Q_lo, 1), f0(CM2H$Q_hi, 1), f0(SUN_H2S, 1))),
@@ -201,7 +229,21 @@ suncor_ui <- page(
       " hourly flare H2S and CM2's excess are 0.02 to 0.04.")),
   step(7, "Inventories",
     p("What Suncor reports to the state and EPA, against the estimates on this site (metric t/yr)."),
-    tableOutput("su_inv")),
+    tableOutput("su_inv"),
+    h6("Which processes Suncor's own report puts the emissions in"),
+    p("The 2020 National Emissions Inventory is the most recent report that splits Suncor's emissions by process. The table groups",
+      " its 250 or so process rows into categories."),
+    tableOutput("su_proc"),
+    tags$ul(
+      tags$li(tags$b("Benzene."), " Almost all of the 0.25 t/yr reported in 2020 sits on one wastewater oil/water separator. No benzene",
+        " is listed for tanks, loading, flares or equipment leaks, although those categories carry most of the reported VOC.",
+        " Later reports are about eight times higher (2.0 t/yr in NEI 2023, 2.2 t/yr in TRI 2024) but are not split by process."),
+      tags$li(tags$b("H2S."), " Two rows only: the catalytic cracker (81%) and valves and flanges (19%). Flares, sulfur recovery and",
+        " wastewater, which handle most of the refinery's sulfur, report SO2 but no H2S."),
+      tags$li(tags$b("Methane."), " One facility-wide row of 308 t/yr under an unclassified code, with no process detail.")),
+    note("Most of these numbers are calculated from emission factors and throughput, not measured at the source, so they show where Suncor",
+      " expects its emissions to be, not where they were observed. The fenceline estimates on this site cannot be split by process either,",
+      " so we cannot say which process, if any, is under-reported. State (CDPHE) 2024 air-toxics reports give facility totals only.")),
   step(8, "Enforcement",
     p("On 2 July 2024 EPA and CDPHE issued Suncor a Notice of Violation (CAA-08-2024-0010) that followed CDPHE's July 2022",
       " inspection. It alleges violations of federal refinery standards for fuel-gas combustion and flares (NSPS J and Ja), storage",
@@ -297,6 +339,65 @@ p66_ui <- page(
         "No fenceline notification threshold (benzene 18 ppm, H2S 0.36 ppm, 1-h) has been exceeded.")))),
   WORKING)
 
+# ============================== Alerts ==============================
+alerts_ui <- page(
+  h3("Do the Suncor and Phillips 66 alerts help residents?"),
+  intro("Both facilities have ways of telling the public about releases. This page looks at what each alert is, what triggers it,",
+    " and whether it lines up with what the community monitors measured."),
+  card(card_header("What the alerts are"), card_body(tags$ul(
+    tags$li(tags$b("Suncor text and email notifications."), " Sent by the refinery (through Everbridge) before or during flaring, smoke,",
+      " odours, start-ups, shutdowns and maintenance. They describe operations, not measured concentrations, and give no",
+      " advice on what residents should do. We have 19 of them from June 2025 to December 2026."),
+    tags$li(tags$b("Fenceline notification thresholds (Colorado HB21-1189)."), " Both facilities run fenceline analysers and must notify the",
+      " public when a 1-hour average crosses a set threshold. At Phillips 66 the thresholds are 18 ppm for benzene, 0.36 ppm for H2S and",
+      " 1.3 ppm for hydrogen cyanide. Its notifications page lists none, and every quarterly report states that no threshold was exceeded.",
+      " We have not confirmed the values in Suncor's plan."),
+    tags$li(tags$b("Suncor monthly event summaries."), " Published after the fact; they describe each reportable event and state that community",
+      " monitors showed nothing above acute health guidelines.")))),
+  card(card_header("The notification thresholds are far above health benchmarks"), tableOutput("al_thr"),
+    note("ppm values converted to ppb (1 ppm = 1,000 ppb). Highest measured values: Phillips 66 fence paths, 5-minute path averages (2024-2026); community",
+      " monitors, hourly means with reference-grade analysers (2025). A threshold this high can only be reached in an emergency, so the absence of",
+      " notifications says little about everyday air quality.")),
+  card(card_header("Suncor's alerts and H2S at the monitors"), card_body(
+    p("If the alerts flagged the times when air quality is worst, hours with high H2S would cluster in the two days after an alert.",
+      " They do not: the share of high-H2S hours that follow an alert is about what chance alone would give."),
+    tableOutput("al_site"),
+    p("H2S in the 48 hours after each alert, and how that compares with any other 48 hours at the same monitor (percentile 50 = typical):"),
+    tableOutput("al_each")),
+    note("CM2 and CM8 (2025) and CDPHE's Birch Street analyser (October 2025 to June 2026), hourly means. Most H2S here comes from the wastewater plant, and the highest",
+      " values occur on calm nights, so this does not test whether flaring raises other pollutants. At Suncor's own fence, the 2026 alert windows showed more butane",
+      " (about +12%) but not more benzene or H2S (see the ", goto("Suncor page", "Suncor"), ").")),
+  card(card_header("What this means"), card_body(tags$ul(
+    tags$li("The notifications tell residents about visible or planned operations (flaring, smoke, maintenance). They are not air-quality alerts."),
+    tags$li("The highest H2S at the monitors arrives without any alert: nearly all hours above 10 ppb fall outside the two days after a notification."),
+    tags$li("The fenceline thresholds sit about 2,100 times above the acute health benchmark for benzene and 12 times above it for H2S, so they have never triggered."),
+    tags$li("An alert that served residents would be based on measured concentrations at community monitors, use health-based levels, cover night-time",
+      " stagnation, and say what was measured, where, and for how long. This is our reading of the data, not a regulatory finding.")))),
+  WORKING)
+
+# ============================== Violations ==============================
+violations_ui <- page(
+  h3("Violations and enforcement at the three facilities"),
+  intro("From EPA's Enforcement and Compliance History Online (ECHO), which combines federal and state records. ECHO shows about five",
+    " years of enforcement actions and three years (12 quarters) of compliance status under the Clean Air Act (CAA), Clean Water",
+    " Act (CWA), hazardous-waste law (RCRA) and the emergency-reporting laws (EPCRA, CERCLA). A notice of violation states an agency's",
+    " allegations; it is not a final finding."),
+  card(card_header("Where each facility stands"), tableOutput("vi_status"),
+    note("'High priority violation' (air) and 'significant noncompliance' (water) are EPA's labels for the most serious categories. Quarters are out of the last 12.")),
+  card(card_header("Notices of violation and warning letters"), DTOutput("vi_notices")),
+  card(card_header("Formal enforcement actions and penalties"), tableOutput("vi_actions")),
+  card(card_header("Air violations flagged as high priority, and the pollutants involved"), tableOutput("vi_hpv"),
+    note("Each row is one high-priority violation record at Suncor; the date is when it was first listed. The pollutant list is ECHO's.")),
+  card(card_header("What the main Suncor actions were about"), card_body(tags$ul(
+    tags$li(tags$b("July 2024, EPA and CDPHE notice of violation."), " Follows the July 2022 inspection. Alleges violations of the federal standards for fuel-gas",
+      " combustion and flares, storage tanks, wastewater systems and benzene waste, the refinery air-toxics rules and both Title V permits."),
+    tags$li(tags$b("February 2024, state order, $2.2 million."), " A CDPHE compliance order covering air-permit and emission-limit violations."),
+    tags$li(tags$b("August 2023, EPA settlements."), " Chemical accident prevention (risk management program), late reporting of a hazardous release and emergency",
+      " release notification, with a $240,000 community project."),
+    tags$li(tags$b("Water."), " Repeated state warning letters under the refinery's discharge permit (CO0001147), which covers releases to Sand Creek.")),
+    p("Phillips 66: a 2023 state order ($19,250) for gasoline stored in uncontrolled distillate tanks in 2021. Metro Water Recovery (Hite): no air violations on record; its Clean Water Act status shows violations in 8 of the last 12 quarters, none in the most serious category. ", textOutput("vi_missing", inline = TRUE)))),
+  WORKING)
+
 # ============================== Health benchmarks ==============================
 health_ui <- page(
   h3("How severe are the concentrations?"),
@@ -322,6 +423,7 @@ health_ui <- page(
       f0(kv("night_mobile", "jun8_h2s_max")), f0(kv("night_mobile", "aug24_h2s_max")))),
     p("H2S's smell is noticeable to most people at a few ppb. Repeated odor episodes are themselves linked to headaches, nausea",
       " and poorer sleep and quality of life, even where toxicological benchmarks are not exceeded."))),
+  bz_two_questions("hbq"),
   card(card_header("Methane"), card_body(p("Methane has no health benchmark at outdoor levels (background is about 2,000 ppb; the",
     " flammable range starts at 5%, 50 million ppb). It matters here for the climate and as a marker of wastewater and gas leaks."))),
   WORKING)
@@ -391,6 +493,42 @@ questions_ui <- page(
 
 # ============================== server ==============================
 site_server <- function(input, output, session) {
+  # ---------- alerts ----------
+  output$al_thr <- renderTable({
+    data.table(Pollutant = c("Benzene", "Hydrogen sulfide"), `Notification threshold, 1-hour (ppb)` = c("18,000", "360"),
+      `Acute health benchmark, 1-hour (ppb)` = c("8.5 (OEHHA)", "30 (OEHHA)"), `Threshold / benchmark` = c("about 2,100 times", "12 times"),
+      `Highest measured` = c("165 ppb on a Phillips 66 fence path (under 1% of the threshold)", "84 ppb at community monitor CM8 (under a quarter of the threshold)")) }, width = "100%")
+  output$al_site <- renderTable({ a <- SITE$alerts$per_site; req(a); pc <- function(x) ifelse(is.na(x), "none", sprintf("%.0f%%", 100 * x))
+    a[, .(Monitor = site, Period = paste(from, "to", to), Alerts = alerts_in_period, `Share of all hours within 48 h after an alert` = pc(share_hours_after_alert),
+      `Hours above 10 ppb` = hours_gt10, `...of which after an alert` = pc(share_gt10_after_alert), `Hours above 30 ppb` = hours_gt30, `...of which after an alert ` = pc(share_gt30_after_alert))] }, width = "100%")
+  output$al_each <- renderTable({ a <- SITE$alerts$each; req(a)
+    a[order(-as.numeric(as.POSIXct(sent))), .(`Alert sent` = sent, About = gsub("_", ", ", type), Monitor = site, `Highest hourly H2S in next 48 h (ppb)` = sprintf("%.1f", max_48h), Percentile = sprintf("%.0f", percentile))] }, width = "90%")
+  # ---------- violations ----------
+  CPL <- SITE$compliance; LAWN <- c(CAA = "Air (CAA)", CWA = "Water (CWA)", RCRA = "Hazardous waste (RCRA)", EPCRA = "Emergency reporting (EPCRA)", CERCLA = "Release reporting (CERCLA)")
+  lawn <- function(x) ifelse(x %in% names(LAWN), LAWN[x], x); dol <- function(x) ifelse(is.na(x) | x == 0, "", paste0("$", formatC(x, format = "d", big.mark = ",")))
+  bl <- function(x) ifelse(is.na(x), "", as.character(x))
+  output$vi_status <- renderTable({ d <- CPL$status; req(d)
+    d[, .(Facility = facility, Law = lawn(law), `Current status` = bl(current_status), `Quarters in noncompliance` = bl(quarters_in_noncompliance),
+      `...in the most serious category` = bl(quarters_in_significant_noncompliance), `Inspections (5 yr)` = bl(inspections_5yr), `Informal actions (5 yr)` = bl(informal_actions_5yr),
+      `Formal actions (5 yr)` = bl(formal_actions_5yr), `Penalties (5 yr)` = dol(penalties))] }, width = "100%")
+  output$vi_notices <- renderDT({ d <- CPL$notices; req(d); d <- copy(d)[, dt := as.Date(date, "%m/%d/%Y")][order(-dt)]
+    DT_(d[, .(Facility = facility, Date = format(dt), Law = lawn(law), Type = sub("^Base Program - ", "", type), Agency = agency, `Permit or source id` = permit_id)], n = 12) })
+  output$vi_actions <- renderTable({ d <- CPL$actions; req(d); d <- copy(d)[, dt := as.Date(date, "%m/%d/%Y")][order(-dt)]
+    d[, .(Facility = facility, Date = format(dt), Law = lawn(law), `What it concerns` = bl(what), Agency = agency, Penalty = dol(penalty), `Community project` = dol(supplemental_project), `Case id` = case_id)] }, width = "100%")
+  output$vi_hpv <- renderTable({ d <- CPL$hpv; req(d); d <- copy(d)[, dt := as.Date(first_listed, "%m/%d/%Y")][order(-dt)]
+    cl <- function(x) { x <- gsub("VOLATILE ORGANIC COMPOUNDS \\(VOCS\\)", "VOCs", x); x <- gsub("VISIBLE EMISSIONS", "visible emissions", x); x <- gsub("NITROGEN OXIDES", "nitrogen oxides", x)
+      gsub("(^|, )(ADMIN|OTHER|FACIL)", "", x) }
+    d[, .(Facility = facility, `First listed` = format(dt), Pollutants = sub("^, ", "", cl(pollutants)))] }, width = "100%")
+  output$vi_missing <- renderText({ req(CPL$status); m <- setdiff(c("Metro Water Recovery (Hite)", "Phillips 66 Denver terminal"), unique(CPL$status$facility))
+    if (length(m)) paste0(" ECHO records for ", paste(m, collapse = " and "), " have not been added yet.") else "" })
+  # ---------- benzene: action level vs health (both pages) ----------
+  for (id in c("bzq", "hbq")) local({ id <- id
+    output[[paste0(id, "_tab")]] <- renderTable({ d <- SITE$benz_health$ccnd; req(d); d <- copy(d)[order(-mean_ug)]
+      d <- d[, .(Site = site, Year = as.integer(year), cov = sprintf("%.0f%%", 100 * coverage), m = sprintf("%.2f", mean_ug),
+        risk = sprintf("%.0f-%.0f", 1e6 * risk_low, 1e6 * risk_high), acute = as.integer(hours_gt_acute_rel))]
+      setnames(d, c("cov", "m", "risk", "acute"), c("Hours with data", "Annual mean (&micro;g/m&sup3;)", "Extra lifetime cancer risk (per million)", "Hours above acute benchmark (8.5 ppb)")); d
+    }, width = "90%", sanitize.colnames.function = identity)
+  })
   observeEvent(input$goto, nav_select("main", input$goto))
   S <- SITE
   # ---------- overview ----------
@@ -444,7 +582,7 @@ site_server <- function(input, output, session) {
   })
   output$bz_ccnd <- renderDT({ req(H$benz); i <- format(H$t, "%Y", tz = TZ) == "2025"
     d <- rbindlist(lapply(colnames(H$benz), function(s) { v <- H$benz[i, s]; v <- v[is.finite(v)]; if (length(v) < 500) return(NULL)
-      data.table(site = s, hours = length(v), mean = mean(v), median = median(v), p95 = quantile(v, 0.95), max_1h = max(v), `hours > 8.5 ppb` = sum(v > 8.5)) }))
+      data.table(site = s, hours = length(v), mean = mean(v), median = median(v), p95 = quantile(v, 0.95), max_1h = max(v)) }))
     DT_(sig(d))
   })
   # ---------- methane ----------
@@ -519,6 +657,11 @@ site_server <- function(input, output, session) {
   output$su_tests <- renderTable({ e <- S$suncor$events_vs_cm2; req(e); e <- e[grepl("^Suncor", sector)]
     e[, .(Comparison = paste0(ifelse(grepl("flare", sector), "Flare events only: ", "All reported sulfur events: "), ifelse(var == "dH2S", "H2S", "SO2")), `Event hours` = event_h, `Event days` = event_days,
     `Adjusted difference (ppb)` = sprintf("%+.2f (%.2f to %.2f)", diff_adj, lo, hi))] }, width = "80%")
+  output$su_proc <- renderTable({ b <- S$suncor$by_process; req(b)
+    x <- b[facility == "Suncor" & inventory == "NEI 2020"][order(pollutant, -emissions_t_yr)]
+    x[, .(Pollutant = fifelse(pollutant == "benzene", "Benzene", fifelse(pollutant == "methane", "Methane", pollutant)), `Process category` = category,
+          `Reported (t/yr)` = sprintf(fifelse(emissions_t_yr < 10, "%.2f", "%.0f"), emissions_t_yr), `Share of pollutant` = sprintf("%.0f%%", 100*share_of_facility),
+          `Process rows` = as.integer(n_processes))] }, width = "80%")
   output$su_inv <- renderTable({ b <- S$suncor$inventory; req(b)
     x <- b[source == "Suncor"]; x <- x[, .(Pollutant = full_name(sp), Inventory = inventory, `Reported (t/yr)` = sprintf("%.2f", tpy))]
     x <- rbind(x, data.table(Pollutant = c("Benzene", "Benzene", "Hydrogen sulfide (H2S)"), Inventory = c("EPA TRI 2025", "NEI 2023", "NEI 2023"), `Reported (t/yr)` = c("1.58", "2.02", "2.64")))

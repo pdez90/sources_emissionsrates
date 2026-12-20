@@ -1,0 +1,8375 @@
+{
+"Results":{
+"Message":"Success",
+"MultipleFRSFacilities":{
+}
+,
+"RegistryID":"110032913024",
+"Reports":{
+"HasPollRpt":"Y",
+"HasAimRpt":"N",
+"HasBiosolidAnnualRpt":"N",
+"HasBflmRpt":"Y"
+}
+,
+"Permits":[
+{
+"Statute":"",
+"EPASystem":"FRS",
+"EPARegion":"08",
+"SourceID":"110032913024",
+"FacilityName":"SUNCOR COMMERCE CITY REFINERY - EAST PLANT",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":null,
+"FacilityCountyName":null,
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.805556",
+"Longitude":"-104.944444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION-PHOTO",
+"RefPointDesc":"PLANT ENTRANCE (GENERAL)",
+"Scale":"24000",
+"AccuracyValue":"25",
+"AccuracyScore":"25",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"24256",
+"FacilityName":"COLORADO REFINING COMPANY",
+"FacilityStreet":"5800 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.804887",
+"Longitude":"-104.942973",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"2600045340",
+"FacilityName":"SUNCOR ENERGY USA INC (SEUSA)",
+"FacilityStreet":"5800 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.808597",
+"Longitude":"-104.948035",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"600034152",
+"FacilityName":"SUNCOR ENERGY COLORADO REFINERY",
+"FacilityStreet":"5800 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.804887",
+"Longitude":"-104.942973",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"24257",
+"FacilityName":"VALERO ULTRAMAR DIAMOND SHAMROCK",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.804887",
+"Longitude":"-104.942973",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"50908",
+"FacilityName":"ULTRAMAR DIAMOND SHAMROCK",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.804887",
+"Longitude":"-104.942973",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"1800014265",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"FacilityStreet":"5801 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.805556",
+"Longitude":"-104.944444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"25",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"24270",
+"FacilityName":"SUNCOR ENERGY (USA)",
+"FacilityStreet":"5801 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.805556",
+"Longitude":"-104.944444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"25",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"1800014245",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"FacilityStreet":"5801 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.805556",
+"Longitude":"-104.944444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"25",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"2656165",
+"FacilityName":"VALERO REFINING COMPANY",
+"FacilityStreet":"5800 BRIGHTON BLVD.",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.804887",
+"Longitude":"-104.942973",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"EPARegion":"08",
+"SourceID":"CO0000000800100003",
+"FacilityName":"SUNCOR ENERGY - DENVER REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Major Emissions",
+"Areas":"CAAMACT, CAANESH, CAANSPS, CAANSR, CAAPSD, CAASIP, CAATVP",
+"ExpDate":null,
+"Latitude":null,
+"Longitude":null,
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":null,
+"SIC":"2911 5171",
+"NAICS":"324110 424710",
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"Y",
+"FacilityStatus":"Operating"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"EPARegion":"08",
+"SourceID":"CO0000000800100004",
+"FacilityName":"SUNCOR - COMMERCE CITY REFINERY EAST PLA",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"800223697",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Major Emissions",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80078",
+"Longitude":"-104.94426",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"2911",
+"NAICS":"324110",
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"80",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"Y",
+"FacilityStatus":"Permanently Closed"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"CEDRI",
+"EPARegion":"08",
+"SourceID":"CEDRI124309",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80488",
+"Longitude":"-104.94298",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":"17630",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"CEDRI",
+"EPARegion":"08",
+"SourceID":"CEDRI90041",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80488",
+"Longitude":"-104.94298",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":"17630",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"EIS",
+"EPARegion":"08",
+"SourceID":"1099511",
+"FacilityName":"SUNCOR ENERGY - DENVER REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.802789",
+"Longitude":"-104.9475",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"324110",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION-PHOTO",
+"RefPointDesc":"CENTER OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"50",
+"AccuracyScore":"50",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"EIS",
+"EPARegion":"08",
+"SourceID":"1102711",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80078",
+"Longitude":"-104.94426",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"324110",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION-PHOTO",
+"RefPointDesc":"CENTER OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"80",
+"AccuracyScore":"80",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"GHGRP",
+"EPARegion":"08",
+"SourceID":"1007923",
+"FacilityName":"SUNCOR ENERGY (USA) COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Supplier, Direct Emitter",
+"Areas":"General Stationary Fuel Combustion, Hydrogen Production, Petroleum Refining, Petroleum Product Supply",
+"ExpDate":null,
+"Latitude":null,
+"Longitude":null,
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":null,
+"SIC":null,
+"NAICS":"324110",
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Reporting Year 2023:  Emitter - Reporting and meeting Verification requirements.  Supplier - Reporting and meeting Verification requirements."
+}
+,{
+"Statute":"CAA",
+"EPASystem":"RMP",
+"EPARegion":"08",
+"SourceID":"100000119347",
+"FacilityName":"COLORADO REFINING COMPANY",
+"FacilityStreet":"5800 BRIGHTON BLVD.",
+"FacilityCity":"COMMERCE CITY CO",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.808597",
+"Longitude":"-104.948034",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"32411 48691",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"UNKNOWN",
+"RefPointDesc":"ADMINISTRATIVE BUILDING",
+"Scale":null,
+"AccuracyValue":"1",
+"AccuracyScore":"17400",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"RMP",
+"EPARegion":"08",
+"SourceID":"100000051971",
+"FacilityName":"SEUSA COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD.",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.805556",
+"Longitude":"-104.944444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"32411",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION-PHOTO",
+"RefPointDesc":"PLANT ENTRANCE (GENERAL)",
+"Scale":"24000",
+"AccuracyValue":"25",
+"AccuracyScore":"25",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CERCLA",
+"EPASystem":"SEMS",
+"EPARegion":"08",
+"SourceID":"COD060627189",
+"FacilityName":"CONOCO INC",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":null,
+"FacilityCountyName":null,
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":null,
+"Longitude":null,
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":null,
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"CO0001147",
+"FacilityName":"SUNCOR ENERGY (USA) INC - COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Major: NPDES Individual Permit",
+"Areas":null,
+"ExpDate":"04/30/2029",
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"2911",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":"Facility/Station Building Entrance or Street Address",
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Effective"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR03I690",
+"FacilityName":"SUNCOR ENERGY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"06/30/2012",
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"1629 2911",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"25",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COG604005",
+"FacilityName":"COMMERCE CITY PIPELINE TESTING",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"ADAMS COUNTY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"12/31/2012",
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"1629",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"25",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COS000009",
+"FacilityName":"SUNCOR ENERGY (USA) INC",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022-3612",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: NPDES Individual Permit",
+"Areas":"Industrial Stormwater",
+"ExpDate":"10/31/2017",
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"2911",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR03I605",
+"FacilityName":"SUNCOR ENERGY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"06/30/2012",
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"1629 2911",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"25",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COG600174",
+"FacilityName":"SUNCOR ENERGY (U.S.A.), INC.",
+"FacilityStreet":"5801 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"07/31/2006",
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"4922",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"Unknown",
+"RefPointDesc":"Facility/Station Building Entrance or Street Address",
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COU000352",
+"FacilityName":"COLORADO REFINING COMPANY",
+"FacilityStreet":"5800 BRIGHTON BOULEVARD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: Unpermitted Facility",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.804887",
+"Longitude":"-104.942973",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"EP313",
+"EPASystem":"TRI",
+"EPARegion":"8",
+"SourceID":"80022CNCDN5801B",
+"FacilityName":"SUNCOR ENERGY COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Toxics Release Inventory",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80488",
+"Longitude":"-104.94298",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"2911 4231 5171",
+"NAICS":"324110 424710",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"ADDRESS MATCHING-HOUSE NUMBER",
+"RefPointDesc":"ENTRANCE POINT OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"50",
+"AccuracyScore":"50",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Last Reported for 2024"
+}
+,{
+"Statute":"EP313",
+"EPASystem":"TRI",
+"EPARegion":"8",
+"SourceID":"80022CLRDR5800B",
+"FacilityName":"COLORADO REFINING CO",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Toxics Release Inventory",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80488",
+"Longitude":"-104.94298",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"2911",
+"NAICS":"324110",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"ADDRESS MATCHING-HOUSE NUMBER",
+"RefPointDesc":"ENTRANCE POINT OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"50",
+"AccuracyScore":"50",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Last Reported for 2004"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"08",
+"SourceID":"COD060627189",
+"FacilityName":"SUNCOR ENERGY (USA) INC - COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"LQG, Legacy TSDF",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.803333",
+"Longitude":"-104.945556",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"32411",
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active (HPA  )"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"08",
+"SourceID":"COT090011420",
+"FacilityName":"HUXTABLE-HAMMOND CO INC",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Other",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.798717",
+"Longitude":"-104.951011",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Address Geocode",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Inactive (     )"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"08",
+"SourceID":"COD000109975",
+"FacilityName":"SUNCOR ENERGY (USA) INC EAST PLANT",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Other",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.800833",
+"Longitude":"-104.945277",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"32411",
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active (H A  )"
+}
+,{
+"Statute":"TSCA",
+"EPASystem":"TSCA",
+"EPARegion":"08",
+"SourceID":"TSCA7016",
+"FacilityName":"SUNCOR ENERGY (USA) COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.805556",
+"Longitude":"-104.944444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":"17630",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"TSCA",
+"EPASystem":"TSCA",
+"EPARegion":"08",
+"SourceID":"TSCA10144880",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"FacilityStreet":"5800 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80488",
+"Longitude":"-104.94298",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":"17630",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"TSCA",
+"EPASystem":"TSCA",
+"EPARegion":"08",
+"SourceID":"100608156",
+"FacilityName":"SUNCOR ENERGY (USA) COMMERCE CITY REFINERY",
+"FacilityStreet":"5801 BRIGHTON BLVD",
+"FacilityCity":"COMMERCE CITY",
+"FacilityState":"CO",
+"FacilityZip":"80022",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80488",
+"Longitude":"-104.94298",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":"17630",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+]
+,
+"SystemExtractDates":{
+"Dates":[
+{
+"EPASystem":"ICIS-Air",
+"SystemExtractDate":"12/11/2026"
+}
+,{
+"EPASystem":"ICIS-NPDES",
+"SystemExtractDate":"12/11/2026"
+}
+,{
+"EPASystem":"RCRAInfo",
+"SystemExtractDate":"12/11/2026"
+}
+,{
+"EPASystem":"SDWIS",
+"SystemExtractDate":"10/07/2026"
+}
+]
+}
+,
+"EnforcementComplianceSummaries":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate3Yr":"01/01/2024",
+"StartDate5Yr":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CERCLA",
+"StartDate3Yr":null,
+"StartDate5Yr":null,
+"EndDate":null
+}
+,{
+"Program":"CWA",
+"StartDate3Yr":"07/01/2023",
+"StartDate5Yr":"12/12/2021",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"EPCRA",
+"StartDate3Yr":null,
+"StartDate5Yr":null,
+"EndDate":null
+}
+,{
+"Program":"RCRA",
+"StartDate3Yr":"01/01/2024",
+"StartDate5Yr":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Summaries":[
+{
+"Statute":"CAA",
+"Inspections":"3",
+"LastInspection":"05/20/2024",
+"CurrentStatus":"High Priority Violation",
+"QtrsInNC":"12",
+"QtrsInSNC":"12",
+"InformalActions":"5",
+"FormalActions":"2",
+"Cases":"1",
+"TotalPenalties":"$2,245,200",
+"TotalCasePenalties":"$27,000"
+}
+,{
+"Statute":"CERCLA",
+"Inspections":null,
+"LastInspection":null,
+"CurrentStatus":null,
+"QtrsInNC":null,
+"QtrsInSNC":null,
+"InformalActions":null,
+"FormalActions":null,
+"Cases":"1",
+"TotalPenalties":null,
+"TotalCasePenalties":"$8,000"
+}
+,{
+"Statute":"CWA",
+"Inspections":null,
+"LastInspection":"06/24/2021",
+"CurrentStatus":"Significant/Category I Noncompliance",
+"QtrsInNC":"12",
+"QtrsInSNC":"9",
+"InformalActions":"4",
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+,{
+"Statute":"EPCRA",
+"Inspections":"2",
+"LastInspection":"10/20/2023",
+"CurrentStatus":null,
+"QtrsInNC":null,
+"QtrsInSNC":null,
+"InformalActions":null,
+"FormalActions":null,
+"Cases":"1",
+"TotalPenalties":null,
+"TotalCasePenalties":"$25,000"
+}
+,{
+"Statute":"RCRA",
+"Inspections":"4",
+"LastInspection":"12/11/2025",
+"CurrentStatus":"Violation",
+"QtrsInNC":"12",
+"QtrsInSNC":"0",
+"InformalActions":null,
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+]
+}
+,
+"NAICS":{
+"Sources":[
+{
+"NAICSCodes":[
+{
+"SourceID":"100000051971",
+"EPASystem":"RMP",
+"NAICSCode":"32411",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"100000119347",
+"EPASystem":"RMP",
+"NAICSCode":"32411",
+"NAICSDesc":"Petroleum Refineries"
+}
+,{
+"SourceID":"100000119347",
+"EPASystem":"RMP",
+"NAICSCode":"48691",
+"NAICSDesc":"Pipeline Transportation of Refined Petroleum Products"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"1007923",
+"EPASystem":"GHGRP",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"1099511",
+"EPASystem":"EIS",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"1102711",
+"EPASystem":"EIS",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"80022CLRDR5800B",
+"EPASystem":"TRI",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"80022CNCDN5801B",
+"EPASystem":"TRI",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"EPASystem":"TRI",
+"NAICSCode":"424710",
+"NAICSDesc":"Petroleum Bulk Stations and Terminals"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+,{
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"NAICSCode":"424710",
+"NAICSDesc":"Petroleum Bulk Stations and Terminals"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"CO0000000800100004",
+"EPASystem":"ICIS-Air",
+"NAICSCode":"324110",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"COD000109975",
+"EPASystem":"RCRAInfo",
+"NAICSCode":"32411",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"NAICSCode":"32411",
+"NAICSDesc":"Petroleum Refineries"
+}
+]
+}
+]
+}
+,
+"SBEEventTotals":{
+}
+,
+"SIC":{
+"Sources":[
+{
+"SICCodes":[
+{
+"SourceID":"80022CLRDR5800B",
+"EPASystem":"TRI",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"80022CNCDN5801B",
+"EPASystem":"TRI",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"EPASystem":"TRI",
+"SICCode":"4231",
+"SICDesc":"Trucking Terminal Facilities"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"EPASystem":"TRI",
+"SICCode":"5171",
+"SICDesc":"Petroleum Bulk Stations & Terminals"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+,{
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"SICCode":"5171",
+"SICDesc":"Petroleum Bulk Stations & Terminals"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"CO0000000800100004",
+"EPASystem":"ICIS-Air",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"CO0001147",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COG600174",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"4922",
+"SICDesc":"Natural Gas Transmission"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COG604005",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"1629",
+"SICDesc":"Heavy Construction"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COR03I605",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"1629",
+"SICDesc":"Heavy Construction"
+}
+,{
+"SourceID":"COR03I605",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COR03I690",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"1629",
+"SICDesc":"Heavy Construction"
+}
+,{
+"SourceID":"COR03I690",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COS000009",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"2911",
+"SICDesc":"Petroleum Refining"
+}
+]
+}
+]
+}
+,
+"EffluentGuidelines":{
+}
+,
+"InspectionEnforcementSummary":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"12/12/2021",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Source":[
+{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100003",
+"InspectionCount":"2",
+"DateLastInspection":"05/20/2024",
+"FormalEnfActCount":"2",
+"TotalPenalties":"$2,245,200"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100004",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"CO0001147",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COG600174",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COG604005",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR03I605",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR03I690",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COS000009",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COU000352",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"ICIS",
+"SourceID":"08-2019-0069",
+"InspectionCount":null,
+"DateLastInspection":null,
+"FormalEnfActCount":"1",
+"TotalPenalties":"$10,000"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"COD000109975",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"COD060627189",
+"InspectionCount":"4",
+"DateLastInspection":"12/11/2025",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"COT090011420",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+]
+}
+,
+"ComplianceHistory":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CERCLA",
+"StartDate":null,
+"EndDate":null
+}
+,{
+"Program":"EPCRA",
+"StartDate":null,
+"EndDate":null
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Inspection":[
+{
+"Statute":"CAA",
+"SourceID":"24270",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"112(r)(7) Inspection",
+"LeadAgency":"EPA",
+"Date":"10/20/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FCAA20247265"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"10/06/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Fail Pollutants:  TOTAL PARTICULATE MATTER, VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000302261"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"09/02/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pending Pollutants:  PARTICULATE MATTER < 10 UM, PARTICULATE MATTER < 2.5 UM",
+"CompMonitorID":"CO000A0000080010000302258"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/01/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000302143"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/01/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000302144"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/01/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 09/01/2026 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000302145"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/01/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 09/01/2026 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000302146"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"08/04/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302147"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"06/04/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302149"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"01/05/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302148"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"10/23/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000302141"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"09/30/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  Carbon monoxide, NITROGEN OXIDES, Sulfur dioxide, VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000302175"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/03/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 09/03/2025 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000302008"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/29/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000302006"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/29/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000302004"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/28/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 08/28/2025 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000302007"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"08/19/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000302140"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"07/22/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  PARTICULATE MATTER < 10 UM, PARTICULATE MATTER < 2.5 UM",
+"CompMonitorID":"CO000A0000080010000302118"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"06/02/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302184"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"06/02/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302068"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"04/28/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302090"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"11/22/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000302024"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"EPA",
+"Date":"10/23/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FCAA20258674"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"09/20/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  NITROGEN OXIDES",
+"CompMonitorID":"CO000A0000080010000302012"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"09/11/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  PARTICULATE MATTER < 10 UM, PARTICULATE MATTER < 2.5 UM",
+"CompMonitorID":"CO000A0000080010000302011"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/31/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 08/31/2024 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301881"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/31/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 08/31/2024 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301880"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/31/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 08/31/2024 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000302009"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/30/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301878"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/30/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000302005"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/30/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301879"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"05/20/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000302064"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"05/20/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000301877"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"04/11/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  NITROGEN OXIDES, NITROGEN OXIDES NO2",
+"CompMonitorID":"CO000A0000080010000301973"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"03/13/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  Carbon monoxide, NITROGEN OXIDES NO2, Sulfur dioxide, TOTAL HYDROCARBONS, VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000301970"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"11/09/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  NITROGEN OXIDES NO2",
+"CompMonitorID":"CO000A0000080010000301935"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"EPA",
+"Date":"10/23/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FCAA20247426"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"10/03/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 10/03/2023 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301768"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"10/03/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301767"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"10/03/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301761"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"10/02/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 10/02/2023 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301765"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"08/24/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301869"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"07/21/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  N/A Pollutants:  PARTICULATE MATTER < 10 UM",
+"CompMonitorID":"CO000A0000080010000301865"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"06/26/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000301942"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"06/26/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000301864"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"04/11/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pending",
+"CompMonitorID":"CO000A0000080010000301860"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"03/29/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  Sulfur dioxide",
+"CompMonitorID":"CO000A0000080010000301830"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"12/16/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000301808"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"12/15/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  N/A Pollutants:  PARTICULATE MATTER < 10 UM",
+"CompMonitorID":"CO000A0000080010000301806"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"12/13/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000301807"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"12/12/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000301802"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"10/03/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 10/03/2022 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301764"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/30/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301762"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"09/07/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301772"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"09/07/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301773"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/01/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301615"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"09/01/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010000301616"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/31/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 08/31/2022 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301634"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"08/31/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 08/31/2022 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010000301633"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"07/11/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000301613"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE On-Site",
+"LeadAgency":"State",
+"Date":"07/11/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010000301763"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"07/06/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  VOLATILE ORGANIC COMPOUNDS (VOCS)",
+"CompMonitorID":"CO000A0000080010000301758"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"05/15/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301726"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"05/09/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301725"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"02/14/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301695"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"02/14/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass",
+"CompMonitorID":"CO000A0000080010000301694"
+}
+,{
+"Statute":"CERCLA",
+"SourceID":"24270",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Evaluation",
+"LeadAgency":"EPA",
+"Date":"10/20/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FCERCLA20247312"
+}
+,{
+"Statute":"EPCRA",
+"SourceID":"24270",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Data Quality",
+"LeadAgency":"EPA",
+"Date":"10/20/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FEPCRA20247299"
+}
+,{
+"Statute":"EPCRA",
+"SourceID":"24270",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Data Quality",
+"LeadAgency":"EPA",
+"Date":"10/20/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FEPCRA20247290"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Corrective Action Compliance Evaluation",
+"LeadAgency":"State",
+"Date":"05/22/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"130"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Operation And Maintenance Inspection",
+"LeadAgency":"State",
+"Date":"12/11/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"015"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Corrective Action Compliance Evaluation",
+"LeadAgency":"State",
+"Date":"06/21/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"030"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Focused Compliance Inspection",
+"LeadAgency":"State",
+"Date":"10/18/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"060"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"ICIS",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Oversight",
+"LeadAgency":"EPA",
+"Date":"09/29/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000F1603839"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"State",
+"Date":"09/29/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"Violations Or Compliance Issues Were Found",
+"CompMonitorID":"120"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Compliance Evaluation Inspection",
+"LeadAgency":"EPA",
+"Date":"09/29/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"001"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Corrective Action Compliance Evaluation",
+"LeadAgency":"State",
+"Date":"05/20/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"130"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"EPASystem":"RCRAInfo",
+"ActivityType":null,
+"InspectionType":"Operation And Maintenance Inspection",
+"LeadAgency":"State",
+"Date":"05/04/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":"No Violations Or Compliance Issues Were Found",
+"CompMonitorID":"115"
+}
+]
+}
+,
+"ComplianceSummary":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"01/01/2024",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"07/01/2023",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"01/01/2024",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Source":[
+{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"CurrentSNC":"Yes",
+"Description":"Unaddressed-State",
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"12"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100004",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"CO0001147",
+"CurrentSNC":"Yes",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"12"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COG600174",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COG604005",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR03I605",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR03I690",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COS000009",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"4"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COU000352",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD000109975",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD060627189",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"12"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COT090011420",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"0"
+}
+]
+}
+,
+"CWA3YrCompliance":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"CO0001147",
+"Qtr1Status":"Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"Violation Identified",
+"Qtr4Status":"Violation Identified",
+"Qtr5Status":"Violation Identified",
+"Qtr6Status":"Violation Identified",
+"Qtr7Status":"Violation Identified",
+"Qtr8Status":"Significant/Category I Noncompliance",
+"Qtr9Status":"Significant/Category I Noncompliance",
+"Qtr10Status":"Significant/Category I Noncompliance",
+"Qtr11Status":"Significant/Category I Noncompliance",
+"Qtr12Status":"Significant/Category I Noncompliance",
+"Qtr13Status":"Violation Identified"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COG600174",
+"Qtr1Status":"Terminated Permit",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COG604005",
+"Qtr1Status":"Terminated Permit",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR03I605",
+"Qtr1Status":"Terminated Permit",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR03I690",
+"Qtr1Status":"Terminated Permit",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COS000009",
+"Qtr1Status":"Significant/Category I Noncompliance",
+"Qtr2Status":"Significant/Category I Noncompliance",
+"Qtr3Status":"Significant/Category I Noncompliance",
+"Qtr4Status":"Significant/Category I Noncompliance",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"Unknown",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COU000352",
+"Qtr1Status":"Not Applicable",
+"Qtr2Status":"Not Applicable",
+"Qtr3Status":"Not Applicable",
+"Qtr4Status":"Not Applicable",
+"Qtr5Status":"Not Applicable",
+"Qtr6Status":"Not Applicable",
+"Qtr7Status":"Not Applicable",
+"Qtr8Status":"Not Applicable",
+"Qtr9Status":"Not Applicable",
+"Qtr10Status":"Not Applicable",
+"Qtr11Status":"Not Applicable",
+"Qtr12Status":"Not Applicable",
+"Qtr13Status":"Not Applicable"
+}
+]
+}
+]
+}
+,
+"CWARNCCompliance":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"CO0001147",
+"Qtr1Status":"Reportable Noncompliance",
+"Qtr2Status":null,
+"Qtr3Status":"Other Violation",
+"Qtr4Status":"Other Violation",
+"Qtr5Status":"Reportable Noncompliance",
+"Qtr6Status":"Reportable Noncompliance",
+"Qtr7Status":"Reportable Noncompliance",
+"Qtr8Status":"Effluent - Non-monthly Average Limit",
+"Qtr9Status":"Compliance/Permit Schedule - Violations",
+"Qtr10Status":"Compliance/Permit Schedule - Violations",
+"Qtr11Status":"Compliance/Permit Schedule - Violations",
+"Qtr12Status":"Compliance/Permit Schedule - Violations"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COG600174",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COG604005",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR03I605",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR03I690",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COS000009",
+"Qtr1Status":"Failure to Report DMR - Not Received",
+"Qtr2Status":"Failure to Report DMR - Not Received",
+"Qtr3Status":"Failure to Report DMR - Not Received",
+"Qtr4Status":"Failure to Report DMR - Not Received",
+"Qtr5Status":"Resolved",
+"Qtr6Status":"Undetermined",
+"Qtr7Status":"Undetermined",
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COU000352",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+]
+}
+,
+"CWA3YrD80D90Counts":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"CO0001147",
+"MissingLate":"MISSING",
+"Qtr1Count":null,
+"Qtr2Count":null,
+"Qtr3Count":null,
+"Qtr4Count":null,
+"Qtr5Count":null,
+"Qtr6Count":null,
+"Qtr7Count":null,
+"Qtr8Count":null,
+"Qtr9Count":null,
+"Qtr10Count":"2",
+"Qtr11Count":null,
+"Qtr12Count":null,
+"Qtr13Count":null
+}
+]
+}
+]
+}
+,
+"CWAEffluentComplianceEXP":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026",
+"Mnth1Start":"07/01/2023",
+"Mnth1End":"07/31/2023",
+"Mnth2Start":"08/01/2023",
+"Mnth2End":"08/31/2023",
+"Mnth3Start":"09/01/2023",
+"Mnth3End":"09/30/2023",
+"Mnth4Start":"10/01/2023",
+"Mnth4End":"10/31/2023",
+"Mnth5Start":"11/01/2023",
+"Mnth5End":"11/30/2023",
+"Mnth6Start":"12/01/2023",
+"Mnth6End":"12/31/2023",
+"Mnth7Start":"01/01/2024",
+"Mnth7End":"01/31/2024",
+"Mnth8Start":"02/01/2024",
+"Mnth8End":"02/29/2024",
+"Mnth9Start":"03/01/2024",
+"Mnth9End":"03/31/2024",
+"Mnth10Start":"04/01/2024",
+"Mnth10End":"04/30/2024",
+"Mnth11Start":"05/01/2024",
+"Mnth11End":"05/31/2024",
+"Mnth12Start":"06/01/2024",
+"Mnth12End":"06/30/2024",
+"Mnth13Start":"07/01/2024",
+"Mnth13End":"07/31/2024",
+"Mnth14Start":"08/01/2024",
+"Mnth14End":"08/31/2024",
+"Mnth15Start":"09/01/2024",
+"Mnth15End":"09/30/2024",
+"Mnth16Start":"10/01/2024",
+"Mnth16End":"10/31/2024",
+"Mnth17Start":"11/01/2024",
+"Mnth17End":"11/30/2024",
+"Mnth18Start":"12/01/2024",
+"Mnth18End":"12/31/2024",
+"Mnth19Start":"01/01/2025",
+"Mnth19End":"01/31/2025",
+"Mnth20Start":"02/01/2025",
+"Mnth20End":"02/28/2025",
+"Mnth21Start":"03/01/2025",
+"Mnth21End":"03/31/2025",
+"Mnth22Start":"04/01/2025",
+"Mnth22End":"04/30/2025",
+"Mnth23Start":"05/01/2025",
+"Mnth23End":"05/31/2025",
+"Mnth24Start":"06/01/2025",
+"Mnth24End":"06/30/2025",
+"Mnth25Start":"07/01/2025",
+"Mnth25End":"07/31/2025",
+"Mnth26Start":"08/01/2025",
+"Mnth26End":"08/31/2025",
+"Mnth27Start":"09/01/2025",
+"Mnth27End":"09/30/2025",
+"Mnth28Start":"10/01/2025",
+"Mnth28End":"10/31/2025",
+"Mnth29Start":"11/01/2025",
+"Mnth29End":"11/30/2025",
+"Mnth30Start":"12/01/2025",
+"Mnth30End":"12/31/2025",
+"Mnth31Start":"01/01/2026",
+"Mnth31End":"01/31/2026",
+"Mnth32Start":"02/01/2026",
+"Mnth32End":"02/28/2026",
+"Mnth33Start":"03/01/2026",
+"Mnth33End":"03/31/2026",
+"Mnth34Start":"04/01/2026",
+"Mnth34End":"04/30/2026",
+"Mnth35Start":"05/01/2026",
+"Mnth35End":"05/31/2026",
+"Mnth36Start":"06/01/2026",
+"Mnth36End":"06/30/2026",
+"Mnth37Start":"07/01/2026",
+"Mnth37End":"07/31/2026",
+"Mnth38Start":"08/01/2026",
+"Mnth38End":"08/31/2026",
+"Mnth39Start":"09/01/2026",
+"Mnth39End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Parameters":[
+{
+"SourceID":"CO0001147",
+"ParameterCode":"34030",
+"ParameterName":"Benzene",
+"DischargePoint":"002 - B",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":"40%",
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":"JAN 40%",
+"Mnth8Status":null,
+"Mnth8Value":"FEB",
+"Mnth9Status":null,
+"Mnth9Value":"MAR",
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"03582",
+"ParameterName":"Oil and grease",
+"DischargePoint":"006 - B",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":"R",
+"Qtr8Value":"137%",
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":"R",
+"Mnth22Value":"APR 137%",
+"Mnth23Status":"R",
+"Mnth23Value":"MAY 110%",
+"Mnth24Status":null,
+"Mnth24Value":"JUN",
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00530",
+"ParameterName":"Solids, total suspended",
+"DischargePoint":"006 - B",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"Mthly",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":"3%",
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":"APR",
+"Mnth23Status":null,
+"Mnth23Value":"MAY 3%",
+"Mnth24Status":null,
+"Mnth24Value":"JUN",
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00530",
+"ParameterName":"Solids, total suspended",
+"DischargePoint":"006 - B",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":"42%",
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":"APR",
+"Mnth23Status":null,
+"Mnth23Value":"MAY 42%",
+"Mnth24Status":null,
+"Mnth24Value":"JUN",
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"03582",
+"ParameterName":"Oil and grease",
+"DischargePoint":"007 - B",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":"85%",
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":"70%",
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":"JUL",
+"Mnth26Status":null,
+"Mnth26Value":"AUG 21%",
+"Mnth27Status":null,
+"Mnth27Value":"SEP 85%",
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":"APR",
+"Mnth35Status":null,
+"Mnth35Value":"MAY 70%",
+"Mnth36Status":null,
+"Mnth36Value":"JUN",
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"03582",
+"ParameterName":"Oil and grease",
+"DischargePoint":"008 - B",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":"180%",
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":"JAN",
+"Mnth32Status":null,
+"Mnth32Value":"FEB",
+"Mnth33Status":null,
+"Mnth33Value":"MAR 180%",
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00978",
+"ParameterName":"Arsenic, total recoverable",
+"DischargePoint":"020 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"Mthly",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":"14%",
+"Qtr9Status":null,
+"Qtr9Value":"14%",
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":"APR",
+"Mnth23Status":null,
+"Mnth23Value":"MAY 14%",
+"Mnth24Status":null,
+"Mnth24Value":"JUN",
+"Mnth25Status":null,
+"Mnth25Value":"JUL",
+"Mnth26Status":null,
+"Mnth26Value":"AUG",
+"Mnth27Status":null,
+"Mnth27Value":"SEP 14%",
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00718",
+"ParameterName":"Cyanide, weak acid, dissociable",
+"DischargePoint":"020 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":"18%",
+"Qtr8Status":"R",
+"Qtr8Value":"160%",
+"Qtr9Status":"R",
+"Qtr9Value":"100%",
+"Qtr10Status":"R",
+"Qtr10Value":"140%",
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":"JAN",
+"Mnth20Status":null,
+"Mnth20Value":"FEB 18%",
+"Mnth21Status":null,
+"Mnth21Value":"MAR",
+"Mnth22Status":null,
+"Mnth22Value":"APR",
+"Mnth23Status":null,
+"Mnth23Value":"MAY",
+"Mnth24Status":"R",
+"Mnth24Value":"JUN 160%",
+"Mnth25Status":null,
+"Mnth25Value":"JUL",
+"Mnth26Status":"R",
+"Mnth26Value":"AUG 100%",
+"Mnth27Status":null,
+"Mnth27Value":"SEP",
+"Mnth28Status":"R",
+"Mnth28Value":"OCT 140%",
+"Mnth29Status":"R",
+"Mnth29Value":"NOV 140%",
+"Mnth30Status":null,
+"Mnth30Value":"DEC",
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00640",
+"ParameterName":"Nitrogen, inorganic total",
+"DischargePoint":"020 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":"40%",
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":"APR",
+"Mnth11Status":null,
+"Mnth11Value":"MAY 20%",
+"Mnth12Status":null,
+"Mnth12Value":"JUN 40%",
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00300",
+"ParameterName":"Oxygen, dissolved [DO]",
+"DischargePoint":"020 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":"20%",
+"Qtr5Status":null,
+"Qtr5Value":"20%",
+"Qtr6Status":null,
+"Qtr6Value":"40%",
+"Qtr7Status":null,
+"Qtr7Value":"40%",
+"Qtr8Status":null,
+"Qtr8Value":"20%",
+"Qtr9Status":null,
+"Qtr9Value":"40%",
+"Qtr10Status":null,
+"Qtr10Value":"60%",
+"Qtr11Status":null,
+"Qtr11Value":"60%",
+"Qtr12Status":null,
+"Qtr12Value":"60%",
+"Qtr13Status":null,
+"Qtr13Value":"40%",
+"Qtr13Value":"40%",
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":"APR",
+"Mnth11Status":null,
+"Mnth11Value":"MAY 20%",
+"Mnth12Status":null,
+"Mnth12Value":"JUN 20%",
+"Mnth13Status":null,
+"Mnth13Value":"JUL 20%",
+"Mnth14Status":null,
+"Mnth14Value":"AUG 20%",
+"Mnth15Status":null,
+"Mnth15Value":"SEP 20%",
+"Mnth16Status":null,
+"Mnth16Value":"OCT 40%",
+"Mnth17Status":null,
+"Mnth17Value":"NOV 40%",
+"Mnth18Status":null,
+"Mnth18Value":"DEC 40%",
+"Mnth19Status":null,
+"Mnth19Value":"JAN 40%",
+"Mnth20Status":null,
+"Mnth20Value":"FEB 40%",
+"Mnth21Status":null,
+"Mnth21Value":"MAR 20%",
+"Mnth22Status":null,
+"Mnth22Value":"APR 20%",
+"Mnth23Status":null,
+"Mnth23Value":"MAY 20%",
+"Mnth24Status":null,
+"Mnth24Value":"JUN",
+"Mnth25Status":null,
+"Mnth25Value":"JUL 20%",
+"Mnth26Status":null,
+"Mnth26Value":"AUG 20%",
+"Mnth27Status":null,
+"Mnth27Value":"SEP 40%",
+"Mnth28Status":null,
+"Mnth28Value":"OCT 40%",
+"Mnth29Status":null,
+"Mnth29Value":"NOV 60%",
+"Mnth30Status":null,
+"Mnth30Value":"DEC 60%",
+"Mnth31Status":null,
+"Mnth31Value":"JAN 60%",
+"Mnth32Status":null,
+"Mnth32Value":"FEB 40%",
+"Mnth33Status":null,
+"Mnth33Value":"MAR 40%",
+"Mnth34Status":null,
+"Mnth34Value":"APR 60%",
+"Mnth35Status":null,
+"Mnth35Value":"MAY",
+"Mnth36Status":null,
+"Mnth36Value":"JUN 20%",
+"Mnth37Status":null,
+"Mnth37Value":"JUL 20%",
+"Mnth38Status":null,
+"Mnth38Value":"AUG 40%",
+"Mnth39Status":null,
+"Mnth39Value":"SEP 40%"
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"81020",
+"ParameterName":"Sulfate",
+"DischargePoint":"020 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"Mthly",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":"18%",
+"Qtr5Status":null,
+"Qtr5Value":"6%",
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":"APR",
+"Mnth11Status":null,
+"Mnth11Value":"MAY",
+"Mnth12Status":null,
+"Mnth12Value":"JUN 18%",
+"Mnth13Status":null,
+"Mnth13Value":"JUL 6%",
+"Mnth14Status":null,
+"Mnth14Value":"AUG 0%",
+"Mnth15Status":null,
+"Mnth15Value":"SEP",
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"TTP3B",
+"ParameterName":"TU Static Renewal 7-Day Chronic Ceriodaphnia dubia",
+"DischargePoint":"020 - X",
+"MonitoringLocation":"See Comments",
+"MeasurementType":"Neither",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":"71%",
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":"90%",
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":"JAN",
+"Mnth20Status":null,
+"Mnth20Value":"FEB",
+"Mnth21Status":null,
+"Mnth21Value":"MAR 71%",
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":"APR",
+"Mnth35Status":null,
+"Mnth35Value":"MAY 90%",
+"Mnth36Status":null,
+"Mnth36Value":"JUN",
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"00010",
+"ParameterName":"Temperature, water deg. centigrade",
+"DischargePoint":"020 - A",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"NMth",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":"4%",
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":"6%",
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":"APR",
+"Mnth11Status":null,
+"Mnth11Value":"MAY",
+"Mnth12Status":null,
+"Mnth12Value":"JUN 4%",
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":"APR",
+"Mnth23Status":null,
+"Mnth23Value":"MAY 2%",
+"Mnth24Status":null,
+"Mnth24Value":"JUN 6%",
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+,{
+"SourceID":"CO0001147",
+"ParameterCode":"51911",
+"ParameterName":"Total PFOA and PFOS",
+"DischargePoint":"020 - Z",
+"MonitoringLocation":"Effluent Gross",
+"MeasurementType":"Mthly",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":"6%",
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":null,
+"Mnth20Status":null,
+"Mnth20Value":null,
+"Mnth21Status":null,
+"Mnth21Value":null,
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":"JAN",
+"Mnth32Status":null,
+"Mnth32Value":"FEB 6%",
+"Mnth33Status":null,
+"Mnth33Value":"MAR",
+"Mnth34Status":null,
+"Mnth34Value":null,
+"Mnth35Status":null,
+"Mnth35Value":null,
+"Mnth36Status":null,
+"Mnth36Value":null,
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+]
+}
+]
+}
+,
+"CWACSComplianceNew":{
+}
+,
+"CWAPSComplianceNew":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Violations":[
+{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073639",
+"ScheduleDate":"07/31/2024",
+"VioStartDate":"07/31/2024",
+"ScheduleEventDesc":"Facility Evaluation Plan",
+"NPDESViolationId":"3678504730",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"R",
+"RNCCategory":"2",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":"V",
+"Qtr5Value":"07/31/2024",
+"Qtr6Status":"V",
+"Qtr6Value":"--->",
+"Qtr7Status":"V",
+"Qtr7Value":"--->",
+"Qtr8Status":"V",
+"Qtr8Value":"--->",
+"Qtr9Status":"V",
+"Qtr9Value":"--->",
+"Qtr10Status":"V",
+"Qtr10Value":"--->",
+"Qtr11Status":"V",
+"Qtr11Value":"--->",
+"Qtr12Status":"V",
+"Qtr12Value":"--->",
+"Qtr13Status":"V",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073640",
+"ScheduleDate":"10/31/2024",
+"VioStartDate":"10/31/2024",
+"ScheduleEventDesc":"Implementation Schedule",
+"NPDESViolationId":"3680012549",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"2",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":"V",
+"Qtr6Value":"10/31/2024",
+"Qtr7Status":"V",
+"Qtr7Value":"--->",
+"Qtr8Status":"V",
+"Qtr8Value":"--->",
+"Qtr9Status":"V",
+"Qtr9Value":"--->",
+"Qtr10Status":"V",
+"Qtr10Value":"--->",
+"Qtr11Status":"V",
+"Qtr11Value":"--->",
+"Qtr12Status":"V",
+"Qtr12Value":"--->",
+"Qtr13Status":"V",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073641",
+"ScheduleDate":"01/31/2025",
+"VioStartDate":"01/31/2025",
+"ScheduleEventDesc":"Implementation Schedule",
+"NPDESViolationId":"3682089423",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"2",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":"V",
+"Qtr7Value":"01/31/2025",
+"Qtr8Status":"V",
+"Qtr8Value":"--->",
+"Qtr9Status":"V",
+"Qtr9Value":"--->",
+"Qtr10Status":"V",
+"Qtr10Value":"--->",
+"Qtr11Status":"V",
+"Qtr11Value":"--->",
+"Qtr12Status":"V",
+"Qtr12Value":"--->",
+"Qtr13Status":"V",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073666",
+"ScheduleDate":"04/30/2025",
+"VioStartDate":"04/30/2025",
+"ScheduleEventDesc":"Achieve Final Compliance With Emission or Discharge Limits",
+"NPDESViolationId":"3683183909",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"1",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":"S",
+"Qtr8Value":"04/30/2025",
+"Qtr9Status":"S",
+"Qtr9Value":"--->",
+"Qtr10Status":"S",
+"Qtr10Value":"--->",
+"Qtr11Status":"S",
+"Qtr11Value":"--->",
+"Qtr12Status":"S",
+"Qtr12Value":"--->",
+"Qtr13Status":"S",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073642",
+"ScheduleDate":"04/30/2025",
+"VioStartDate":"04/30/2025",
+"ScheduleEventDesc":"Achieve Final Compliance With Emission or Discharge Limits",
+"NPDESViolationId":"3683183906",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"1",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":"S",
+"Qtr8Value":"04/30/2025",
+"Qtr9Status":"S",
+"Qtr9Value":"--->",
+"Qtr10Status":"S",
+"Qtr10Value":"--->",
+"Qtr11Status":"S",
+"Qtr11Value":"--->",
+"Qtr12Status":"S",
+"Qtr12Value":"--->",
+"Qtr13Status":"S",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073638",
+"ScheduleDate":"04/30/2025",
+"VioStartDate":"04/30/2025",
+"ScheduleEventDesc":"Achieve Final Compliance With Emission or Discharge Limits",
+"NPDESViolationId":"3683688347",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"1",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":"S",
+"Qtr8Value":"04/30/2025",
+"Qtr9Status":"S",
+"Qtr9Value":"--->",
+"Qtr10Status":"S",
+"Qtr10Value":"--->",
+"Qtr11Status":"S",
+"Qtr11Value":"--->",
+"Qtr12Status":"S",
+"Qtr12Value":"--->",
+"Qtr13Status":"S",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073662",
+"ScheduleDate":"04/30/2025",
+"VioStartDate":"04/30/2025",
+"ScheduleEventDesc":"Achieve Final Compliance With Emission or Discharge Limits",
+"NPDESViolationId":"3683183908",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"1",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":"S",
+"Qtr8Value":"04/30/2025",
+"Qtr9Status":"S",
+"Qtr9Value":"--->",
+"Qtr10Status":"S",
+"Qtr10Value":"--->",
+"Qtr11Status":"S",
+"Qtr11Value":"--->",
+"Qtr12Status":"S",
+"Qtr12Value":"--->",
+"Qtr13Status":"S",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073634",
+"ScheduleDate":"04/30/2025",
+"VioStartDate":"04/30/2025",
+"ScheduleEventDesc":"Achieve Final Compliance With Emission or Discharge Limits",
+"NPDESViolationId":"3683183904",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"1",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":"S",
+"Qtr8Value":"04/30/2025",
+"Qtr9Status":"S",
+"Qtr9Value":"--->",
+"Qtr10Status":"S",
+"Qtr10Value":"--->",
+"Qtr11Status":"S",
+"Qtr11Value":"--->",
+"Qtr12Status":"S",
+"Qtr12Value":"--->",
+"Qtr13Status":"S",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073656",
+"ScheduleDate":"04/30/2026",
+"VioStartDate":"04/30/2026",
+"ScheduleEventDesc":"Implementation Schedule",
+"NPDESViolationId":"3689033335",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"S",
+"RNCCategory":"2",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":"V",
+"Qtr12Value":"04/30/2026",
+"Qtr13Status":"V",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073630",
+"ScheduleDate":"04/30/2026",
+"VioStartDate":"04/30/2026",
+"ScheduleEventDesc":"Inflow/Infiltration Report",
+"NPDESViolationId":"3689033333",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"R",
+"RNCCategory":"2",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":"V",
+"Qtr12Value":"04/30/2026",
+"Qtr13Status":"V",
+"Qtr13Value":"--->"
+}
+,{
+"SourceID":"CO0001147",
+"PermScheduleEventID":"3601073601",
+"ScheduleDate":"04/30/2026",
+"VioStartDate":"04/30/2026",
+"ScheduleEventDesc":"Study Results",
+"NPDESViolationId":"3689033332",
+"ViolationCode":"C40",
+"ViolationDesc":"Schedule Event unachieved and not reported",
+"EventTypeFlag":"R",
+"RNCCategory":"2",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":"V",
+"Qtr12Value":"04/30/2026",
+"Qtr13Status":"V",
+"Qtr13Value":"--->"
+}
+]
+}
+]
+}
+,
+"CWASECompliance":{
+}
+,
+"CWAEffluentALRExceedencesEXP":{
+}
+,
+"AirCompliance":{
+"Header":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+}
+,
+"Sources":[
+{
+"PermitHistory":{
+"SourceID":"CO0000000800100003",
+"Qtr1Status":"High Priority Violation",
+"Qtr2Status":"High Priority Violation",
+"Qtr3Status":"High Priority Violation",
+"Qtr4Status":"High Priority Violation",
+"Qtr5Status":"High Priority Violation",
+"Qtr6Status":"High Priority Violation",
+"Qtr7Status":"High Priority Violation",
+"Qtr8Status":"High Priority Violation",
+"Qtr9Status":"High Priority Violation",
+"Qtr10Status":"High Priority Violation",
+"Qtr11Status":"High Priority Violation",
+"Qtr12Status":"High Priority Violation"
+}
+,
+"HPVHistory":{
+"SourceID":"CO0000000800100003",
+"Qtr1Status":"Unaddressed-State",
+"Qtr2Status":"Unaddressed-State",
+"Qtr3Status":"Unaddressed-State",
+"Qtr4Status":"Unaddressed-State",
+"Qtr5Status":"Unaddressed-State",
+"Qtr6Status":"Unaddressed-State",
+"Qtr7Status":"Unaddressed-State",
+"Qtr8Status":"Unaddressed-State",
+"Qtr9Status":"Unaddressed-State",
+"Qtr10Status":"Unaddressed-State",
+"Qtr11Status":"Unaddressed-State",
+"Qtr12Status":"Unaddressed-State"
+}
+,
+"HPVProgramsPollutants":[
+{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAANSR, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"ADMIN, Carbon monoxide, VOLATILE ORGANIC COMPOUNDS (VOCS), OTHER, Hydrogen sulfide, VISIBLE EMISSIONS, NITROGEN OXIDES, Sulfur dioxide, FACIL",
+"Qtr1Status":"11/30/2022",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3603611763"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAANSR, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Carbon monoxide, VOLATILE ORGANIC COMPOUNDS (VOCS), Hydrogen sulfide, VISIBLE EMISSIONS, Sulfur dioxide",
+"Qtr1Status":"10/19/2021",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3603223291"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAANSR, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Carbon monoxide, Hydrogen sulfide, VISIBLE EMISSIONS, NITROGEN OXIDES, Sulfur dioxide, FACIL",
+"Qtr1Status":"09/28/2023",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3604230460"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Benzene",
+"Qtr1Status":"09/29/2011",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3400385689"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Carbon monoxide",
+"Qtr1Status":"06/09/2011",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3400385684"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Carbon monoxide, VISIBLE EMISSIONS, Sulfur dioxide",
+"Qtr1Status":"03/19/2009",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3400385677"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Sulfur dioxide",
+"Qtr1Status":"02/05/2012",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3400385692"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"Carbon monoxide, VOLATILE ORGANIC COMPOUNDS (VOCS), Sulfur dioxide",
+"Qtr1Status":"04/04/2010",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3400385681"
+}
+,{
+"SourceID":"CO0000000800100003",
+"ERPType":"HPV",
+"AirPrograms":"CAASIP",
+"AirPollutants":"Sulfur dioxide",
+"Qtr1Status":"08/20/2019",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"Agency":"CO",
+"ViolationActivityID":"3602062347"
+}
+]
+,
+"FRVProgramsPollutants":[
+{
+"SourceID":"CO0000000800100003",
+"ERPType":"FRV",
+"AirPrograms":"CAAMACT, CAANESH, CAANSPS, CAANSR, CAAPSD, CAASIP, CAATVP",
+"AirPollutants":"ADMIN, Carbon monoxide, Hydrogen sulfide, VISIBLE EMISSIONS, Sulfur dioxide, FACIL",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":"08/22/2024",
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null,
+"Agency":"CO",
+"ViolationActivityID":"3604647981"
+}
+]
+,
+"AFSPrograms":[
+]
+}
+,{
+"PermitHistory":{
+"SourceID":"CO0000000800100004",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"HPVHistory":{
+"SourceID":"CO0000000800100004",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+,
+"HPVProgramsPollutants":[
+]
+,
+"FRVProgramsPollutants":[
+]
+,
+"AFSPrograms":[
+]
+}
+]
+}
+,
+"BflmCompliance":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+,
+"Sources":[
+{
+"Status":{
+"SourceID":"CEDRI90041",
+"Qtr1Status":"No Exceedance Identified",
+"Qtr2Status":"No Exceedance Identified",
+"Qtr3Status":"No Exceedance Identified",
+"Qtr4Status":"No Exceedance Identified",
+"Qtr5Status":"No Exceedance Identified",
+"Qtr6Status":"No Exceedance Identified",
+"Qtr7Status":"No Exceedance Identified",
+"Qtr8Status":"No Exceedance Identified",
+"Qtr9Status":"No Exceedance Identified",
+"Qtr10Status":"No Exceedance Identified",
+"Qtr11Status":"No Exceedance Identified",
+"Qtr12Status":null
+}
+,
+"ProgramPollutants":[
+{
+"SourceID":"CEDRI90041",
+"Program":"Petroleum Refinery Sector Rule - Benzene Fenceline Monitoring",
+"Pollutant":"Benzene - Annual Average ���C",
+"Qtr1Value":"3",
+"Qtr2Value":"3",
+"Qtr3Value":"3",
+"Qtr4Value":"3",
+"Qtr5Value":"3",
+"Qtr6Value":"3",
+"Qtr7Value":"2",
+"Qtr8Value":"2",
+"Qtr9Value":"3",
+"Qtr10Value":"3",
+"Qtr11Value":"3",
+"Qtr12Value":null
+}
+]
+}
+]
+}
+,
+"RCRACompliance":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+,
+"Sources":[
+{
+"Status":{
+"SourceID":"COD000109975",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+]
+}
+,{
+"Status":{
+"SourceID":"COD060627189",
+"Qtr1Status":"Violation Identified",
+"Qtr2Status":"Violation",
+"Qtr3Status":"Violation",
+"Qtr4Status":"Violation",
+"Qtr5Status":"Violation",
+"Qtr6Status":"Violation",
+"Qtr7Status":"Violation",
+"Qtr8Status":"Violation",
+"Qtr9Status":"Violation",
+"Qtr10Status":"Violation",
+"Qtr11Status":"Violation",
+"Qtr12Status":"Violation"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+{
+"SourceID":"COD060627189",
+"ViolationType":"262.A",
+"Violation":"Generators - General",
+"Agency":"EPA",
+"Qtr1Status":"03/14/2018",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"RCRAViolReportURL":"https://echo.epa.gov/violation-report?p_id=COD060627189&p_viol_activity_location=CO&p_viol_seq=34&p_viol_determined_by_agency=E"
+}
+,{
+"SourceID":"COD060627189",
+"ViolationType":"262.B",
+"Violation":"Generators - Manifest",
+"Agency":"EPA",
+"Qtr1Status":"03/14/2018",
+"Qtr2Status":"--->",
+"Qtr3Status":"--->",
+"Qtr4Status":"--->",
+"Qtr5Status":"--->",
+"Qtr6Status":"--->",
+"Qtr7Status":"--->",
+"Qtr8Status":"--->",
+"Qtr9Status":"--->",
+"Qtr10Status":"--->",
+"Qtr11Status":"--->",
+"Qtr12Status":"--->",
+"RCRAViolReportURL":"https://echo.epa.gov/violation-report?p_id=COD060627189&p_viol_activity_location=CO&p_viol_seq=35&p_viol_determined_by_agency=E"
+}
+]
+}
+,{
+"Status":{
+"SourceID":"COT090011420",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+]
+}
+]
+}
+,
+"SDWISCompliance":{
+}
+,
+"Watersheds":{
+"WBD12s":[
+{
+"WBD12":"101900030204",
+"WBD12Name":"Sand Creek",
+"ICISWaterBodyNames":"SAND CREEK, SAND CREEK TO SOUTH PLATTE RIVER, UNNAMED TRIBUTARY TO SOUTH PLATTE RIVER",
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":null,
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+,{
+"WBD12":"101900030304",
+"WBD12Name":"Cherry Creek-South Platte River",
+"ICISWaterBodyNames":"CONSTRUCTED OUTLET STRUCTURE, MANUAL PUMPING OF ACCUMULATED STORMWATER, OUTLET FROM RETENTION STRUCTURE, SAND CREEK, SAND CREEK TO SOUTH PLATTE RIVER, STORMWATER RUNOFF FROM ASPHALT, UNNAMED TRIBUTARY TO SOUTH PLATTE RIVER, VARIOUS STATE WATERS",
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":null,
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+,{
+"WBD12":"101900030402",
+"WBD12Name":"City of Thornton-South Platte River",
+"ICISWaterBodyNames":"SAND CREEK, SAND CREEK TO SOUTH PLATTE RIVER, UNNAMED TRIBUTARY TO SOUTH PLATTE RIVER",
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":null,
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+]
+}
+,
+"AssessedWaters":{
+}
+,
+"Notices":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"12/12/2021",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Notice":[
+{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100003",
+"ActionType":"Notice of Violation",
+"LeadAgency":"State",
+"NoticeDate":"11/19/2025",
+"EnfIdentifier":"CO000A0000080010000302174",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100003",
+"ActionType":"Notice of Violation",
+"LeadAgency":"State",
+"NoticeDate":"01/09/2025",
+"EnfIdentifier":"CO000A0000080010000302059",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100003",
+"ActionType":"Notice of Violation",
+"LeadAgency":"EPA",
+"NoticeDate":"07/02/2024",
+"EnfIdentifier":"08-200265151",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100003",
+"ActionType":"Notice of Violation",
+"LeadAgency":"State",
+"NoticeDate":"06/01/2023",
+"EnfIdentifier":"CO000A0000080010000301863",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100003",
+"ActionType":"Notice of Violation",
+"LeadAgency":"State",
+"NoticeDate":"05/25/2022",
+"EnfIdentifier":"CO000A0000080010000301708",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"CO0001147",
+"ActionType":"Base Program - Letter of Violation/ Warning Letter",
+"LeadAgency":"State",
+"NoticeDate":"10/17/2025",
+"EnfIdentifier":"CO-20240939",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"CO0001147",
+"ActionType":"Base Program - Letter of Violation/ Warning Letter",
+"LeadAgency":"State",
+"NoticeDate":"08/15/2025",
+"EnfIdentifier":"CO-20240898",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"CO0001147",
+"ActionType":"Base Program - Letter of Violation/ Warning Letter",
+"LeadAgency":"State",
+"NoticeDate":"04/18/2025",
+"EnfIdentifier":"CO-20240563",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"CO0001147",
+"ActionType":"Base Program - Letter of Violation/ Warning Letter",
+"LeadAgency":"State",
+"NoticeDate":"10/18/2024",
+"EnfIdentifier":"CO-20240071",
+"OfficialFlag":"Y"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"COD060627189",
+"ActionType":"COMPLIANCE ADVISORY",
+"LeadAgency":"State",
+"NoticeDate":"09/29/2022",
+"EnfIdentifier":"12",
+"OfficialFlag":"N"
+}
+]
+}
+,
+"FormalActions":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Action":[
+{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"ActionType":"Administrative Order",
+"LeadAgency":"State",
+"ActionDate":"02/05/2024",
+"PenaltyAmount":"$0",
+"PenaltyDesc":null
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100003",
+"ActionType":"Administrative Order",
+"LeadAgency":"State",
+"ActionDate":"02/05/2024",
+"PenaltyAmount":"$2,245,200",
+"PenaltyDesc":null
+}
+]
+}
+,
+"ICISFormalActions":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CERCLA",
+"StartDate":null,
+"EndDate":null
+}
+,{
+"Program":"EPCRA",
+"StartDate":null,
+"EndDate":null
+}
+]
+,
+"Action":[
+{
+"StatuteCode":"CAA",
+"LawSectionCode":"112[R][7]",
+"CaseID":"08-2023-0131",
+"ActivityName":"SUNCOR ENERGY - DENVER REFINERY",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"SUNCOR ENERGY - DENVER REFINERY",
+"IssueDate":"08/17/2023",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/17/2023",
+"LatestSettlementEnteredDate":"08/17/2023",
+"FederalPenalty":"$27,000",
+"StateLocalPenalty":"$0",
+"SepCost":"$240,000",
+"CompActionCost":"$0"
+}
+,{
+"StatuteCode":"CERCLA",
+"LawSectionCode":"103A",
+"CaseID":"08-2023-0132",
+"ActivityName":"SUNCOR ENERGY - DENVER REFINERY",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"SUNCOR ENERGY - DENVER REFINERY",
+"IssueDate":"08/17/2023",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/17/2023",
+"LatestSettlementEnteredDate":"08/17/2023",
+"FederalPenalty":"$8,000",
+"StateLocalPenalty":"$0",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+,{
+"StatuteCode":"EPCRA",
+"LawSectionCode":"312",
+"CaseID":"08-2023-0133",
+"ActivityName":"SUNCOR ENERGY - DENVER REFINERY",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"SUNCOR ENERGY - DENVER REFINERY",
+"IssueDate":"08/17/2023",
+"NumberSettlements":"1",
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/17/2023",
+"LatestSettlementEnteredDate":"08/17/2023",
+"FederalPenalty":"$25,000",
+"StateLocalPenalty":"$0",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+,
+"CaseFormalActions":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CERCLA",
+"StartDate":null,
+"EndDate":null
+}
+,{
+"Program":"EPCRA",
+"StartDate":null,
+"EndDate":null
+}
+]
+,
+"Action":[
+{
+"DataSource":"I",
+"StatuteCode":"CAA",
+"LawSectionCode":"OTHER",
+"CaseID":"CO000A0000080010000301947",
+"ActivityID":"3603856090",
+"EPASystem":"ICIS-Air",
+"SourceID":"AIR/CO0000000800100003",
+"ActivityName":null,
+"LeadAgency":"State",
+"CaseType":"Administrative - Formal",
+"CaseName":null,
+"IssueDate":"02/05/2024",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"02/05/2024",
+"FederalPenalty":"$0",
+"StateLocalPenalty":"$2,245,200",
+"PenaltyAmountCollected":null,
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"CAA",
+"LawSectionCode":"OTHER",
+"CaseID":"CO000A0000080010000301948",
+"ActivityID":"3603856092",
+"EPASystem":"ICIS-Air",
+"SourceID":"AIR/CO0000000800100003",
+"ActivityName":null,
+"LeadAgency":"State",
+"CaseType":"Administrative - Formal",
+"CaseName":null,
+"IssueDate":"02/05/2024",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"02/05/2024",
+"FederalPenalty":"$0",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":null,
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"CAA",
+"LawSectionCode":"112[R][7]",
+"CaseID":"08-2023-0131",
+"ActivityID":"3603709428",
+"EPASystem":"ICIS",
+"SourceID":"ICIS/24270",
+"ActivityName":"SUNCOR ENERGY - DENVER REFINERY",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"SUNCOR ENERGY - DENVER REFINERY",
+"IssueDate":"08/17/2023",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/17/2023",
+"FederalPenalty":"$27,000",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":"$27,000",
+"SepCost":"$240,000",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"CERCLA",
+"LawSectionCode":"103A",
+"CaseID":"08-2023-0132",
+"ActivityID":"3603709434",
+"EPASystem":"ICIS",
+"SourceID":"ICIS/24270",
+"ActivityName":"SUNCOR ENERGY - DENVER REFINERY",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"SUNCOR ENERGY - DENVER REFINERY",
+"IssueDate":"08/17/2023",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/17/2023",
+"FederalPenalty":"$8,000",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":null,
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+,{
+"DataSource":"I",
+"StatuteCode":"EPCRA",
+"LawSectionCode":"304",
+"CaseID":"08-2023-0133",
+"ActivityID":"3603709442",
+"EPASystem":"ICIS",
+"SourceID":"ICIS/24270",
+"ActivityName":"SUNCOR ENERGY - DENVER REFINERY",
+"LeadAgency":"EPA",
+"CaseType":"Administrative - Formal",
+"CaseName":"SUNCOR ENERGY - DENVER REFINERY",
+"IssueDate":"08/17/2023",
+"NumberSettlements":"1",
+"Settlements":{
+"Settlement":[
+{
+"TotalCostRecovery":"$0",
+"SettlementDate":"08/17/2023",
+"FederalPenalty":"$25,000",
+"StateLocalPenalty":"$0",
+"PenaltyAmountCollected":"$25,000",
+"SepCost":"$0",
+"CompActionCost":"$0"
+}
+]
+}
+}
+]
+}
+,
+"TRIHistory":{
+"Sources":[
+{
+"ReleaseYear":[
+{
+"SourceID":"80022CNCDN5801B",
+"Year":"2024",
+"TotalAirEmissions":"86,805",
+"SurfaceWaterDischarges":"50,463",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"137,268",
+"TotalOffSiteReleases":"44,192",
+"TotalReleasesTransfers":"181,460"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2023",
+"TotalAirEmissions":"84,210",
+"SurfaceWaterDischarges":"630",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"84,840",
+"TotalOffSiteReleases":"51,615",
+"TotalReleasesTransfers":"136,455"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2022",
+"TotalAirEmissions":"87,262",
+"SurfaceWaterDischarges":"568",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"87,830",
+"TotalOffSiteReleases":"16,113",
+"TotalReleasesTransfers":"103,943"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2021",
+"TotalAirEmissions":"74,118",
+"SurfaceWaterDischarges":"408",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"74,526",
+"TotalOffSiteReleases":"128,833",
+"TotalReleasesTransfers":"203,359"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2020",
+"TotalAirEmissions":"66,803",
+"SurfaceWaterDischarges":"11,527",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"78,330",
+"TotalOffSiteReleases":"32,158",
+"TotalReleasesTransfers":"110,488"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2019",
+"TotalAirEmissions":"89,536",
+"SurfaceWaterDischarges":"10,476",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"100,012",
+"TotalOffSiteReleases":"55,670",
+"TotalReleasesTransfers":"155,682"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2018",
+"TotalAirEmissions":"91,871",
+"SurfaceWaterDischarges":"8,310",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"100,181",
+"TotalOffSiteReleases":"8,627",
+"TotalReleasesTransfers":"108,808"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2017",
+"TotalAirEmissions":"100,561",
+"SurfaceWaterDischarges":"35,419",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"135,980",
+"TotalOffSiteReleases":"205,615",
+"TotalReleasesTransfers":"341,595"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2016",
+"TotalAirEmissions":"102,709",
+"SurfaceWaterDischarges":"65,635",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"168,344",
+"TotalOffSiteReleases":"121,066",
+"TotalReleasesTransfers":"289,410"
+}
+,{
+"SourceID":"80022CNCDN5801B",
+"Year":"2015",
+"TotalAirEmissions":"119,275",
+"SurfaceWaterDischarges":"81,851",
+"UndergroundInjections":null,
+"ReleasesToLand":"0",
+"OffSiteTransfersPOTWS":"0",
+"TotalOnSiteReleases":"201,126",
+"TotalOffSiteReleases":"4,123",
+"TotalReleasesTransfers":"205,249"
+}
+]
+}
+]
+}
+,
+"TRIReleases":{
+"TRIFacilities":"80022CLRDR5800B, 80022CNCDN5801B",
+"Header":[
+{
+"Year10":"2024",
+"Year9":"2023",
+"Year8":"2022",
+"Year7":"2021",
+"Year6":"2020",
+"Year5":"2019",
+"Year4":"2018",
+"Year3":"2017",
+"Year2":"2016",
+"Year1":"2015"
+}
+]
+,
+"Chemicals":[
+{
+"ChemicalName":"1,2,4-Trimethylbenzene",
+"Year10Pounds":"920",
+"Year9Pounds":"401",
+"Year8Pounds":"1,038",
+"Year7Pounds":"984",
+"Year6Pounds":"682",
+"Year5Pounds":"834",
+"Year4Pounds":"732",
+"Year3Pounds":"714",
+"Year2Pounds":"900",
+"Year1Pounds":"456"
+}
+,
+{
+"ChemicalName":"1,3-Butadiene",
+"Year10Pounds":"120",
+"Year9Pounds":"218",
+"Year8Pounds":"151",
+"Year7Pounds":"176",
+"Year6Pounds":"65",
+"Year5Pounds":"70",
+"Year4Pounds":"66",
+"Year3Pounds":"56",
+"Year2Pounds":"86",
+"Year1Pounds":"109"
+}
+,
+{
+"ChemicalName":"Ammonia",
+"Year10Pounds":"3,485",
+"Year9Pounds":"2,481",
+"Year8Pounds":"2,596",
+"Year7Pounds":"3,557",
+"Year6Pounds":"2,338",
+"Year5Pounds":"2,775",
+"Year4Pounds":"2,392",
+"Year3Pounds":"2,870",
+"Year2Pounds":"2,697",
+"Year1Pounds":"2,330"
+}
+,
+{
+"ChemicalName":"Benzene",
+"Year10Pounds":"5,084",
+"Year9Pounds":"5,765",
+"Year8Pounds":"5,836",
+"Year7Pounds":"5,929",
+"Year6Pounds":"4,555",
+"Year5Pounds":"4,435",
+"Year4Pounds":"4,371",
+"Year3Pounds":"4,396",
+"Year2Pounds":"4,210",
+"Year1Pounds":"5,553"
+}
+,
+{
+"ChemicalName":"Benzo[g,h,i]perylene",
+"Year10Pounds":"<0.5",
+"Year9Pounds":"1",
+"Year8Pounds":"<0.5",
+"Year7Pounds":"<0.5",
+"Year6Pounds":"<0.5",
+"Year5Pounds":"<0.5",
+"Year4Pounds":"<0.5",
+"Year3Pounds":"<0.5",
+"Year2Pounds":"13",
+"Year1Pounds":"<0.5"
+}
+,
+{
+"ChemicalName":"Certain glycol ethers",
+"Year10Pounds":"180",
+"Year9Pounds":null,
+"Year8Pounds":null,
+"Year7Pounds":null,
+"Year6Pounds":null,
+"Year5Pounds":null,
+"Year4Pounds":null,
+"Year3Pounds":null,
+"Year2Pounds":null,
+"Year1Pounds":null
+}
+,
+{
+"ChemicalName":"Chromium compounds (except for chromite ore mined in the Transvaal Region)",
+"Year10Pounds":"13,781",
+"Year9Pounds":null,
+"Year8Pounds":null,
+"Year7Pounds":null,
+"Year6Pounds":null,
+"Year5Pounds":null,
+"Year4Pounds":null,
+"Year3Pounds":null,
+"Year2Pounds":null,
+"Year1Pounds":null
+}
+,
+{
+"ChemicalName":"Cobalt compounds",
+"Year10Pounds":"11",
+"Year9Pounds":"9",
+"Year8Pounds":"11",
+"Year7Pounds":"4,603",
+"Year6Pounds":"1,094",
+"Year5Pounds":"1,697",
+"Year4Pounds":"12",
+"Year3Pounds":"11",
+"Year2Pounds":"10",
+"Year1Pounds":"10"
+}
+,
+{
+"ChemicalName":"Copper compounds",
+"Year10Pounds":"193",
+"Year9Pounds":"864",
+"Year8Pounds":"105",
+"Year7Pounds":"65",
+"Year6Pounds":"64",
+"Year5Pounds":"70",
+"Year4Pounds":"77",
+"Year3Pounds":"66",
+"Year2Pounds":"53",
+"Year1Pounds":"51"
+}
+,
+{
+"ChemicalName":"Cumene",
+"Year10Pounds":"374",
+"Year9Pounds":"345",
+"Year8Pounds":"457",
+"Year7Pounds":"269",
+"Year6Pounds":"204",
+"Year5Pounds":"250",
+"Year4Pounds":"194",
+"Year3Pounds":"200",
+"Year2Pounds":"203",
+"Year1Pounds":"184"
+}
+,
+{
+"ChemicalName":"Cyclohexane",
+"Year10Pounds":"930",
+"Year9Pounds":"919",
+"Year8Pounds":"914",
+"Year7Pounds":"889",
+"Year6Pounds":"894",
+"Year5Pounds":"982",
+"Year4Pounds":"850",
+"Year3Pounds":"953",
+"Year2Pounds":"907",
+"Year1Pounds":"1,013"
+}
+,
+{
+"ChemicalName":"Dioxin and dioxin-like compounds (in grams)",
+"Year10Pounds":"<0.5",
+"Year9Pounds":"<0.5",
+"Year8Pounds":"<0.5",
+"Year7Pounds":"<0.5",
+"Year6Pounds":"<0.5",
+"Year5Pounds":"<0.5",
+"Year4Pounds":"<0.5",
+"Year3Pounds":"<0.5",
+"Year2Pounds":"<0.5",
+"Year1Pounds":"<0.5"
+}
+,
+{
+"ChemicalName":"Ethylbenzene",
+"Year10Pounds":"1,358",
+"Year9Pounds":"696",
+"Year8Pounds":"1,421",
+"Year7Pounds":"1,294",
+"Year6Pounds":"748",
+"Year5Pounds":"1,262",
+"Year4Pounds":"981",
+"Year3Pounds":"1,407",
+"Year2Pounds":"1,654",
+"Year1Pounds":"1,405"
+}
+,
+{
+"ChemicalName":"Ethylene",
+"Year10Pounds":"5,251",
+"Year9Pounds":"4,608",
+"Year8Pounds":"5,115",
+"Year7Pounds":"4,625",
+"Year6Pounds":"3,789",
+"Year5Pounds":"4,396",
+"Year4Pounds":"6,847",
+"Year3Pounds":"10,701",
+"Year2Pounds":"8,769",
+"Year1Pounds":"10,719"
+}
+,
+{
+"ChemicalName":"Ethylene glycol",
+"Year10Pounds":"2,266",
+"Year9Pounds":"16,938",
+"Year8Pounds":"0",
+"Year7Pounds":"1,935",
+"Year6Pounds":"1,709",
+"Year5Pounds":"344",
+"Year4Pounds":"3",
+"Year3Pounds":"6",
+"Year2Pounds":null,
+"Year1Pounds":null
+}
+,
+{
+"ChemicalName":"Hydrogen cyanide",
+"Year10Pounds":"29,594",
+"Year9Pounds":"22,373",
+"Year8Pounds":"22,735",
+"Year7Pounds":"23,959",
+"Year6Pounds":"21,984",
+"Year5Pounds":"33,032",
+"Year4Pounds":"41,107",
+"Year3Pounds":"41,174",
+"Year2Pounds":"41,591",
+"Year1Pounds":"44,016"
+}
+,
+{
+"ChemicalName":"Hydrogen sulfide",
+"Year10Pounds":"5,396",
+"Year9Pounds":"5,819",
+"Year8Pounds":"9,029",
+"Year7Pounds":"6,442",
+"Year6Pounds":"4,875",
+"Year5Pounds":"7,531",
+"Year4Pounds":"5,874",
+"Year3Pounds":"6,068",
+"Year2Pounds":"8,541",
+"Year1Pounds":"5,382"
+}
+,
+{
+"ChemicalName":"Lead compounds",
+"Year10Pounds":"91",
+"Year9Pounds":"137",
+"Year8Pounds":"159",
+"Year7Pounds":"210",
+"Year6Pounds":"180",
+"Year5Pounds":"289",
+"Year4Pounds":"494",
+"Year3Pounds":"1,039",
+"Year2Pounds":"1,045",
+"Year1Pounds":"562"
+}
+,
+{
+"ChemicalName":"Mercury compounds",
+"Year10Pounds":"20",
+"Year9Pounds":"24",
+"Year8Pounds":"8",
+"Year7Pounds":"32",
+"Year6Pounds":"10",
+"Year5Pounds":"8",
+"Year4Pounds":"17",
+"Year3Pounds":"25",
+"Year2Pounds":"31",
+"Year1Pounds":"24"
+}
+,
+{
+"ChemicalName":"Methanol",
+"Year10Pounds":"1,951",
+"Year9Pounds":"361",
+"Year8Pounds":"476",
+"Year7Pounds":"478",
+"Year6Pounds":"373",
+"Year5Pounds":"494",
+"Year4Pounds":"491",
+"Year3Pounds":"492",
+"Year2Pounds":"968",
+"Year1Pounds":"116"
+}
+,
+{
+"ChemicalName":"Molybdenum trioxide",
+"Year10Pounds":"28",
+"Year9Pounds":"19",
+"Year8Pounds":"45",
+"Year7Pounds":"63,010",
+"Year6Pounds":"15,016",
+"Year5Pounds":"28,123",
+"Year4Pounds":"26",
+"Year3Pounds":"111,193",
+"Year2Pounds":"45,569",
+"Year1Pounds":null
+}
+,
+{
+"ChemicalName":"Naphthalene",
+"Year10Pounds":"104",
+"Year9Pounds":"107",
+"Year8Pounds":"151",
+"Year7Pounds":"142",
+"Year6Pounds":"346",
+"Year5Pounds":"112",
+"Year4Pounds":"176",
+"Year3Pounds":"200",
+"Year2Pounds":"378",
+"Year1Pounds":"120"
+}
+,
+{
+"ChemicalName":"Nickel compounds",
+"Year10Pounds":"151",
+"Year9Pounds":"513",
+"Year8Pounds":"872",
+"Year7Pounds":"46,543",
+"Year6Pounds":"10,977",
+"Year5Pounds":"20,213",
+"Year4Pounds":"4,815",
+"Year3Pounds":"86,548",
+"Year2Pounds":"16,383",
+"Year1Pounds":"112"
+}
+,
+{
+"ChemicalName":"Nitrate compounds (water dissociable; reportable only when in aqueous solution)",
+"Year10Pounds":"47,571",
+"Year9Pounds":null,
+"Year8Pounds":null,
+"Year7Pounds":null,
+"Year6Pounds":"11,038",
+"Year5Pounds":"9,766",
+"Year4Pounds":"7,998",
+"Year3Pounds":"34,669",
+"Year2Pounds":"65,102",
+"Year1Pounds":"81,657"
+}
+,
+{
+"ChemicalName":"Polycyclic aromatic compounds",
+"Year10Pounds":"38",
+"Year9Pounds":"26",
+"Year8Pounds":"31",
+"Year7Pounds":"27",
+"Year6Pounds":"28",
+"Year5Pounds":"30",
+"Year4Pounds":"50",
+"Year3Pounds":"37",
+"Year2Pounds":"29",
+"Year1Pounds":"47"
+}
+,
+{
+"ChemicalName":"Propylene",
+"Year10Pounds":"19,847",
+"Year9Pounds":"16,819",
+"Year8Pounds":"23,605",
+"Year7Pounds":"12,759",
+"Year6Pounds":"12,760",
+"Year5Pounds":"14,797",
+"Year4Pounds":"11,708",
+"Year3Pounds":"17,055",
+"Year2Pounds":"11,988",
+"Year1Pounds":"19,227"
+}
+,
+{
+"ChemicalName":"Tetrachloroethylene",
+"Year10Pounds":"2",
+"Year9Pounds":"1",
+"Year8Pounds":"2",
+"Year7Pounds":"3",
+"Year6Pounds":"6",
+"Year5Pounds":"1",
+"Year4Pounds":"2",
+"Year3Pounds":"5",
+"Year2Pounds":"2",
+"Year1Pounds":"2"
+}
+,
+{
+"ChemicalName":"Toluene",
+"Year10Pounds":"17,885",
+"Year9Pounds":"4,921",
+"Year8Pounds":"7,499",
+"Year7Pounds":"7,131",
+"Year6Pounds":"6,272",
+"Year5Pounds":"8,291",
+"Year4Pounds":"6,777",
+"Year3Pounds":"8,529",
+"Year2Pounds":"8,481",
+"Year1Pounds":"7,463"
+}
+,
+{
+"ChemicalName":"Vanadium compounds",
+"Year10Pounds":"58",
+"Year9Pounds":"41",
+"Year8Pounds":"53",
+"Year7Pounds":"50",
+"Year6Pounds":"49",
+"Year5Pounds":"54",
+"Year4Pounds":"50",
+"Year3Pounds":"49",
+"Year2Pounds":"25",
+"Year1Pounds":"18"
+}
+,
+{
+"ChemicalName":"Xylene (mixed isomers)",
+"Year10Pounds":"8,924",
+"Year9Pounds":"4,460",
+"Year8Pounds":"15,173",
+"Year7Pounds":"13,843",
+"Year6Pounds":"6,800",
+"Year5Pounds":"11,809",
+"Year4Pounds":"7,739",
+"Year3Pounds":"8,353",
+"Year2Pounds":"8,599",
+"Year1Pounds":"7,033"
+}
+,
+{
+"ChemicalName":"Zinc compounds",
+"Year10Pounds":"10,594",
+"Year9Pounds":"33,260",
+"Year8Pounds":"1,185",
+"Year7Pounds":"635",
+"Year6Pounds":"654",
+"Year5Pounds":"697",
+"Year4Pounds":"674",
+"Year3Pounds":"709",
+"Year2Pounds":"49,701",
+"Year1Pounds":null
+}
+,
+{
+"ChemicalName":"n-Hexane",
+"Year10Pounds":"5,255",
+"Year9Pounds":"14,329",
+"Year8Pounds":"5,274",
+"Year7Pounds":"3,767",
+"Year6Pounds":"2,976",
+"Year5Pounds":"3,318",
+"Year4Pounds":"4,285",
+"Year3Pounds":"4,070",
+"Year2Pounds":"11,475",
+"Year1Pounds":"17,640"
+}
+]
+}
+,
+"DmrPollLoads":{
+"Header":[
+{
+"Year5":"2026",
+"Year4":"2025",
+"Year3":"2024",
+"Year2":"2023",
+"Year1":"2022"
+}
+]
+,
+"Loads":[
+{
+"SourceID":"CO0001147",
+"LoadingsType":"DMR Pollutant Loadings (lb/year)",
+"Year5Value":"4,100,467",
+"Year4Value":"3,809,955",
+"Year3Value":"3,940,427",
+"Year2Value":"2,830,249",
+"Year1Value":"2,423,920"
+}
+,
+{
+"SourceID":"CO0001147",
+"LoadingsType":"DMR Pollutant Loadings - Load Over Limit (lb/year)",
+"Year5Value":"0.0020",
+"Year4Value":"16.26",
+"Year3Value":"32,988",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"CO0001147",
+"LoadingsType":"DMR Conventional Loadings (lb/year)",
+"Year5Value":null,
+"Year4Value":"10,646",
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"CO0001147",
+"LoadingsType":"DMR Conventional Loadings - Load Over Limit (lb/year)",
+"Year5Value":null,
+"Year4Value":"0",
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"CO0001147",
+"LoadingsType":"DMR Toxic-Weighted Loadings (lb-eq/year)",
+"Year5Value":"724",
+"Year4Value":"4,037",
+"Year3Value":"236,658",
+"Year2Value":"407",
+"Year1Value":"399"
+}
+,
+{
+"SourceID":"CO0001147",
+"LoadingsType":"DMR Toxic-Weighted Loadings - Load Over Limit (lb-eq/year)",
+"Year5Value":"0",
+"Year4Value":"20.45",
+"Year3Value":"0.1677",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"COS000009",
+"LoadingsType":"DMR Pollutant Loadings (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":"26.44",
+"Year2Value":"15,399",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"COS000009",
+"LoadingsType":"DMR Pollutant Loadings - Load Over Limit (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"COS000009",
+"LoadingsType":"DMR Conventional Loadings (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"COS000009",
+"LoadingsType":"DMR Conventional Loadings - Load Over Limit (lb/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"COS000009",
+"LoadingsType":"DMR Toxic-Weighted Loadings (lb-eq/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":"0.0030",
+"Year2Value":"2.97",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"COS000009",
+"LoadingsType":"DMR Toxic-Weighted Loadings - Load Over Limit (lb-eq/year)",
+"Year5Value":null,
+"Year4Value":null,
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+]
+}
+,
+"RCRAWasteHistory":{
+"Header":[
+{
+"Year4":"2026",
+"Year3":"2025",
+"Year2":"2024",
+"Year1":"2023"
+}
+]
+,
+"WasteHistory":[
+{
+"SourceID":"COD060627189",
+"WasteType":"Hazardous Waste",
+"Year4Value":"1,033,422 - 1,033,431",
+"Year3Value":"120,989 - 121,019",
+"Year2Value":"116,748 - 116,760",
+"Year1Value":"561,891 - 561,907"
+}
+,
+{
+"SourceID":"COD060627189",
+"WasteType":"Acute Hazardous Waste",
+"Year4Value":"0 - 9",
+"Year3Value":"0 - 14",
+"Year2Value":"0 - 11",
+"Year1Value":"0 - 16"
+}
+,
+{
+"SourceID":"COD060627189",
+"WasteType":"Pharmaceutical Hazardous Waste",
+"Year4Value":"0 - 9",
+"Year3Value":"0 - 29",
+"Year2Value":"0 - 11",
+"Year1Value":"0 - 16"
+}
+]
+}
+,
+"AirQuality":{
+"Ozone8hr1997Area":"Denver-Boulder-Greeley-Ft. Collins-Loveland CO",
+"Ozone8hr2008Area":"Denver-Boulder-Greeley-Ft. Collins-Loveland CO",
+"Ozone8hr2015Area":"Denver Metro/North Front Range CO",
+"Lead1978Area":null,
+"Lead2008Area":null,
+"CarbonMonoxide1971Area":"Denver-Boulder Area CO",
+"NitrogenDioxide1971Area":null,
+"SulfurDioxide1971Area":null,
+"SulfurDioxide2010Area":null,
+"ParticulateMatter1987Area":"Adams, Denver, and Boulder Counties; Denver Metropolitan area CO",
+"ParticulateMatter1997Area":null,
+"ParticulateMatter2006Area":null,
+"ParticulateMatter2012Area":null
+}
+,
+"AirQualityNAAs":{
+"AirQualityNAA":[
+{
+"Pollutant":"Ozone",
+"WithinNAStatusArea":"Yes",
+"NAStatusStandards":"8-Hour Ozone (1997); 8-Hour Ozone (2008); 8-Hour Ozone (2015)",
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"1-Hour Ozone (1979)"
+}
+,{
+"Pollutant":"Lead",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+,{
+"Pollutant":"Particulate Matter",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"PM-10 (1987)"
+}
+,{
+"Pollutant":"Carbon Monoxide",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"Carbon Monoxide (1971)"
+}
+,{
+"Pollutant":"Sulfur Dioxide",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+]
+}
+,
+"SiteVisits":{
+}
+,
+"SanitarySurveys":{
+}
+,
+"ViolationsEnforcementActions":{
+}
+,
+"LeadAndCopperRule5Yr":{
+}
+,
+"Tribes":[
+]
+,
+"WebFireDocuments":[
+{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-11-06",
+"DocumentName":"FLM Suncor Refinery 2026 Q3.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87709093"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-08-11",
+"DocumentName":"FLM Suncor Refinery 2026 Q2.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87282948"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2026-08-07",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_08-07-2026_12-57_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87348361"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2026-08-03",
+"DocumentName":"Suncor Plant 1 FCCU1 Relative Accuracy T_08-03-2026_14-15_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87338177"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2026-08-01",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_08-01-2026_07-42_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87334067"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2026-07-31",
+"DocumentName":"Suncor Plant 2 SRU3 Relative Accuracy Te_07-31-2026_17-14_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87333406"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-07-16",
+"DocumentName":"2026.07.16_1H 2026 NSPS-MACT Fugitive Emissions Monitoring Report _40 C.F.R. 60.487a_.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87212529"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-05-08",
+"DocumentName":"FLM Suncor Refinery 2026 Q1.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87090672"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-04-30",
+"DocumentName":"Tank 7208 NSPS Kb 40 CFR 60.115b _a__3_ Notification.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87079795"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-04-30",
+"DocumentName":"Tank 7208 NSPS Kb 40 CFR 60.115b _a__3__4_ Notification- 4-29-26.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=87079803"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-03-02",
+"DocumentName":"2026.01.26-COR-AIR-Tanks-Refill-Notification-Tank 7208.pdf",
+"ReportDocType":"NOCS",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86983471"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-02-09",
+"DocumentName":"FLM Suncor Refinery 2025 Q4.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86950432"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2026-01-30",
+"DocumentName":"63-ddddd-63.7550c_consolidated_compliance_report_Suncor-2025.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86934905"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2026-01-28",
+"DocumentName":"2026.01.20_2H 2025 NSPS-MACT Fugitive Emissions Monitoring Report _40 C.F.R. 60.487a_.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86922353"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2025-10-16",
+"DocumentName":"FLM Suncor Refinery 2025 Q3.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86530109"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2025-08-08",
+"DocumentName":"FLM Suncor Refinery 2025 Q2.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86405967"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2025-07-21",
+"DocumentName":"Suncor Plant 2 SRU3 Relative Accuracy Te_07-21-2025_10-13_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86419091"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2025-07-18",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_07-18-2025_14-56_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86417361"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2025-07-18",
+"DocumentName":"1H 2025 NSPS-MACT Fugitive Report _40 C.F.R. 60.487a_.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86350095"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2025-07-11",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_07-11-2025_11-41_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86408888"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2025-07-11",
+"DocumentName":"Suncor Plant 1 FCCU1 Relative Accuracy T_07-11-2025_11-52_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86408912"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2025-05-27",
+"DocumentName":"05.22.2025 - MACT CC Report_Heat Exchanger_Oct 2024-Mar 2025.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86275503"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2025-05-07",
+"DocumentName":"FLM Suncor Refinery 2025 Q1.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86252502"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2025-02-04",
+"DocumentName":"FLM Suncor Refinery 2024 Q4.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86167918"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2025-01-31",
+"DocumentName":"63-ddddd-63.7550c_consolidated_compliance_report_Suncor-2024.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86166088"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-12-06",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_12-06-2024_08-55_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=86134564"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-07-28",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_07-28-2024_17-15_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85877312"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-07-28",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_07-28-2024_17-15_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85877284"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-07-26",
+"DocumentName":"Suncor Plant 2 SRU3 Relative Accuracy Te_07-26-2024_14-37_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85875382"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-07-19",
+"DocumentName":"Suncor Plant 1 FCCU1 Relative Accuracy T_07-19-2024_12-31_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85872570"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-07-14",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_07-14-2024_15-50_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85870489"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2024-01-30",
+"DocumentName":"63.7550c1_compliance_report_for_facilities_subject_to_the_requirements_of_a_tune_up.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85776059"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-11-13",
+"DocumentName":"Suncor Plant 2 SRU3 Relative Accuracy Te_11-13-2023_15-24_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85743391"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-11-06",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_11-06-2023_18-32_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85741782"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-10-22",
+"DocumentName":"Suncor Plant 1 FCCU1 Particulate Emissio_10-22-2023_15-05_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85737127"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-09-17",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_09-17-2023_20-31_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85521542"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-06-12",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_06-12-2023_10-52_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85452633"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-06-12",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_06-12-2023_10-52_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85452633"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR DENVER REFINERY",
+"ReportSubmissionDate":"2023-05-26",
+"DocumentName":"Suncor Commerce SRU3 TGI Emissions Compl_05-25-2023_15-12_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=85448953"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2021-01-08",
+"DocumentName":"63.7550c1_compliance_report_for_facilities_subject_to_the_requirements_of_a_tune_up.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=81079584"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2021-01-05",
+"DocumentName":"CCR_FLM Suncor Refinery 2020 Q4.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=81078722"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-10-30",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_10-29-2020_10-59_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=81069537"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-10-30",
+"DocumentName":"Suncor Plant 2 SRU3 Relative Accuracy Te_10-29-2020_10-46_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=81069561"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-10-30",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_10-28-2020_12-13_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=81069575"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-10-30",
+"DocumentName":"Suncor Plant 1 FCCU1 Relative Accuracy T_10-28-2020_10-30_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=81069513"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-10-12",
+"DocumentName":"FLM Suncor Refinery 2020 Q3.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80827035"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-07-06",
+"DocumentName":"FLM Suncor Refinery 2020 Q2.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80698331"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-04-09",
+"DocumentName":"FLM Suncor Refinery 2020 Q1.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80672117"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-01-08",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3).xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80449873"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-01-08",
+"DocumentName":"FLM Suncor Refinery 2019 Q4.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80449879"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-01-08",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3).pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80449874"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2020-01-08",
+"DocumentName":"2020.01.17-COR-AIR-MACT-Subpart-DDDDD-Heaters-Boilers-Annual-Report.PDF",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80449875"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-10-08",
+"DocumentName":"FLM Suncor Refinery 2019 Q3.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80426936"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-07-15",
+"DocumentName":"FLM Suncor Refinery 2019 Q2.zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80367960"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-07-10",
+"DocumentName":"Suncor Plant 1 FCCU1 Relative Accuracy T_07-10-2019_11-29_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80411254"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-07-02",
+"DocumentName":"Suncor Plant 1 TGU H-25 Relative Accurac_07-01-2019_13-39_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80409731"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-07-02",
+"DocumentName":"Suncor Plant 2 2FCCU Relative Accuracy T_07-01-2019_13-25_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80409761"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-07-02",
+"DocumentName":"Suncor Plant 2 SRU3 Relative Accuracy Te_07-01-2019_13-24_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80409787"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-05-13",
+"DocumentName":"CO_FLM Suncor Refinery 2018 Q1-2019 Q1 (1).zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80349305"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-05-13",
+"DocumentName":"CO_FLM Suncor Refinery 2018 Q1-2019 Q1 (1).zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80349317"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-05-13",
+"DocumentName":"CO_FLM Suncor Refinery 2018 Q1-2019 Q1 (1).zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80349301"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-05-13",
+"DocumentName":"CO_FLM Suncor Refinery 2018 Q1-2019 Q1 (1).zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80349309"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-05-13",
+"DocumentName":"CO_FLM Suncor Refinery 2018 Q1-2019 Q1 (1).zip",
+"ReportDocType":"AER",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80349313"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-01-16",
+"DocumentName":"2019.01.16-COR-AIR-MACT-Subpart-DDDDD-Heaters-Boilers-Annual-Report.PDF",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80061268"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-01-16",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80061267"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2019-01-16",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80061266"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2018-06-28",
+"DocumentName":"Relative Accuracy Test Audit_06-26-2018_16-31_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80307981"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2018-06-28",
+"DocumentName":"Suncor_06-27-2018_09-16_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80307907"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2018-06-28",
+"DocumentName":"Relative Accuracy Test Audit_06-26-2018_16-10_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80307883"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2018-01-30",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=2400993"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2018-01-30",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=2400994"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2018-01-30",
+"DocumentName":"2018.01.25-COR-AIR-MACT-Subpart-DDDDD-Heaters-Boilers-Annual-Report.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=2400995"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-08-08",
+"DocumentName":"Suncor FCCU1 Particulate Test_08-07-2017_14-41_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80275197"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-07-12",
+"DocumentName":"Relative Accuracy Test Audit_07-11-2017_13-21_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80271251"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-07-12",
+"DocumentName":"Relative Accuracy Test Audit_07-11-2017_13-32_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80271227"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-07-12",
+"DocumentName":"Relative Accuracy Test Audit_06-29-2017_12-39_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80271199"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-07-12",
+"DocumentName":"Relative Accuracy Test Audit_06-29-2017_12-09_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80271175"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-01-25",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=1189327"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-01-25",
+"DocumentName":"COMPLIANCE REPORT_DDDDD_63.7550(h)(3) .xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=1189326"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2017-01-25",
+"DocumentName":"2017.01.25-COR-AIR-MACT-Subpart-DDDDD-Heaters-Boilers-Annual-Report.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=1189328"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-07-12",
+"DocumentName":"Commerce City Refinery Plant 2_07-07-2016_09-06_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80162325"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-07-12",
+"DocumentName":"Commerce City Refinery Plant 2_07-07-2016_08-48_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80162287"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-07-12",
+"DocumentName":"Commerce City Refinery Plant 2_07-07-2016_09-36_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80162349"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-07-12",
+"DocumentName":"Commerce City Refinery Plant 2_07-07-2016_09-24_PKG.zip",
+"ReportDocType":"ST",
+"DocumentType":"ZIP",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=80162301"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-03-18",
+"DocumentName":"Notification Report.XML",
+"ReportDocType":"NOCS",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=351143"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-03-18",
+"DocumentName":"2016 03 16-COR-AIR-MACT-Subpart-DDDDD-Heaters-Boilers-Notification-of-Compliance-Status-NOCS.pdf",
+"ReportDocType":"NOCS",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=351142"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-01-29",
+"DocumentName":"2016 01 29-COR-AIR-MACT-Subpart-DDDDD-Heaters-Boilers-Annual-Report.pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=284773"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-01-29",
+"DocumentName":"AER_AIR_EMISSION_D 63.7550(h)(3).xml",
+"ReportDocType":"AER",
+"DocumentType":"XML",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=284771"
+}
+,{
+"RegistryId":"110032913024",
+"FacilityName":"SUNCOR ENERGY USA - DENVER (PREV. COLORADO REFINING CO.)",
+"ReportSubmissionDate":"2016-01-29",
+"DocumentName":"AER_AIR_EMISSION_D 63.7550(h)(3).pdf",
+"ReportDocType":"AER",
+"DocumentType":"PDF",
+"DocumentLink":"https://cfpub.epa.gov/webfire/FIRE/view/dspERTDocumentDetails.cfm?ID=284772"
+}
+]
+,
+"CAEDDocuments":[
+]
+,
+"SpatialMetadata":{
+"RegistryID":"110032913024",
+"Latitude83":"39.805556",
+"Longitude83":"-104.944444",
+"CollectionMethod":"INTERPOLATION-PHOTO",
+"ReferencePoint":"PLANT ENTRANCE (GENERAL)",
+"CalculatedAccuracy":"25 Meters",
+"CoordinateSourceSystem":"RMP",
+"CoordinateSourceSystemId":"100000051971"
+}
+,
+"ACS2024Demographics":{
+"Radius":"1",
+"CenterLatitude":"39.805556",
+"CenterLongitude":"-104.944444",
+"TotalAreaSQMiles":"3.14 sq.mi.",
+"LandArea":"95%",
+"WaterArea":"5%",
+"PopulationDensity":"1,103/sq.mi.",
+"PercentMinority":"79%",
+"Households":"1,138",
+"HousingUnits":"1,193",
+"HouseholdsPublicAssistance":"58",
+"PersonsBelowPovertyLevel":"494",
+"PercentBelowPovertyLevel":"15%",
+"PersonsBelowLowIncomeLevel":"946",
+"PercentBelowLowIncomeLevel":"29%",
+"ACSPopulation":"3,280",
+"ACSPovertyBasis":"3,218",
+"PercentPeopleOfColor":"79%",
+"White":"1,411 (43%)",
+"AfricanAmerican":"100 (3%)",
+"HispanicOrigin":"2,328 (71%)",
+"Asian":"37 (1%)",
+"HawaiinPacificIslander":"8 (0%)",
+"AmericanIndian":"36 (1%)",
+"OtherMultiracial":"920 (28%)",
+"Child":"174 (5%)",
+"Minors":"927 (28%)",
+"Adults":"2,352 (72%)",
+"Seniors":"464 (14%)",
+"Less9thGrade":"398 (18.76%)",
+"Grades9to12":"481 (22.67%)",
+"HSDiploma":"617 (29.08%)",
+"SomeCollege":"247 (11.64%)",
+"BSBA":"280 (13.2%)",
+"IncomeLess15k":"124 (10.92%)",
+"Income15to25k":"75 (6.6%)",
+"Income25to50k":"106 (9.33%)",
+"Income50to75k":"164 (14.44%)",
+"Income75kPlus":"667 (58.71%)"
+}
+,
+"SABACSDemographics":{
+}
+,
+"MinorTTDemographics":{
+}
+,
+"AWSDocs":{
+"AWSDoc":[
+{
+"RegistryId":"110032913024",
+"Statute":"CAA",
+"DocumentTitle":"July 2024 Suncor Refinery NOV",
+"DocumentDate":"07/08/2024",
+"DocumentType":"otherdoc",
+"URL":"https://s3.amazonaws.com/epa-ncc-echo-docs/02368057-e623-450b-8091-facbdb8297dd/SUNCORENER.CAA.OTH.07082024.pdf"
+}
+]
+}
+,
+"Industries":"Merchant Wholesalers, Nondurable Goods",
+"MapOutput":{
+"IconBaseURL":"https://echo.epa.gov/themes/custom/echo/images/map/",
+"PopUpBaseURL":"https://echodata.epa.gov/echo/echo_rest_services.pop_up?p_id=",
+"CenterLatitude":"39.805556",
+"CenterLongitude":"-104.944444",
+"LocationalDataSource":"RMP",
+"EstimatedAccuracyMeters":"25",
+"ReferencePoint":"PLANT ENTRANCE (GENERAL)",
+"MapData":[
+{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"RCRA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"BETZDEARBORN INC",
+"PUV":"110009565416"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"CAA-IC-MN-4.png",
+"TYPE":"Facility",
+"NAME":"GEM MOBILE",
+"PUV":"110046383043"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"DENVER WEST",
+"PUV":"110070240374"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"CWA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"SCBW SUBSURFACE BARRIER WALL INSTALLATION",
+"PUV":"110071070378"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"GE BETZ, INC.",
+"PUV":"110070320051"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"DENVER RAIL",
+"PUV":"110070239952"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"DENVER TERMINAL",
+"PUV":"110070242055"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"DENVER EAST",
+"PUV":"110070240382"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"RCRA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"RTD NORTH METRO RAIL LINE PROJECT",
+"PUV":"110063376190"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"DENVER TERMINAL",
+"PUV":"110070239953"
+}
+,{
+"LAT":"39.80488",
+"LON":"-104.94298",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"DENVER REFINERY",
+"PUV":"110070239561"
+}
+,{
+"LAT":"39.805307",
+"LON":"-104.943326",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"SUNCOR REFINERY YELLOW PLUME",
+"PUV":"110072269755"
+}
+,{
+"LAT":"39.805556",
+"LON":"-104.944444",
+"ICON":"MULT-SNC-MJ-2.png",
+"TYPE":"Facility",
+"NAME":"SUNCOR COMMERCE CITY REFINERY - EAST PLANT",
+"PUV":"110032913024"
+}
+,{
+"LAT":"39.806428",
+"LON":"-104.941484",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"WEAVER ELECTRIC LOT #2",
+"PUV":"110024285842"
+}
+,{
+"LAT":"39.806944",
+"LON":"-104.94522",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"WMC DISPOSAL & RECYCLING TRANSFER STATION",
+"PUV":"3000015832"
+}
+,{
+"LAT":"39.80709",
+"LON":"-104.94088",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"COMMERCE CITY DISPOSAL AND RECYCLING TRANSFER STATION",
+"PUV":"110070528859"
+}
+,{
+"LAT":"39.80709",
+"LON":"-104.94088",
+"ICON":"CWA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"WASTE MANAGEMENT OF COLORADO",
+"PUV":"110043716002"
+}
+,{
+"LAT":"39.807104",
+"LON":"-104.9409",
+"ICON":"RCRA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"D&R TRANSFER STATION - WASTE MANAGEMENT OF COLORADO INC",
+"PUV":"110071318165"
+}
+]
+}
+}
+}

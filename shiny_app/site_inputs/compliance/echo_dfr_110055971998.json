@@ -1,0 +1,2883 @@
+{
+"Results":{
+"Message":"Success",
+"MultipleFRSFacilities":{
+}
+,
+"RegistryID":"110055971998",
+"Reports":{
+"HasPollRpt":"Y",
+"HasAimRpt":"N",
+"HasBiosolidAnnualRpt":"Y",
+"HasBflmRpt":"N"
+}
+,
+"Permits":[
+{
+"Statute":"",
+"EPASystem":"FRS",
+"EPARegion":"08",
+"SourceID":"110055971998",
+"FacilityName":"METRO WASTEWATER RECLAMATION DISTRICT",
+"FacilityStreet":"6450 YORK STREET",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.81497",
+"Longitude":"-104.95923",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"ADDRESS MATCHING-HOUSE NUMBER",
+"RefPointDesc":"CENTER OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":"30",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"",
+"EPASystem":"ICIS",
+"EPARegion":"08",
+"SourceID":"25804",
+"FacilityName":"METRO WASTEWATER RECLAMATION DISTRICT",
+"FacilityStreet":"6450 YORK STREET",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.811111",
+"Longitude":"-104.953611",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"EPARegion":"08",
+"SourceID":"CO0000000800100097",
+"FacilityName":"METRO WATER RECOVERY - ROBERT WHITE TRE",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Major Emissions",
+"Areas":"CAAMACT, CAANSPS, CAANSR, CAAPSD, CAASIP, CAATVP",
+"ExpDate":null,
+"Latitude":"39.81497",
+"Longitude":"-104.95923",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"4931",
+"NAICS":"221122",
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Operating"
+}
+,{
+"Statute":"CAA",
+"EPASystem":"EIS",
+"EPARegion":"08",
+"SourceID":"3568911",
+"FacilityName":"METRO WATER RECOVERY - ROBERT WHITE TRE",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.80841",
+"Longitude":"-104.95555",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"221122",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION-PHOTO",
+"RefPointDesc":"CENTER OF A FACILITY OR STATION",
+"Scale":null,
+"AccuracyValue":"70",
+"AccuracyScore":"17450",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CAA",
+"EPASystem":"RMP",
+"EPARegion":"08",
+"SourceID":"100000057715",
+"FacilityName":"METRO WASTEWATER RECLAMATION DISTRICT",
+"FacilityStreet":"6450 YORK STREET",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.811111",
+"Longitude":"-104.953611",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"22132",
+"DQURL":null,
+"HdatumDesc":"NAD83",
+"CollectDesc":"INTERPOLATION-PHOTO",
+"RefPointDesc":"PROCESS UNIT",
+"Scale":"24000",
+"AccuracyValue":"25",
+"AccuracyScore":"17405",
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":null
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR419219",
+"FacilityName":"METRO WATER RECOVERY ROBERT W. HITE TREATMENT FACILITY",
+"FacilityStreet":"6450 YORK STREET",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"03/31/2024",
+"Latitude":"39.815003",
+"Longitude":"-104.957959",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"9511",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":"Facility Center/Centroid",
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR409406",
+"FacilityName":"METRO WASTEWATER RECLAMATION DISTRICT",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"03/31/2024",
+"Latitude":"39.808192",
+"Longitude":"-104.955371",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"4952",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":"Facility Center/Centroid",
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COL026638",
+"FacilityName":"METRO WASTE WATER RECLAMATION DISTRICT",
+"FacilityStreet":"6450 YORK STREET",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"00000",
+"FacilityFipsCode":"08031",
+"FacilityCountyName":"Denver County",
+"Universe":"Non-Major: Associated Permit Record",
+"Areas":"Biosolids",
+"ExpDate":"12/31/2030",
+"Latitude":"39.81497",
+"Longitude":"-104.95923",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"Y",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Effective"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR407022",
+"FacilityName":"METRO WASTEWATER RECLAMATION DISTRICT",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"03/31/2024",
+"Latitude":"39.814992",
+"Longitude":"-104.95796",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":"Facility Center/Centroid",
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COG650106",
+"FacilityName":"METRO WASTEWATER RECLAM DIST.",
+"FacilityStreet":"6450 YORK STREET",
+"FacilityCity":"DENVER COUNTY",
+"FacilityState":"CO",
+"FacilityZip":"802297499",
+"FacilityFipsCode":"08031",
+"FacilityCountyName":"Denver County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":"Biosolids",
+"ExpDate":"05/12/2018",
+"Latitude":"39.811111",
+"Longitude":"-104.953611",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"4952",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":null,
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":"150",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"Y",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR900820",
+"FacilityName":"ROBERT W HITE PLANT",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229-7499",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":"Industrial Stormwater",
+"ExpDate":"06/30/2029",
+"Latitude":"39.812777",
+"Longitude":"-104.954444",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"4952",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":"Facility Center/Centroid",
+"Scale":null,
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"Y",
+"HasBflmRpt":"N",
+"FacilityStatus":"Effective"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"COR418091",
+"FacilityName":"ROBERT W HITE PLANT",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"802297499",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Non-Major: General Permit Covered Facility",
+"Areas":null,
+"ExpDate":"03/31/2029",
+"Latitude":"39.81225",
+"Longitude":"-104.953114",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":null,
+"CollectDesc":"GPS-Unspecified",
+"RefPointDesc":"Facility Center/Centroid",
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Terminated; Compliance Tracking Off"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"EPARegion":"08",
+"SourceID":"CO0026638",
+"FacilityName":"ROBERT W HITE TREATMENT FACILITY",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229-7499",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Major: NPDES Individual Permit",
+"Areas":"POTW, Pretreatment",
+"ExpDate":"06/30/2023",
+"Latitude":"39.808611",
+"Longitude":"-104.955",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":"4952",
+"NAICS":null,
+"DQURL":null,
+"HdatumDesc":"NAD27",
+"CollectDesc":"Interpolation-Map",
+"RefPointDesc":"Facility Center/Centroid",
+"Scale":"24000",
+"AccuracyValue":"30",
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"Y",
+"HasSBERpt":"Y",
+"HasBflmRpt":"N",
+"FacilityStatus":"Admin Continued"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"08",
+"SourceID":"COD000111062",
+"FacilityName":"METRO WATER RECOVERY - ROBERT W HITE TREATMENT FACILITY",
+"FacilityStreet":"6450 YORK ST",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229-7407",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"VSQG",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.827774",
+"Longitude":"-104.959162",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"22132",
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Address Geocode",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Active (H    )"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"EPARegion":"08",
+"SourceID":"COD983768607",
+"FacilityName":"SUMMIT/TIC METRO DENVER NITRIF",
+"FacilityStreet":"6450 YORK ST UNIT B",
+"FacilityCity":"DENVER",
+"FacilityState":"CO",
+"FacilityZip":"80229",
+"FacilityFipsCode":"08001",
+"FacilityCountyName":"Adams County",
+"Universe":"Other",
+"Areas":null,
+"ExpDate":null,
+"Latitude":"39.814962",
+"Longitude":"-104.959206",
+"IndianCountry":"N",
+"ECHO_Tribal_Land_Flag":"N",
+"SIC":null,
+"NAICS":"23799",
+"DQURL":null,
+"HdatumDesc":"WGS84",
+"CollectDesc":"Address Geocode",
+"RefPointDesc":null,
+"Scale":null,
+"AccuracyValue":null,
+"AccuracyScore":null,
+"HasIcisSsoRpt":"N",
+"HasBioRpt":"N",
+"HasSBERpt":"N",
+"HasBflmRpt":"N",
+"FacilityStatus":"Inactive (     )"
+}
+]
+,
+"SystemExtractDates":{
+"Dates":[
+{
+"EPASystem":"ICIS-Air",
+"SystemExtractDate":"12/11/2026"
+}
+,{
+"EPASystem":"ICIS-NPDES",
+"SystemExtractDate":"12/11/2026"
+}
+,{
+"EPASystem":"RCRAInfo",
+"SystemExtractDate":"12/11/2026"
+}
+,{
+"EPASystem":"SDWIS",
+"SystemExtractDate":"10/07/2026"
+}
+]
+}
+,
+"EnforcementComplianceSummaries":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate3Yr":"01/01/2024",
+"StartDate5Yr":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate3Yr":"07/01/2023",
+"StartDate5Yr":"12/12/2021",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate3Yr":"01/01/2024",
+"StartDate5Yr":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Summaries":[
+{
+"Statute":"CAA",
+"Inspections":"8",
+"LastInspection":"07/23/2025",
+"CurrentStatus":"No Violation Identified",
+"QtrsInNC":"0",
+"QtrsInSNC":"0",
+"InformalActions":null,
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+,{
+"Statute":"CWA",
+"Inspections":"6",
+"LastInspection":"09/19/2024",
+"CurrentStatus":"Violation Identified",
+"QtrsInNC":"8",
+"QtrsInSNC":"0",
+"InformalActions":null,
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+,{
+"Statute":"RCRA",
+"Inspections":null,
+"LastInspection":null,
+"CurrentStatus":"No Violation Identified",
+"QtrsInNC":"0",
+"QtrsInSNC":"0",
+"InformalActions":null,
+"FormalActions":null,
+"Cases":null,
+"TotalPenalties":null,
+"TotalCasePenalties":null
+}
+]
+}
+,
+"NAICS":{
+"Sources":[
+{
+"NAICSCodes":[
+{
+"SourceID":"100000057715",
+"EPASystem":"RMP",
+"NAICSCode":"22132",
+"NAICSDesc":"Sewage Treatment Facilities"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"3568911",
+"EPASystem":"EIS",
+"NAICSCode":"221122",
+"NAICSDesc":"Electric Power Distribution"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"NAICSCode":"221122",
+"NAICSDesc":"Electric Power Distribution"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"COD000111062",
+"EPASystem":"RCRAInfo",
+"NAICSCode":"22132",
+"NAICSDesc":"Sewage Treatment Facilities"
+}
+]
+}
+,{
+"NAICSCodes":[
+{
+"SourceID":"COD983768607",
+"EPASystem":"RCRAInfo",
+"NAICSCode":"23799",
+"NAICSDesc":"Other Heavy and Civil Engineering Construction"
+}
+]
+}
+]
+}
+,
+"SBEEventTotals":{
+}
+,
+"SIC":{
+"Sources":[
+{
+"SICCodes":[
+{
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"SICCode":"4931",
+"SICDesc":"Electric And Other Services Combined"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"CO0026638",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"4952",
+"SICDesc":"Sewerage Systems"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COG650106",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"4952",
+"SICDesc":"Sewerage Systems"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COR409406",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"4952",
+"SICDesc":"Sewerage Systems"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COR419219",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"9511",
+"SICDesc":"Air, Water, & Solid Waste Management"
+}
+]
+}
+,{
+"SICCodes":[
+{
+"SourceID":"COR900820",
+"EPASystem":"ICIS-NPDES",
+"SICCode":"4952",
+"SICDesc":"Sewerage Systems"
+}
+]
+}
+]
+}
+,
+"EffluentGuidelines":{
+}
+,
+"InspectionEnforcementSummary":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"12/12/2021",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Source":[
+{
+"Statute":"CAA",
+"EPASystem":"ICIS-Air",
+"SourceID":"CO0000000800100097",
+"InspectionCount":"8",
+"DateLastInspection":"07/23/2025",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"CO0026638",
+"InspectionCount":"2",
+"DateLastInspection":"09/19/2024",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COG650106",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COL026638",
+"InspectionCount":"2",
+"DateLastInspection":"12/31/2022",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR407022",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR409406",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR418091",
+"InspectionCount":"1",
+"DateLastInspection":"10/18/2023",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR419219",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"CWA",
+"EPASystem":"ICIS-NPDES",
+"SourceID":"COR900820",
+"InspectionCount":"1",
+"DateLastInspection":"09/19/2024",
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"COD000111062",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+,{
+"Statute":"RCRA",
+"EPASystem":"RCRAInfo",
+"SourceID":"COD983768607",
+"InspectionCount":"0",
+"DateLastInspection":null,
+"FormalEnfActCount":"0",
+"TotalPenalties":"$0"
+}
+]
+}
+,
+"ComplianceHistory":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"12/12/2021",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"12/12/2021",
+"EndDate":"06/30/2026"
+}
+]
+,
+"Inspection":[
+{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/31/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700226"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/30/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 03/30/2026 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700227"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/22/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700224"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/21/2026",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 01/21/2026 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700225"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"07/23/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700222"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"07/23/2025",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700230"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/31/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700218"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/30/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 03/30/2025 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700219"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/24/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700215"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/23/2025",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 01/23/2025 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700216"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"06/25/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700214"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"06/25/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700220"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/29/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700208"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/28/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 03/28/2024 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700209"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/24/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700203"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/23/2024",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 01/23/2024 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700205"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"05/31/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700202"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"05/31/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700212"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/27/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700204"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/26/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 03/26/2023 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700206"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/24/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700195"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"01/23/2023",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 01/23/2023 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700196"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"06/02/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  Carbon monoxide, NITROGEN OXIDES NO2",
+"CompMonitorID":"CO000A0000080010009700211"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Stack Test",
+"LeadAgency":"State",
+"Date":"06/01/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Findings:  Pass Pollutants:  Carbon monoxide, NITROGEN OXIDES NO2",
+"CompMonitorID":"CO000A0000080010009700210"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE On-Site",
+"LeadAgency":"State",
+"Date":"05/25/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700193"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"FCE Off-Site",
+"LeadAgency":"State",
+"Date":"05/25/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000A0000080010009700200"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"05/07/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 05/07/2022 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700187"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"04/23/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"Reviewed: 04/23/2022 Facility Reported No Deviations",
+"CompMonitorID":"CO000A0000080010009700188"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"03/29/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700186"
+}
+,{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"EPASystem":"ICIS-Air",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"PCE Title V CCR",
+"LeadAgency":"State",
+"Date":"02/01/2022",
+"CMSFlag":"N",
+"OfficialFlag":"N",
+"SncFlag":"N",
+"Finding":"",
+"CompMonitorID":"CO000A0000080010009700185"
+}
+,{
+"Statute":"CWA",
+"SourceID":"CO0026638",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Base Program, Biosolids - Evaluation",
+"LeadAgency":"State",
+"Date":"09/19/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000N1716611"
+}
+,{
+"Statute":"CWA",
+"SourceID":"CO0026638",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Pretreatment - Audit",
+"LeadAgency":"EPA",
+"Date":"04/19/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"08000FCWA20247346"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COL026638",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Offsite Record Review",
+"InspectionType":"Biosolids - Desk Audit",
+"LeadAgency":"EPA",
+"Date":"12/31/2022",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"07000FBCOE20220205"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COL026638",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Offsite Record Review",
+"InspectionType":"Biosolids - Desk Audit",
+"LeadAgency":"EPA",
+"Date":"12/31/2021",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"07000FBCOE20200012"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR418091",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Construction Stormwater - Evaluation",
+"LeadAgency":"State",
+"Date":"10/18/2023",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000N1648570"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR900820",
+"EPASystem":"ICIS-NPDES",
+"ActivityType":"Inspection/Evaluation",
+"InspectionType":"Combined Sewer Overflow, Industrial Stormwater - Evaluation",
+"LeadAgency":"State",
+"Date":"09/19/2024",
+"CMSFlag":"Y",
+"OfficialFlag":"Y",
+"SncFlag":"N",
+"Finding":null,
+"CompMonitorID":"CO000N1716613"
+}
+]
+}
+,
+"ComplianceSummary":{
+"ProgramDates":[
+{
+"Program":"CAA",
+"StartDate":"01/01/2024",
+"EndDate":"12/31/2026"
+}
+,{
+"Program":"CWA",
+"StartDate":"07/01/2023",
+"EndDate":"06/30/2026"
+}
+,{
+"Program":"RCRA",
+"StartDate":"01/01/2024",
+"EndDate":"12/31/2026"
+}
+]
+,
+"Source":[
+{
+"Statute":"CAA",
+"SourceID":"CO0000000800100097",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"CO0026638",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"8"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COG650106",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COL026638",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR407022",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR409406",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR418091",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR419219",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"CWA",
+"SourceID":"COR900820",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"06/30/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD000111062",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"0"
+}
+,{
+"Statute":"RCRA",
+"SourceID":"COD983768607",
+"CurrentSNC":"No",
+"Description":null,
+"CurrentAsOf":"12/12/2026",
+"QtrsInNC":"0"
+}
+]
+}
+,
+"CWA3YrCompliance":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"CO0026638",
+"Qtr1Status":"Violation Identified",
+"Qtr2Status":"Violation Identified",
+"Qtr3Status":"Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"Violation Identified",
+"Qtr6Status":"Violation Identified",
+"Qtr7Status":"Violation Identified",
+"Qtr8Status":"Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"Violation Identified",
+"Qtr13Status":"Undetermined"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COG650106",
+"Qtr1Status":"Terminated Permit",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COL026638",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified",
+"Qtr13Status":"Undetermined"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR407022",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"Unknown",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR409406",
+"Qtr1Status":"Terminated Permit",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR418091",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"Unknown",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR419219",
+"Qtr1Status":"Unknown",
+"Qtr2Status":"Terminated Permit",
+"Qtr3Status":"Terminated Permit",
+"Qtr4Status":"Terminated Permit",
+"Qtr5Status":"Terminated Permit",
+"Qtr6Status":"Terminated Permit",
+"Qtr7Status":"Terminated Permit",
+"Qtr8Status":"Terminated Permit",
+"Qtr9Status":"Terminated Permit",
+"Qtr10Status":"Terminated Permit",
+"Qtr11Status":"Terminated Permit",
+"Qtr12Status":"Terminated Permit",
+"Qtr13Status":"Terminated Permit"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR900820",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified",
+"Qtr13Status":"Undetermined"
+}
+]
+}
+]
+}
+,
+"CWARNCCompliance":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"CO0026638",
+"Qtr1Status":"Reportable Noncompliance",
+"Qtr2Status":"Reportable Noncompliance",
+"Qtr3Status":"Reportable Noncompliance",
+"Qtr4Status":"Resolved",
+"Qtr5Status":"Reportable Noncompliance",
+"Qtr6Status":"Reportable Noncompliance",
+"Qtr7Status":"Reportable Noncompliance",
+"Qtr8Status":"Reportable Noncompliance",
+"Qtr9Status":"Resolved",
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":"Other Violation"
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COG650106",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COL026638",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR407022",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":"Undetermined",
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR409406",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR418091",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":"Undetermined",
+"Qtr11Status":"Undetermined",
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR419219",
+"Qtr1Status":"Undetermined",
+"Qtr2Status":"Undetermined",
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+,{
+"Status":[
+{
+"SourceID":"COR900820",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+]
+}
+]
+}
+,
+"CWA3YrD80D90Counts":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Status":[
+{
+"SourceID":"CO0026638",
+"MissingLate":"MISSING",
+"Qtr1Count":null,
+"Qtr2Count":null,
+"Qtr3Count":null,
+"Qtr4Count":"2",
+"Qtr5Count":null,
+"Qtr6Count":null,
+"Qtr7Count":null,
+"Qtr8Count":null,
+"Qtr9Count":null,
+"Qtr10Count":null,
+"Qtr11Count":null,
+"Qtr12Count":null,
+"Qtr13Count":null
+}
+]
+}
+]
+}
+,
+"CWAEffluentComplianceEXP":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026",
+"Mnth1Start":"07/01/2023",
+"Mnth1End":"07/31/2023",
+"Mnth2Start":"08/01/2023",
+"Mnth2End":"08/31/2023",
+"Mnth3Start":"09/01/2023",
+"Mnth3End":"09/30/2023",
+"Mnth4Start":"10/01/2023",
+"Mnth4End":"10/31/2023",
+"Mnth5Start":"11/01/2023",
+"Mnth5End":"11/30/2023",
+"Mnth6Start":"12/01/2023",
+"Mnth6End":"12/31/2023",
+"Mnth7Start":"01/01/2024",
+"Mnth7End":"01/31/2024",
+"Mnth8Start":"02/01/2024",
+"Mnth8End":"02/29/2024",
+"Mnth9Start":"03/01/2024",
+"Mnth9End":"03/31/2024",
+"Mnth10Start":"04/01/2024",
+"Mnth10End":"04/30/2024",
+"Mnth11Start":"05/01/2024",
+"Mnth11End":"05/31/2024",
+"Mnth12Start":"06/01/2024",
+"Mnth12End":"06/30/2024",
+"Mnth13Start":"07/01/2024",
+"Mnth13End":"07/31/2024",
+"Mnth14Start":"08/01/2024",
+"Mnth14End":"08/31/2024",
+"Mnth15Start":"09/01/2024",
+"Mnth15End":"09/30/2024",
+"Mnth16Start":"10/01/2024",
+"Mnth16End":"10/31/2024",
+"Mnth17Start":"11/01/2024",
+"Mnth17End":"11/30/2024",
+"Mnth18Start":"12/01/2024",
+"Mnth18End":"12/31/2024",
+"Mnth19Start":"01/01/2025",
+"Mnth19End":"01/31/2025",
+"Mnth20Start":"02/01/2025",
+"Mnth20End":"02/28/2025",
+"Mnth21Start":"03/01/2025",
+"Mnth21End":"03/31/2025",
+"Mnth22Start":"04/01/2025",
+"Mnth22End":"04/30/2025",
+"Mnth23Start":"05/01/2025",
+"Mnth23End":"05/31/2025",
+"Mnth24Start":"06/01/2025",
+"Mnth24End":"06/30/2025",
+"Mnth25Start":"07/01/2025",
+"Mnth25End":"07/31/2025",
+"Mnth26Start":"08/01/2025",
+"Mnth26End":"08/31/2025",
+"Mnth27Start":"09/01/2025",
+"Mnth27End":"09/30/2025",
+"Mnth28Start":"10/01/2025",
+"Mnth28End":"10/31/2025",
+"Mnth29Start":"11/01/2025",
+"Mnth29End":"11/30/2025",
+"Mnth30Start":"12/01/2025",
+"Mnth30End":"12/31/2025",
+"Mnth31Start":"01/01/2026",
+"Mnth31End":"01/31/2026",
+"Mnth32Start":"02/01/2026",
+"Mnth32End":"02/28/2026",
+"Mnth33Start":"03/01/2026",
+"Mnth33End":"03/31/2026",
+"Mnth34Start":"04/01/2026",
+"Mnth34End":"04/30/2026",
+"Mnth35Start":"05/01/2026",
+"Mnth35End":"05/31/2026",
+"Mnth36Start":"06/01/2026",
+"Mnth36End":"06/30/2026",
+"Mnth37Start":"07/01/2026",
+"Mnth37End":"07/31/2026",
+"Mnth38Start":"08/01/2026",
+"Mnth38End":"08/31/2026",
+"Mnth39Start":"09/01/2026",
+"Mnth39End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Parameters":[
+{
+"SourceID":"CO0026638",
+"ParameterCode":"TKP3B",
+"ParameterName":"Static Renewal 7 Day Chronic Ceriodaphnia dubia",
+"DischargePoint":"001 - X",
+"MonitoringLocation":"See Comments",
+"MeasurementType":"Neither",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":null,
+"Qtr7Status":null,
+"Qtr7Value":"55%",
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":"7%",
+"Qtr13Status":null,
+"Qtr13Value":null,
+"Qtr13Value":null,
+"Mnth1Status":null,
+"Mnth1Value":null,
+"Mnth2Status":null,
+"Mnth2Value":null,
+"Mnth3Status":null,
+"Mnth3Value":null,
+"Mnth4Status":null,
+"Mnth4Value":null,
+"Mnth5Status":null,
+"Mnth5Value":null,
+"Mnth6Status":null,
+"Mnth6Value":null,
+"Mnth7Status":null,
+"Mnth7Value":null,
+"Mnth8Status":null,
+"Mnth8Value":null,
+"Mnth9Status":null,
+"Mnth9Value":null,
+"Mnth10Status":null,
+"Mnth10Value":null,
+"Mnth11Status":null,
+"Mnth11Value":null,
+"Mnth12Status":null,
+"Mnth12Value":null,
+"Mnth13Status":null,
+"Mnth13Value":null,
+"Mnth14Status":null,
+"Mnth14Value":null,
+"Mnth15Status":null,
+"Mnth15Value":null,
+"Mnth16Status":null,
+"Mnth16Value":null,
+"Mnth17Status":null,
+"Mnth17Value":null,
+"Mnth18Status":null,
+"Mnth18Value":null,
+"Mnth19Status":null,
+"Mnth19Value":"JAN",
+"Mnth20Status":null,
+"Mnth20Value":"FEB",
+"Mnth21Status":null,
+"Mnth21Value":"MAR 55%",
+"Mnth22Status":null,
+"Mnth22Value":null,
+"Mnth23Status":null,
+"Mnth23Value":null,
+"Mnth24Status":null,
+"Mnth24Value":null,
+"Mnth25Status":null,
+"Mnth25Value":null,
+"Mnth26Status":null,
+"Mnth26Value":null,
+"Mnth27Status":null,
+"Mnth27Value":null,
+"Mnth28Status":null,
+"Mnth28Value":null,
+"Mnth29Status":null,
+"Mnth29Value":null,
+"Mnth30Status":null,
+"Mnth30Value":null,
+"Mnth31Status":null,
+"Mnth31Value":null,
+"Mnth32Status":null,
+"Mnth32Value":null,
+"Mnth33Status":null,
+"Mnth33Value":null,
+"Mnth34Status":null,
+"Mnth34Value":"APR 7%",
+"Mnth35Status":null,
+"Mnth35Value":"MAY",
+"Mnth36Status":null,
+"Mnth36Value":"JUN",
+"Mnth37Status":null,
+"Mnth37Value":null,
+"Mnth38Status":null,
+"Mnth38Value":null,
+"Mnth39Status":null,
+"Mnth39Value":null
+}
+]
+}
+]
+}
+,
+"CWACSComplianceNew":{
+}
+,
+"CWAPSComplianceNew":{
+}
+,
+"CWASECompliance":{
+"Header":{
+"Qtr1Start":"07/01/2023",
+"Qtr1End":"09/30/2023",
+"Qtr2Start":"10/01/2023",
+"Qtr2End":"12/31/2023",
+"Qtr3Start":"01/01/2024",
+"Qtr3End":"03/31/2024",
+"Qtr4Start":"04/01/2024",
+"Qtr4End":"06/30/2024",
+"Qtr5Start":"07/01/2024",
+"Qtr5End":"09/30/2024",
+"Qtr6Start":"10/01/2024",
+"Qtr6End":"12/31/2024",
+"Qtr7Start":"01/01/2025",
+"Qtr7End":"03/31/2025",
+"Qtr8Start":"04/01/2025",
+"Qtr8End":"06/30/2025",
+"Qtr9Start":"07/01/2025",
+"Qtr9End":"09/30/2025",
+"Qtr10Start":"10/01/2025",
+"Qtr10End":"12/31/2025",
+"Qtr11Start":"01/01/2026",
+"Qtr11End":"03/31/2026",
+"Qtr12Start":"04/01/2026",
+"Qtr12End":"06/30/2026",
+"Qtr13Start":"07/01/2026",
+"Qtr13End":"12/11/2026"
+}
+,
+"Sources":[
+{
+"Violations":[
+{
+"SourceID":"CO0026638",
+"ViolationDesc":"PR: Failure to sample at least 80% of SIU/CIUs within the past 12 month reporting period (Level II)",
+"NPDESViolationId":"3682197623",
+"Agency":"State",
+"Qtr1Status":null,
+"Qtr1Value":null,
+"Qtr2Status":null,
+"Qtr2Value":null,
+"Qtr3Status":null,
+"Qtr3Value":null,
+"Qtr4Status":null,
+"Qtr4Value":null,
+"Qtr5Status":null,
+"Qtr5Value":null,
+"Qtr6Status":null,
+"Qtr6Value":"12/31/2024",
+"Qtr7Status":null,
+"Qtr7Value":null,
+"Qtr8Status":null,
+"Qtr8Value":null,
+"Qtr9Status":null,
+"Qtr9Value":null,
+"Qtr10Status":null,
+"Qtr10Value":null,
+"Qtr11Status":null,
+"Qtr11Value":null,
+"Qtr12Status":null,
+"Qtr12Value":null,
+"Qtr13Status":null,
+"Qtr13Value":null
+}
+]
+}
+]
+}
+,
+"CWAEffluentALRExceedencesEXP":{
+}
+,
+"AirCompliance":{
+"Header":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+}
+,
+"Sources":[
+{
+"PermitHistory":{
+"SourceID":"CO0000000800100097",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"HPVHistory":{
+"SourceID":"CO0000000800100097",
+"Qtr1Status":null,
+"Qtr2Status":null,
+"Qtr3Status":null,
+"Qtr4Status":null,
+"Qtr5Status":null,
+"Qtr6Status":null,
+"Qtr7Status":null,
+"Qtr8Status":null,
+"Qtr9Status":null,
+"Qtr10Status":null,
+"Qtr11Status":null,
+"Qtr12Status":null
+}
+,
+"HPVProgramsPollutants":[
+]
+,
+"FRVProgramsPollutants":[
+]
+,
+"AFSPrograms":[
+]
+}
+]
+}
+,
+"BflmCompliance":{
+}
+,
+"RCRACompliance":{
+"Qtr1Start":"01/01/2024",
+"Qtr1End":"03/31/2024",
+"Qtr2Start":"04/01/2024",
+"Qtr2End":"06/30/2024",
+"Qtr3Start":"07/01/2024",
+"Qtr3End":"09/30/2024",
+"Qtr4Start":"10/01/2024",
+"Qtr4End":"12/31/2024",
+"Qtr5Start":"01/01/2025",
+"Qtr5End":"03/31/2025",
+"Qtr6Start":"04/01/2025",
+"Qtr6End":"06/30/2025",
+"Qtr7Start":"07/01/2025",
+"Qtr7End":"09/30/2025",
+"Qtr8Start":"10/01/2025",
+"Qtr8End":"12/31/2025",
+"Qtr9Start":"01/01/2026",
+"Qtr9End":"03/31/2026",
+"Qtr10Start":"04/01/2026",
+"Qtr10End":"06/30/2026",
+"Qtr11Start":"07/01/2026",
+"Qtr11End":"09/30/2026",
+"Qtr12Start":"10/01/2026",
+"Qtr12End":"12/31/2026"
+,
+"Sources":[
+{
+"Status":{
+"SourceID":"COD000111062",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+]
+}
+,{
+"Status":{
+"SourceID":"COD983768607",
+"Qtr1Status":"No Violation Identified",
+"Qtr2Status":"No Violation Identified",
+"Qtr3Status":"No Violation Identified",
+"Qtr4Status":"No Violation Identified",
+"Qtr5Status":"No Violation Identified",
+"Qtr6Status":"No Violation Identified",
+"Qtr7Status":"No Violation Identified",
+"Qtr8Status":"No Violation Identified",
+"Qtr9Status":"No Violation Identified",
+"Qtr10Status":"No Violation Identified",
+"Qtr11Status":"No Violation Identified",
+"Qtr12Status":"No Violation Identified"
+}
+,
+"Evaluations":[
+]
+,
+"Violations":[
+]
+}
+]
+}
+,
+"SDWISCompliance":{
+}
+,
+"Watersheds":{
+"WBD12s":[
+{
+"WBD12":"101900030204",
+"WBD12Name":"Sand Creek",
+"ICISWaterBodyNames":"SAND CREEK, SOUTH PLATTE RIVER, SOUTH PLATTE RIVER AND SAND CREEK",
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":"E. coli",
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+,{
+"WBD12":"101900030304",
+"WBD12Name":"Cherry Creek-South Platte River",
+"ICISWaterBodyNames":"SAND CREEK, SOUTH PLATTE RIVER, SOUTH PLATTE RIVER AND SAND CREEK",
+"BeachCloseLastYearFlg":"No",
+"BeachCloseLast2yrsFlg":"No",
+"PossibleImpairingParameters":"Antimony, total (as Sb) | Arsenic, potentially dissolvd | Arsenic, total (as As) | Arsenic, total recoverable | Beryllium, total (as Be) | Cadmium, potentially dissolvd | Cadmium, total (as Cd) | Cadmium, total recoverable | Chloride (as Cl) | Chromium, total (as Cr) | Copper, potentially dissolved | Copper, total (as Cu) | E. coli | Iron, dissolved (as Fe) | Iron, total recoverable | Lead, potentially dissolvd | Lead, total (as Pb) | Lead, total recoverable | Manganese, total (as Mn) | Molybdenum, total (as Mo) | Molybdenum, total recoverable | Nickel, potentially dissolvd | Nickel, total (as Ni) | Nickel, total recoverable | Nitrogen, ammonia total (as N) | Nitrogen, inorganic total | Selenium, potentially dissolvd | Selenium, total (as Se) | Silver, potentially dissolved | Silver, total (as Ag) | Sulfate | Thallium, total (as Tl) | Zinc, potentially dissolved | Zinc, total (as Zn)",
+"E90PossibleImpairingParameters":null,
+"EsaAquaticSpeciesFlg":"Yes"
+}
+]
+}
+,
+"AssessedWaters":{
+"AssessmentUnits":[
+{
+"State":"CO",
+"ReportingCycle":"2024",
+"AssessmentUnitIdentifier":"COSPUS15_B",
+"AUURL":"https://mywaterway.epa.gov/waterbody-report/21COL001/COSPUS15_B",
+"AssessmentUnitName":"South Platte River, mainstem.",
+"WaterCondition":"Impaired - 303(d) Listed - With Restoration Plan",
+"CauseGroupsImpaired":"AMMONIA | METALS (OTHER THAN MERCURY) | PATHOGENS | SALINITY/TOTAL DISSOLVED SOLIDS/CHLORIDES/SULFATES",
+"DrinkingWaterUse":"Not Supporting",
+"EcologicalUse":"Not Supporting",
+"AquaticLifeUse":"Not Supporting",
+"FishConsumptionUse":null,
+"RecreationUse":"Not Supporting",
+"OtherUse":"Fully Supporting"
+}
+]
+}
+,
+"Notices":{
+}
+,
+"FormalActions":{
+}
+,
+"ICISFormalActions":{
+}
+,
+"CaseFormalActions":{
+}
+,
+"TRIHistory":{
+}
+,
+"TRIReleases":{
+}
+,
+"DmrPollLoads":{
+"Header":[
+{
+"Year5":"2026",
+"Year4":"2025",
+"Year3":"2024",
+"Year2":"2023",
+"Year1":"2022"
+}
+]
+,
+"Loads":[
+{
+"SourceID":"CO0026638",
+"LoadingsType":"DMR Pollutant Loadings (lb/year)",
+"Year5Value":"82,989,634",
+"Year4Value":"103,054,663",
+"Year3Value":"107,603,294",
+"Year2Value":"115,008,013",
+"Year1Value":"97,557,640"
+}
+,
+{
+"SourceID":"CO0026638",
+"LoadingsType":"DMR Pollutant Loadings - Load Over Limit (lb/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+,
+{
+"SourceID":"CO0026638",
+"LoadingsType":"DMR Conventional Loadings (lb/year)",
+"Year5Value":null,
+"Year4Value":"3,035,596",
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"CO0026638",
+"LoadingsType":"DMR Conventional Loadings - Load Over Limit (lb/year)",
+"Year5Value":null,
+"Year4Value":"0",
+"Year3Value":null,
+"Year2Value":null,
+"Year1Value":null
+}
+,
+{
+"SourceID":"CO0026638",
+"LoadingsType":"DMR Toxic-Weighted Loadings (lb-eq/year)",
+"Year5Value":"14,211",
+"Year4Value":"17,281",
+"Year3Value":"16,092",
+"Year2Value":"16,877",
+"Year1Value":"17,647"
+}
+,
+{
+"SourceID":"CO0026638",
+"LoadingsType":"DMR Toxic-Weighted Loadings - Load Over Limit (lb-eq/year)",
+"Year5Value":"0",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+]
+}
+,
+"RCRAWasteHistory":{
+"Header":[
+{
+"Year4":"2026",
+"Year3":"2025",
+"Year2":"2024",
+"Year1":"2023"
+}
+]
+,
+"WasteHistory":[
+{
+"SourceID":"COD000111062",
+"WasteType":"Hazardous Waste",
+"Year4Value":"91",
+"Year3Value":"2,800",
+"Year2Value":"811",
+"Year1Value":"267"
+}
+,
+{
+"SourceID":"COD000111062",
+"WasteType":"Acute Hazardous Waste",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"2 - 6",
+"Year1Value":"0 - 7"
+}
+,
+{
+"SourceID":"COD000111062",
+"WasteType":"Pharmaceutical Hazardous Waste",
+"Year4Value":"0",
+"Year3Value":"0",
+"Year2Value":"0",
+"Year1Value":"0"
+}
+]
+}
+,
+"AirQuality":{
+"Ozone8hr1997Area":null,
+"Ozone8hr2008Area":"Denver-Boulder-Greeley-Ft. Collins-Loveland CO",
+"Ozone8hr2015Area":"Denver Metro/North Front Range CO",
+"Lead1978Area":null,
+"Lead2008Area":null,
+"CarbonMonoxide1971Area":"Denver-Boulder Area CO",
+"NitrogenDioxide1971Area":null,
+"SulfurDioxide1971Area":null,
+"SulfurDioxide2010Area":null,
+"ParticulateMatter1987Area":"Adams, Denver, and Boulder Counties; Denver Metropolitan area CO",
+"ParticulateMatter1997Area":null,
+"ParticulateMatter2006Area":null,
+"ParticulateMatter2012Area":null
+}
+,
+"AirQualityNAAs":{
+"AirQualityNAA":[
+{
+"Pollutant":"Ozone",
+"WithinNAStatusArea":"Yes",
+"NAStatusStandards":"8-Hour Ozone (2008); 8-Hour Ozone (2015)",
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"1-Hour Ozone (1979)"
+}
+,{
+"Pollutant":"Lead",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+,{
+"Pollutant":"Particulate Matter",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"PM-10 (1987)"
+}
+,{
+"Pollutant":"Carbon Monoxide",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"Yes",
+"MaintStatusStandards":"Carbon Monoxide (1971)"
+}
+,{
+"Pollutant":"Sulfur Dioxide",
+"WithinNAStatusArea":"No",
+"NAStatusStandards":null,
+"WithinMaintStatusArea":"No",
+"MaintStatusStandards":null
+}
+]
+}
+,
+"SiteVisits":{
+}
+,
+"SanitarySurveys":{
+}
+,
+"ViolationsEnforcementActions":{
+}
+,
+"LeadAndCopperRule5Yr":{
+}
+,
+"Tribes":[
+]
+,
+"WebFireDocuments":[
+]
+,
+"CAEDDocuments":[
+]
+,
+"SpatialMetadata":{
+"RegistryID":"110055971998",
+"Latitude83":"39.81497",
+"Longitude83":"-104.95923",
+"CollectionMethod":"ADDRESS MATCHING-HOUSE NUMBER",
+"ReferencePoint":"CENTER OF A FACILITY OR STATION",
+"CalculatedAccuracy":"30 Meters",
+"CoordinateSourceSystem":"FRS",
+"CoordinateSourceSystemId":"110055971998"
+}
+,
+"ACS2024Demographics":{
+"Radius":"1",
+"CenterLatitude":"39.81497",
+"CenterLongitude":"-104.95923",
+"TotalAreaSQMiles":"3.14 sq.mi.",
+"LandArea":"93%",
+"WaterArea":"7%",
+"PopulationDensity":"295/sq.mi.",
+"PercentMinority":"71%",
+"Households":"308",
+"HousingUnits":"341",
+"HouseholdsPublicAssistance":"5",
+"PersonsBelowPovertyLevel":"59",
+"PercentBelowPovertyLevel":"7%",
+"PersonsBelowLowIncomeLevel":"236",
+"PercentBelowLowIncomeLevel":"28%",
+"ACSPopulation":"867",
+"ACSPovertyBasis":"841",
+"PercentPeopleOfColor":"71%",
+"White":"571 (66%)",
+"AfricanAmerican":"6 (1%)",
+"HispanicOrigin":"569 (66%)",
+"Asian":"7 (1%)",
+"HawaiinPacificIslander":"0 (0%)",
+"AmericanIndian":"5 (1%)",
+"OtherMultiracial":"118 (14%)",
+"Child":"48 (6%)",
+"Minors":"213 (25%)",
+"Adults":"655 (76%)",
+"Seniors":"102 (12%)",
+"Less9thGrade":"45 (8.02%)",
+"Grades9to12":"185 (32.98%)",
+"HSDiploma":"118 (21.03%)",
+"SomeCollege":"68 (12.12%)",
+"BSBA":"105 (18.72%)",
+"IncomeLess15k":"32 (10.42%)",
+"Income15to25k":"25 (8.14%)",
+"Income25to50k":"35 (11.4%)",
+"Income50to75k":"53 (17.26%)",
+"Income75kPlus":"162 (52.77%)"
+}
+,
+"SABACSDemographics":{
+}
+,
+"MinorTTDemographics":{
+}
+,
+"AWSDocs":{
+"AWSDoc":[
+{
+"RegistryId":"110055971998",
+"Statute":"CWA",
+"DocumentTitle":"Pretreatment Audit Report",
+"DocumentDate":"08/26/2024",
+"DocumentType":"compliance",
+"URL":"https://s3.amazonaws.com/epa-ncc-echo-docs/f4396adc-153b-4545-952f-04564025f38a/METROWASTE.CWA.CMA.08262024.pdf"
+}
+]
+}
+,
+"Industries":"Heavy and Civil Engineering Construction",
+"MapOutput":{
+"IconBaseURL":"https://echo.epa.gov/themes/custom/echo/images/map/",
+"PopUpBaseURL":"https://echodata.epa.gov/echo/echo_rest_services.pop_up?p_id=",
+"CenterLatitude":"39.81497",
+"CenterLongitude":"-104.95923",
+"LocationalDataSource":"FRS",
+"EstimatedAccuracyMeters":"30",
+"ReferencePoint":"CENTER OF A FACILITY OR STATION",
+"MapData":[
+{
+"LAT":"39.814",
+"LON":"-104.956",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"SUNCOR DEWATERING",
+"PUV":"3400063847"
+}
+,{
+"LAT":"39.814722",
+"LON":"-104.961666",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PACIFIC SHIPPING & TRUCKING CO INC",
+"PUV":"3000028191"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PAR 1109 SOUTHWEST BRIDGE",
+"PUV":"110043265757"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"SUNCOR DEWATERING",
+"PUV":"110056992394"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"MULT-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"SUNCOR ENERGY INC (USA) SAND CREEK REMEDIATION",
+"PUV":"110049130775"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"S PLATTE RIVER DIVERSION",
+"PUV":"110040080104"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"CWA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"METRO WATER RECOVERY",
+"PUV":"110064742328"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"MULT-NC-MJ-2.png",
+"TYPE":"Facility",
+"NAME":"METRO WASTEWATER RECLAMATION DISTRICT",
+"PUV":"110055971998"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"MWRD PAR1220 - SAND CREEK BANK STABILIZATION PROJECT",
+"PUV":"110057200238"
+}
+,{
+"LAT":"39.81497",
+"LON":"-104.95923",
+"ICON":"SDWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"SYLMAR MOBILE HOME PARK-CHLORINATION FACILTIY",
+"PUV":"110013185294"
+}
+,{
+"LAT":"39.814992",
+"LON":"-104.95796",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"MWRD - PAR 1232 PROJECT",
+"PUV":"110070882951"
+}
+,{
+"LAT":"39.814992",
+"LON":"-104.95796",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"MWRD - PAR 1232 PROJECT",
+"PUV":"3601257702"
+}
+,{
+"LAT":"39.814992",
+"LON":"-104.95796",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PAR 1232 SECOND CREEK INTERCEPTOR PROJECT",
+"PUV":"110070947189"
+}
+,{
+"LAT":"39.814992",
+"LON":"-104.95796",
+"ICON":"CWA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PAR 1265 - ROBERT W HITE TREATMENT FACILITY",
+"PUV":"110071346492"
+}
+,{
+"LAT":"39.814992",
+"LON":"-104.95796",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PAR 1232 SECOND CREEK INTERCEPTOR PROJECT",
+"PUV":"110071075251"
+}
+,{
+"LAT":"39.81525",
+"LON":"-104.96195",
+"ICON":"RCRA-IC-MN-N.png",
+"TYPE":"Facility",
+"NAME":"BROWNING FERRIS INDUSTRIES",
+"PUV":"110008302853"
+}
+,{
+"LAT":"39.81525",
+"LON":"-104.96195",
+"ICON":"CWA-IA-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PACIFIC SHIPPING & TRUCKING CO INC",
+"PUV":"110054121491"
+}
+,{
+"LAT":"39.8156",
+"LON":"-104.96195",
+"ICON":"CAA-IC-MN-5.png",
+"TYPE":"Facility",
+"NAME":"REX IRON & MACHINE PRODUCTS INC",
+"PUV":"110001745791"
+}
+,{
+"LAT":"39.8156",
+"LON":"-104.96195",
+"ICON":"NONE-UNK-MN-N.png",
+"TYPE":"Facility",
+"NAME":"PUMPCO INC CONCRETE PUMPING CO",
+"PUV":"110010589611"
+}
+]
+}
+}
+}

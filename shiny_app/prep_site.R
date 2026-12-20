@@ -65,7 +65,13 @@ S$suncor <- list(
   peak = rd(RES, "suncor_peak", "suncor_peak_inflation.csv"),
   inventory = rd(REF, "bottomup_inventory.csv"),
   by_site = rd(RES, "2025_Suncor_by_site_transport.csv"),
-  tri_benzene = rd(REF, "suncor_tri_benzene.csv"))   # EPA TRI Form R air releases (lb), 2022-2024
+  tri_benzene = rd(REF, "suncor_tri_benzene.csv"),   # EPA TRI Form R air releases (lb), 2022-2024
+  by_process = rd(RES, "inventory_by_process", "summary_by_category.csv"))   # step 134: NEI 2020 by process category
+
+# ---------------- benzene against health benchmarks (paper step 131) ----------------
+HBR <- file.path(RES, "health_benchmarks")
+S$benz_health <- list(ccnd = rd(HBR, "benzene_ccnd_site_year.csv"), m325 = rd(HBR, "benzene_m325_sampler_year.csv"),
+  deltac = rd(HBR, "benzene_m325_deltac_vs_action_level.csv"))
 
 # ---------------- Phillips 66 ----------------
 P <- file.path(INP, "p66")
@@ -89,6 +95,33 @@ local({
   S$h2s_hourly <<- rbindlist(lapply(SITE_LIST, function(s) { d <- data.table(hb, x = P$h2s[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE)), by = hb][n >= 9]
     d[, `:=`(site = s, instrument = site_at(s, .POSIXct(hb + 1, tz = TZ_MST))$instrument)]
     d[, .(site, t = .POSIXct(hb, tz = TZ_MST), raw = round(x, 3), v = round(x / fifelse(instrument == "RAMP", CCND_GAIN, 1), 3), instrument)] }))
+})
+
+# ---------------- violations and enforcement (EPA ECHO; prep_violations.R) ----------------
+CP <- file.path(INP, "compliance")
+S$compliance <- list(status = rd(CP, "compliance_status.csv"), notices = rd(CP, "compliance_notices.csv"), actions = rd(CP, "compliance_actions.csv"),
+  hpv = rd(CP, "compliance_hpv.csv"), retrieved = if (file.exists(file.path(CP, "retrieved.txt"))) readLines(file.path(CP, "retrieved.txt"))[1] else NA)
+
+# ---------------- do Suncor's community alerts line up with high H2S at the monitors? ----------------
+# For each alert: the highest hourly H2S in the 48 h after it at CM2, CM8 (T101 hours) and Birch Street, and where that sits
+# in the site's own distribution of 48-h maxima. Conversely: the share of hours above 10 and 30 ppb that fall within 48 h
+# after any alert, against the share of all hours that do (what chance alone would give).
+local({ nt <- S$suncor$notifications; if (is.null(nt) || is.null(S$h2s_hourly)) return(NULL)
+  TZ <- "Etc/GMT+7"; nt <- copy(nt)[, t := as.POSIXct(sent_local, tz = TZ) - fifelse(tz == "MDT", 3600, 0)]   # to MST
+  bp <- file.path(APP, "public_data", "birch_1min.rds"); hh <- S$h2s_hourly[site %in% c("CM2", "CM8") & instrument == "T101", .(site, t, v)]
+  if (file.exists(bp)) { b <- as.data.table(readRDS(bp))[, hr := as.POSIXct(floor(as.numeric(t) / 3600) * 3600, origin = "1970-01-01", tz = TZ)]
+    hh <- rbind(hh, b[, .(v = if (sum(is.finite(h2s)) >= 45) mean(h2s, na.rm = TRUE) else NA_real_), by = .(t = hr)][is.finite(v)][, site := "BIRCH"][, .(site, t, v)]) }
+  start <- min(nt$t)
+  per <- rbindlist(lapply(unique(hh$site), function(s) { d <- hh[site == s & t >= start]; if (nrow(d) < 500) return(NULL)
+    d[, after := vapply(as.numeric(t), function(x) any(x >= as.numeric(nt$t) & x < as.numeric(nt$t) + 48 * 3600), TRUE)]
+    data.table(site = s, from = format(min(d$t), "%Y-%m-%d"), to = format(max(d$t), "%Y-%m-%d"), hours = nrow(d), alerts_in_period = sum(nt$t >= min(d$t) & nt$t <= max(d$t)),
+      share_hours_after_alert = mean(d$after), hours_gt10 = sum(d$v > 10), share_gt10_after_alert = if (sum(d$v > 10)) mean(d$after[d$v > 10]) else NA_real_,
+      hours_gt30 = sum(d$v > 30), share_gt30_after_alert = if (sum(d$v > 30)) mean(d$after[d$v > 30]) else NA_real_) }))
+  each <- rbindlist(lapply(seq_len(nrow(nt)), function(i) rbindlist(lapply(unique(hh$site), function(s) { d <- hh[site == s]
+    w <- d[t >= nt$t[i] & t < nt$t[i] + 48 * 3600]; if (nrow(w) < 24) return(NULL)
+    days <- d[, .(m = max(v)), by = .(k = floor(as.numeric(t) / (48 * 3600)))]$m                 # distribution of 48-h maxima at the site
+    data.table(sent = nt$sent_local[i], type = nt$type[i], site = s, max_48h = max(w$v), percentile = round(100 * mean(days <= max(w$v)))) }))))
+  S$alerts <<- list(per_site = per, each = each)
 })
 
 for (d in c("public_data", "data")) { o <- file.path(APP, d); if (dir.exists(o)) saveRDS(S, file.path(o, "site.rds"), compress = "xz") }
