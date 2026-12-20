@@ -376,7 +376,7 @@ ui <- page_navbar(
             " including the many periods without a plume, so that a few large plumes do not inflate the result. The table shows",
             " the reference run (all eight sites, before simulation calibration): Hite 21.4 t/yr in 2025. The preferred estimate,",
             " anchored on the reference-grade T101 sites and calibrated with known-source simulations, is about 21 t/yr (19.5 to",
-            " 25.4 across background methods and models; see Findings), about ten times the only H2S reported for the site. The Suncor",
+            " 25.4 across background methods and models; see Findings), about ", round(HITE_H2S/1.93), " times the only H2S reported for the site. The Suncor",
             " refinery comes to about 8 tonnes a year, but with this background method fictitious sources placed where nothing",
             " is known to emit receive 5 to 19 tonnes a year, so the refinery cannot be distinguished from them. The two asphalt plants come to about 19 tonnes a",
             " year by this method and 22 by a joint fit of all sources, about twice the 9.3 they report. They sit 2.4 to 9 km from",
