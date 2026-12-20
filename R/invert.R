@@ -67,6 +67,11 @@ plume_conditioned <- function(EV, SR, b1, target = "Hite", max_ang = 30, min_ws 
     rows[[length(rows) + 1]] <- data.table(ev = e, t = tp, site = site, source = c, dist_m = unname(dist), ws = SR$wspd[r], ang = unname(a[c]), dc_ppb = dc, Q_tpy = dc*fac*TPY_PER_GS)
   }
   Q <- rbindlist(rows); if (!nrow(Q)) return(list(Q = Q, s = list()))
-  pe <- Q[, .(q = median(Q_tpy)), by = ev]$q; set.seed(0); bs <- replicate(2000, mean(sample(pe, length(pe), TRUE)))
-  list(Q = Q, s = list(n_obs = nrow(Q), n_events = length(pe), median = median(pe), mean = mean(pe), boot_lo = unname(quantile(bs, 0.025)), boot_hi = unname(quantile(bs, 0.975))))
+  # Event bootstrap. boot_lo/boot_hi bracket the median (the reported value); mean_boot_lo/hi bracket the mean.
+  # (Before 2026-12-20 boot_lo/hi were the interval of the mean, so they could exclude the reported median.)
+  pe <- Q[, .(q = median(Q_tpy)), by = ev]$q; set.seed(0)
+  bs <- replicate(2000, { x <- sample(pe, length(pe), TRUE); c(median(x), mean(x)) })
+  list(Q = Q, s = list(n_obs = nrow(Q), n_events = length(pe), median = median(pe), mean = mean(pe),
+                       boot_lo = unname(quantile(bs[1, ], 0.025)), boot_hi = unname(quantile(bs[1, ], 0.975)),
+                       mean_boot_lo = unname(quantile(bs[2, ], 0.025)), mean_boot_hi = unname(quantile(bs[2, ], 0.975))))
 }
