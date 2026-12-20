@@ -1,0 +1,9 @@
+test,placebos,placebo_median,placebo_p90,placebo_p95,placebo_max,suncor,suncor_percentile
+"CM2 only, point: clean nodes, distance 30%, steps and footprint within a factor 2",6,1.931,4.14,5.186,6.233,5.14,83.33
+"CM2 only, fence area: same matching",4,3.309,9.141,10.38,11.62,5.369,75
+"network, point: two most exposed monitors matched on distance (30%) and footprint (factor 2)",7,6.376,8.458,9.531,10.6,7.697,85.71
+"network, fence area: same nodes",7,9.991,13,13.23,13.47,17.81,100
+"exact geometry, H2S moved by 7-358 days: CM2 only, point",352,6.112,7.121,7.465,9.19,5.14,4.545
+"exact geometry, H2S moved by 7-358 days: CM2 only, fence area",352,7.207,8.13,8.352,9.753,5.369,0.2841
+"exact geometry, H2S moved by 7-358 days: network, point",352,11.46,13.21,13.8,15.01,7.697,0.2841
+"exact geometry, H2S moved by 7-358 days: network, fence area",352,18.34,20.59,21.33,23.29,17.81,35.51

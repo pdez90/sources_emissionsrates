@@ -1,0 +1,6 @@
+case,steps,real,moved_median,moved_p95,moved_max,percentile
+"January-March, as recorded",3137,1.744,2.818,4.047,4.803,26.14
+"April-December, as recorded",14390,6.195,2.779,3.391,3.68,100
+"January-March, direction corrected to CM8",2673,1.703,3.138,4.563,5.254,14.77
+"April-December, direction corrected to CM8",4069,2.67,3.379,4.776,5.845,25.28
+"all 2025, direction corrected to CM8",6742,2.262,3.19,4.009,4.672,1.42
