@@ -14,7 +14,7 @@ set.seed(20261218)   # bootstrap stream
 NG <- 12
 starts <- function(k) {
   base <- tobit_th0(k, NG); lo <- c(rep(-25, k), rep(-5, NG), rep(-5, NG)); hi <- c(rep(0, k), rep(5, NG), rep(3, NG))
-  out <- list(s0 = base, s1 = c(rep(log(1e-6), k), base[-seq_len(k)]), s2 = c(rep(log(1e-2), k), base[-seq_len(k)]))
+  out <- list(s0 = base, s1 = c(rep(log(1e-6), k), base[seq_along(base) > k]), s2 = c(rep(log(1e-2), k), base[seq_along(base) > k]))
   for (j in 3:4) { z <- normal_draws(j - 2, length(base)); out[[paste0("s", j)]] <- pmin(pmax(base + z, lo), hi) }
   out }
 rows <- list(); fits <- list(); t0 <- Sys.time()

@@ -13,3 +13,11 @@ Each Python script is kept until its R port reproduces the reference outputs in 
 
 `tools/export_numpy_draws.py` (validation only) writes the numpy folds, subsample uniforms and jitter normals, so an R run with
 `P66_PY_DRAWS=<dir>` uses exactly the Python draws; without it the R scripts use R's own generator.
+
+## 04b full run (20 Dec 2026), R on the numpy draws against the Python 3.11 reference
+
+Best-of-five-starts held-out dLL, 36 rows (4 winds x 9 comparisons):
+- Where the evidence is strong the two agree: rackNE beats the background at CM8 (R 778, Python 766; 95% day-bootstrap 90 to 1262 and 105 to 1278) and CM10 (581 and 587); the large negative rows (tanks, additive, NuStar, Suncor, full(rackNE) at CM8 and CM10) differ by 0.2-6%.
+- Near zero they do not: 13 of 36 rows change sign, all with |dLL| < 60 and day-bootstrap intervals that include zero in both languages (CM6 and CM6+15 mostly). Per-start values differ much more (e.g. CM8 tanks start s0: R -765, Python 1355): L-BFGS-B in R (optim) and SciPy take different paths on this objective, which is the start sensitivity step 04b documents.
+- Median |difference| 24 dLL units. Conclusions of section 11 (rackNE preferred at CM8 and CM10; nothing separable at CM6) are the same in both languages.
+Python version kept: the R port reproduces the conclusions, not the numbers, of the unstable rows.
