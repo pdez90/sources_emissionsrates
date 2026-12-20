@@ -1,0 +1,10 @@
+tanks,radius_m,van_seconds,cells,median_cell_enh_ppb,paired_days,median_near,median_comparison,median_diff_ppb,share_days_higher,ties,sign_test_p,nearest_van_m
+T70/T75 (NOV),150,8160,13,0.2,127,0.2,0,0.2,0.748,19,1.94e-08,58
+T70/T75 (NOV),250,11200,23,0.2,129,0.2,0,0.2,0.744,21,2.55e-08,58
+T70/T75 (NOV),350,13200,31,0.15,130,0.15,0,0.2,0.762,21,1.78e-09,58
+Plant 2 South Tank Farm (SWMP; no NOV finding),150,0,0,,0,,,,,,,245
+Plant 2 South Tank Farm (SWMP; no NOV finding),250,93,3,0,19,0,0,0,0.316,5,0.167,245
+Plant 2 South Tank Farm (SWMP; no NOV finding),350,5870,15,0.05,127,0,0,0,0.488,27,0.859,245
+T777/T778 (NOV),150,0,0,,0,,,,,,,386
+T777/T778 (NOV),250,0,0,,0,,,,,,,386
+T777/T778 (NOV),350,0,0,,0,,,,,,,386

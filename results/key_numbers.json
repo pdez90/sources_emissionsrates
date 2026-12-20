@@ -398,12 +398,12 @@
   "transport_plausibility": {
     "aermod_step63_config": 16.583891,
     "aermod_step52_config": 23.374438,
-    "harm_base": 27.753921,
-    "harm_alt": 106.589493,
+    "harm_base": 28.975704,
+    "harm_alt": 92.140107,
     "harm_aermod": 15.99833,
-    "rmse_base": 0.491064,
-    "rmse_alt": 0.421957,
-    "rmse_aermod": 0.468337
+    "rmse_base": 0.705591,
+    "rmse_alt": 0.776908,
+    "rmse_aermod": 0.46404
   },
   "suncor_peak": {
     "h2s_peak_real": 260.15062,
@@ -586,5 +586,19 @@
     "refinery_aermod_n": 6,
     "refinery_joint_fit_median_kg_h": 1.04,
     "refinery_joint_fit_n": 15
+  },
+  "suncor_tanks": {
+    "periods": 225,
+    "periods_south_higher": 225,
+    "south_over_others_median": 2.01768,
+    "van_share_days_min": 0.721311,
+    "van_share_days_max": 0.786885,
+    "van_days_min": 120,
+    "van_days_max": 122,
+    "t777_van_days_250": 0,
+    "t777_van_diff_250": "NA",
+    "t777_van_share_250": "NA",
+    "t777_van_seconds_350m": 0,
+    "t777_nearest_van_m": 385.825912
   }
 }

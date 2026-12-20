@@ -155,6 +155,8 @@ tab("Open-path fenceline benzene by path", "health_benchmarks/benzene_open_path_
 w("## H2S plumes of 2025: SI table, timing and rates per plume (step 136)"); w("")
 tab("Plume counts and timing", "si/plume_summary.csv", "step 136", max_rows = 100)
 tab("Rates while a plume was seen, by approach (kg/h; conditional on detection, NOT annual averages)", "si/plume_rate_summary.csv", "step 136", filter = "n_valid > 0"); kn("si_plumes_2025")
+tab("Suncor south samplers against the rest, two-week periods (step 124)", "suncor_tanks/samplers_south_vs_others.csv", "scripts/124_tank_map_winfrequency.R"); tab("Suncor flagged tank groups and nearest samplers (step 124; approximate positions)", "suncor_tanks/tank_sampler_van_table.csv", "scripts/124_tank_map_winfrequency.R")
+tab("Vans near the high and the low samplers, paired by day (step 124)", "suncor_tanks/van_high_vs_low_samplers.csv", "scripts/124_tank_map_winfrequency.R"); tab("Vans near each flagged tank group (step 124)", "suncor_tanks/van_near_flagged_tanks.csv", "scripts/124_tank_map_winfrequency.R", note = "No van data lie within 350 m of the T777/T778 placement, so the vans give no evidence for or against a release there."); kn("suncor_tanks")
 w("## Known-source calibration: zero-emission placebo and grid (step 112, 200 replicates)"); w("")
 tab("What the estimators return when the true emissions are zero, with one ingredient switched off at a time (t/yr)", "calibration/placebo_decomposition.csv", "step 112", max_rows = 60)
 tab("Estimate against true rate, all combinations (t/yr)", "calibration/grid_summary.csv", "step 112", max_rows = 120)

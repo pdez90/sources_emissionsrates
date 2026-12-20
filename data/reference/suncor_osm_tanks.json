@@ -1,0 +1,2108 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-24T11:04:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 527298649,
+  "center": {
+    "lat": 39.8079581,
+    "lon": -104.9566027
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298651,
+  "center": {
+    "lat": 39.8080261,
+    "lon": -104.9561923
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298653,
+  "center": {
+    "lat": 39.8080962,
+    "lon": -104.9557738
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298654,
+  "center": {
+    "lat": 39.8081683,
+    "lon": -104.9553581
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298656,
+  "center": {
+    "lat": 39.8082322,
+    "lon": -104.9549531
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298658,
+  "center": {
+    "lat": 39.8076264,
+    "lon": -104.9565088
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298659,
+  "center": {
+    "lat": 39.8076944,
+    "lon": -104.9561011
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298661,
+  "center": {
+    "lat": 39.8077645,
+    "lon": -104.9556853
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298662,
+  "center": {
+    "lat": 39.8078365,
+    "lon": -104.9552776
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298664,
+  "center": {
+    "lat": 39.8079045,
+    "lon": -104.9548699
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298665,
+  "center": {
+    "lat": 39.8079829,
+    "lon": -104.9543818
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 527298667,
+  "center": {
+    "lat": 39.8080406,
+    "lon": -104.9539687
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "reservoir_type": "sewage"
+  }
+},
+{
+  "type": "way",
+  "id": 572131450,
+  "center": {
+    "lat": 39.8060380,
+    "lon": -104.9484796
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 774"
+  }
+},
+{
+  "type": "way",
+  "id": 572131451,
+  "center": {
+    "lat": 39.8060426,
+    "lon": -104.9475183
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 775"
+  }
+},
+{
+  "type": "way",
+  "id": 572131452,
+  "center": {
+    "lat": 39.8060441,
+    "lon": -104.9464938
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 776"
+  }
+},
+{
+  "type": "way",
+  "id": 572131453,
+  "center": {
+    "lat": 39.8060410,
+    "lon": -104.9454306
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 777"
+  }
+},
+{
+  "type": "way",
+  "id": 572131454,
+  "center": {
+    "lat": 39.8060020,
+    "lon": -104.9444895
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "mapillary": "2665552827081057",
+    "note": "tank 778. permit violation mentioned in https://environmentalrecords.colorado.gov/HPRMWebDrawer/Record/939619/File/document"
+  }
+},
+{
+  "type": "way",
+  "id": 572131455,
+  "center": {
+    "lat": 39.8048511,
+    "lon": -104.9464958
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131456,
+  "center": {
+    "lat": 39.8040999,
+    "lon": -104.9475365
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131457,
+  "center": {
+    "lat": 39.8031349,
+    "lon": -104.9512931
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131458,
+  "center": {
+    "lat": 39.8011554,
+    "lon": -104.9506191
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131459,
+  "center": {
+    "lat": 39.8010343,
+    "lon": -104.9495145
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131460,
+  "center": {
+    "lat": 39.8018105,
+    "lon": -104.9514048
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131461,
+  "center": {
+    "lat": 39.8011219,
+    "lon": -104.9516549
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131462,
+  "center": {
+    "lat": 39.8020057,
+    "lon": -104.9503864
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131464,
+  "center": {
+    "lat": 39.8027601,
+    "lon": -104.9503620
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131468,
+  "center": {
+    "lat": 39.8028381,
+    "lon": -104.9493498
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131470,
+  "center": {
+    "lat": 39.8033628,
+    "lon": -104.9499515
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131471,
+  "center": {
+    "lat": 39.8033456,
+    "lon": -104.9485835
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131472,
+  "center": {
+    "lat": 39.8040905,
+    "lon": -104.9499026
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131473,
+  "center": {
+    "lat": 39.8038081,
+    "lon": -104.9508824
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131474,
+  "center": {
+    "lat": 39.8036754,
+    "lon": -104.9520079
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131475,
+  "center": {
+    "lat": 39.8030548,
+    "lon": -104.9520360
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131476,
+  "center": {
+    "lat": 39.8004766,
+    "lon": -104.9435615
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131708,
+  "center": {
+    "lat": 39.7988045,
+    "lon": -104.9487198
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131709,
+  "center": {
+    "lat": 39.7987756,
+    "lon": -104.9472924
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131710,
+  "center": {
+    "lat": 39.7992191,
+    "lon": -104.9468634
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131712,
+  "center": {
+    "lat": 39.7996596,
+    "lon": -104.9472822
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131713,
+  "center": {
+    "lat": 39.7997407,
+    "lon": -104.9479998
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131714,
+  "center": {
+    "lat": 39.7992222,
+    "lon": -104.9477193
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131715,
+  "center": {
+    "lat": 39.7992988,
+    "lon": -104.9484246
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131716,
+  "center": {
+    "lat": 39.8001203,
+    "lon": -104.9468777
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131717,
+  "center": {
+    "lat": 39.8013043,
+    "lon": -104.9414299
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131718,
+  "center": {
+    "lat": 39.8003817,
+    "lon": -104.9408926
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131719,
+  "center": {
+    "lat": 39.8019374,
+    "lon": -104.9414387
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131720,
+  "center": {
+    "lat": 39.8010869,
+    "lon": -104.9407643
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131721,
+  "center": {
+    "lat": 39.8019631,
+    "lon": -104.9408927
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131722,
+  "center": {
+    "lat": 39.8023772,
+    "lon": -104.9412552
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131723,
+  "center": {
+    "lat": 39.8016669,
+    "lon": -104.9431102
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131724,
+  "center": {
+    "lat": 39.8016490,
+    "lon": -104.9427706
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131725,
+  "center": {
+    "lat": 39.8013158,
+    "lon": -104.9429458
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131726,
+  "center": {
+    "lat": 39.8003461,
+    "lon": -104.9414460
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131727,
+  "center": {
+    "lat": 39.8008218,
+    "lon": -104.9414044
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131728,
+  "center": {
+    "lat": 39.8013706,
+    "lon": -104.9437339
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131729,
+  "center": {
+    "lat": 39.8016131,
+    "lon": -104.9435598
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131730,
+  "center": {
+    "lat": 39.8011413,
+    "lon": -104.9439242
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131732,
+  "center": {
+    "lat": 39.8011287,
+    "lon": -104.9435645
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131733,
+  "center": {
+    "lat": 39.8013678,
+    "lon": -104.9433843
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131735,
+  "center": {
+    "lat": 39.8016267,
+    "lon": -104.9419714
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131736,
+  "center": {
+    "lat": 39.8013342,
+    "lon": -104.9419784
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131737,
+  "center": {
+    "lat": 39.8016209,
+    "lon": -104.9409455
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131738,
+  "center": {
+    "lat": 39.8011238,
+    "lon": -104.9432093
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131950,
+  "center": {
+    "lat": 39.7993724,
+    "lon": -104.9465254
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131951,
+  "center": {
+    "lat": 39.7995420,
+    "lon": -104.9463577
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131952,
+  "center": {
+    "lat": 39.7996631,
+    "lon": -104.9462661
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131953,
+  "center": {
+    "lat": 39.7997761,
+    "lon": -104.9461727
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131954,
+  "center": {
+    "lat": 39.7998981,
+    "lon": -104.9460864
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131955,
+  "center": {
+    "lat": 39.8000093,
+    "lon": -104.9460046
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131956,
+  "center": {
+    "lat": 39.8001295,
+    "lon": -104.9459136
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131957,
+  "center": {
+    "lat": 39.8002209,
+    "lon": -104.9447110
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131958,
+  "center": {
+    "lat": 39.7996721,
+    "lon": -104.9442814
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131959,
+  "center": {
+    "lat": 39.7996684,
+    "lon": -104.9440198
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131960,
+  "center": {
+    "lat": 39.7996703,
+    "lon": -104.9436089
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131961,
+  "center": {
+    "lat": 39.7992702,
+    "lon": -104.9442907
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131962,
+  "center": {
+    "lat": 39.7996649,
+    "lon": -104.9433427
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131963,
+  "center": {
+    "lat": 39.8008200,
+    "lon": -104.9419936
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131964,
+  "center": {
+    "lat": 39.8010820,
+    "lon": -104.9419866
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131965,
+  "center": {
+    "lat": 39.8028778,
+    "lon": -104.9411431
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131966,
+  "center": {
+    "lat": 39.8019143,
+    "lon": -104.9422284
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572131967,
+  "center": {
+    "lat": 39.8008742,
+    "lon": -104.9429128
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132175,
+  "center": {
+    "lat": 39.8021149,
+    "lon": -104.9432940
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132176,
+  "center": {
+    "lat": 39.8022273,
+    "lon": -104.9432906
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132177,
+  "center": {
+    "lat": 39.8023386,
+    "lon": -104.9432906
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132178,
+  "center": {
+    "lat": 39.8020111,
+    "lon": -104.9432918
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132179,
+  "center": {
+    "lat": 39.8020067,
+    "lon": -104.9431539
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132180,
+  "center": {
+    "lat": 39.8021188,
+    "lon": -104.9431517
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132181,
+  "center": {
+    "lat": 39.8022292,
+    "lon": -104.9431493
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132182,
+  "center": {
+    "lat": 39.8023376,
+    "lon": -104.9431493
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132183,
+  "center": {
+    "lat": 39.8023386,
+    "lon": -104.9430033
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132184,
+  "center": {
+    "lat": 39.8023386,
+    "lon": -104.9428633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132185,
+  "center": {
+    "lat": 39.8022301,
+    "lon": -104.9430057
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132186,
+  "center": {
+    "lat": 39.8022273,
+    "lon": -104.9428633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132187,
+  "center": {
+    "lat": 39.8021197,
+    "lon": -104.9430045
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132188,
+  "center": {
+    "lat": 39.8021179,
+    "lon": -104.9428633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132189,
+  "center": {
+    "lat": 39.8020067,
+    "lon": -104.9430081
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132190,
+  "center": {
+    "lat": 39.8020049,
+    "lon": -104.9428633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132191,
+  "center": {
+    "lat": 39.8025969,
+    "lon": -104.9429485
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132192,
+  "center": {
+    "lat": 39.8025368,
+    "lon": -104.9430193
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132193,
+  "center": {
+    "lat": 39.8025372,
+    "lon": -104.9429726
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132194,
+  "center": {
+    "lat": 39.8025372,
+    "lon": -104.9429257
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132195,
+  "center": {
+    "lat": 39.8024495,
+    "lon": -104.9428301
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132196,
+  "center": {
+    "lat": 39.8024889,
+    "lon": -104.9429159
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132600,
+  "center": {
+    "lat": 39.7965533,
+    "lon": -104.9442097
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132601,
+  "center": {
+    "lat": 39.7959672,
+    "lon": -104.9442256
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132602,
+  "center": {
+    "lat": 39.7965475,
+    "lon": -104.9435500
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132603,
+  "center": {
+    "lat": 39.7959867,
+    "lon": -104.9410037
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132604,
+  "center": {
+    "lat": 39.7965498,
+    "lon": -104.9431245
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132605,
+  "center": {
+    "lat": 39.7960031,
+    "lon": -104.9427499
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132606,
+  "center": {
+    "lat": 39.7960053,
+    "lon": -104.9421062
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132607,
+  "center": {
+    "lat": 39.7960019,
+    "lon": -104.9436143
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132608,
+  "center": {
+    "lat": 39.7960052,
+    "lon": -104.9432541
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132609,
+  "center": {
+    "lat": 39.7965514,
+    "lon": -104.9426372
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132610,
+  "center": {
+    "lat": 39.7966894,
+    "lon": -104.9419318
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132611,
+  "center": {
+    "lat": 39.7965514,
+    "lon": -104.9415724
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132612,
+  "center": {
+    "lat": 39.7965452,
+    "lon": -104.9412237
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132613,
+  "center": {
+    "lat": 39.7958651,
+    "lon": -104.9415590
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132614,
+  "center": {
+    "lat": 39.7966884,
+    "lon": -104.9422867
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132615,
+  "center": {
+    "lat": 39.7964153,
+    "lon": -104.9422832
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132616,
+  "center": {
+    "lat": 39.7960980,
+    "lon": -104.9415482
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572132617,
+  "center": {
+    "lat": 39.7966853,
+    "lon": -104.9408696
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134358,
+  "center": {
+    "lat": 39.7996652,
+    "lon": -104.9427323
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134361,
+  "center": {
+    "lat": 39.8004536,
+    "lon": -104.9430470
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134362,
+  "center": {
+    "lat": 39.7987251,
+    "lon": -104.9480127
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134364,
+  "center": {
+    "lat": 39.8003199,
+    "lon": -104.9499843
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 62"
+  }
+},
+{
+  "type": "way",
+  "id": 572134365,
+  "center": {
+    "lat": 39.8006419,
+    "lon": -104.9497807
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 74"
+  }
+},
+{
+  "type": "way",
+  "id": 572134366,
+  "center": {
+    "lat": 39.8006135,
+    "lon": -104.9494689
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank",
+    "note": "tank 97"
+  }
+},
+{
+  "type": "way",
+  "id": 572134367,
+  "center": {
+    "lat": 39.8007697,
+    "lon": -104.9492655
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134368,
+  "center": {
+    "lat": 39.8012454,
+    "lon": -104.9491669
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134369,
+  "center": {
+    "lat": 39.8004928,
+    "lon": -104.9504979
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134370,
+  "center": {
+    "lat": 39.8006017,
+    "lon": -104.9507722
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134371,
+  "center": {
+    "lat": 39.8007200,
+    "lon": -104.9510432
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134375,
+  "center": {
+    "lat": 39.7991669,
+    "lon": -104.9524886
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134378,
+  "center": {
+    "lat": 39.8013094,
+    "lon": -104.9463648
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134379,
+  "center": {
+    "lat": 39.8011388,
+    "lon": -104.9461530
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134385,
+  "center": {
+    "lat": 39.8000892,
+    "lon": -104.9461955
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134388,
+  "center": {
+    "lat": 39.7996624,
+    "lon": -104.9465175
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134391,
+  "center": {
+    "lat": 39.8002198,
+    "lon": -104.9443905
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134394,
+  "center": {
+    "lat": 39.7991974,
+    "lon": -104.9487932
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134396,
+  "center": {
+    "lat": 39.7996627,
+    "lon": -104.9448302
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134399,
+  "center": {
+    "lat": 39.7992708,
+    "lon": -104.9448329
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134400,
+  "center": {
+    "lat": 39.8018620,
+    "lon": -104.9457035
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134401,
+  "center": {
+    "lat": 39.8017424,
+    "lon": -104.9458769
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134402,
+  "center": {
+    "lat": 39.8016573,
+    "lon": -104.9460411
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134403,
+  "center": {
+    "lat": 39.8030720,
+    "lon": -104.9489508
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134405,
+  "center": {
+    "lat": 39.8049686,
+    "lon": -104.9475661
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134406,
+  "center": {
+    "lat": 39.8051301,
+    "lon": -104.9471899
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134407,
+  "center": {
+    "lat": 39.8044926,
+    "lon": -104.9470285
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134408,
+  "center": {
+    "lat": 39.8051383,
+    "lon": -104.9509313
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134409,
+  "center": {
+    "lat": 39.8051672,
+    "lon": -104.9505934
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134410,
+  "center": {
+    "lat": 39.8050970,
+    "lon": -104.9500683
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134411,
+  "center": {
+    "lat": 39.8049041,
+    "lon": -104.9500640
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134412,
+  "center": {
+    "lat": 39.8047172,
+    "lon": -104.9502935
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134413,
+  "center": {
+    "lat": 39.8051619,
+    "lon": -104.9502769
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 572134414,
+  "center": {
+    "lat": 39.8049057,
+    "lon": -104.9504604
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601977,
+  "center": {
+    "lat": 39.8096426,
+    "lon": -104.9571186
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601978,
+  "center": {
+    "lat": 39.8096837,
+    "lon": -104.9568550
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601979,
+  "center": {
+    "lat": 39.8094425,
+    "lon": -104.9567914
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601980,
+  "center": {
+    "lat": 39.8093956,
+    "lon": -104.9570483
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601985,
+  "center": {
+    "lat": 39.8085207,
+    "lon": -104.9567206
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601986,
+  "center": {
+    "lat": 39.8085925,
+    "lon": -104.9562903
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601987,
+  "center": {
+    "lat": 39.8087142,
+    "lon": -104.9565535
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 815601988,
+  "center": {
+    "lat": 39.8088262,
+    "lon": -104.9563589
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250410,
+  "center": {
+    "lat": 39.8033051,
+    "lon": -104.9360686
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250411,
+  "center": {
+    "lat": 39.8028297,
+    "lon": -104.9355052
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250412,
+  "center": {
+    "lat": 39.8028969,
+    "lon": -104.9358472
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250413,
+  "center": {
+    "lat": 39.8033813,
+    "lon": -104.9363682
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250414,
+  "center": {
+    "lat": 39.8034882,
+    "lon": -104.9365270
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250415,
+  "center": {
+    "lat": 39.8036606,
+    "lon": -104.9367626
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1027250416,
+  "center": {
+    "lat": 39.8037346,
+    "lon": -104.9368872
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1342769805,
+  "center": {
+    "lat": 39.7960828,
+    "lon": -104.9450355
+  },
+  "tags": {
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1446360902,
+  "center": {
+    "lat": 39.8024242,
+    "lon": -104.9439561
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1446360908,
+  "center": {
+    "lat": 39.8022360,
+    "lon": -104.9448928
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+},
+{
+  "type": "way",
+  "id": 1446360909,
+  "center": {
+    "lat": 39.8021149,
+    "lon": -104.9441717
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "storage_tank"
+  }
+}
+
+  ]
+}
