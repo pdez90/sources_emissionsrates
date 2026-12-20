@@ -73,7 +73,8 @@ REAL <- rbind(cbind(transport = "Gaussian", cells(FA, A$real, which_rows = rowsA
 # intervals
 boot_cell <- function(F, M, FP, rn, bk) { st <- ROWS[[rn]]$sites
   if (bk == "gam") { ud <- sort(unique(F$day[F$base])); set.seed(78)
-    b <- unlist(parallel::mclapply(1:40, function(i) gam_q(F, M, st, FP, days = sample(ud, length(ud), TRUE)), mc.cores = CORES))
+    DS <- lapply(1:40, function(i) sample(ud, length(ud), TRUE))   # drawn here, not in the workers, so the interval repeats
+    b <- unlist(parallel::mclapply(DS, function(d) gam_q(F, M, st, FP, days = d), mc.cores = CORES))
     return(quantile(b, c(.025, .975), na.rm = TRUE, names = FALSE)) }
   E <- if (bk == "q10_6h") roll_enh(M) else ctl_enh(M, isctl_of(F)); r <- ratio_q(F, E, st, FP = FP); boot_site_median(r$daily, 500, 78)[c(1, 3)] }
 REAL[, c("lo", "hi") := { F <- if (row == "Birch") FB else if (transport == "AERMOD") FAE else FA; M <- if (row == "Birch") FB$real else A$real
