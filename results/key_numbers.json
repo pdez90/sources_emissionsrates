@@ -600,5 +600,29 @@
     "t777_van_share_250": "NA",
     "t777_van_seconds_350m": 0,
     "t777_nearest_van_m": 385.825912
+  },
+  "elevated_plumes": {
+    "reported_so2": 207.728885,
+    "n_stacks": 40,
+    "so2_ratio_aermod": 43.95872,
+    "so2_ratio_gaussian": 27.833669,
+    "so2_both_stacks": 11.908028,
+    "so2_both_stacks_ci": [9.15953, 14.959346],
+    "so2_both_ground": 0,
+    "so2_both_ground_ci": [0, 0.182397],
+    "so2_cv_r2_ground": -0.172135,
+    "so2_cv_r2_both": -0.160048,
+    "h2s_both_stacks": 1.578125,
+    "h2s_both_stacks_ci": [0, 8.942046],
+    "h2s_both_ground": 3.239612,
+    "h2s_both_ground_ci": [1.451624, 4.83716],
+    "h2s_cv_r2_ground": 0.06192,
+    "h2s_cv_r2_both": 0.061815,
+    "benz_both_stacks": 11.075933,
+    "benz_both_stacks_ci": [8.459515, 13.50962],
+    "benz_both_ground": 0.32512,
+    "benz_both_ground_ci": [0.042685, 0.660285],
+    "benz_cv_r2_ground": -0.151319,
+    "benz_cv_r2_both": -0.140508
   }
 }

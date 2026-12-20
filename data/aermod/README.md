@@ -11,6 +11,17 @@ now in the repo so the footprints can be rebuilt with the corrected, dated analy
 | `receptors_ccnd.csv` | Receptor positions with validity dates, in UTM 13N. CM2 and CM10 analysers moved on 2025-01-01 and CM9 on 2025-03-13 (Onterris, 18 Dec 2026; see `data/reference/ccnd_site_history.csv`). |
 | `aermod_footprints.csv.gz` | Output of `scripts/127_aermod_footprints.R`. Columns: met, year, group, site, date_mst_hour_ending (YYMMDDHH), conc_ug_m3_per_gps. In every hour each site is taken at the analyser position valid then. |
 
+**Missing hours in 2025 (found 20 Dec 2026).** AERMOD cannot compute 4,609 of the 8,760 hours with CM8 wind and 4,666 with CM10 wind.
+Two inputs run short. North Platte has almost no morning soundings after early May 2025, so there is no daytime mixing height and
+nearly every daytime hour from May is missing. The Denver International surface file ends on 27 August 2025, so September to December
+have no valid hour. AERMOD writes 0 for such hours. Until 20 December 2026 the repository read those zeros as real; step 127 now sets
+them to NA, after checking that their number equals the calm plus missing hours AERMOD reports. AERMOD-based results for 2025
+therefore cover January to August, mostly nights from May. In 2024, 380 (CM8) and 558 (CM10) hours are missing.
+
+| File | What |
+|---|---|
+| `aermod_elevated_CM8_2025.inp`, `aermod_elevated_footprints.csv.gz` | Step 135: the 2025 CM8 run with two groups added, ELEV (Suncor's 40 SO2 stacks from the 2020 NEI) and FENCE (the fence area, 3 m), and Birch Street as a receptor. Missing hours are 0 in this file; step 135 sets them to NA when it reads it. |
+
 **Executable (not in git).** AERMOD version 26135, compiled from the EPA SCRAM source
 (https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip) with gfortran at `-O2`. The build steps are in
 `../aermod_package/run_all.sh`. Set `AERMOD_EXE` to the binary. The default is `../aermod_package/bin/aermod`, the macOS x86_64 build.

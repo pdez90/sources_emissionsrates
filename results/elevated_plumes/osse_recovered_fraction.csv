@@ -1,0 +1,13 @@
+transport,truth,source,recovered_fraction
+other kernel,"ground 8, stacks 0",Ground,0.4407
+other kernel,"ground 6, stacks 2.2",Ground,0.4838
+other kernel,"ground 5, stacks 20",Ground,0.9418
+other kernel,"ground 0, stacks 8",Stacks,0.7806
+other kernel,"ground 6, stacks 2.2",Stacks,1.87
+other kernel,"ground 5, stacks 20",Stacks,0.9768
+same kernel,"ground 8, stacks 0",Ground,1
+same kernel,"ground 6, stacks 2.2",Ground,1
+same kernel,"ground 5, stacks 20",Ground,1
+same kernel,"ground 0, stacks 8",Stacks,1
+same kernel,"ground 6, stacks 2.2",Stacks,1
+same kernel,"ground 5, stacks 20",Stacks,1
