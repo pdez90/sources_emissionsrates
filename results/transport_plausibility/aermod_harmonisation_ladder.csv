@@ -1,13 +1,13 @@
 step,transport,sites,asphalt_in_screen,sampling,Q
-step 63 configuration,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,all_5min,16.58
-  drop asphalt from the screen,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,all_5min,17.77
-  hour-end step only,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hour_end,21.88
-  hour-end + no asphalt,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,hour_end,23.37
-"step 52 configuration (52 sites, hour-end, no asphalt)",AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,hour_end,23.37
-"  52 sites, all 5-min, no asphalt",AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,all_5min,17.77
-"  52 sites, all 5-min, asphalt",AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,all_5min,16.58
+step 63 configuration,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,all_5min,19.95
+  drop asphalt from the screen,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,all_5min,20.42
+  hour-end step only,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hour_end,23.61
+  hour-end + no asphalt,AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,hour_end,24.21
+"step 52 configuration (52 sites, hour-end, no asphalt)",AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,hour_end,24.21
+"  52 sites, all 5-min, no asphalt",AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,all_5min,20.42
+"  52 sites, all 5-min, asphalt",AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,all_5min,19.95
 "Gaussian, step 63 configuration",Gaussian,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,all_5min,21.4
 "Gaussian, hour-end only",Gaussian,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hour_end,19.96
 "Gaussian, 52 sites hour-end no asphalt",Gaussian,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,FALSE,hour_end,22.04
-harmonised hourly means (base),base,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hourly_mean,28.98
-harmonised hourly means (AERMOD),AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hourly_mean,16
+harmonised hourly means (base),base,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hourly_mean,27.72
+harmonised hourly means (AERMOD),AERMOD,CM1 CM2 CM3 CM4 CM5 CM7 CM8 CM10,TRUE,hourly_mean,20.66

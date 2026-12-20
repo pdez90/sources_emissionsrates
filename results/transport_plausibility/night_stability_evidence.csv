@@ -1,16 +1,15 @@
 source,subset,class,n,share
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",stable (0<L<=50),710,0.354
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",stable (0<L<=50),320,0.976
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",slightly stable (50<L<=200),980,0.488
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",near-neutral (|L|>200),296,0.147
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",slightly stable (50<L<=200),1,0.003
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",unstable,21,0.01
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",unstable,6,0.018
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",near-neutral (|L|>200),1,0.003
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",stable (0<L<=50),1030,0.441
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",slightly stable (50<L<=200),981,0.42
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",near-neutral (|L|>200),297,0.127
-"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",unstable,27,0.012
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",stable (0<L<=50),1069,0.357
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",stable (0<L<=50),560,0.988
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",slightly stable (50<L<=200),1510,0.505
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",near-neutral (|L|>200),390,0.13
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",slightly stable (50<L<=200),1,0.002
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, transport hours",unstable,24,0.008
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, calm/low-wind hours",unstable,6,0.011
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",stable (0<L<=50),1629,0.458
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",slightly stable (50<L<=200),1511,0.424
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",near-neutral (|L|>200),390,0.11
+"AERMET 2025 (CM8 on-site wind, DEN ASOS)","night, all hours",unstable,30,0.008
 "Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",B,177,0.118
 "Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",E,153,0.102
 "Birch 1-min wind, Oct 2025 - Jun 2026","Birch night transport hours, sigma-theta x1.0",A,545,0.364

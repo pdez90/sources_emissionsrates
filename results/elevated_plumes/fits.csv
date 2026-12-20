@@ -1,44 +1,44 @@
 pollutant,kernel,hours,model,source,t_yr,lo,hi,n_hours,n_days,cv_R2,cv_cor,reported_2020_t_yr
-so2,AERMOD,all transport hours,ground only,Ground,1.048,0.7773,1.374,9911,216,-0.1721,-0.004279,207.7
-so2,AERMOD,all transport hours,ground only,Hite,0.8701,0.5711,1.27,9911,216,-0.1721,-0.004279,
-so2,AERMOD,all transport hours,ground only,Asphalt,5.954,3.215,9.788,9911,216,-0.1721,-0.004279,
-so2,AERMOD,all transport hours,stacks only,Stacks,11.91,9.402,15,9911,216,-0.16,0.01124,207.7
-so2,AERMOD,all transport hours,stacks only,Hite,1.055,0.7609,1.458,9911,216,-0.16,0.01124,
-so2,AERMOD,all transport hours,stacks only,Asphalt,5.446,2.774,9.153,9911,216,-0.16,0.01124,
-so2,AERMOD,all transport hours,both,Stacks,11.91,9.16,14.96,9911,216,-0.16,0.01124,207.7
-so2,AERMOD,all transport hours,both,Ground,0,0,0.1824,9911,216,-0.16,0.01124,207.7
-so2,AERMOD,all transport hours,both,Hite,1.055,0.7531,1.454,9911,216,-0.16,0.01124,
-so2,AERMOD,all transport hours,both,Asphalt,5.446,2.774,9.153,9911,216,-0.16,0.01124,
-so2,AERMOD,Suncor-dominant hours,ground only,Ground,0.9558,0.6345,1.331,1175,194,-0.1804,0.002389,207.7
-so2,AERMOD,Suncor-dominant hours,ground only,Hite,1.625,0.5065,3.031,1175,194,-0.1804,0.002389,
-so2,AERMOD,Suncor-dominant hours,ground only,Asphalt,31.37,14.16,51.09,1175,194,-0.1804,0.002389,
-so2,AERMOD,Suncor-dominant hours,stacks only,Stacks,8.141,5.799,10.98,1175,194,-0.1677,-0.01427,207.7
-so2,AERMOD,Suncor-dominant hours,stacks only,Hite,2.012,0.9123,3.437,1175,194,-0.1677,-0.01427,
-so2,AERMOD,Suncor-dominant hours,stacks only,Asphalt,29.33,12.5,49.53,1175,194,-0.1677,-0.01427,
-so2,AERMOD,Suncor-dominant hours,both,Stacks,7.21,4.697,10.2,1175,194,-0.1677,-0.01936,207.7
-so2,AERMOD,Suncor-dominant hours,both,Ground,0.2104,0,0.5718,1175,194,-0.1677,-0.01936,207.7
-so2,AERMOD,Suncor-dominant hours,both,Hite,1.86,0.7457,3.281,1175,194,-0.1677,-0.01936,
-so2,AERMOD,Suncor-dominant hours,both,Asphalt,29.44,12.53,49.56,1175,194,-0.1677,-0.01936,
-so2,AERMOD,day,ground only,Ground,2.237,1.174,4.657,4029,105,-0.22,-0.007832,207.7
-so2,AERMOD,day,ground only,Hite,2.523,0.3213,8.309,4029,105,-0.22,-0.007832,
-so2,AERMOD,day,ground only,Asphalt,11.12,3.617,31.97,4029,105,-0.22,-0.007832,
-so2,AERMOD,day,stacks only,Stacks,23.27,15.51,34.24,4029,105,-0.2035,-0.02899,207.7
-so2,AERMOD,day,stacks only,Hite,2.499,0.756,7.347,4029,105,-0.2035,-0.02899,
-so2,AERMOD,day,stacks only,Asphalt,10.66,2.806,28.5,4029,105,-0.2035,-0.02899,
-so2,AERMOD,day,both,Stacks,23.27,15.51,34.24,4029,105,-0.2035,-0.02899,207.7
-so2,AERMOD,day,both,Ground,0,0,0,4029,105,-0.2035,-0.02899,207.7
-so2,AERMOD,day,both,Hite,2.499,0.756,7.347,4029,105,-0.2035,-0.02899,
-so2,AERMOD,day,both,Asphalt,10.66,2.806,28.5,4029,105,-0.2035,-0.02899,
-so2,AERMOD,night,ground only,Ground,0.9671,0.6886,1.276,5882,207,-0.1367,0.01225,207.7
-so2,AERMOD,night,ground only,Hite,0.7945,0.4883,1.116,5882,207,-0.1367,0.01225,
-so2,AERMOD,night,ground only,Asphalt,5.062,2.837,8.598,5882,207,-0.1367,0.01225,
-so2,AERMOD,night,stacks only,Stacks,9.605,7.133,12.43,5882,207,-0.1267,0.03674,207.7
-so2,AERMOD,night,stacks only,Hite,1.007,0.6671,1.34,5882,207,-0.1267,0.03674,
-so2,AERMOD,night,stacks only,Asphalt,4.62,2.544,7.916,5882,207,-0.1267,0.03674,
-so2,AERMOD,night,both,Stacks,8.736,5.816,11.83,5882,207,-0.1272,0.03317,207.7
-so2,AERMOD,night,both,Ground,0.1846,0,0.4945,5882,207,-0.1272,0.03317,207.7
-so2,AERMOD,night,both,Hite,0.9464,0.6161,1.251,5882,207,-0.1272,0.03317,
-so2,AERMOD,night,both,Asphalt,4.651,2.551,7.962,5882,207,-0.1272,0.03317,
+so2,AERMOD,all transport hours,ground only,Ground,1.429,1.199,1.682,23705,347,-0.09392,0.003539,207.7
+so2,AERMOD,all transport hours,ground only,Hite,1.298,0.9546,1.748,23705,347,-0.09392,0.003539,
+so2,AERMOD,all transport hours,ground only,Asphalt,7.817,5.44,10.89,23705,347,-0.09392,0.003539,
+so2,AERMOD,all transport hours,stacks only,Stacks,18.75,16.39,21.21,23705,347,-0.08378,0.02304,207.7
+so2,AERMOD,all transport hours,stacks only,Hite,1.425,1.093,1.848,23705,347,-0.08378,0.02304,
+so2,AERMOD,all transport hours,stacks only,Asphalt,6.776,4.528,9.708,23705,347,-0.08378,0.02304,
+so2,AERMOD,all transport hours,both,Stacks,18.75,16.39,21.21,23705,347,-0.08378,0.02304,207.7
+so2,AERMOD,all transport hours,both,Ground,0,0,0,23705,347,-0.08378,0.02304,207.7
+so2,AERMOD,all transport hours,both,Hite,1.425,1.093,1.848,23705,347,-0.08378,0.02304,
+so2,AERMOD,all transport hours,both,Asphalt,6.776,4.528,9.708,23705,347,-0.08378,0.02304,
+so2,AERMOD,Suncor-dominant hours,ground only,Ground,1.379,1.105,1.659,2534,320,-0.1605,-0.07444,207.7
+so2,AERMOD,Suncor-dominant hours,ground only,Hite,1.9,0.9816,3.142,2534,320,-0.1605,-0.07444,
+so2,AERMOD,Suncor-dominant hours,ground only,Asphalt,32.16,20.22,46.46,2534,320,-0.1605,-0.07444,
+so2,AERMOD,Suncor-dominant hours,stacks only,Stacks,13.12,10.55,15.66,2534,320,-0.1473,-0.0749,207.7
+so2,AERMOD,Suncor-dominant hours,stacks only,Hite,2.336,1.461,3.508,2534,320,-0.1473,-0.0749,
+so2,AERMOD,Suncor-dominant hours,stacks only,Asphalt,27.71,16.4,41.71,2534,320,-0.1473,-0.0749,
+so2,AERMOD,Suncor-dominant hours,both,Stacks,12.64,9.714,15.32,2534,320,-0.1475,-0.07746,207.7
+so2,AERMOD,Suncor-dominant hours,both,Ground,0.1004,0,0.4317,2534,320,-0.1475,-0.07746,207.7
+so2,AERMOD,Suncor-dominant hours,both,Hite,2.267,1.361,3.409,2534,320,-0.1475,-0.07746,
+so2,AERMOD,Suncor-dominant hours,both,Asphalt,27.8,16.45,41.82,2534,320,-0.1475,-0.07746,
+so2,AERMOD,day,ground only,Ground,1.955,1.357,2.97,12950,343,-0.09534,0.006043,207.7
+so2,AERMOD,day,ground only,Hite,4.093,2.654,6.454,12950,343,-0.09534,0.006043,
+so2,AERMOD,day,ground only,Asphalt,17.23,12.64,30.17,12950,343,-0.09534,0.006043,
+so2,AERMOD,day,stacks only,Stacks,43.62,34.22,55.05,12950,343,-0.07978,0.006656,207.7
+so2,AERMOD,day,stacks only,Hite,3.261,2.149,5.075,12950,343,-0.07978,0.006656,
+so2,AERMOD,day,stacks only,Asphalt,15.3,11,26.37,12950,343,-0.07978,0.006656,
+so2,AERMOD,day,both,Stacks,43.62,34.22,55.05,12950,343,-0.07978,0.006656,207.7
+so2,AERMOD,day,both,Ground,0,0,0,12950,343,-0.07978,0.006656,207.7
+so2,AERMOD,day,both,Hite,3.261,2.149,5.075,12950,343,-0.07978,0.006656,
+so2,AERMOD,day,both,Asphalt,15.3,11,26.37,12950,343,-0.07978,0.006656,
+so2,AERMOD,night,ground only,Ground,1.356,1.103,1.615,10755,332,-0.1167,0.04809,207.7
+so2,AERMOD,night,ground only,Hite,0.974,0.6309,1.346,10755,332,-0.1167,0.04809,
+so2,AERMOD,night,ground only,Asphalt,6.285,4.105,9.051,10755,332,-0.1167,0.04809,
+so2,AERMOD,night,stacks only,Stacks,13.34,11.22,15.52,10755,332,-0.1006,0.08219,207.7
+so2,AERMOD,night,stacks only,Hite,1.214,0.8929,1.589,10755,332,-0.1006,0.08219,
+so2,AERMOD,night,stacks only,Asphalt,5.549,3.501,8.239,10755,332,-0.1006,0.08219,
+so2,AERMOD,night,both,Stacks,12.4,10,14.86,10755,332,-0.1006,0.08054,207.7
+so2,AERMOD,night,both,Ground,0.1927,0,0.4338,10755,332,-0.1006,0.08054,207.7
+so2,AERMOD,night,both,Hite,1.16,0.8221,1.52,10755,332,-0.1006,0.08054,
+so2,AERMOD,night,both,Asphalt,5.589,3.54,8.296,10755,332,-0.1006,0.08054,
 so2,"Gaussian, all hours",all transport hours,ground only,Ground,2.387,2.025,2.74,24135,347,-0.08669,0.03316,207.7
 so2,"Gaussian, all hours",all transport hours,ground only,Hite,1.649,1.225,2.114,24135,347,-0.08669,0.03316,
 so2,"Gaussian, all hours",all transport hours,ground only,Asphalt,6.836,4.472,9.702,24135,347,-0.08669,0.03316,
@@ -79,86 +79,86 @@ so2,"Gaussian, all hours",night,both,Stacks,2.892,1.838,4.125,10867,333,-0.09855
 so2,"Gaussian, all hours",night,both,Ground,0.7676,0.3063,1.165,10867,333,-0.09855,0.09352,207.7
 so2,"Gaussian, all hours",night,both,Hite,1.303,0.93,1.736,10867,333,-0.09855,0.09352,
 so2,"Gaussian, all hours",night,both,Asphalt,5.48,3.475,8.208,10867,333,-0.09855,0.09352,
-so2,"Gaussian, AERMOD hours",all transport hours,ground only,Ground,2.001,1.544,2.544,9911,216,-0.1595,0.03174,207.7
-so2,"Gaussian, AERMOD hours",all transport hours,ground only,Hite,1.23,0.7258,1.761,9911,216,-0.1595,0.03174,
-so2,"Gaussian, AERMOD hours",all transport hours,ground only,Asphalt,5.338,2.673,9.067,9911,216,-0.1595,0.03174,
-so2,"Gaussian, AERMOD hours",all transport hours,stacks only,Stacks,4.972,3.843,6.344,9911,216,-0.1556,0.04891,207.7
-so2,"Gaussian, AERMOD hours",all transport hours,stacks only,Hite,1.527,1.07,2.014,9911,216,-0.1556,0.04891,
-so2,"Gaussian, AERMOD hours",all transport hours,stacks only,Asphalt,4.947,2.445,8.498,9911,216,-0.1556,0.04891,
-so2,"Gaussian, AERMOD hours",all transport hours,both,Stacks,3.822,2.398,5.591,9911,216,-0.1553,0.0447,207.7
-so2,"Gaussian, AERMOD hours",all transport hours,both,Ground,0.6617,0.1394,1.239,9911,216,-0.1553,0.0447,207.7
-so2,"Gaussian, AERMOD hours",all transport hours,both,Hite,1.403,0.8858,1.934,9911,216,-0.1553,0.0447,
-so2,"Gaussian, AERMOD hours",all transport hours,both,Asphalt,5.007,2.486,8.601,9911,216,-0.1553,0.0447,
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Ground,1.779,1.325,2.246,1175,194,-0.1449,0.03178,207.7
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Hite,7.695,0,18.12,1175,194,-0.1449,0.03178,
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Asphalt,25.85,8.403,44.77,1175,194,-0.1449,0.03178,
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Stacks,3.939,2.885,5.091,1175,194,-0.1406,0.04646,207.7
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Hite,9.157,1.158,19.41,1175,194,-0.1406,0.04646,
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Asphalt,21.67,4.876,40.19,1175,194,-0.1406,0.04646,
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Stacks,2.574,1.057,4.109,1175,194,-0.1367,0.03507,207.7
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Ground,0.8263,0.2074,1.473,1175,194,-0.1367,0.03507,207.7
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Hite,7.701,0,18.34,1175,194,-0.1367,0.03507,
-so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Asphalt,22.8,5.767,41.64,1175,194,-0.1367,0.03507,
-so2,"Gaussian, AERMOD hours",day,ground only,Ground,3.975,2.604,5.888,4029,105,-0.2103,0.03512,207.7
-so2,"Gaussian, AERMOD hours",day,ground only,Hite,2.706,0.884,7.139,4029,105,-0.2103,0.03512,
-so2,"Gaussian, AERMOD hours",day,ground only,Asphalt,10.06,3.327,28.24,4029,105,-0.2103,0.03512,
-so2,"Gaussian, AERMOD hours",day,stacks only,Stacks,9.135,5.866,13.5,4029,105,-0.206,0.04022,207.7
-so2,"Gaussian, AERMOD hours",day,stacks only,Hite,3.117,1.273,7.691,4029,105,-0.206,0.04022,
-so2,"Gaussian, AERMOD hours",day,stacks only,Asphalt,9.339,3.117,27.15,4029,105,-0.206,0.04022,
-so2,"Gaussian, AERMOD hours",day,both,Stacks,7.64,3.413,12.65,4029,105,-0.2064,0.03824,207.7
-so2,"Gaussian, AERMOD hours",day,both,Ground,0.919,0,2.621,4029,105,-0.2064,0.03824,207.7
-so2,"Gaussian, AERMOD hours",day,both,Hite,2.99,1.178,7.561,4029,105,-0.2064,0.03824,
-so2,"Gaussian, AERMOD hours",day,both,Asphalt,9.398,3.132,27.16,4029,105,-0.2064,0.03824,
-so2,"Gaussian, AERMOD hours",night,ground only,Ground,1.717,1.273,2.274,5882,207,-0.1216,0.05447,207.7
-so2,"Gaussian, AERMOD hours",night,ground only,Hite,1.095,0.5209,1.654,5882,207,-0.1216,0.05447,
-so2,"Gaussian, AERMOD hours",night,ground only,Asphalt,4.536,2.368,8.117,5882,207,-0.1216,0.05447,
-so2,"Gaussian, AERMOD hours",night,stacks only,Stacks,4.187,3.064,5.557,5882,207,-0.1181,0.07425,207.7
-so2,"Gaussian, AERMOD hours",night,stacks only,Hite,1.366,0.8149,1.928,5882,207,-0.1181,0.07425,
-so2,"Gaussian, AERMOD hours",night,stacks only,Asphalt,4.213,2.158,7.579,5882,207,-0.1181,0.07425,
-so2,"Gaussian, AERMOD hours",night,both,Stacks,2.946,1.444,4.609,5882,207,-0.1171,0.06896,207.7
-so2,"Gaussian, AERMOD hours",night,both,Ground,0.7064,0.1345,1.239,5882,207,-0.1171,0.06896,207.7
-so2,"Gaussian, AERMOD hours",night,both,Hite,1.23,0.6493,1.783,5882,207,-0.1171,0.06896,
-so2,"Gaussian, AERMOD hours",night,both,Asphalt,4.281,2.207,7.652,5882,207,-0.1171,0.06896,
-h2s,AERMOD,all transport hours,ground only,Ground,3.383,2.146,4.837,9263,216,0.06192,0.3125,2.211
-h2s,AERMOD,all transport hours,ground only,Hite,9.201,7.047,11.47,9263,216,0.06192,0.3125,
-h2s,AERMOD,all transport hours,ground only,Asphalt,20.77,12.47,32.61,9263,216,0.06192,0.3125,
-h2s,AERMOD,all transport hours,stacks only,Stacks,15.99,12.06,20.99,9263,216,0.05138,0.2975,2.211
-h2s,AERMOD,all transport hours,stacks only,Hite,10.18,8.205,12.32,9263,216,0.05138,0.2975,
-h2s,AERMOD,all transport hours,stacks only,Asphalt,20.21,12.13,31.97,9263,216,0.05138,0.2975,
-h2s,AERMOD,all transport hours,both,Stacks,1.578,0,8.942,9263,216,0.06182,0.3116,2.211
-h2s,AERMOD,all transport hours,both,Ground,3.24,1.452,4.837,9263,216,0.06182,0.3116,2.211
-h2s,AERMOD,all transport hours,both,Hite,9.226,7.088,11.48,9263,216,0.06182,0.3116,
-h2s,AERMOD,all transport hours,both,Asphalt,20.71,12.4,32.61,9263,216,0.06182,0.3116,
-h2s,AERMOD,Suncor-dominant hours,ground only,Ground,2.334,1.633,3.073,1156,193,-0.06591,0.1328,2.211
-h2s,AERMOD,Suncor-dominant hours,ground only,Hite,2.888,1.03,5.603,1156,193,-0.06591,0.1328,
-h2s,AERMOD,Suncor-dominant hours,ground only,Asphalt,16.05,2.815,32.76,1156,193,-0.06591,0.1328,
-h2s,AERMOD,Suncor-dominant hours,stacks only,Stacks,11.72,8.7,14.89,1156,193,-0.1072,0.03949,2.211
-h2s,AERMOD,Suncor-dominant hours,stacks only,Hite,4.45,2.81,7.07,1156,193,-0.1072,0.03949,
-h2s,AERMOD,Suncor-dominant hours,stacks only,Asphalt,14.26,0.9613,31.43,1156,193,-0.1072,0.03949,
-h2s,AERMOD,Suncor-dominant hours,both,Stacks,2.179,0,6.31,1156,193,-0.06727,0.1198,2.211
-h2s,AERMOD,Suncor-dominant hours,both,Ground,2.119,1.151,2.985,1156,193,-0.06727,0.1198,2.211
-h2s,AERMOD,Suncor-dominant hours,both,Hite,2.95,1.086,5.685,1156,193,-0.06727,0.1198,
-h2s,AERMOD,Suncor-dominant hours,both,Asphalt,15.45,1.824,32.56,1156,193,-0.06727,0.1198,
-h2s,AERMOD,day,ground only,Ground,1.387,0.701,2.606,3440,105,-0.1243,0.06869,2.211
-h2s,AERMOD,day,ground only,Hite,3.407,1.657,6.485,3440,105,-0.1243,0.06869,
-h2s,AERMOD,day,ground only,Asphalt,9.865,1.602,13.42,3440,105,-0.1243,0.06869,
-h2s,AERMOD,day,stacks only,Stacks,14.35,9.667,20.93,3440,105,-0.1038,0.0629,2.211
-h2s,AERMOD,day,stacks only,Hite,3.429,1.904,6.038,3440,105,-0.1038,0.0629,
-h2s,AERMOD,day,stacks only,Asphalt,9.625,1.169,13.21,3440,105,-0.1038,0.0629,
-h2s,AERMOD,day,both,Stacks,14.35,9.667,20.93,3440,105,-0.1038,0.0629,2.211
-h2s,AERMOD,day,both,Ground,0,0,0,3440,105,-0.1038,0.0629,2.211
-h2s,AERMOD,day,both,Hite,3.429,1.895,6.038,3440,105,-0.1038,0.0629,
-h2s,AERMOD,day,both,Asphalt,9.625,1.169,13.21,3440,105,-0.1038,0.0629,
-h2s,AERMOD,night,ground only,Ground,3.553,2.193,4.874,5823,207,0.05697,0.3092,2.211
-h2s,AERMOD,night,ground only,Hite,9.427,7.308,11.69,5823,207,0.05697,0.3092,
-h2s,AERMOD,night,ground only,Asphalt,22.34,12.82,35.96,5823,207,0.05697,0.3092,
-h2s,AERMOD,night,stacks only,Stacks,16.56,11.46,22.46,5823,207,0.04503,0.2965,2.211
-h2s,AERMOD,night,stacks only,Hite,10.47,8.382,12.54,5823,207,0.04503,0.2965,
-h2s,AERMOD,night,stacks only,Asphalt,21.7,12.34,34.95,5823,207,0.04503,0.2965,
-h2s,AERMOD,night,both,Stacks,0,0,7.746,5823,207,0.05681,0.3089,2.211
-h2s,AERMOD,night,both,Ground,3.553,1.834,4.874,5823,207,0.05681,0.3089,2.211
-h2s,AERMOD,night,both,Hite,9.427,7.362,11.73,5823,207,0.05681,0.3089,
-h2s,AERMOD,night,both,Asphalt,22.34,12.82,35.82,5823,207,0.05681,0.3089,
+so2,"Gaussian, AERMOD hours",all transport hours,ground only,Ground,2.392,2.039,2.742,23705,347,-0.08578,0.03258,207.7
+so2,"Gaussian, AERMOD hours",all transport hours,ground only,Hite,1.622,1.207,2.088,23705,347,-0.08578,0.03258,
+so2,"Gaussian, AERMOD hours",all transport hours,ground only,Asphalt,6.853,4.486,9.719,23705,347,-0.08578,0.03258,
+so2,"Gaussian, AERMOD hours",all transport hours,stacks only,Stacks,5.745,4.907,6.786,23705,347,-0.08313,0.04713,207.7
+so2,"Gaussian, AERMOD hours",all transport hours,stacks only,Hite,2,1.58,2.45,23705,347,-0.08313,0.04713,
+so2,"Gaussian, AERMOD hours",all transport hours,stacks only,Asphalt,6.317,3.99,9.019,23705,347,-0.08313,0.04713,
+so2,"Gaussian, AERMOD hours",all transport hours,both,Stacks,4.714,3.514,6.25,23705,347,-0.08299,0.04507,207.7
+so2,"Gaussian, AERMOD hours",all transport hours,both,Ground,0.5955,0.1072,1.039,23705,347,-0.08299,0.04507,207.7
+so2,"Gaussian, AERMOD hours",all transport hours,both,Hite,1.885,1.468,2.389,23705,347,-0.08299,0.04507,
+so2,"Gaussian, AERMOD hours",all transport hours,both,Asphalt,6.383,4.029,9.084,23705,347,-0.08299,0.04507,
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Ground,2.071,1.7,2.488,2534,320,-0.1339,-0.05028,207.7
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Hite,10.86,3.572,20.34,2534,320,-0.1339,-0.05028,
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Asphalt,25.9,14.52,39.61,2534,320,-0.1339,-0.05028,
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Stacks,4.655,3.883,5.585,2534,320,-0.1263,-0.02197,207.7
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Hite,13,6.508,21.98,2534,320,-0.1263,-0.02197,
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Asphalt,21.14,9.8,34.3,2534,320,-0.1263,-0.02197,
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Stacks,3.702,2.291,5.064,2534,320,-0.1259,-0.03326,207.7
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Ground,0.5765,0.001881,1.231,2534,320,-0.1259,-0.03326,207.7
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Hite,11.81,4.986,21.29,2534,320,-0.1259,-0.03326,
+so2,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Asphalt,21.88,10.11,35.42,2534,320,-0.1259,-0.03326,
+so2,"Gaussian, AERMOD hours",day,ground only,Ground,5.05,3.979,6.382,12950,343,-0.08486,0.03995,207.7
+so2,"Gaussian, AERMOD hours",day,ground only,Hite,3.594,2.298,5.327,12950,343,-0.08486,0.03995,
+so2,"Gaussian, AERMOD hours",day,ground only,Asphalt,13.79,9.921,23.68,12950,343,-0.08486,0.03995,
+so2,"Gaussian, AERMOD hours",day,stacks only,Stacks,11.77,9.304,14.94,12950,343,-0.08137,0.05217,207.7
+so2,"Gaussian, AERMOD hours",day,stacks only,Hite,4.322,3.02,6.158,12950,343,-0.08137,0.05217,
+so2,"Gaussian, AERMOD hours",day,stacks only,Asphalt,12.64,8.839,22.4,12950,343,-0.08137,0.05217,
+so2,"Gaussian, AERMOD hours",day,both,Stacks,11.38,7.881,14.64,12950,343,-0.08144,0.05165,207.7
+so2,"Gaussian, AERMOD hours",day,both,Ground,0.245,0,1.494,12950,343,-0.08144,0.05165,207.7
+so2,"Gaussian, AERMOD hours",day,both,Hite,4.276,2.899,6.049,12950,343,-0.08144,0.05165,
+so2,"Gaussian, AERMOD hours",day,both,Asphalt,12.66,8.857,22.45,12950,343,-0.08144,0.05165,
+so2,"Gaussian, AERMOD hours",night,ground only,Ground,1.878,1.562,2.194,10755,332,-0.1019,0.08275,207.7
+so2,"Gaussian, AERMOD hours",night,ground only,Hite,1.149,0.782,1.635,10755,332,-0.1019,0.08275,
+so2,"Gaussian, AERMOD hours",night,ground only,Asphalt,5.762,3.651,8.668,10755,332,-0.1019,0.08275,
+so2,"Gaussian, AERMOD hours",night,stacks only,Stacks,4.272,3.521,5.108,10755,332,-0.09916,0.09983,207.7
+so2,"Gaussian, AERMOD hours",night,stacks only,Hite,1.466,1.117,1.944,10755,332,-0.09916,0.09983,
+so2,"Gaussian, AERMOD hours",night,stacks only,Asphalt,5.385,3.323,8.247,10755,332,-0.09916,0.09983,
+so2,"Gaussian, AERMOD hours",night,both,Stacks,2.81,1.679,4.033,10755,332,-0.09724,0.09662,207.7
+so2,"Gaussian, AERMOD hours",night,both,Ground,0.8294,0.3951,1.253,10755,332,-0.09724,0.09662,207.7
+so2,"Gaussian, AERMOD hours",night,both,Hite,1.304,0.9289,1.803,10755,332,-0.09724,0.09662,
+so2,"Gaussian, AERMOD hours",night,both,Asphalt,5.481,3.398,8.337,10755,332,-0.09724,0.09662,
+h2s,AERMOD,all transport hours,ground only,Ground,4.232,3.281,5.41,24451,347,0.03034,0.296,2.211
+h2s,AERMOD,all transport hours,ground only,Hite,11,9.132,13.11,24451,347,0.03034,0.296,
+h2s,AERMOD,all transport hours,ground only,Asphalt,20.74,14.56,28.6,24451,347,0.03034,0.296,
+h2s,AERMOD,all transport hours,stacks only,Stacks,30.36,24.14,37,24451,347,0.03371,0.2896,2.211
+h2s,AERMOD,all transport hours,stacks only,Hite,11.89,10.06,13.93,24451,347,0.03371,0.2896,
+h2s,AERMOD,all transport hours,stacks only,Asphalt,19.27,13.24,26.65,24451,347,0.03371,0.2896,
+h2s,AERMOD,all transport hours,both,Stacks,20.06,12.79,27.98,24451,347,0.03642,0.2944,2.211
+h2s,AERMOD,all transport hours,both,Ground,2.313,1.188,3.576,24451,347,0.03642,0.2944,2.211
+h2s,AERMOD,all transport hours,both,Hite,11.27,9.397,13.36,24451,347,0.03642,0.2944,
+h2s,AERMOD,all transport hours,both,Asphalt,19.69,13.51,27.23,24451,347,0.03642,0.2944,
+h2s,AERMOD,Suncor-dominant hours,ground only,Ground,4.244,3.158,5.585,2681,317,-0.0974,0.1125,2.211
+h2s,AERMOD,Suncor-dominant hours,ground only,Hite,3.592,1.66,5.973,2681,317,-0.0974,0.1125,
+h2s,AERMOD,Suncor-dominant hours,ground only,Asphalt,20.79,9.45,34.27,2681,317,-0.0974,0.1125,
+h2s,AERMOD,Suncor-dominant hours,stacks only,Stacks,28.58,20.51,38.16,2681,317,-0.09987,0.07847,2.211
+h2s,AERMOD,Suncor-dominant hours,stacks only,Hite,5.722,4.054,7.989,2681,317,-0.09987,0.07847,
+h2s,AERMOD,Suncor-dominant hours,stacks only,Asphalt,12.86,0,27.71,2681,317,-0.09987,0.07847,
+h2s,AERMOD,Suncor-dominant hours,both,Stacks,16.71,8.935,25.71,2681,317,-0.08273,0.1036,2.211
+h2s,AERMOD,Suncor-dominant hours,both,Ground,2.544,1.74,3.382,2681,317,-0.08273,0.1036,2.211
+h2s,AERMOD,Suncor-dominant hours,both,Hite,3.992,2.144,6.36,2681,317,-0.08273,0.1036,
+h2s,AERMOD,Suncor-dominant hours,both,Asphalt,15.06,2.432,28.94,2681,317,-0.08273,0.1036,
+h2s,AERMOD,day,ground only,Ground,2.603,1.537,3.827,12970,343,-0.0647,0.1874,2.211
+h2s,AERMOD,day,ground only,Hite,11.8,8.137,17.1,12970,343,-0.0647,0.1874,
+h2s,AERMOD,day,ground only,Asphalt,26.41,17.83,47.95,12970,343,-0.0647,0.1874,
+h2s,AERMOD,day,stacks only,Stacks,40.48,31.07,51.19,12970,343,-0.03705,0.1831,2.211
+h2s,AERMOD,day,stacks only,Hite,11.47,7.922,16.49,12970,343,-0.03705,0.1831,
+h2s,AERMOD,day,stacks only,Asphalt,24.7,16.53,44.66,12970,343,-0.03705,0.1831,
+h2s,AERMOD,day,both,Stacks,40.48,31.07,51.19,12970,343,-0.03705,0.1831,2.211
+h2s,AERMOD,day,both,Ground,0,0,0,12970,343,-0.03705,0.1831,2.211
+h2s,AERMOD,day,both,Hite,11.47,7.919,16.49,12970,343,-0.03705,0.1831,
+h2s,AERMOD,day,both,Asphalt,24.7,16.53,44.66,12970,343,-0.03705,0.1831,
+h2s,AERMOD,night,ground only,Ground,4.422,3.318,5.704,11481,332,0.04623,0.3079,2.211
+h2s,AERMOD,night,ground only,Hite,10.93,8.772,13.04,11481,332,0.04623,0.3079,
+h2s,AERMOD,night,ground only,Asphalt,19.72,13.72,28.37,11481,332,0.04623,0.3079,
+h2s,AERMOD,night,stacks only,Stacks,28.39,21.32,37.19,11481,332,0.04071,0.2989,2.211
+h2s,AERMOD,night,stacks only,Hite,11.96,9.92,14.05,11481,332,0.04071,0.2989,
+h2s,AERMOD,night,stacks only,Asphalt,18.34,12.13,26.54,11481,332,0.04071,0.2989,
+h2s,AERMOD,night,both,Stacks,13.37,5.081,23.34,11481,332,0.04848,0.3068,2.211
+h2s,AERMOD,night,both,Ground,3.145,1.866,4.661,11481,332,0.04848,0.3068,2.211
+h2s,AERMOD,night,both,Hite,11.13,9.004,13.25,11481,332,0.04848,0.3068,
+h2s,AERMOD,night,both,Asphalt,18.98,12.91,27.26,11481,332,0.04848,0.3068,
 h2s,"Gaussian, all hours",all transport hours,ground only,Ground,5.347,4.434,6.396,24915,347,0.1032,0.3846,2.211
 h2s,"Gaussian, all hours",all transport hours,ground only,Hite,13.85,11.65,16.38,24915,347,0.1032,0.3846,
 h2s,"Gaussian, all hours",all transport hours,ground only,Asphalt,16.15,10.86,22.1,24915,347,0.1032,0.3846,
@@ -199,86 +199,86 @@ h2s,"Gaussian, all hours",night,both,Stacks,2.594,0.1337,5.101,11616,333,0.1359,
 h2s,"Gaussian, all hours",night,both,Ground,4.382,3.019,5.81,11616,333,0.1359,0.4161,2.211
 h2s,"Gaussian, all hours",night,both,Hite,15.09,12.4,17.99,11616,333,0.1359,0.4161,
 h2s,"Gaussian, all hours",night,both,Asphalt,14.67,9.59,21.28,11616,333,0.1359,0.4161,
-h2s,"Gaussian, AERMOD hours",all transport hours,ground only,Ground,4.159,2.958,5.406,9263,216,0.1635,0.4373,2.211
-h2s,"Gaussian, AERMOD hours",all transport hours,ground only,Hite,14.41,11.31,18.01,9263,216,0.1635,0.4373,
-h2s,"Gaussian, AERMOD hours",all transport hours,ground only,Asphalt,16.29,9.286,26.37,9263,216,0.1635,0.4373,
-h2s,"Gaussian, AERMOD hours",all transport hours,stacks only,Stacks,7.642,5.224,10.16,9263,216,0.1578,0.4338,2.211
-h2s,"Gaussian, AERMOD hours",all transport hours,stacks only,Hite,15.11,12.02,18.78,9263,216,0.1578,0.4338,
-h2s,"Gaussian, AERMOD hours",all transport hours,stacks only,Asphalt,15.87,8.998,25.81,9263,216,0.1578,0.4338,
-h2s,"Gaussian, AERMOD hours",all transport hours,both,Stacks,0.9839,0,4.104,9263,216,0.1633,0.437,2.211
-h2s,"Gaussian, AERMOD hours",all transport hours,both,Ground,3.812,2.016,5.287,9263,216,0.1633,0.437,2.211
-h2s,"Gaussian, AERMOD hours",all transport hours,both,Hite,14.45,11.38,18.07,9263,216,0.1633,0.437,
-h2s,"Gaussian, AERMOD hours",all transport hours,both,Asphalt,16.21,9.24,26.2,9263,216,0.1633,0.437,
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Ground,4.033,3.098,5.06,1156,193,0.0547,0.289,2.211
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Hite,11.61,1.504,25.84,1156,193,0.0547,0.289,
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Asphalt,5.294,0,19.9,1156,193,0.0547,0.289,
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Stacks,7.286,5.337,9.971,1156,193,0.00915,0.2386,2.211
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Hite,17.21,7.537,29.71,1156,193,0.00915,0.2386,
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Asphalt,0,0,12.42,1156,193,0.00915,0.2386,
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Stacks,1.55,0,4.819,1156,193,0.05759,0.2898,2.211
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Ground,3.455,2.197,4.771,1156,193,0.05759,0.2898,2.211
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Hite,11.55,1.602,25.22,1156,193,0.05759,0.2898,
-h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Asphalt,3.488,0,18.31,1156,193,0.05759,0.2898,
-h2s,"Gaussian, AERMOD hours",day,ground only,Ground,3.575,2.06,5.025,3440,105,-0.1233,0.134,2.211
-h2s,"Gaussian, AERMOD hours",day,ground only,Hite,3.377,1.277,10.77,3440,105,-0.1233,0.134,
-h2s,"Gaussian, AERMOD hours",day,ground only,Asphalt,8.804,0.7789,12.06,3440,105,-0.1233,0.134,
-h2s,"Gaussian, AERMOD hours",day,stacks only,Stacks,6.617,3.992,9.86,3440,105,-0.1372,0.1133,2.211
-h2s,"Gaussian, AERMOD hours",day,stacks only,Hite,3.854,1.657,11.24,3440,105,-0.1372,0.1133,
-h2s,"Gaussian, AERMOD hours",day,stacks only,Asphalt,8.436,0.5934,11.62,3440,105,-0.1372,0.1133,
-h2s,"Gaussian, AERMOD hours",day,both,Stacks,2.047,0,5.782,3440,105,-0.1249,0.1302,2.211
-h2s,"Gaussian, AERMOD hours",day,both,Ground,2.772,0.3746,4.372,3440,105,-0.1249,0.1302,2.211
-h2s,"Gaussian, AERMOD hours",day,both,Hite,3.453,1.321,10.88,3440,105,-0.1249,0.1302,
-h2s,"Gaussian, AERMOD hours",day,both,Asphalt,8.624,0.6973,11.78,3440,105,-0.1249,0.1302,
-h2s,"Gaussian, AERMOD hours",night,ground only,Ground,4.225,2.787,5.499,5823,207,0.1817,0.4576,2.211
-h2s,"Gaussian, AERMOD hours",night,ground only,Hite,15.4,11.56,19.68,5823,207,0.1817,0.4576,
-h2s,"Gaussian, AERMOD hours",night,ground only,Asphalt,16.94,8.938,27.25,5823,207,0.1817,0.4576,
-h2s,"Gaussian, AERMOD hours",night,stacks only,Stacks,7.87,5.399,10.13,5823,207,0.1768,0.4561,2.211
-h2s,"Gaussian, AERMOD hours",night,stacks only,Hite,16.12,12.23,20.37,5823,207,0.1768,0.4561,
-h2s,"Gaussian, AERMOD hours",night,stacks only,Asphalt,16.5,8.601,26.74,5823,207,0.1768,0.4561,
-h2s,"Gaussian, AERMOD hours",night,both,Stacks,1.085,0,5.072,5823,207,0.1816,0.4574,2.211
-h2s,"Gaussian, AERMOD hours",night,both,Ground,3.847,1.531,5.401,5823,207,0.1816,0.4574,2.211
-h2s,"Gaussian, AERMOD hours",night,both,Hite,15.44,11.64,19.76,5823,207,0.1816,0.4574,
-h2s,"Gaussian, AERMOD hours",night,both,Asphalt,16.85,8.903,27.02,5823,207,0.1816,0.4574,
-benz,AERMOD,all transport hours,ground only,Ground,1.424,1.206,1.705,11323,216,-0.1513,0.02462,0.245
-benz,AERMOD,all transport hours,ground only,Hite,0.6971,0.5035,0.921,11323,216,-0.1513,0.02462,
-benz,AERMOD,all transport hours,ground only,Asphalt,3.811,2.446,5.471,11323,216,-0.1513,0.02462,
-benz,AERMOD,all transport hours,stacks only,Stacks,12.62,10.7,14.61,11323,216,-0.1408,0.03671,0.245
-benz,AERMOD,all transport hours,stacks only,Hite,0.9823,0.7979,1.2,11323,216,-0.1408,0.03671,
-benz,AERMOD,all transport hours,stacks only,Asphalt,3.189,1.891,4.682,11323,216,-0.1408,0.03671,
-benz,AERMOD,all transport hours,both,Stacks,11.08,8.46,13.51,11323,216,-0.1405,0.03671,0.245
-benz,AERMOD,all transport hours,both,Ground,0.3251,0.04268,0.6603,11323,216,-0.1405,0.03671,0.245
-benz,AERMOD,all transport hours,both,Hite,0.8914,0.693,1.105,11323,216,-0.1405,0.03671,
-benz,AERMOD,all transport hours,both,Asphalt,3.262,1.965,4.787,11323,216,-0.1405,0.03671,
-benz,AERMOD,Suncor-dominant hours,ground only,Ground,1.4,1.128,1.709,1394,199,-0.3162,0.02643,0.245
-benz,AERMOD,Suncor-dominant hours,ground only,Hite,1.645,0.9735,2.354,1394,199,-0.3162,0.02643,
-benz,AERMOD,Suncor-dominant hours,ground only,Asphalt,3.228,0,7.297,1394,199,-0.3162,0.02643,
-benz,AERMOD,Suncor-dominant hours,stacks only,Stacks,10.89,8.93,13.26,1394,199,-0.2708,0.03977,0.245
-benz,AERMOD,Suncor-dominant hours,stacks only,Hite,2.278,1.616,3.029,1394,199,-0.2708,0.03977,
-benz,AERMOD,Suncor-dominant hours,stacks only,Asphalt,0.6484,0,5.612,1394,199,-0.2708,0.03977,
-benz,AERMOD,Suncor-dominant hours,both,Stacks,8.546,5.812,11.48,1394,199,-0.2645,0.03485,0.245
-benz,AERMOD,Suncor-dominant hours,both,Ground,0.481,0.1396,0.872,1394,199,-0.2645,0.03485,0.245
-benz,AERMOD,Suncor-dominant hours,both,Hite,1.961,1.268,2.658,1394,199,-0.2645,0.03485,
-benz,AERMOD,Suncor-dominant hours,both,Asphalt,0.9926,0,5.981,1394,199,-0.2645,0.03485,
-benz,AERMOD,day,ground only,Ground,5.008,3.346,7.942,4123,105,-0.2845,0.1423,0.245
-benz,AERMOD,day,ground only,Hite,3.359,1.244,6.372,4123,105,-0.2845,0.1423,
-benz,AERMOD,day,ground only,Asphalt,6.48,3.892,43.85,4123,105,-0.2845,0.1423,
-benz,AERMOD,day,stacks only,Stacks,37.14,30.73,45.4,4123,105,-0.2003,0.1735,0.245
-benz,AERMOD,day,stacks only,Hite,4.025,2.714,6.416,4123,105,-0.2003,0.1735,
-benz,AERMOD,day,stacks only,Asphalt,5.824,3.542,38.68,4123,105,-0.2003,0.1735,
-benz,AERMOD,day,both,Stacks,36.37,28.1,42.7,4123,105,-0.2045,0.1714,0.245
-benz,AERMOD,day,both,Ground,0.2707,0,2.811,4123,105,-0.2045,0.1714,0.245
-benz,AERMOD,day,both,Hite,3.929,2.259,6.181,4123,105,-0.2045,0.1714,
-benz,AERMOD,day,both,Asphalt,5.832,3.559,38.94,4123,105,-0.2045,0.1714,
-benz,AERMOD,night,ground only,Ground,1.2,1.039,1.398,7200,207,-0.1108,0.01162,0.245
-benz,AERMOD,night,ground only,Hite,0.6073,0.4554,0.7817,7200,207,-0.1108,0.01162,
-benz,AERMOD,night,ground only,Asphalt,3.523,2.114,5.507,7200,207,-0.1108,0.01162,
-benz,AERMOD,night,stacks only,Stacks,9.079,7.779,10.59,7200,207,-0.1093,0.01218,0.245
-benz,AERMOD,night,stacks only,Hite,0.8832,0.7294,1.084,7200,207,-0.1093,0.01218,
-benz,AERMOD,night,stacks only,Asphalt,3.032,1.778,4.91,7200,207,-0.1093,0.01218,
-benz,AERMOD,night,both,Stacks,6,4.177,7.966,7200,207,-0.1077,0.01383,0.245
-benz,AERMOD,night,both,Ground,0.6153,0.3866,0.8791,7200,207,-0.1077,0.01383,0.245
-benz,AERMOD,night,both,Hite,0.7133,0.5513,0.9034,7200,207,-0.1077,0.01383,
-benz,AERMOD,night,both,Asphalt,3.194,1.891,5.11,7200,207,-0.1077,0.01383,
+h2s,"Gaussian, AERMOD hours",all transport hours,ground only,Ground,5.253,4.255,6.373,24451,347,0.09595,0.3767,2.211
+h2s,"Gaussian, AERMOD hours",all transport hours,ground only,Hite,13.61,11.41,16.17,24451,347,0.09595,0.3767,
+h2s,"Gaussian, AERMOD hours",all transport hours,ground only,Asphalt,15.51,10.55,21.32,24451,347,0.09595,0.3767,
+h2s,"Gaussian, AERMOD hours",all transport hours,stacks only,Stacks,10.07,8.193,12.26,24451,347,0.09107,0.3737,2.211
+h2s,"Gaussian, AERMOD hours",all transport hours,stacks only,Hite,14.53,12.33,16.95,24451,347,0.09107,0.3737,
+h2s,"Gaussian, AERMOD hours",all transport hours,stacks only,Asphalt,14.78,9.983,20.65,24451,347,0.09107,0.3737,
+h2s,"Gaussian, AERMOD hours",all transport hours,both,Stacks,3.2,1.045,5.372,24451,347,0.09624,0.3765,2.211
+h2s,"Gaussian, AERMOD hours",all transport hours,both,Ground,4.014,2.897,5.27,24451,347,0.09624,0.3765,2.211
+h2s,"Gaussian, AERMOD hours",all transport hours,both,Hite,13.78,11.59,16.33,24451,347,0.09624,0.3765,
+h2s,"Gaussian, AERMOD hours",all transport hours,both,Asphalt,15.22,10.3,21.11,24451,347,0.09624,0.3765,
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Ground,5.573,4.545,6.772,2681,317,-0.01688,0.1936,2.211
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Hite,9.069,0.8295,18.66,2681,317,-0.01688,0.1936,
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Asphalt,10.31,0,23.17,2681,317,-0.01688,0.1936,
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Stacks,9.933,7.987,12.22,2681,317,-0.05334,0.1536,2.211
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Hite,18.51,11.32,27.56,2681,317,-0.05334,0.1536,
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Asphalt,2.131,0,14.48,2681,317,-0.05334,0.1536,
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Stacks,2.484,0.3223,4.695,2681,317,-0.01451,0.1931,2.211
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Ground,4.556,3.408,5.782,2681,317,-0.01451,0.1931,2.211
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Hite,9.58,1.484,19.01,2681,317,-0.01451,0.1931,
+h2s,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Asphalt,7.701,0,20.16,2681,317,-0.01451,0.1931,
+h2s,"Gaussian, AERMOD hours",day,ground only,Ground,5.273,4.116,6.523,12970,343,-0.04569,0.208,2.211
+h2s,"Gaussian, AERMOD hours",day,ground only,Hite,9.038,6.532,12.34,12970,343,-0.04569,0.208,
+h2s,"Gaussian, AERMOD hours",day,ground only,Asphalt,20.73,13.77,36.79,12970,343,-0.04569,0.208,
+h2s,"Gaussian, AERMOD hours",day,stacks only,Stacks,10.21,8.293,12.51,12970,343,-0.0467,0.2059,2.211
+h2s,"Gaussian, AERMOD hours",day,stacks only,Hite,9.891,7.279,13.27,12970,343,-0.0467,0.2059,
+h2s,"Gaussian, AERMOD hours",day,stacks only,Asphalt,19.96,12.83,35.7,12970,343,-0.0467,0.2059,
+h2s,"Gaussian, AERMOD hours",day,both,Stacks,5.427,1.789,9.17,12970,343,-0.04476,0.2076,2.211
+h2s,"Gaussian, AERMOD hours",day,both,Ground,2.988,0.7147,5.263,12970,343,-0.04476,0.2076,2.211
+h2s,"Gaussian, AERMOD hours",day,both,Hite,9.349,6.768,12.63,12970,343,-0.04476,0.2076,
+h2s,"Gaussian, AERMOD hours",day,both,Asphalt,20.24,13.05,36.32,12970,343,-0.04476,0.2076,
+h2s,"Gaussian, AERMOD hours",night,ground only,Ground,5.249,4.233,6.522,11481,332,0.1236,0.4044,2.211
+h2s,"Gaussian, AERMOD hours",night,ground only,Hite,14.64,12.15,17.21,11481,332,0.1236,0.4044,
+h2s,"Gaussian, AERMOD hours",night,ground only,Asphalt,14.22,9.088,20.47,11481,332,0.1236,0.4044,
+h2s,"Gaussian, AERMOD hours",night,stacks only,Stacks,10.06,8.141,12.8,11481,332,0.1165,0.4011,2.211
+h2s,"Gaussian, AERMOD hours",night,stacks only,Hite,15.57,13.08,18.13,11481,332,0.1165,0.4011,
+h2s,"Gaussian, AERMOD hours",night,stacks only,Asphalt,13.49,8.543,19.61,11481,332,0.1165,0.4011,
+h2s,"Gaussian, AERMOD hours",night,both,Stacks,2.79,0.2896,5.451,11481,332,0.124,0.4045,2.211
+h2s,"Gaussian, AERMOD hours",night,both,Ground,4.187,2.87,5.662,11481,332,0.124,0.4045,2.211
+h2s,"Gaussian, AERMOD hours",night,both,Hite,14.79,12.34,17.5,11481,332,0.124,0.4045,
+h2s,"Gaussian, AERMOD hours",night,both,Asphalt,13.96,8.92,20.18,11481,332,0.124,0.4045,
+benz,AERMOD,all transport hours,ground only,Ground,1.482,1.319,1.662,27581,347,-0.2368,0.01582,0.245
+benz,AERMOD,all transport hours,ground only,Hite,0.9111,0.7524,1.122,27581,347,-0.2368,0.01582,
+benz,AERMOD,all transport hours,ground only,Asphalt,4.861,3.588,6.096,27581,347,-0.2368,0.01582,
+benz,AERMOD,all transport hours,stacks only,Stacks,14.02,12.78,15.39,27581,347,-0.2217,0.01916,0.245
+benz,AERMOD,all transport hours,stacks only,Hite,1.143,0.9915,1.323,27581,347,-0.2217,0.01916,
+benz,AERMOD,all transport hours,stacks only,Asphalt,4.122,2.946,5.257,27581,347,-0.2217,0.01916,
+benz,AERMOD,all transport hours,both,Stacks,13.3,11.81,14.84,27581,347,-0.2216,0.01971,0.245
+benz,AERMOD,all transport hours,both,Ground,0.1538,0,0.3335,27581,347,-0.2216,0.01971,0.245
+benz,AERMOD,all transport hours,both,Hite,1.102,0.9502,1.294,27581,347,-0.2216,0.01971,
+benz,AERMOD,all transport hours,both,Asphalt,4.154,2.971,5.324,27581,347,-0.2216,0.01971,
+benz,AERMOD,Suncor-dominant hours,ground only,Ground,1.559,1.375,1.76,2991,325,-0.3168,0.01694,0.245
+benz,AERMOD,Suncor-dominant hours,ground only,Hite,1.536,1.006,2.209,2991,325,-0.3168,0.01694,
+benz,AERMOD,Suncor-dominant hours,ground only,Asphalt,4.388,1.853,8.223,2991,325,-0.3168,0.01694,
+benz,AERMOD,Suncor-dominant hours,stacks only,Stacks,11.77,10.42,13.34,2991,325,-0.2886,0.01155,0.245
+benz,AERMOD,Suncor-dominant hours,stacks only,Hite,2.225,1.716,2.857,2991,325,-0.2886,0.01155,
+benz,AERMOD,Suncor-dominant hours,stacks only,Asphalt,0.8179,0,4.93,2991,325,-0.2886,0.01155,
+benz,AERMOD,Suncor-dominant hours,both,Stacks,8.522,6.688,10.52,2991,325,-0.2788,0.01472,0.245
+benz,AERMOD,Suncor-dominant hours,both,Ground,0.662,0.4364,0.9067,2991,325,-0.2788,0.01472,0.245
+benz,AERMOD,Suncor-dominant hours,both,Hite,1.794,1.271,2.421,2991,325,-0.2788,0.01472,
+benz,AERMOD,Suncor-dominant hours,both,Asphalt,1.479,0,5.523,2991,325,-0.2788,0.01472,
+benz,AERMOD,day,ground only,Ground,2.771,2.094,3.706,14553,343,-0.3125,0.02654,0.245
+benz,AERMOD,day,ground only,Hite,1.731,1.009,2.724,14553,343,-0.3125,0.02654,
+benz,AERMOD,day,ground only,Asphalt,7.599,5.206,12.92,14553,343,-0.3125,0.02654,
+benz,AERMOD,day,stacks only,Stacks,33.72,29.55,38.59,14553,343,-0.253,0.03394,0.245
+benz,AERMOD,day,stacks only,Hite,1.597,1.098,2.232,14553,343,-0.253,0.03394,
+benz,AERMOD,day,stacks only,Asphalt,6.171,4.233,10.51,14553,343,-0.253,0.03394,
+benz,AERMOD,day,both,Stacks,33.72,29.55,38.59,14553,343,-0.253,0.03394,0.245
+benz,AERMOD,day,both,Ground,0,0,0.0141,14553,343,-0.253,0.03394,0.245
+benz,AERMOD,day,both,Hite,1.597,1.098,2.232,14553,343,-0.253,0.03394,
+benz,AERMOD,day,both,Asphalt,6.171,4.233,10.51,14553,343,-0.253,0.03394,
+benz,AERMOD,night,ground only,Ground,1.337,1.203,1.46,13028,332,-0.1883,0.006754,0.245
+benz,AERMOD,night,ground only,Hite,0.8008,0.6472,0.9783,13028,332,-0.1883,0.006754,
+benz,AERMOD,night,ground only,Asphalt,4.451,3.264,5.672,13028,332,-0.1883,0.006754,
+benz,AERMOD,night,stacks only,Stacks,10.39,9.415,11.49,13028,332,-0.1842,0.008527,0.245
+benz,AERMOD,night,stacks only,Hite,1.072,0.9278,1.227,13028,332,-0.1842,0.008527,
+benz,AERMOD,night,stacks only,Asphalt,3.893,2.779,5.098,13028,332,-0.1842,0.008527,
+benz,AERMOD,night,both,Stacks,7.442,5.959,9.021,13028,332,-0.1823,0.01029,0.245
+benz,AERMOD,night,both,Ground,0.5944,0.412,0.7742,13028,332,-0.1823,0.01029,0.245
+benz,AERMOD,night,both,Hite,0.9179,0.7625,1.092,13028,332,-0.1823,0.01029,
+benz,AERMOD,night,both,Asphalt,4.034,2.897,5.243,13028,332,-0.1823,0.01029,
 benz,"Gaussian, all hours",all transport hours,ground only,Ground,2.169,1.969,2.414,28076,347,-0.2259,0.04228,0.245
 benz,"Gaussian, all hours",all transport hours,ground only,Hite,0.6796,0.5374,0.8206,28076,347,-0.2259,0.04228,
 benz,"Gaussian, all hours",all transport hours,ground only,Asphalt,4.44,3.184,5.788,28076,347,-0.2259,0.04228,
@@ -319,43 +319,43 @@ benz,"Gaussian, all hours",night,both,Stacks,0.5129,0,1.04,13175,333,-0.1802,0.0
 benz,"Gaussian, all hours",night,both,Ground,1.647,1.364,1.964,13175,333,-0.1802,0.02822,0.245
 benz,"Gaussian, all hours",night,both,Hite,0.5957,0.4423,0.7538,13175,333,-0.1802,0.02822,
 benz,"Gaussian, all hours",night,both,Asphalt,4.173,2.926,5.481,13175,333,-0.1802,0.02822,
-benz,"Gaussian, AERMOD hours",all transport hours,ground only,Ground,2.375,2.014,2.796,11323,216,-0.1425,0.04804,0.245
-benz,"Gaussian, AERMOD hours",all transport hours,ground only,Hite,0.4638,0.2936,0.6377,11323,216,-0.1425,0.04804,
-benz,"Gaussian, AERMOD hours",all transport hours,ground only,Asphalt,3.516,2.149,5.165,11323,216,-0.1425,0.04804,
-benz,"Gaussian, AERMOD hours",all transport hours,stacks only,Stacks,4.226,3.571,4.929,11323,216,-0.1489,0.03693,0.245
-benz,"Gaussian, AERMOD hours",all transport hours,stacks only,Hite,0.8742,0.7122,1.056,11323,216,-0.1489,0.03693,
-benz,"Gaussian, AERMOD hours",all transport hours,stacks only,Asphalt,3.232,1.893,4.853,11323,216,-0.1489,0.03693,
-benz,"Gaussian, AERMOD hours",all transport hours,both,Stacks,0.8794,0.01607,1.758,11323,216,-0.1426,0.047,0.245
-benz,"Gaussian, AERMOD hours",all transport hours,both,Ground,2.032,1.518,2.62,11323,216,-0.1426,0.047,0.245
-benz,"Gaussian, AERMOD hours",all transport hours,both,Hite,0.5105,0.3333,0.6948,11323,216,-0.1426,0.047,
-benz,"Gaussian, AERMOD hours",all transport hours,both,Asphalt,3.441,2.074,5.105,11323,216,-0.1426,0.047,
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Ground,2.437,2.017,2.852,1394,199,-0.2127,0.1015,0.245
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Hite,0.6251,0,4.443,1394,199,-0.2127,0.1015,
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Asphalt,0,0,1.856,1394,199,-0.2127,0.1015,
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Stacks,4.032,3.306,4.872,1394,199,-0.2897,0.04394,0.245
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Hite,4.281,0.9074,8.285,1394,199,-0.2897,0.04394,
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Asphalt,0,0,0,1394,199,-0.2897,0.04394,
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Stacks,0.7135,0,1.774,1394,199,-0.2142,0.09337,0.245
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Ground,2.138,1.562,2.716,1394,199,-0.2142,0.09337,0.245
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Hite,0.667,0,4.553,1394,199,-0.2142,0.09337,
-benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Asphalt,0,0,1.068,1394,199,-0.2142,0.09337,
-benz,"Gaussian, AERMOD hours",day,ground only,Ground,6.932,5.12,9.216,4123,105,-0.2586,0.1706,0.245
-benz,"Gaussian, AERMOD hours",day,ground only,Hite,1.1,0.3597,3.216,4123,105,-0.2586,0.1706,
-benz,"Gaussian, AERMOD hours",day,ground only,Asphalt,4.918,2.138,38.82,4123,105,-0.2586,0.1706,
-benz,"Gaussian, AERMOD hours",day,stacks only,Stacks,12.58,9.739,16.79,4123,105,-0.2649,0.1523,0.245
-benz,"Gaussian, AERMOD hours",day,stacks only,Hite,2.013,1.187,4.846,4123,105,-0.2649,0.1523,
-benz,"Gaussian, AERMOD hours",day,stacks only,Asphalt,4.215,1.379,37.72,4123,105,-0.2649,0.1523,
-benz,"Gaussian, AERMOD hours",day,both,Stacks,5.592,1.625,10.15,4123,105,-0.255,0.1682,0.245
-benz,"Gaussian, AERMOD hours",day,both,Ground,4.596,1.924,7.687,4123,105,-0.255,0.1682,0.245
-benz,"Gaussian, AERMOD hours",day,both,Hite,1.336,0.5682,3.682,4123,105,-0.255,0.1682,
-benz,"Gaussian, AERMOD hours",day,both,Asphalt,4.438,1.745,37.7,4123,105,-0.255,0.1682,
-benz,"Gaussian, AERMOD hours",night,ground only,Ground,1.95,1.705,2.219,7200,207,-0.1048,0.03159,0.245
-benz,"Gaussian, AERMOD hours",night,ground only,Hite,0.447,0.2927,0.6367,7200,207,-0.1048,0.03159,
-benz,"Gaussian, AERMOD hours",night,ground only,Asphalt,3.286,1.898,5.313,7200,207,-0.1048,0.03159,
-benz,"Gaussian, AERMOD hours",night,stacks only,Stacks,3.297,2.862,3.798,7200,207,-0.1117,0.01873,0.245
-benz,"Gaussian, AERMOD hours",night,stacks only,Hite,0.7984,0.6472,1,7200,207,-0.1117,0.01873,
-benz,"Gaussian, AERMOD hours",night,stacks only,Asphalt,3.061,1.724,5.04,7200,207,-0.1117,0.01873,
-benz,"Gaussian, AERMOD hours",night,both,Stacks,0.1654,0,0.9294,7200,207,-0.1048,0.03129,0.245
-benz,"Gaussian, AERMOD hours",night,both,Ground,1.886,1.404,2.194,7200,207,-0.1048,0.03129,0.245
-benz,"Gaussian, AERMOD hours",night,both,Hite,0.4559,0.2931,0.6408,7200,207,-0.1048,0.03129,
-benz,"Gaussian, AERMOD hours",night,both,Asphalt,3.272,1.882,5.313,7200,207,-0.1048,0.03129,
+benz,"Gaussian, AERMOD hours",all transport hours,ground only,Ground,2.179,1.974,2.413,27581,347,-0.2243,0.0415,0.245
+benz,"Gaussian, AERMOD hours",all transport hours,ground only,Hite,0.6689,0.5289,0.7989,27581,347,-0.2243,0.0415,
+benz,"Gaussian, AERMOD hours",all transport hours,ground only,Asphalt,4.46,3.204,5.813,27581,347,-0.2243,0.0415,
+benz,"Gaussian, AERMOD hours",all transport hours,stacks only,Stacks,4.072,3.688,4.503,27581,347,-0.2298,0.03391,0.245
+benz,"Gaussian, AERMOD hours",all transport hours,stacks only,Hite,1.059,0.9205,1.194,27581,347,-0.2298,0.03391,
+benz,"Gaussian, AERMOD hours",all transport hours,stacks only,Asphalt,4.167,2.942,5.472,27581,347,-0.2298,0.03391,
+benz,"Gaussian, AERMOD hours",all transport hours,both,Stacks,1.165,0.5673,1.828,27581,347,-0.2239,0.04136,0.245
+benz,"Gaussian, AERMOD hours",all transport hours,both,Ground,1.718,1.399,2.051,27581,347,-0.2239,0.04136,0.245
+benz,"Gaussian, AERMOD hours",all transport hours,both,Hite,0.7356,0.5954,0.8644,27581,347,-0.2239,0.04136,
+benz,"Gaussian, AERMOD hours",all transport hours,both,Asphalt,4.357,3.094,5.708,27581,347,-0.2239,0.04136,
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Ground,2.2,1.977,2.434,2991,325,-0.2211,0.07014,0.245
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Hite,1.378,0,4.146,2991,325,-0.2211,0.07014,
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,ground only,Asphalt,0.7299,0,3.867,2991,325,-0.2211,0.07014,
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Stacks,3.838,3.426,4.287,2991,325,-0.2673,0.03674,0.245
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Hite,5.065,2.754,8.203,2991,325,-0.2673,0.03674,
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,stacks only,Asphalt,0,0,0.4382,2991,325,-0.2673,0.03674,
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Stacks,0.9201,0.2897,1.539,2991,325,-0.2181,0.06696,0.245
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Ground,1.814,1.451,2.203,2991,325,-0.2181,0.06696,0.245
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Hite,1.593,0,4.405,2991,325,-0.2181,0.06696,
+benz,"Gaussian, AERMOD hours",Suncor-dominant hours,both,Asphalt,0,0,3.004,2991,325,-0.2181,0.06696,
+benz,"Gaussian, AERMOD hours",day,ground only,Ground,4,3.384,4.748,14553,343,-0.2877,0.07003,0.245
+benz,"Gaussian, AERMOD hours",day,ground only,Hite,1.094,0.7316,1.53,14553,343,-0.2877,0.07003,
+benz,"Gaussian, AERMOD hours",day,ground only,Asphalt,6.056,3.987,10.71,14553,343,-0.2877,0.07003,
+benz,"Gaussian, AERMOD hours",day,stacks only,Stacks,7.772,6.653,9.072,14553,343,-0.2877,0.06647,0.245
+benz,"Gaussian, AERMOD hours",day,stacks only,Hite,1.741,1.397,2.203,14553,343,-0.2877,0.06647,
+benz,"Gaussian, AERMOD hours",day,stacks only,Asphalt,5.496,3.407,10.14,14553,343,-0.2877,0.06647,
+benz,"Gaussian, AERMOD hours",day,both,Stacks,4.247,2.733,5.992,14553,343,-0.284,0.0727,0.245
+benz,"Gaussian, AERMOD hours",day,both,Ground,2.218,1.294,3.229,14553,343,-0.284,0.0727,0.245
+benz,"Gaussian, AERMOD hours",day,both,Hite,1.336,0.9501,1.782,14553,343,-0.284,0.0727,
+benz,"Gaussian, AERMOD hours",day,both,Asphalt,5.696,3.589,10.32,14553,343,-0.284,0.0727,
+benz,"Gaussian, AERMOD hours",night,ground only,Ground,1.874,1.712,2.054,13028,332,-0.1793,0.02833,0.245
+benz,"Gaussian, AERMOD hours",night,ground only,Hite,0.5588,0.4176,0.7105,13028,332,-0.1793,0.02833,
+benz,"Gaussian, AERMOD hours",night,ground only,Asphalt,4.232,3.023,5.547,13028,332,-0.1793,0.02833,
+benz,"Gaussian, AERMOD hours",night,stacks only,Stacks,3.352,3.051,3.649,13028,332,-0.1877,0.01854,0.245
+benz,"Gaussian, AERMOD hours",night,stacks only,Hite,0.9067,0.7579,1.066,13028,332,-0.1877,0.01854,
+benz,"Gaussian, AERMOD hours",night,stacks only,Asphalt,3.997,2.841,5.302,13028,332,-0.1877,0.01854,
+benz,"Gaussian, AERMOD hours",night,both,Stacks,0.437,0,1.018,13028,332,-0.1794,0.02776,0.245
+benz,"Gaussian, AERMOD hours",night,both,Ground,1.703,1.399,2,13028,332,-0.1794,0.02776,0.245
+benz,"Gaussian, AERMOD hours",night,both,Hite,0.584,0.4383,0.7407,13028,332,-0.1794,0.02776,
+benz,"Gaussian, AERMOD hours",night,both,Asphalt,4.193,2.995,5.524,13028,332,-0.1794,0.02776,

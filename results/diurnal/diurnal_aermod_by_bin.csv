@@ -1,9 +1,9 @@
 frame,bin,Q,lo,hi,n_sites,n_steps
-"2025 AERMOD (CM8 met), transport, hourly",00-03,25.799,16.202,33.235,3,433
-"2025 AERMOD (CM8 met), transport, hourly",03-06,24.248,17.957,36.13,4,474
-"2025 AERMOD (CM8 met), transport, hourly",06-09,24.316,16.211,37.024,2,704
-"2025 AERMOD (CM8 met), transport, hourly",09-12,7.349,3.023,12.321,2,805
-"2025 AERMOD (CM8 met), transport, hourly",12-15,11.053,5.935,17.663,1,881
-"2025 AERMOD (CM8 met), transport, hourly",15-18,14.196,6.547,26.793,1,851
-"2025 AERMOD (CM8 met), transport, hourly",18-21,21.854,14.599,31.613,2,590
-"2025 AERMOD (CM8 met), transport, hourly",21-24,28.463,13.64,51.166,3,487
+"2025 AERMOD (CM8 met), transport, hourly",00-03,24.682,13.573,30.306,5,433
+"2025 AERMOD (CM8 met), transport, hourly",03-06,19.16,14.975,25.854,7,474
+"2025 AERMOD (CM8 met), transport, hourly",06-09,57.866,36.933,90.05,6,704
+"2025 AERMOD (CM8 met), transport, hourly",09-12,43.967,35.677,60.619,5,805
+"2025 AERMOD (CM8 met), transport, hourly",12-15,53.718,31.319,73.157,5,881
+"2025 AERMOD (CM8 met), transport, hourly",15-18,25.556,19.256,33.687,4,851
+"2025 AERMOD (CM8 met), transport, hourly",18-21,19.5,14.769,26.208,6,590
+"2025 AERMOD (CM8 met), transport, hourly",21-24,26.187,17.528,36.717,5,487

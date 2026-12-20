@@ -1,7 +1,7 @@
 id,pairing,intercept,slope,real_estimate,Q_true_implied,p05,p95,ratio20
 GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",9.889,0.7387,27.75,22.99,20.4,32.73,1.254
 GG0,"Gaussian truth (no wind error), Gaussian inversion",8.623,0.8109,27.75,23.15,20.92,27.52,1.241
-AG,"AERMOD truth, Gaussian inversion",8.076,0.3654,27.75,56.07,44.12,70.44,0.7247
-GA0,"Gaussian truth (no wind error), AERMOD inversion",5.765,0.3142,16,32.26,28.33,39.75,0.5749
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",6.706,0.3001,16,33.66,21.07,48.44,0.5999
-AA,"AERMOD truth, AERMOD inversion",5.266,0.6097,16,17.06,13.65,20.95,0.86
+AG,"AERMOD truth, Gaussian inversion",7.609,0.815,27.53,25.95,20.93,29.27,1.135
+GA0,"Gaussian truth (no wind error), AERMOD inversion",7.78,0.383,20.66,32.2,29.93,40.88,0.7437
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",8.181,0.3703,20.66,34.14,27.28,44.05,0.7782
+AA,"AERMOD truth, AERMOD inversion",6.464,0.6644,20.66,20.71,17.68,24.9,0.9703

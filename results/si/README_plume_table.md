@@ -18,16 +18,16 @@ A plume is H2S more than 3 sigma and 2 ppb above a 6-hour rolling 10th percentil
 
 | Source | Approach | Plumes with a rate | Median | Middle half | 5th-95th percentile |
 |---|---|---|---|---|---|
-| Hite | centreline | 74 of 75 | 10.90 | 2.390-24.40 | 0.816-78.30 |
-| refinery (Suncor) | centreline | 15 of 15 | 1.16 | 0.905-3.21 | 0.349-13.60 |
-| Hite | peak_5min | 73 of 75 | 21.30 | 5.470-57.40 | 1.690-196.00 |
-| refinery (Suncor) | peak_5min | 15 of 15 | 3.23 | 1.820-5.61 | 0.665-30.10 |
-| Hite | zeros_retained | 64 of 75 | 6.03 | 1.510-11.90 | 0.730-37.20 |
-| refinery (Suncor) | zeros_retained | 15 of 15 | 2.42 | 0.984-3.66 | 0.286-22.10 |
-| Hite | aermod | 19 of 75 | 3.34 | 1.120-7.57 | 0.255-13.40 |
-| refinery (Suncor) | aermod | 6 of 15 | 4.18 | 3.530-5.86 | 2.490-6.47 |
-| Hite | joint_fit | 71 of 75 | 5.67 | 1.670-11.00 | 0.646-31.10 |
-| refinery (Suncor) | joint_fit | 15 of 15 | 1.04 | 0.702-2.76 | 0.315-19.20 |
+| Hite | centreline | 74 of 75 | 10.90 | 2.390-24.40 | 0.816-78.3 |
+| refinery (Suncor) | centreline | 15 of 15 | 1.16 | 0.905-3.21 | 0.349-13.6 |
+| Hite | peak_5min | 73 of 75 | 21.30 | 5.470-57.40 | 1.690-196.0 |
+| refinery (Suncor) | peak_5min | 15 of 15 | 3.23 | 1.820-5.61 | 0.665-30.1 |
+| Hite | zeros_retained | 64 of 75 | 6.03 | 1.510-11.90 | 0.730-37.2 |
+| refinery (Suncor) | zeros_retained | 15 of 15 | 2.42 | 0.984-3.66 | 0.286-22.1 |
+| Hite | aermod | 61 of 75 | 5.77 | 1.890-13.00 | 0.566-33.2 |
+| refinery (Suncor) | aermod | 15 of 15 | 4.79 | 3.070-8.24 | 2.260-52.7 |
+| Hite | joint_fit | 71 of 75 | 5.67 | 1.670-11.00 | 0.646-31.1 |
+| refinery (Suncor) | joint_fit | 15 of 15 | 1.04 | 0.702-2.76 | 0.315-19.2 |
 
 ## Columns
 

@@ -15,14 +15,14 @@ panel,kind,frame,bin,Q,lo,hi
 "Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",15-18,7.37,4.07,12.25
 "Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",18-21,12.16,5.36,18.83
 "Birch wind, Birch receptor (Q4 2025 - Q2 2026)","real data, Gaussian","Q4 2025-Q2 2026 Birch wind+receptor, transport",21-24,7.33,5.1,8.7
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",00-03,25.8,16.2,33.23
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",03-06,24.25,17.96,36.13
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",06-09,24.32,16.21,37.02
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",09-12,7.35,3.02,12.32
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",12-15,11.05,5.94,17.66
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",15-18,14.2,6.55,26.79
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",18-21,21.85,14.6,31.61
-"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",21-24,28.46,13.64,51.17
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",00-03,24.68,13.57,30.31
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",03-06,19.16,14.98,25.85
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",06-09,57.87,36.93,90.05
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",09-12,43.97,35.68,60.62
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",12-15,53.72,31.32,73.16
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",15-18,25.56,19.26,33.69
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",18-21,19.5,14.77,26.21
+"CCND sites, CM8-scaled wind (2025)","real data, AERMOD footprints","2025 AERMOD (CM8 met), transport, hourly",21-24,26.19,17.53,36.72
 "CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",00-03,14.76,12.5,17.16
 "CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",03-06,19.35,16.68,20.93
 "CCND sites, CM8-scaled wind (2025)",steady 20 t/yr (OSSE): artefact,"2025 CM8 wind, transport",06-09,21.13,16.97,22.3
