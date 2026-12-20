@@ -119,7 +119,7 @@ ui <- page_navbar(
               tags$ul(
                 tags$li(tags$b("Preferred estimate: about 21 t/yr."), " Based primarily on the higher-quality (reference-grade Teledyne T101) monitors",
                   " (CM1, CM2, CM7, CM8, CM10) and corrected with known-source simulations: 21.5 t/yr with the rolling background,",
-                  " 25.4 with matched crosswind controls, 20.0 with the joint background model and 19.5 with AERMOD. That is about",
+                  " 25.4 with matched crosswind controls and 20.0 with the joint background model. That is about",
                   " ten times the 1.9 t/yr reported for the site's cogeneration plant. CM6 also has a T101 but is left out of",
                   " every estimate: it reported no H2S after September 2025 (66% of 2025 present)."),
                 tags$li(tags$b("Reference estimate: 21.4 t/yr (18.4-23.8)"), " (all eight sites, published 5-min data, before calibration), kept",
@@ -127,10 +127,7 @@ ui <- page_navbar(
                 tags$li(tags$b("How the result changes with the calculation."), " With the T101 sites, different estimation methods produced similar results, about 20-25",
                   " t/yr. Estimates from the original low-cost sensors varied substantially across methods, from about 1 to 58 t/yr with the background",
                   " method, so they are not used for the anchor."),
-                tags$li(tags$b("How atmospheric models represent pollutant movement."), " Each dispersion model recovers its own simulated truth (AERMOD 17.1,",
-                  " Gaussian 23.0 t/yr implied), but crossing the two gives 32 to 56 t/yr. A Gaussian model that makes every night",
-                  " neutral gives about 100 t/yr; the meteorological record puts about 84% of night transport hours in stable or",
-                  " slightly stable air, so that case is a less-supported sensitivity scenario, not a central estimate.")),
+                tags$li(tags$b("How atmospheric models represent pollutant movement."), " The choice of dispersion model matters. ", "We are rerunning the comparison with EPA's AERMOD model. The 2025 weather file it used had no usable hours from September to December, so its numbers are withheld until the rerun is checked. The main estimates on this site do not use AERMOD and are not affected.")),
               h5("Why four occasions when mobile monitors passed through elevated pollution imply 1,036 t/yr"),
               intro("An earlier mobile study annualized four selected plume peaks to an average of 1,036 t/yr. Simulations with a",
                 " known source reproduce this gap through peak selection, background variability, instrument resolution and",
@@ -160,16 +157,9 @@ ui <- page_navbar(
             note("Background: q10_6h = rolling 10th percentile over 6 h; crosswind = matched crosswind sites; gam = joint",
                  " background model. Birch is CDPHE's Birch Street T101 (Oct-Dec 2025 only).")),
           nav_panel("How certain are our estimates?",
-            intro("Each row simulates a year of observations with one dispersion model as 'truth' and estimates emissions with",
-              " another. Both models do well against their own simulations (AERMOD 17.1, Gaussian 23.0 t/yr implied), but",
-              " differ when the assumptions are crossed (32 to 56 t/yr). These are sensitivity experiments, not",
-              " measurements of the true rate."),
-            DTOutput("f_cross"),
-            h5("How still is the air at night? (weather records only, no H2S data used)"),
-            intro("A Gaussian model that treats every night as neutral gives about 100 t/yr. The meteorological record does not",
-              " support that assumption: AERMET classifies about 84% of night transport hours as stable or slightly stable.",
-              " That result is kept as a less-supported sensitivity."),
-            DTOutput("f_stab")),
+            div(class = "alert alert-secondary", "We are rerunning the comparison with EPA's AERMOD model. The 2025 weather file it used had no usable hours from September to December, so its numbers are withheld until the rerun is checked. The main estimates on this site do not use AERMOD and are not affected."),
+            intro("This tab compared two dispersion models against each other's simulations, and used the same weather file to describe how stable the air is at night.",
+              " Both are withheld until the rerun is complete.")),
           nav_panel("Monitoring design",
             intro("Virtual campaigns drawn from the continuous 2025 record, each with the same sampling budget. The table gives",
               " the budget at which 90% of campaigns come within +/-50% of the full-record estimate."),
@@ -491,12 +481,7 @@ ui <- page_navbar(
           " error and background is run through the same estimator, and the real estimate is mapped back through that",
           " relation."),
         h4("Dispersion-model uncertainty"),
-        p("The Gaussian model above is simple. EPA's AERMOD, run on the same hours with AERMET meteorology and its urban",
-          " option, gives 16.0 t/yr on the same data. Each model recovers its own simulated truth, but when one model's",
-          " simulations are inverted with the other the implied rate ranges from 32 to 56 t/yr, so the choice of transport",
-          " model is the largest remaining uncertainty. Treating every night as neutral instead of stable gives about 100 t/yr;",
-          " AERMET classifies about 84% of night transport hours as stable or slightly stable, so that case is shown only as a",
-          " less-supported sensitivity."),
+        p("The Gaussian model above is simple, and the choice of transport model is likely the largest remaining uncertainty. ", "We are rerunning the comparison with EPA's AERMOD model. The 2025 weather file it used had no usable hours from September to December, so its numbers are withheld until the rerun is checked. The main estimates on this site do not use AERMOD and are not affected."),
         h4("Checks on the method"),
         tags$ul(
           tags$li("Fictitious sources placed where nothing is known to emit receive 5 to 19 t/yr with the rolling background",
@@ -599,7 +584,7 @@ server <- function(input, output, session) {
     `Strategy suggested by the results` = c("Targeted mobile monitoring", "Event-triggered and nighttime monitoring",
       "Temporally diverse sampling that keeps non-plume observations", "Continuous monitoring, including stagnant periods",
       "Near-source measurements and better spatial constraints")), striped = TRUE)
-  output$f_factorial <- renderDT({ x <- fd("factorial"); DT_(x[, .(transport, sensors = row, background, estimate = Q, lo, hi, calibrated, cal_p05, cal_p95)], n = 25) })
+  output$f_factorial <- renderDT({ x <- fd("factorial"); x <- x[!grepl("aermod", transport, ignore.case = TRUE)]; DT_(x[, .(transport, sensors = row, background, estimate = Q, lo, hi, calibrated, cal_p05, cal_p95)], n = 25) })
   output$f_cross <- renderDT({ x <- fd("crossmodel"); DT_(x[, .(pairing, slope, intercept, `ratio at 20 t/yr` = ratio20, `real estimate` = real_estimate, `implied rate` = Q_true_implied, p05, p95)]) })
   output$f_stab <- renderDT(DT_(fd("stability"), n = 15))
   output$f_budget <- renderDT({ x <- FIND$budget; req(x); DT_(dcast(x, type + estimator ~ design, value.var = "budget_for_90pct_within50"), n = 10) })
