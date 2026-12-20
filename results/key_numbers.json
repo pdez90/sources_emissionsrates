@@ -202,21 +202,21 @@
   },
   "aermod_osse": {
     "real_gaussian_transport": 21.400743,
-    "real_aermod_transport": 16.24305,
+    "real_aermod_transport": 16.583891,
     "gg15_slope": 0.56,
     "gg15_intercept": 6.62,
     "gg15_implied": 26.3,
-    "ag_ratio_q20": 0.555,
-    "ag_slope": 0.314,
-    "ag_intercept": 5.25,
-    "ag_implied": 52.1,
-    "ag_implied_p05": 41.8,
-    "ag_implied_p95": 63.8,
+    "ag_ratio_q20": 0.566,
+    "ag_slope": 0.325,
+    "ag_intercept": 5.22,
+    "ag_implied": 50.5,
+    "ag_implied_p05": 40.3,
+    "ag_implied_p95": 60.6,
     "ga0_ratio_q20": 0.644,
-    "ga0_slope": 0.291,
-    "ga0_intercept": 7.67,
-    "ga0_implied": 30.9,
-    "ga15_implied": 28.1,
+    "ga0_slope": 0.292,
+    "ga0_intercept": 7.72,
+    "ga0_implied": 32.2,
+    "ga15_implied": 29.5,
     "gg0_ratio_q20": 0.943,
     "aa_ratio_q20": 0.887
   },
@@ -480,8 +480,8 @@
     "t101_q1_dropped": 16.212756
   },
   "calibration": {
-    "nrep": 1,
-    "runtime_min": 1.7
+    "nrep": 200,
+    "runtime_min": 1225.7
   },
   "boundary_layer": {
     "hours": 76004,
