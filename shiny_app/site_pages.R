@@ -89,7 +89,10 @@ overview_ui <- page(
   quote_box("The largest source of one pollutant may contribute relatively little to another. Monitoring systems that successfully",
     " detect pollution may struggle to identify its source. And some of the highest concentrations occur when atmospheric",
     " conditions make it particularly difficult to determine where the pollution originated."),
-  card(full_screen = TRUE, card_header("The three facilities and the monitors"), plotlyOutput("ov_map", height = "520px")),
+  card(full_screen = TRUE, card_header("The three facilities and the monitors"), plotlyOutput("ov_map", height = "520px"),
+    takeaway("how close the three facilities are to each other, and where the monitors (black points) stand around them.",
+      "the wastewater plant, the refinery and the fuel terminal all sit within about two kilometers, with neighborhoods on every side.",
+      "from one monitor, two facilities can lie in almost the same direction, so wind direction alone often cannot tell them apart.")),
   h3("How much does each facility emit?"),
   intro("These are estimates from measurements in the surrounding air, not figures reported by the facilities. Each depends on a",
     " model of how air carries pollution, so treat them as approximate."),
@@ -184,6 +187,9 @@ benzene_ui <- page(
   h4("How much higher?"),
   layout_column_wrap(width = 1/2,
     card(card_header("Which parts of the refinery boundary consistently have the highest benzene?"), plotlyOutput("bz_m325", height = "360px"),
+      takeaway("the gap between the red line (the four southern samplers) and the gray line (all the others).",
+        "the southern samplers read about twice the rest in every year since 2018.",
+        "whether the benzene comes from Suncor's south tank farm or the neighboring terminals, and from which equipment."),
       note("The four south samplers (FL6, FL7, FL8, FL10) face Suncor's south tank farm and the NuStar and Phillips 66 terminals.")),
     card(card_body(
       p("In every year since 2018, benzene at the four southern samplers has been about ", tags$b("twice"), " that measured along the rest of the refinery fence."),
@@ -195,6 +201,9 @@ benzene_ui <- page(
     " terminal. The fence samplers point to this area as a whole. In our analysis the pattern is explained by benzene from Suncor,",
     " and adding Phillips 66 as a separate source does not change that, but the neighboring terminals are too close to rule out."),
   card(card_header("Phillips 66 fence: how often benzene is detected, by month"), plotlyOutput("bz_p66", height = "360px"),
+    takeaway("the jump at the dashed line (August 2025).",
+      "detections on the terminal's north fence rose from 0-10% to 15-34% of values.",
+      "a tank was taken off vapor control and the analyzer software was updated in the same month, so the two causes cannot be separated."),
     note("Share of valid 5-minute values above the level the instrument can measure reliably. Dashed line: August 2025, when tank T201 was taken off the vapor",
       " combustion unit and the analyzer software changed. ", goto("More on Phillips 66", "P66"))),
   h4("Can we identify the leaking equipment?"),
@@ -225,6 +234,29 @@ benzene_ui <- page(
   WORKING)
 
 # ============================== Methane ==============================
+# one concentrated plume against the same total from six sources (schematic, not data)
+PLUME_SVG <- local({
+  wedge <- function(x, y, len, half, op) sprintf('<polygon points="%s,%s %s,%s %s,%s" fill="#b2182b" opacity="%s"/>', x, y, x + len, y - half, x + len, y + half, op)
+  dot <- function(x, y) sprintf('<circle cx="%s" cy="%s" r="5" fill="#222"/>', x, y)
+  plant <- function(x) sprintf('<rect x="%s" y="70" width="150" height="150" rx="6" fill="#eef2f5" stroke="#8a97a3"/><text x="%s" y="238" font-size="13" fill="#555" text-anchor="middle">wastewater plant</text>', x, x + 75)
+  one <- paste0(plant(30), wedge(105, 145, 300, 70, 0.75), dot(105, 145))
+  ys <- c(90, 112, 134, 156, 178, 200); xs <- c(60, 130, 85, 150, 70, 120) + 490
+  six <- paste0(plant(520), paste0(mapply(function(x, y) paste0(wedge(x, y, 110, 16, 0.22), dot(x, y)), xs, ys), collapse = ""))
+  card(card_header("The same amount of methane, released two ways"), card_body(HTML(paste0(
+    '<svg viewBox="0 0 860 300" role="img" aria-label="One large methane plume compared with six small plumes of the same total" style="width:100%;max-width:860px;height:auto;font-family:inherit">',
+    '<text x="215" y="30" font-size="17" font-weight="600" text-anchor="middle">One concentrated source</text>',
+    '<text x="215" y="52" font-size="13" fill="#555" text-anchor="middle">600 kg an hour from one point</text>',
+    '<text x="645" y="30" font-size="17" font-weight="600" text-anchor="middle">Six smaller sources</text>',
+    '<text x="645" y="52" font-size="13" fill="#555" text-anchor="middle">100 kg an hour each: the same total</text>',
+    '<line x1="430" y1="15" x2="430" y2="285" stroke="#ccc" stroke-dasharray="4 4"/>',
+    one, six,
+    '<text x="215" y="278" font-size="15" font-weight="600" fill="#b2182b" text-anchor="middle">Strong plume: a satellite is likely to see it</text>',
+    '<text x="645" y="278" font-size="15" font-weight="600" fill="#555" text-anchor="middle">Faint plumes: each can fall below what a satellite detects</text>',
+    '<text x="250" y="84" font-size="12" fill="#555">wind</text><line x1="225" y1="90" x2="285" y2="90" stroke="#555"/><polygon points="285,86 293,90 285,94" fill="#555"/>',
+    '</svg>')),
+    note(sprintf("Illustration, not measured data. In our simulations of the %s satellite passes over Hite, 600 kg an hour spread across six or more sources had only a %s%% chance of being detected even once.",
+      N_SC, f0(100 * P600_6))))) })
+
 methane_ui <- page(
   h2("Why didn't satellites detect methane from Denver's largest wastewater treatment plant?"),
   lead("Methane is a powerful greenhouse gas. Wastewater treatment plants produce methane as microorganisms break down organic",
@@ -250,15 +282,21 @@ methane_ui <- page(
   intro(paste(N_SC, "available satellite observations detected no methane plume from Hite."),
     " Satellites are more likely to detect a large, concentrated release than the same amount of methane spread across several",
     " wastewater treatment processes. They can also miss releases that come and go between satellite passes."),
+  PLUME_SVG,
   quote_box("A satellite passing over a facility without detecting a plume does not establish that the facility is emitting little or no methane."),
   h4("The analysis, step by step"),
   navset_card_tab(
     nav_panel("1. Fingerprint",
-      intro("Step one asks whether methane separates the two big neighbours at all. Every 5-second reading from CDPHE's vans",
+      intro("Step one asks whether methane separates the two big neighbors at all. Every 5-second reading from CDPHE's vans",
         " (Feb 2023 - Jun 2025) was classed by wind: downwind of Hite only, of Suncor only, of both, or of neither (control,",
         " more than 60 degrees off both). Enhancements are measured above a rolling baseline within each lab-day; known",
         " methane hotspots elsewhere are masked. Bars show the excess over the control with 95% day-block bootstrap intervals."),
       plotlyOutput("mt_contrast", height = "400px"),
+      takeaway("which bars stand clear of zero.",
+        if (is.null(CH4_HITE) || is.null(CH4_SUN)) "a clear methane signal downwind of Hite and none that can be distinguished downwind of Suncor." else
+          sprintf("methane is about %s parts per billion higher downwind of Hite than in comparison areas; downwind of Suncor the increase (about %s) cannot be told from background.",
+            f0(CH4_HITE$ch4_excess_minus_control_ppb), f0(CH4_SUN$ch4_excess_minus_control_ppb)),
+        "these are daytime surveys only, so they say nothing about nights."),
       note("Masking variants test whether other methane sources (a hotspot north-west of Hite, an ethane-bearing stretch to the",
         " west-north-west and a rail and river corridor) drive the result. The Hite signal survives all of them; rotating the wind",
         " by 15 degrees either way leaves it at +46 to +49 ppb. The ratio of methane to H2S excess is higher downwind of Hite than",
@@ -267,6 +305,9 @@ methane_ui <- page(
       intro("Step two turns enhancements into an emission rate. The approaches differ in season, time of day and assumptions,",
         " so their spread is informative, not just noise."),
       plotlyOutput("mt_forest", height = "420px"),
+      takeaway("where the ranges of the different approaches overlap.",
+        "every approach puts Hite's methane at hundreds of kilograms per hour.",
+        "the approaches differ by more than a factor of two, because they sample different seasons, times of day and parts of the plant."),
       tableOutput("mt_methods")),
     nav_panel("3. Satellites",
       takeaway("how the chance of detection falls as the same total is split among more sources.",
@@ -286,6 +327,9 @@ methane_ui <- page(
         " at other large plants measured by aircraft, tracer and mobile methods."),
       tableOutput("mt_inventory"),
       plotlyOutput("mt_bench", height = "380px"),
+      takeaway("where Hite sits among other large wastewater plants.",
+        "for the amount of wastewater it treats, Hite's measured methane is within the range found at other large plants.",
+        "few plants have been measured this way, and methods differ between studies."),
       h5("How much digester gas could be escaping?"),
       p("Hite burns its digester gas in a cogeneration plant (EIA-923 plant 10180), about 1,300 kg of methane per hour in 2023-2025.",
         " If every measured kilogram came from the biogas system (an upper bound, since basins and sewers also emit), the measured",
@@ -327,6 +371,9 @@ suncor_ui <- page(
       " The chart counts sulfur-related events: deviations listed in the 2018-2023 quarterly reports, and three-hour periods",
       " with CEMS H2S above 162 ppmv in 2025-2026 (the fuel-gas limit, computed from the public CEMS data)."),
     plotlyOutput("su_events", height = "340px"),
+    takeaway("how the number of sulfur-related events changes from year to year within each record.",
+      "the events these reports record leave no measurable mark on hydrogen sulfide at the nearest community monitor (step 6).",
+      "the two records count events differently, and 2024 is incomplete in both."),
     note("The two sources are counted differently, so compare years within a source, not across them. 2024 is incomplete in both.")),
   step(2, "Monthly reportable-event summaries",
     p("Suncor publishes a summary of each month's 'Tier 3' environmental events. A typical entry (23 May 2025): the Plant 1 main",
@@ -403,6 +450,9 @@ hite_ui <- page(
     tags$li(tags$b("What would help: "), "nighttime monitoring, a methane and hydrogen sulfide inventory for the whole plant, and measurements before and after the switch to renewable natural gas.")))),
   layout_column_wrap(width = 1/2,
     card(full_screen = TRUE, card_header("Process areas (OpenStreetMap)"), plotlyOutput("hi_map", height = "520px"),
+      takeaway("the open treatment basins (blue) and the digesters and tanks (brown).",
+        "the plant covers about 66 hectares in two areas, with dozens of open basins and tanks.",
+        "which processes release the most hydrogen sulfide and methane."),
       note("Blue: treatment basins. Brown: digesters and tanks. Red points: the centers of the plant's main (52 ha) and north (14 ha) areas used",
         " as H2S and methane sources in the model.")),
     card(card_header("How the plant works"), card_body(
@@ -462,7 +512,10 @@ p66_ui <- page(
       radioButtons("pp_wind", "Wind for the scan", c("CM8" = "CM8", "CM10" = "CM10", "CM6" = "CM6"), "CM8", inline = TRUE),
       note("The scan shows how much better a benzene source placed in each 70 m cell explains the fence detections than",
         " background alone (log-likelihood gain).")),
-    card(full_screen = TRUE, plotlyOutput("pp_map", height = "600px"))),
+    card(full_screen = TRUE, plotlyOutput("pp_map", height = "600px"),
+      takeaway("which fence paths detect benzene most often, and where they sit relative to the loading rack, the tanks and the neighbors.",
+        "the north fence detects benzene in 5-14% of values and the south fence in under 1%.",
+        "whether the loading rack or the tanks are responsible."))),
   layout_column_wrap(width = 1/2,
     card(card_header("The story in five points"), card_body(tags$ol(
       tags$li(tags$b("Benzene is detected most on the north fence."), " Paths 4-6, facing NuStar and Suncor, detect benzene in 5-14% of",
@@ -600,6 +653,9 @@ health_ui <- page(
         " H2S from October 2025.")),
     card(full_screen = TRUE, card_header("Benchmarks"), DTOutput("hb_bench")),
     card(full_screen = TRUE, card_header("Each site against each benchmark"), plotlyOutput("hb_plot", height = "520px"),
+      takeaway("darker cells, and any value above 1.",
+        "for hydrogen sulfide in 2025, hourly values exceeded the odor guideline at every monitor and the acute health benchmark at most of them.",
+        "the original low-cost sensors are less reliable at high concentrations, and outdoor monitors do not measure what an individual breathes."),
       note("Each cell: the highest hourly, daily or monthly mean in the year (or the annual mean, for chronic benchmarks) divided",
         " by the benchmark. Cells above 1 mean the benchmark was exceeded at least once, or on average for long-term values (annual means only where at least 75% of the year's hours have data).",
         " CM3, CM4, CM5 and CM9 kept the original low-cost sensors, which are less reliable at high concentrations. H2S uses hourly means of the 5-min data, as in the paper; where a site switched to a T101 analyzer during the year (CM8, 2 Apr 2025) only the T101 hours are shown.")),
@@ -631,7 +687,10 @@ descriptive_ui <- page(
       selectInput("oa_site", "Site", c(paste0("CM", 1:10), "BIRCH"), "CM8"),
       uiOutput("oa_period_ui"),
       note("Interactive versions of several of these are under ", goto("Patterns", "Patterns"), " and ", goto("Time series", "Time series"), ".")),
-    card(full_screen = TRUE, uiOutput("oa_img"))),
+    card(full_screen = TRUE, uiOutput("oa_img"),
+      takeaway("in polar plots, bright areas show the wind speed and direction that bring high concentrations; in time plots, the hours and months that stand out.",
+        "hydrogen sulfide is highest at night and at low wind speeds at most monitors.",
+        "the record has gaps and instrument changes, and low-cost sensors can drift."))),
   card(card_header("Long-term trends at every site (Theil-Sen slope of deseasonalized monthly means, units per year)"), DTOutput("oa_trends"),
     note("Asterisks in the figures mark significance (* p < 0.05, ** p < 0.01, *** p < 0.001). Most sites show H2S rising",
       " over 2021-2025, including the four that kept their original sensors (CM3, CM4, CM5, CM9, decommissioned in 2026).",

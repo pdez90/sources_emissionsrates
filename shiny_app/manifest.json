@@ -2129,10 +2129,10 @@
   },
   "files": {
     "app.R": {
-      "checksum": "a603e68871df9a1f598179f6bca6421d"
+      "checksum": "165d80ab2888c88fd3a8881cad4a5db1"
     },
     "site_pages.R": {
-      "checksum": "a73c6b7681dea8193ee0eb4255358ae5"
+      "checksum": "48315234c09ce70aaafcfc8df126f17b"
     },
     "public_data/birch_1min.rds": {
       "checksum": "cf0fc17ba7b576e265ce6832b6a88025"
