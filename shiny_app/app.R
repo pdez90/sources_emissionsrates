@@ -120,7 +120,7 @@ ui <- page_navbar(
                 tags$li(tags$b("Preferred estimate: about 21 t/yr."), " Based primarily on the higher-quality (reference-grade Teledyne T101) monitors",
                   " (CM1, CM2, CM7, CM8, CM10) and corrected with known-source simulations: 21.5 t/yr with the rolling background,",
                   " 25.4 with matched crosswind controls and 20.0 with the joint background model. That is about",
-                  " ten times the 1.9 t/yr reported for the site's cogeneration plant. CM6 also has a T101 but is left out of",
+                  " ", round(HITE_H2S/1.93), " times the 1.9 t/yr reported for the site's cogeneration plant. CM6 also has a T101 but is left out of",
                   " every estimate: it reported no H2S after September 2025 (66% of 2025 present)."),
                 tags$li(tags$b("Reference estimate: 21.4 t/yr (18.4-23.8)"), " (all eight sites, published 5-min data, before calibration), kept",
                   " for comparison with earlier versions."),

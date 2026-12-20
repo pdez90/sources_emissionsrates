@@ -2129,10 +2129,10 @@
   },
   "files": {
     "app.R": {
-      "checksum": "69c54ce0cfe4730e0789acd4811794af"
+      "checksum": "7e474d4d911f73e65bc945847332c33b"
     },
     "site_pages.R": {
-      "checksum": "31693b6ebf5415d60373f1eceaec541f"
+      "checksum": "d35a01a3433ed12ae9cf052bbf01bd3f"
     },
     "investigate.R": {
       "checksum": "cf4fd775cf1ddbeaa806bee6e1b85ddf"
