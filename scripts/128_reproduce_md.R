@@ -22,12 +22,12 @@ IN <- list(
   nei    = I("RAW_NEI|nei2020_adams_denver", "NEI 2020 point inventory, Adams (08001) and Denver (08031) County rows of the FF10 nonEGU point file (`data/external/nei2020_adams_denver.csv`; EMIS_RAW_NEI overrides)", "public: EPA 2020 NEI (2020ha2 modeling platform, nonegu_2020NEI_POINT_20230128_stack_update_17apr2023_v2.csv); extract committed"),
   roads  = I("RAW_ROADS", "TIGER roads (`all_colorado_roads.RData`)", "public: Census TIGER; road points committed", external = TRUE),
   sat    = I("METHANE_CM_STAC_DIR|\"satellite\"", "Carbon Mapper STAC pages (`../satellite`)", "public: Carbon Mapper STAC API; scene cache committed", external = TRUE),
-  suncor = I("SUNCOR_BASE|SUNCOR_RESULTS", "Suncor fenceline-benzene results (SUNCOR_BASE / SUNCOR_RESULTS; suncor-import-fixes branch)", "public data (EPA WebFIRE, EIP copies); results produced by the suncor/ scripts", external = TRUE),
+  suncor = I("SUNCOR_BASE|SUNCOR_RESULTS|SUNCOR_BRANCH_DIR", "Suncor fenceline-benzene results (SUNCOR_BASE / SUNCOR_RESULTS; suncor-import-fixes branch)", "public data (EPA WebFIRE, EIP copies); results produced by the suncor/ scripts", external = TRUE),
   tox    = I("TOX_OUTPUTS", "AirToxics_Colorado outputs (TOX_OUTPUTS)", "separate repository, read only", external = TRUE),
   aermod = I("AERMOD_FP|AERMOD_DIR", "AERMOD inputs and dated footprints (`data/aermod`)", "committed (see data/aermod/README.md)"),
   aerexe = I("AERMOD_EXE", "AERMOD v26135 executable (AERMOD_EXE)", "build from the EPA SCRAM source; not committed", external = TRUE),
   web    = I("\"https?://|download\\.file|curl_download", "files downloaded from a public web service at run time", "public (network needed)", external = TRUE),
-  interim = I("data/interim|INTERIM|s106_hourly_frame", "`data/interim` files built by earlier steps", "rebuilt by the pipeline (not committed)"))
+  interim = I("data/interim|INTERIM|s106_hourly_frame|RECHECK_WORK", "`data/interim` files built by earlier steps", "rebuilt by the pipeline (not committed)"))
 # functions in R/ that read an input: a script calling one inherits that input
 FN <- list()
 for (f in list.files(file.path(REPO, "R"), "\\.R$", full.names = TRUE)) {
