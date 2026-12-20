@@ -2132,7 +2132,7 @@
       "checksum": "165d80ab2888c88fd3a8881cad4a5db1"
     },
     "site_pages.R": {
-      "checksum": "48315234c09ce70aaafcfc8df126f17b"
+      "checksum": "4b7f5ac5a4a8c9f025b0c842a2c09e41"
     },
     "public_data/birch_1min.rds": {
       "checksum": "cf0fc17ba7b576e265ce6832b6a88025"
@@ -2159,7 +2159,7 @@
       "checksum": "f33a325dbf559f2c2944c0b549aed5b9"
     },
     "public_data/site.rds": {
-      "checksum": "7ff0c611c2df3aee5ce8dce26e8bd2e9"
+      "checksum": "563613843aa3f942e96be86ff5eee175"
     },
     "public_data/wind_regional.rds": {
       "checksum": "b4f656c43d4731a332b1be0e0ab1b466"
