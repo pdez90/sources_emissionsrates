@@ -38,3 +38,11 @@ W2 <- W[rep > 100]; if (nrow(W2)) { W2[, `:=`(r_point = point_Suncor/point_Hite,
   fwrite(sg(RT), file.path(OUT, "ratio_statistic.csv")); print(sg(RT)) }
 p <- DL[background == "model" & true_shape == "point" & grepl("primary", statistic)]; p2 <- DL[background == "real" & true_shape == "point" & grepl("primary", statistic)]
 record("suncor_detection", replicates = NR, threshold = p$threshold, detection_limit_80 = p$detection_limit_80, p_real = p$p_real, power_7p7 = p$power_7.7, detection_limit_80_realbg = p2$detection_limit_80, threshold_realbg = p2$threshold, p_real_realbg = p2$p_real, naive_false_positive = NV[background == "model"]$point_interval_excludes_zero)
+# figure: chance of detecting Suncor against its true rate (Hite 21 t/yr, 5% false positives)
+F <- melt(DL[grepl("20 m|joint fit, point", statistic)], id.vars = c("background", "true_shape", "statistic"), measure.vars = patterns("^power_"), value.name = "p"); F[, x := as.numeric(sub("power_", "", variable))]
+F <- rbind(F[, .(background, true_shape, statistic, x, p)], unique(F[, .(background, true_shape, statistic)])[, `:=`(x = 0, p = 0.05)])[order(x)]
+png(file.path(OUT, "detection_power.png"), width = 10, height = 4.6, units = "in", res = 200); par(mfrow = c(1, 2), mar = c(4.2, 4.2, 2.6, 0.6), las = 1); cl <- c("#0072B2", "#D55E00", "#009E73"); names(cl) <- unique(F$statistic)
+for (b in c("model", "real")) { plot(NA, xlim = c(0, 40), ylim = c(0, 1), xlab = "True Suncor H2S (t/yr)", ylab = if (b == "model") "Probability of detection" else "", main = if (b == "model") "Simulated background" else "Real background H2S", font.main = 1, cex.main = 1.05); abline(h = 0.8, col = "grey60", lty = 3)
+  for (s in names(cl)) { for (tr in c("point", "fence")) F[background == b & statistic == s & true_shape == tr, lines(x, p, col = cl[[s]], lwd = 2, lty = if (tr == "point") 1 else 2)]; F[background == b & statistic == s & true_shape == "point", points(x, p, col = cl[[s]], pch = 16, cex = 0.8)] }
+  if (b == "model") legend("bottomright", c("Eight monitors, point", "CM2 only, point", "Joint fit, point", "true source: point", "true source: fence area"), col = c(cl, "grey30", "grey30"), lty = c(1, 1, 1, 1, 2), lwd = 2, bty = "n", cex = 0.8) }
+invisible(dev.off())
