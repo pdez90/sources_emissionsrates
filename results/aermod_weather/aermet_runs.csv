@@ -1,0 +1,8 @@
+case,met,year,station,surface
+A0,CM8,2025,North Platte,ISHD
+B,CM8,2025,Dodge City,ISHD
+D,CM8,2025,Riverton,GHCN
+C,CM8,2024,Dodge City,GHCN
+C,CM8,2025,Dodge City,GHCN
+C,CM10,2024,Dodge City,GHCN
+C,CM10,2025,Dodge City,GHCN

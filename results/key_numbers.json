@@ -654,5 +654,16 @@
     "fence_median_placebo_median": 10.6,
     "fence_median_placebo_p95": 16.8,
     "fence_median_suncor_percentile": 95.5
+  },
+  "aermod_weather": {
+    "all_first": 15.99833,
+    "all_used": 20.657072,
+    "common_first": 15.794269,
+    "common_station_only": 15.795727,
+    "common_used": 16.084743,
+    "common_riverton": 16.10198,
+    "sep_dec_used": 18.207557,
+    "valid_hours_first": 4151,
+    "valid_hours_used": 8484
   }
 }

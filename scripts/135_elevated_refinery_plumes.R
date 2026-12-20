@@ -14,9 +14,8 @@
 #    Intervals: 500 day-block bootstraps. Cross-validation: five day-block folds.
 # 5. Known-source simulation (20 replicates): known stack and ground H2S rates plus the real hourly enhancement of the same site shifted
 #    by 30-200 days. "same kernel": truth and fit use AERMOD. "other kernel": truth from the Gaussian set, fit with AERMOD.
-# AERMOD has no 2025 value for calm or missing-met hours, which include every daytime hour from May and every hour from
-#    September 2025 (step 127), so the AERMOD fits cover January-August, mostly nights, and Birch Street (from October) enters only the Gaussian ones. The Gaussian set is given for all hours and
-#    for the hours AERMOD has.
+# AERMOD has no value for calm or missing-met hours (about 3% of 2025 with the weather files of step 138); they are NA here. The Gaussian
+#    set is given for all hours and for the hours AERMOD has.
 # Env: AERMOD_EXE (as step 127), AERMOD_REUSE=1 keeps the footprint file. Outputs: results/elevated_plumes/.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "p66.R")); suppressPackageStartupMessages({ library(ggplot2); library(sf) }); T0 <- Sys.time(); options(width = 220)

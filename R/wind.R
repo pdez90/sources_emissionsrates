@@ -8,6 +8,12 @@ den_build <- function() {
   d <- data.table(t_utc = as.POSIXct(paste(substr(L, 16, 23), substr(L, 24, 27)), format = "%Y%m%d %H%M", tz = "UTC"),
                   wd = as.integer(substr(L, 61, 63)), wsr = as.integer(substr(L, 66, 69)))
   d <- d[wd != 999 & wsr != 9999][!duplicated(t_utc)][, ws := wsr/10][, wsr := NULL]
+  # ISD ended in August 2025; the hours after it come from its successor GHCNh (same station and report type; scripts/138 downloads it)
+  g <- file.path(path.expand(envpath("NOAA_DIR", "~/Downloads/Suncor/noaa_met")), "GHCNh_USW00003017_2025.psv")
+  if (file.exists(g)) { x <- fread(g, sep = "|", select = c("DATE", "wind_direction", "wind_speed", "wind_speed_Report_Type"), colClasses = list(character = "DATE"))[wind_speed_Report_Type == "FM15" & is.finite(wind_direction) & is.finite(wind_speed)]
+    x <- x[, .(t_utc = as.POSIXct(DATE, format = "%Y-%m-%dT%H:%M:%S", tz = "UTC"), wd = as.integer(wind_direction), ws = round(wind_speed, 1))][!duplicated(t_utc)]
+    o <- merge(d, x, by = "t_utc"); cat(sprintf("ISD against GHCNh, %d common reports: wind direction equal in %.1f%%, speed within 0.1 m/s in %.1f%%\n", nrow(o), 100*mean(o$wd.x == o$wd.y), 100*mean(abs(o$ws.x - o$ws.y) < 0.11)))
+    d <- rbind(d, x[t_utc > max(d$t_utc)]) } else message("GHCNh file not found (", g, "): the Denver record stops on ", max(d$t_utc))
   d[, t_mst := as.POSIXct(ceiling(as.numeric(t_utc)/3600)*3600, origin = "1970-01-01", tz = TZ_MST)]   # :53 obs -> hour ending
   d <- d[!duplicated(t_mst)]
   fwrite(d[, .(t_mst = format(t_mst, "%Y-%m-%d %H:%M:%S"), wd, ws)], file.path(PROCESSED, "den_hourly.csv.gz")); d

@@ -93,3 +93,13 @@
   Notice of Violation.
 - CDPHE mobile-laboratory 1-Hz record, 288 days (`MOBILE_EXT_RDATA`, default `~/Downloads/Suncor/mobile_ext/mobile_ext.RData`):
   not in the repository; step 124 writes day-paired summaries and 50-m cells with at least 5 days.
+
+## NOAA weather for AERMOD (step 138; downloaded 2026-12-20)
+
+- Denver International hourly surface weather, GHCNh station USW00003017, 2024 and 2025. It replaces the ISD file 725650-03017, which
+  NOAA ended on 29 August 2025.
+- IGRA v2 soundings (period of record): Dodge City USM00072451 is used. Denver 72469, Grand Junction 72476, North Platte 72562,
+  Riverton 72672, Rapid City 72662, Albuquerque 72365 and Salt Lake City 72572 were downloaded to choose the station. Dodge City is the nearest of
+  them with a morning (12Z) launch on at least 90% of days in every month of 2024 and 2025.
+- URLs, download dates, sizes and SHA-256 checksums: `data/reference/noaa_downloads.csv`. The files (about 750 MB) are not committed;
+  `NOAA_DOWNLOAD=1 Rscript scripts/138_aermet_noaa_weather.R` fetches any that are missing.

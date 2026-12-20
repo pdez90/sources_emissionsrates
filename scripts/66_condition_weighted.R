@@ -10,7 +10,7 @@
 # Stability switch (step 52): the kernel switches class at 09:00 and 17:00 MST and with speed, which makes binned estimates of a
 # steady source differ by bin. As in step 52, each stratum is divided by the ratio a steady 20 t/yr Hite gets in the realistic
 # OSSE (S5: noise, instrument, 15 deg wind error, background; R/osse.R) through the same stratum estimator.
-# B+: month x hour-block strata; OSSE cases with emissions correlated with stability, temperature (KDEN ISD), wind speed or daytime
+# B+: month x hour-block strata; OSSE cases with emissions correlated with stability, temperature (Denver Intl), wind speed or daytime
 # (+/-50%), each normalised to the same true time mean, to compare the transport-weighted ratio with the true time-weighted mean.
 # Outputs: results/weighting/. Env: WT_NREP (10), WT_CORES (10).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
@@ -27,11 +27,11 @@ STR <- list(
   stability = factor(c("A-B", "C", "D", "E-F")[stab(pmax(sp, 0.5), A$hr)], c("A-B", "C", "D", "E-F")))
 STR$season_x_hour <- interaction(STR$season, STR$hour_block, sep = " ")
 STR$month_x_hour <- interaction(factor(month.abb[mon], month.abb), STR$hour_block, sep = " ")
-# DEN (KDEN ISD) hourly temperature for the temperature-correlated emission case
-isd <- file.path(PROJECT, "noaa_isd", "725650-03017-2025"); TEMP <- rep(NA_real_, length(A$t))
-if (file.exists(isd)) { L <- readLines(isd); tu <- as.POSIXct(substr(L, 16, 27), format = "%Y%m%d%H%M", tz = "UTC"); tc <- as.numeric(substr(L, 88, 92))/10; tc[tc > 900] <- NA
-  d <- data.table(h = floor(as.numeric(tu)/3600), tc)[is.finite(tc), .(tc = mean(tc)), by = h]; TEMP <- d$tc[match(floor((as.numeric(A$t) - 1)/3600), d$h)]
-  TEMP <- nafill(nafill(TEMP, "locf"), "nocb") }
+# Denver International hourly temperature (GHCNh; step 138) for the temperature-correlated emission case. Until 20 Dec 2026 this used the ISD
+# file, which ends in August 2025, and carried the last value through December.
+gh <- file.path(path.expand(envpath("NOAA_DIR", "~/Downloads/Suncor/noaa_met")), "GHCNh_USW00003017_2025.psv"); if (!file.exists(gh)) stop("missing ", gh, " (step 138 downloads it)")
+d <- fread(gh, sep = "|", select = c("DATE", "temperature")); d <- d[is.finite(temperature), .(tc = mean(temperature)), by = .(h = floor(as.numeric(as.POSIXct(DATE, format = "%Y-%m-%dT%H:%M:%S", tz = "UTC"))/3600))]
+TEMP <- d$tc[match(floor((as.numeric(A$t) - 1)/3600), d$h)]; cat(sprintf("temperature: %.1f%% of 5-min steps from the file, the rest filled from the nearest hour\n", 100*mean(is.finite(TEMP)))); TEMP <- nafill(nafill(TEMP, "locf"), "nocb")
 q_of <- function(enh, m) { r <- ratio_by_site(enh, A$FP, "Hite", m, A$day, A$t, site_mask = A$site_mask); list(Q = if (length(r$q)) median(r$q) else NA_real_, r = r, n = length(r$q)) }
 strat <- function(enh, boot = 0) rbindlist(lapply(names(STR), function(k) { f <- STR[[k]]
   rbindlist(lapply(levels(f), function(l) { m <- tr & !is.na(f) & f == l; z <- q_of(enh, m)

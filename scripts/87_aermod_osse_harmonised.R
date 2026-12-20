@@ -30,7 +30,7 @@ FPH <- list(G = fp_h(A$FP), A = setNames(lapply(sA, function(s) { w <- AW[site =
   list(Hite = HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH, Suncor = w$SUNCOR, Asphalt = hmean(A$FP[[s]]$Asphalt)) }), sA))
 est_h <- function(pub, inv) { Eh <- sapply(sA, function(s) hmean(enhancement(pub[, s, drop = FALSE])[, 1]))
   median(ratio_by_site(Eh, FPH[[inv]], "Hite", trh, dh, th, site_mask = mh)$q) }
-# real Gaussian estimate over the hours AERMOD can compute (none in daytime from May 2025, none at all from September; step 127), for the AERMOD-truth calibration
+# real Gaussian estimate over the hours AERMOD can compute (steps 127, 138), for the AERMOD-truth calibration
 real_valid <- A$real; for (s in sA) real_valid[!is.finite(FP_AER[[s]]$Hite), s] <- NA
 REAL <- data.table(inv = c("G", "A", "Gv"), Q_real = c(est_h(A$real, "G"), est_h(A$real, "A"), est_h(real_valid, "G"))); print(REAL)
 PAIR <- data.table(pairing = c("Gaussian truth (15 deg wind error), Gaussian inversion", "Gaussian truth (no wind error), Gaussian inversion",

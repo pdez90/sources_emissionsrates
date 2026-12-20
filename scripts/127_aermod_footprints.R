@@ -2,7 +2,7 @@
 # Inputs (committed): aermod_<MET>_<YEAR>.inp (met = CM8 or CM10 on-site wind, 2024 and 2025; source groups HMAIN, HNORTH
 #   (Hite outlines as 75 m area cells, 3 m), SUNCOR and P66 (volume sources), 1 g/s each, urban option, flat terrain; written
 #   for the earlier aermod_package), met/hite_<MET>_<YEAR>.sfc/.pfl (AERMET v26135 output: on-site CCND wind, Denver Intl
-#   ISHD surface, North Platte IGRA upper air), receptors_ccnd.csv (UTM 13N, dated: CM2 and CM10 analysers moved on
+#   GHCNh surface, Dodge City IGRA upper air; step 138), receptors_ccnd.csv (UTM 13N, dated: CM2 and CM10 analysers moved on
 #   1 Jan 2025, CM9 on 13 Mar 2025, Onterris 18 Dec 2026). The 2025 .inp files carry both the old and the new CM2, CM9 and
 #   CM10 receptors (13 in all); the 2024 ones the original 10.
 # Executable (not in git): AERMOD version 26135, EPA SCRAM source (https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/
@@ -35,8 +35,8 @@ for (i in seq_len(nrow(runs))) { MET <- runs$met[i]; YR <- runs$year[i]; d <- fi
 O <- rbindlist(OUTL); setorder(O, met, year, group, date_mst_hour_ending, site)
 # AERMOD writes 0 for hours it cannot compute (calm wind, or missing meteorology). Those are not zero concentrations, so they are set
 # to NA: an hour counts as invalid when every source group is 0 at every receptor, and the count must equal the calm + missing
-# hours AERMOD reports. In 2025 the soundings behind the .sfc end in early May (no daytime mixing heights after that) and the Denver
-# surface file ends in late August (no valid hour at all in September-December). Found 20 Dec 2026; these hours had been used as zeros.
+# hours AERMOD reports. Before 20 Dec 2026 these hours were used as zeros, and in the first 2025 weather files they were 4,609 (CM8 wind)
+# and 4,666 (CM10 wind) of 8,760 hours; step 138 rebuilt the weather files.
 O[, bad := all(conc_ug_m3_per_gps == 0), by = .(met, year, date_mst_hour_ending)]
 for (i in seq_len(nrow(runs))) { a <- readLines(file.path(tmp, paste0(runs$met[i], "_", runs$year[i]), "aermod.out")); g <- function(k) as.integer(sub(".*of +([0-9]+) .*", "\\1", grep(k, a, value = TRUE, useBytes = TRUE)[1]))
   nb <- uniqueN(O[met == runs$met[i] & year == runs$year[i] & bad == TRUE]$date_mst_hour_ending); stopifnot(nb == g("Calm Hours Identified") + g("Missing Hours Identified")) }

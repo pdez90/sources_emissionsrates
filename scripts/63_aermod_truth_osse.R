@@ -24,7 +24,7 @@ AE[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; AW <- dcast(AE, t + site ~ group, 
 he <- ceiling(as.numeric(A$t)/3600)*3600                                       # hour ending of each 5-min step
 FP_AER <- setNames(lapply(A$sites, function(s) { w <- AW[site == s][match(he, as.numeric(t))]
   list(Hite = HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH, Suncor = w$SUNCOR, Asphalt = A$FP[[s]]$Asphalt) }), A$sites)
-# AERMOD has no 2025 value in calm or missing-met hours (daytime from May, all hours from September; step 127). The AERMOD truth is NA there, so its calibration line
+# AERMOD has no 2025 value in calm or missing-met hours (steps 127, 138). The AERMOD truth is NA there, so its calibration line
 # is read with the real Gaussian estimate over the same hours (A$real_valid).
 A$real_valid <- A$real; for (s in A$sites) A$real_valid[!is.finite(FP_AER[[s]]$Hite), s] <- NA
 cat(sprintf("AERMOD on the 5-min grid: %.1f%% of Hite steps finite\n", 100*mean(sapply(FP_AER, function(f) mean(is.finite(f$Hite))))))

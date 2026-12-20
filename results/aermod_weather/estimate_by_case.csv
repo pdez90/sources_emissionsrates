@@ -1,0 +1,29 @@
+hours_used,case,transport_hours,Q_tpy,ci_lo,ci_hi,n_sites
+all hours the case has,"A first files (ISD, North Platte)",2207,16,14.06,22.04,7
+all hours the case has,"B sounding station only (ISD, Dodge City)",3314,21.46,16.48,28.82,8
+all hours the case has,"C both changed (GHCNh, Dodge City), used",5110,20.66,17.24,25.8,8
+all hours the case has,"D other station (GHCNh, Riverton)",4854,21.23,17.17,25.72,8
+all hours the case has,"Gaussian footprints, same hours",5201,27.75,24.99,33.56,8
+"January-August, hours valid in all cases","A first files (ISD, North Platte)",1928,15.79,13.67,22.32,7
+"January-August, hours valid in all cases","B sounding station only (ISD, Dodge City)",1928,15.8,13.95,22.21,7
+"January-August, hours valid in all cases","C both changed (GHCNh, Dodge City), used",1928,16.08,14.23,22.71,7
+"January-August, hours valid in all cases","D other station (GHCNh, Riverton)",1928,16.1,13.9,22.7,7
+"January-August, hours valid in all cases","Gaussian footprints, same hours",1928,29.6,24.03,38.21,8
+"January-August common hours, 08-18","A first files (ISD, North Platte)",594,8.965,5.382,18.05,2
+"January-August common hours, 08-18","B sounding station only (ISD, Dodge City)",594,9.358,5.523,20.06,2
+"January-August common hours, 08-18","C both changed (GHCNh, Dodge City), used",594,9.203,5.264,17.72,2
+"January-August common hours, 08-18","D other station (GHCNh, Riverton)",594,11.9,6.784,18.78,1
+"January-August common hours, 08-18","Gaussian footprints, same hours",594,11.68,6.571,18.94,1
+"January-August common hours, 18-08","A first files (ISD, North Platte)",1334,16.29,14,21.88,7
+"January-August common hours, 18-08","B sounding station only (ISD, Dodge City)",1334,16.29,14,21.88,7
+"January-August common hours, 18-08","C both changed (GHCNh, Dodge City), used",1334,16.61,14.14,22.14,7
+"January-August common hours, 18-08","D other station (GHCNh, Riverton)",1334,16.61,14.14,22.14,7
+"January-August common hours, 18-08","Gaussian footprints, same hours",1334,29.05,22.96,36.09,7
+"hours valid in the used files, all 2025","A first files (ISD, North Platte)",2189,16.06,14.08,22.04,7
+"hours valid in the used files, all 2025","B sounding station only (ISD, Dodge City)",3314,21.46,16.48,28.82,8
+"hours valid in the used files, all 2025","C both changed (GHCNh, Dodge City), used",5110,20.66,17.24,25.8,8
+"hours valid in the used files, all 2025","D other station (GHCNh, Riverton)",4836,21.26,17.17,25.77,8
+"hours valid in the used files, all 2025","Gaussian footprints, same hours",5110,27.72,24.82,33.4,8
+September-December,"C both changed (GHCNh, Dodge City), used",1729,18.21,14.61,25.47,8
+September-December,"D other station (GHCNh, Riverton)",1726,18.82,14.69,26.14,8
+September-December,"Gaussian footprints, same hours",1766,30.64,25.58,37.82,6
