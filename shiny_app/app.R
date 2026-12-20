@@ -143,7 +143,7 @@ ui <- page_navbar(
                 " between 07:00 and 17:00 MST (08:00-18:00 local daylight time in summer), yet",
                 " weekday working hours account for only about",
                 " 19% of the H2S concentration burden attributed to Hite. At the nearest community monitor (CM8), 77% of the",
-                " observed H2S burden occurs in conditions too calm or variable to attribute to a source, and 94% of the 211",
+                " observed H2S burden occurs in conditions too calm or variable to attribute to a source, and 95% of the 203",
                 " episodes with hourly H2S above 10 ppb (April to December 2025) began between 6 pm and 8 am. CDPHE's four night",
                 " surveys (8 Dec 2025, 9 Mar, 8 Jun and 24 Aug 2026) found sustained elevated H2S, with recorded peaks of 416 ppb",
                 " (June) and 607 ppb (August) and readings above the analyzer's typical calibration range (CDPHE flag HI, at or",
