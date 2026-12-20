@@ -2129,10 +2129,13 @@
   },
   "files": {
     "app.R": {
-      "checksum": "6fdcac191afb9c9c9342f23cc3282d86"
+      "checksum": "5d25404804165ceb4fc1e9cb42d80397"
     },
     "site_pages.R": {
-      "checksum": "1b80e182e8d26b5d2deb88d31c0b2ea3"
+      "checksum": "3bbab907f9c8dbb6e899fafaafffa047"
+    },
+    "investigate.R": {
+      "checksum": "7e6e0bb1f261c56430345e8f9a3e44d2"
     },
     "public_data/birch_1min.rds": {
       "checksum": "cf0fc17ba7b576e265ce6832b6a88025"
@@ -2159,10 +2162,13 @@
       "checksum": "f33a325dbf559f2c2944c0b549aed5b9"
     },
     "public_data/site.rds": {
-      "checksum": "43c72670d64521a36e5c2d2074b55477"
+      "checksum": "8bc43b229c9ad5342e19374489f0fe2b"
     },
     "public_data/wind_regional.rds": {
       "checksum": "b4f656c43d4731a332b1be0e0ab1b466"
+    },
+    "www/investigator.js": {
+      "checksum": "fd2bae758b9fd8bdf0e76b806c65aa1a"
     },
     "www/openair/calendar_BIRCH_h2s_2025.png": {
       "checksum": "ee5e812ba6a88935fc7452f28b30e2d7"

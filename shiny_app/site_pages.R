@@ -139,6 +139,9 @@ overview_ui <- page(
   quote_box("The effectiveness of emission controls should ultimately be evaluated by whether air quality improves where people live."),
   rec_table(),
   p(goto("See what additional monitoring and reporting would help", "Change")),
+  h3("Become an air pollution investigator"),
+  card(class = "bg-light", card_body(p(tags$b("Try it yourself. "), "Change the weather and watch pollution travel, see why nights are worse, plan your own monitoring campaign",
+    " and test what would happen if facilities reduced their emissions."), p(class = "mb-0", goto(tags$b("Open the interactive activities"), "Investigate")))),
   h3("Explore"),
   layout_column_wrap(width = 1/3,
     card(card_header("What is in the air?"), card_body(ul(goto("Hydrogen sulfide: why is it highest at night?", "H2S"), goto("Benzene: a persistent hotspot", "Benzene"),
@@ -161,6 +164,7 @@ h2s_story_ui <- page(
     " encourages air to mix vertically. At night, a shallow layer of air can form near the ground, allowing pollution to",
     " accumulate even when facilities continue emitting at the same rate. So a high concentration at night does not necessarily",
     " mean that a facility is emitting more: less mixing is enough."),
+  p(goto("Try it yourself: move through a day and watch the air near the ground change", "Investigate")),
   h4("When pollution is highest, its source is hardest to identify"),
   intro("Across eight community monitors between April and December 2025, periods with very little wind (below 0.8 meters per second) accounted for:"),
   layout_column_wrap(width = 1/3,
@@ -203,14 +207,11 @@ bz_two_questions <- function(id) { BH <- SITE$benz_health; if (is.null(BH$ccnd) 
       " averaged over a rolling year, with an action level of 9 ", UGM3, ". That difference has never come close: the highest",
       " rolling-year value since 2018 is ", sprintf("%.1f ", max(BH$deltac$max_rolling26, na.rm = TRUE)), UGM3,
       ". The action level is a trigger for finding and fixing leaks, not a health limit."),
-    p("Health screening asks a different question: how much benzene people breathe over time, from all sources together. At the ",
-      nrow(cc), " community monitors with at least 75% of 2025 hours (CM8, with 73%, is shown in the table but marked as an incomplete year), annual mean benzene was ", sprintf("%.1f to %.1f ", min(cc$mean_ug), max(cc$mean_ug)), UGM3,
-      ". Breathed for a lifetime, that corresponds to an extra cancer risk of roughly ", sprintf("%.0f to %.0f", 1e6 * min(cc$risk_low), 1e6 * max(cc$risk_high)),
-      " in a million, using EPA's inhalation unit risk (2.2 to 7.8 in a million per ", UGM3, "), above the one-in-a-million level",
-      " often used to flag concentrations for a closer look. These measurements include traffic and every other benzene source, so",
-      " they cannot be attributed to the refinery alone."),
-    p("So a refinery can stay well below its fenceline action level while the surrounding air still warrants health-risk evaluation."),
-    tableOutput(paste0(id, "_tab")))) }
+    p("Health screening asks a different question: how much benzene people breathe over time, from all sources together.",
+      " A refinery can stay well below its fenceline action level while the surrounding air still warrants health-risk evaluation."),
+    p(tags$b("Why no community numbers here? "), "We have withdrawn the comparison of annual benzene at the community monitors with health benchmarks while we check the data.",
+      " The benzene baseline at four monitors shifts in steps of 1 to 4 parts per billion between months, which looks like an instrument effect and has not yet been explained",
+      " by the network operator. We will restore the comparison once it is resolved."))) }
 
 benzene_ui <- page(
   h2("A persistent benzene hotspot near Suncor's southern boundary"),
@@ -698,8 +699,8 @@ health_ui <- page(
         " guideline (5 parts per billion), 14% of periods at CM8 were above it, and 1 to 10% at the other reference-grade monitors.",
         " Repeated odor episodes are themselves linked to headaches, nausea and poorer sleep."))),
     card(card_header(tags$b("Benzene")), card_body(
-      p("Annual average benzene at the community monitors with enough data was roughly 1 to 3 micrograms per cubic meter (details below). These",
-        " concentrations warrant evaluation of long-term exposure and of the contributions from multiple sources, including traffic."))),
+      p("We are not showing community-monitor benzene against health benchmarks at present. The benzene baseline at several monitors shifts in steps between months,",
+        " which looks like an instrument effect, and we are waiting for an explanation. Benzene measured at the facility boundaries is on the ", goto("benzene page", "Benzene"), "."))),
     card(card_header(tags$b("Methane")), card_body(
       p("At the concentrations observed in this study, methane is primarily a concern because of its contribution to climate change. It has no",
         " health benchmark at outdoor levels.")))),
@@ -721,7 +722,7 @@ health_ui <- page(
         " low-cost sensors, which are less reliable at high concentrations. Where a monitor switched to a reference-grade analyzer during the year",
         " (CM8, April 2, 2025), only the hours from that analyzer are shown. Hydrogen sulfide uses hourly averages with at least 9 of 12 five-minute values.")))),
   layout_sidebar(sidebar = sidebar(width = 280,
-      radioButtons("hb_sp", "Pollutant", c("Hydrogen sulfide (H2S)" = "h2s", "Benzene" = "benz", "Toluene" = "tol"), "h2s"),
+      radioButtons("hb_sp", "Pollutant", c("Hydrogen sulfide (H2S)" = "h2s", "Toluene" = "tol"), "h2s"),
       selectInput("hb_year", "Year", as.character(2025:2022), "2025"),
       checkboxInput("hb_gain", "Correct H2S for sensor gain", TRUE),
       note("CCND published 1-h means. BTEX are measured only in 2025, at six sites. Birch Street (CDPHE reference) is included for",

@@ -95,6 +95,7 @@ sig <- function(d) { d <- copy(d); for (j in names(d)) { x <- d[[j]]
   if (is.numeric(x) && !all(is.na(x) | x == round(x))) set(d, j = j, value = signif(x, 3)) }; d }
 
 source("site_pages.R", local = TRUE)
+source("investigate.R", local = TRUE)
 
 # ============================== UI ==============================
 ui <- page_navbar(
@@ -208,6 +209,7 @@ ui <- page_navbar(
     nav_panel("By neighborhood, season and time of day", value = "Descriptive", descriptive_ui)),
   nav_panel("What are monitoring systems missing?", value = "Questions", questions_ui),
   nav_panel("What should change?", value = "Change", change_ui),
+  nav_panel("Investigate", value = "Investigate", investigate_ui),
   nav_menu("Explore the data",
     nav_panel("Map", value = "Map",
       layout_sidebar(sidebar = sidebar(width = 300,
@@ -588,6 +590,7 @@ ui <- page_navbar(
 # ============================== server ==============================
 server <- function(input, output, session) {
   site_server(input, output, session)
+  investigate_server(input, output, session)
   # ---- Findings ----
   fd <- function(k) { x <- FIND[[k]]; req(x); sig(x) }
   output$f_built <- renderText(if (is.null(FIND)) "not available" else format(FIND$built))

@@ -1,9 +1,9 @@
 # Refresh the "files" section of manifest.json (md5 checksums) for everything the deployed
-# app needs at runtime: app.R, site_pages.R, public_data/*.rds and www/**. Only that block of
+# app needs at runtime: app.R, site_pages.R, investigate.R, public_data/*.rds and www/**. Only that block of
 # the file is rewritten, so the package list and R version stay exactly as they are (the app
 # needs no packages beyond those already listed; openair figures are pre-rendered PNGs).
 # Run from shiny_app/ after the prep scripts:  Rscript update_manifest_files.R
-f <- c("app.R", "site_pages.R", sort(list.files("public_data", pattern = "\\.rds$", full.names = TRUE)),
+f <- c("app.R", "site_pages.R", "investigate.R", sort(list.files("public_data", pattern = "\\.rds$", full.names = TRUE)),
        sort(list.files("www", recursive = TRUE, full.names = TRUE)))
 md5 <- unname(tools::md5sum(f))
 block <- paste0('  "files": {\n',

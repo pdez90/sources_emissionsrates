@@ -124,5 +124,8 @@ local({ nt <- S$suncor$notifications; if (is.null(nt) || is.null(S$h2s_hourly)) 
   S$alerts <<- list(per_site = per, each = each)
 })
 
+# per-monitor modeled source contributions to mean H2S (aggregate), for the "Explore solutions" interactive
+S$burden_attr <- rd(RES, "community_burden", "burden_attribution_by_site.csv")
+
 for (d in c("public_data", "data")) { o <- file.path(APP, d); if (dir.exists(o)) saveRDS(S, file.path(o, "site.rds"), compress = "xz") }
 cat("site.rds:", paste(names(S), collapse = ", "), "| numbers sheet:", numbers_built, "\n")
