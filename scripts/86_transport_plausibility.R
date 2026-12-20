@@ -66,6 +66,8 @@ KF <- list(base = fp_h(A$FP), alt = fp_h(footprints_alt(sA, A$U, A$V, A$hr, "alt
            AERMOD = setNames(lapply(sA, function(s) { w <- AW[site == s][match(H, as.numeric(t))]
              list(Hite = HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH, Suncor = w$SUNCOR, Asphalt = hmean(A$FP[[s]]$Asphalt)) }), sA))
 cat(sprintf("hourly steps %d; transport %d\n", nH, sum(trh)))
+# AERMOD has no value in calm or missing-met hours (daytime from May, all hours from September 2025; step 127): compare the three models on the hours all have
+GFULL <- ratio_by_site(Eh, KF$base, "Hite", trh, dh, th, site_mask = mh); trh <- trh & is.finite(KF$AERMOD[[1]]$Hite); cat(sprintf("transport hours with AERMOD: %d; base kernel, all transport hours: %.2f t/yr\n", sum(trh), median(GFULL$q)))
 # coherent harmonised estimates + bootstrap
 HARM <- rbindlist(lapply(names(KF), function(k) { r <- ratio_by_site(Eh, KF[[k]], "Hite", trh, dh, th, site_mask = mh); b <- boot_site_median(r$daily, NB, 86)
   data.table(transport = k, Q = median(r$q), lo = b[1], hi = b[3]) }))

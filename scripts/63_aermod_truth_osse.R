@@ -24,6 +24,9 @@ AE[, ppb := conc_ug_m3_per_gps*PPB_PER_UGM3]; AW <- dcast(AE, t + site ~ group, 
 he <- ceiling(as.numeric(A$t)/3600)*3600                                       # hour ending of each 5-min step
 FP_AER <- setNames(lapply(A$sites, function(s) { w <- AW[site == s][match(he, as.numeric(t))]
   list(Hite = HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH, Suncor = w$SUNCOR, Asphalt = A$FP[[s]]$Asphalt) }), A$sites)
+# AERMOD has no 2025 value in calm or missing-met hours (daytime from May, all hours from September; step 127). The AERMOD truth is NA there, so its calibration line
+# is read with the real Gaussian estimate over the same hours (A$real_valid).
+A$real_valid <- A$real; for (s in A$sites) A$real_valid[!is.finite(FP_AER[[s]]$Hite), s] <- NA
 cat(sprintf("AERMOD on the 5-min grid: %.1f%% of Hite steps finite\n", 100*mean(sapply(FP_AER, function(f) mean(is.finite(f$Hite))))))
 
 # ---- the 2025 estimators, with a chosen footprint set -------------------------------------------------------------
@@ -37,7 +40,8 @@ est_2025 <- function(pub, FP, gain = 0.70) {
 }
 # real data through both footprint sets
 REAL <- rbind(data.table(inversion = "Gaussian", estimator = names(e <- est_2025(A$real, A$FP, CCND_GAIN)), Q_real = unname(e)),
-              data.table(inversion = "AERMOD", estimator = names(e <- est_2025(A$real, FP_AER, CCND_GAIN)), Q_real = unname(e)))
+              data.table(inversion = "AERMOD", estimator = names(e <- est_2025(A$real, FP_AER, CCND_GAIN)), Q_real = unname(e)),
+              data.table(inversion = "Gaussian, AERMOD hours", estimator = names(e <- est_2025(A$real_valid, A$FP, CCND_GAIN)), Q_real = unname(e)))
 print(REAL)
 
 # ---- pairings x Q ---------------------------------------------------------------------------------------------------
@@ -68,7 +72,7 @@ fwrite(S, file.path(OUT, "aermod_osse_summary.csv"))
 
 # ---- calibration Q_est = a + b Q_true per replicate; implied true rate for the real estimate of the matching inversion --
 CAL <- R[is.finite(Q_est), { cf <- coef(lm(Q_est ~ Q_true)); .(a = cf[1], b = cf[2]) }, by = .(id, pairing, estimator, replicate)]
-CAL <- merge(CAL, PAIR[, .(id, inv)], by = "id"); CAL[, inversion := fifelse(inv == "G", "Gaussian", "AERMOD")]
+CAL <- merge(CAL, PAIR[, .(id, inv)], by = "id"); CAL[, inversion := fifelse(id == "AG", "Gaussian, AERMOD hours", fifelse(inv == "G", "Gaussian", "AERMOD"))]
 CAL <- merge(CAL, REAL, by = c("inversion", "estimator"))[, Qi := (Q_real - a)/b]
 C2 <- CAL[, .(intercept = round(median(a), 2), slope = round(median(b), 3), real_estimate = round(Q_real[1], 2),
               Q_true_implied = round(median(Qi), 1), p05 = round(quantile(Qi, 0.05, names = FALSE), 1), p95 = round(quantile(Qi, 0.95, names = FALSE), 1)),

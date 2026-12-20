@@ -33,5 +33,14 @@ for (i in seq_len(nrow(runs))) { MET <- runs$met[i]; YR <- runs$year[i]; d <- fi
     P <- P[date > from_t & date <= to_t]                    # hour ending after the move's 00:00 MST
     OUTL[[length(OUTL) + 1]] <- P[, .(met = MET, year = YR, group = g, site, date_mst_hour_ending = date, conc_ug_m3_per_gps = conc)] } }
 O <- rbindlist(OUTL); setorder(O, met, year, group, date_mst_hour_ending, site)
+# AERMOD writes 0 for hours it cannot compute (calm wind, or missing meteorology). Those are not zero concentrations, so they are set
+# to NA: an hour counts as invalid when every source group is 0 at every receptor, and the count must equal the calm + missing
+# hours AERMOD reports. In 2025 the soundings behind the .sfc end in early May (no daytime mixing heights after that) and the Denver
+# surface file ends in late August (no valid hour at all in September-December). Found 20 Dec 2026; these hours had been used as zeros.
+O[, bad := all(conc_ug_m3_per_gps == 0), by = .(met, year, date_mst_hour_ending)]
+for (i in seq_len(nrow(runs))) { a <- readLines(file.path(tmp, paste0(runs$met[i], "_", runs$year[i]), "aermod.out")); g <- function(k) as.integer(sub(".*of +([0-9]+) .*", "\\1", grep(k, a, value = TRUE, useBytes = TRUE)[1]))
+  nb <- uniqueN(O[met == runs$met[i] & year == runs$year[i] & bad == TRUE]$date_mst_hour_ending); stopifnot(nb == g("Calm Hours Identified") + g("Missing Hours Identified")) }
+cat("calm or missing hours set to NA:\n"); print(O[group == "HMAIN" & site == "CM1", .(hours = .N, invalid = sum(bad)), by = .(met, year, month = substr(date_mst_hour_ending, 3, 4))][, dcast(.SD, met + year ~ month, value.var = "invalid")])
+O[bad == TRUE, conc_ug_m3_per_gps := NA][, bad := NULL]; setcolorder(O, c("met", "year", "group", "site", "date_mst_hour_ending", "conc_ug_m3_per_gps")); setorder(O, met, year, group, date_mst_hour_ending, site)
 chk <- O[, .N, by = .(met, year, group, date_mst_hour_ending)]; if (!all(chk$N == 10)) { print(chk[N != 10][, .N, by = .(met, year, group, N)]); stop("not 10 sites per hour") }
 fwrite(O, file.path(AD, "aermod_footprints.csv.gz")); cat("rows", nrow(O), "\n")

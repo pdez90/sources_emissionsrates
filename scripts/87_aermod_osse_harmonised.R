@@ -30,7 +30,9 @@ FPH <- list(G = fp_h(A$FP), A = setNames(lapply(sA, function(s) { w <- AW[site =
   list(Hite = HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH, Suncor = w$SUNCOR, Asphalt = hmean(A$FP[[s]]$Asphalt)) }), sA))
 est_h <- function(pub, inv) { Eh <- sapply(sA, function(s) hmean(enhancement(pub[, s, drop = FALSE])[, 1]))
   median(ratio_by_site(Eh, FPH[[inv]], "Hite", trh, dh, th, site_mask = mh)$q) }
-REAL <- data.table(inv = c("G", "A"), Q_real = c(est_h(A$real, "G"), est_h(A$real, "A"))); print(REAL)
+# real Gaussian estimate over the hours AERMOD can compute (none in daytime from May 2025, none at all from September; step 127), for the AERMOD-truth calibration
+real_valid <- A$real; for (s in sA) real_valid[!is.finite(FP_AER[[s]]$Hite), s] <- NA
+REAL <- data.table(inv = c("G", "A", "Gv"), Q_real = c(est_h(A$real, "G"), est_h(A$real, "A"), est_h(real_valid, "G"))); print(REAL)
 PAIR <- data.table(pairing = c("Gaussian truth (15 deg wind error), Gaussian inversion", "Gaussian truth (no wind error), Gaussian inversion",
                                "AERMOD truth, Gaussian inversion", "Gaussian truth (no wind error), AERMOD inversion",
                                "Gaussian truth (15 deg wind error), AERMOD inversion", "AERMOD truth, AERMOD inversion"),
@@ -45,7 +47,7 @@ R <- rbindlist(parallel::mclapply(seq_len(NREP), run1, mc.cores = CORES, mc.pres
 if (any(R$id == "ERROR")) print(unique(R[id == "ERROR"]$err)); R <- R[id != "ERROR"][, ratio := Q_est/Q_true]; R <- merge(R, PAIR, by = "id")
 S <- R[, .(median_ratio = median(ratio, na.rm = TRUE), p05 = quantile(ratio, .05, na.rm = TRUE, names = FALSE), p95 = quantile(ratio, .95, na.rm = TRUE, names = FALSE)), by = .(id, pairing, Q_true)]
 CAL <- R[is.finite(Q_est), { cf <- coef(lm(Q_est ~ Q_true)); .(a = cf[1], b = cf[2]) }, by = .(id, pairing, inv, replicate)]
-CAL <- merge(CAL, REAL, by = "inv")[, Qi := (Q_real - a)/b]
+CAL[id == "AG", inv := "Gv"]; CAL <- merge(CAL, REAL, by = "inv")[, Qi := (Q_real - a)/b]
 C2 <- CAL[, .(intercept = median(a), slope = median(b), real_estimate = Q_real[1], Q_true_implied = median(Qi), p05 = quantile(Qi, .05, names = FALSE), p95 = quantile(Qi, .95, names = FALSE)), by = .(id, pairing)]
 C2 <- merge(C2, S[Q_true == 20, .(id, ratio20 = median_ratio)], by = "id"); C2[, id := factor(id, PAIR$id)]; setorder(C2, id)
 num <- function(d) { d <- copy(d); k <- names(d)[sapply(d, is.numeric)]; d[, (k) := lapply(.SD, signif, 4), .SDcols = k]; d }
