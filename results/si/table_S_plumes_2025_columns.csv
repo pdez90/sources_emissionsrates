@@ -1,0 +1,38 @@
+column,meaning
+plume,"running number, by start time"
+event_id,event id in results/events_2025.csv
+start_mst,"start (MST, UTC-7 all year)"
+end_mst,end
+duration_min,duration including the last 5-min step; 1-h trailing means lengthen it by up to about 1 h
+quarter,quarter of the start
+day_night,day: start 08:00-17:59; night: otherwise
+n_sites,sites with a plume
+sites,"sites, in the order of their peaks"
+peak_enhancement_ppb,"largest site peak above the rolling 10th-percentile baseline, RAMP values divided by 0.70"
+peak_enhancement_as_reported_ppb,the same peak as reported
+peak_site,site of the largest gain-corrected peak
+peak_instrument,instrument at that site then
+peak_time_mst,time of that peak
+wind_speed_ms,"regional wind speed (CM8 x 1/0.37, 1-h mean) at the peak"
+wind_from_deg,direction the wind blew from
+regime,transport or stagnation (whole event)
+hourly_regime_at_peak,"transport, variable or stagnation in the peak hour at the peak site"
+boundary_layer_m,HRRR boundary-layer height at the peak site and hour
+attribution,final attribution: wind geometry and co-pollutants; no wind data = cannot be attributed
+attribution_probability,probability of the attributed class; blank for stagnation and ambiguous
+p_hite,probability that the plume is Hite's
+p_suncor,probability that it is Suncor's
+p_other,probability of another source (geometry only)
+centreline_kg_h,"peak of the smoothed series x Gaussian centreline factor, median over sites within 30 degrees, kg/h (x 8.76 = t/yr)"
+centreline_status,"ok, or why the rate to the left is missing"
+peak_5min_kg_h,"largest native 5-min enhancement x centreline factor, kg/h"
+peak_5min_status,"ok, or why the rate to the left is missing"
+zeros_retained_event_kg_h,"sum observed / sum modelled over the event, downwind sites without a plume kept, kg/h"
+zeros_retained_event_status,"ok, or why the rate to the left is missing"
+aermod_kg_h,"the same with hourly AERMOD footprints, kg/h"
+aermod_status,"ok, or why the rate to the left is missing"
+joint_fit_kg_h,"joint fit of Hite, Suncor and the asphalt plants to the event, kg/h; 0 = given to another source"
+joint_fit_status,"ok, or why the rate to the left is missing"
+overlaps_q4_plume_conditioned_estimate,overlaps a Q4 2025 (Birch Street) event used in the published plume-conditioned estimate
+only_ramp_sensors,every site with a plume had an original RAMP sensor (unresolved offsets)
+only_excluded_sensor_period,"every site with a plume was in a period excluded as a suspected sensor fault (CM3, 30 Dec 2024 - 31 Jan 2025)"

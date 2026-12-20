@@ -25,12 +25,16 @@ pts <- rbind(data.table(name = names(SITES), lat = sapply(SITES, `[`, 1), lon = 
              data.table(name = "Birch", lat = BIRCH[1], lon = BIRCH[2], type = "CDPHE Birch St (T101 reference)"),
              data.table(name = c("Suncor", "Trumbull", "Denver roofing"), lat = c(SOURCES$Suncor[1], SOURCES$Trumbull[1], SOURCES$DenverRoofing[1]),
                         lon = c(SOURCES$Suncor[2], SOURCES$Trumbull[2], SOURCES$DenverRoofing[2]), type = c("Refinery", "Asphalt plant", "Asphalt plant")))
+refcsv <- function(f) fread(cmd = sprintf("grep -v '^#' '%s'", file.path(REPO, "data", "reference", f)))
+SF <- refcsv("suncor_fence_polygon.csv"); NU <- refcsv("nustar_tank_polygon.csv"); M3 <- refcsv("suncor_method325_sampler_means.csv"); SP <- refcsv("suncor_fenceline_paths.csv"); PP <- refcsv("p66_fenceline_paths.csv")
+P66_PT <- c(39.79668, -104.94236)                                                    # P66 terminal (facility point used in the P66 work)
+pts <- rbind(pts, data.table(name = c("Phillips 66", "NuStar"), lat = c(P66_PT[1], mean(NU$lat)), lon = c(P66_PT[2], mean(NU$lon)), type = "Fuel terminal"))
 fwrite(pts, file.path(FIG, "fig1_points.csv"))
 rd <- if (file.exists(file.path(PROCESSED, "road_points.csv"))) fread(file.path(PROCESSED, "road_points.csv")) else NULL
 ok <- is.finite(wf2) & ws2 >= TRANSPORT_MIN_WS; sec <- (round(wf2[ok]/22.5) %% 16); spc <- cut(ws2[ok], c(0.8, 2, 4, 6, Inf), right = FALSE, labels = c("0.8-2", "2-4", "4-6", ">6"))
 rose <- as.data.table(table(sector = sec, speed = spc))[, freq := N/sum(N)]; rose[, sector := as.integer(as.character(sector))]
 fwrite(rose[, .(sector_deg_from = sector*22.5, speed_ms = speed, n = N, freq = round(freq, 5))], file.path(FIG, "fig1_windrose_2025_regional.csv"))
-png_open("fig1_site_map.png", 3300, 1700); layout(matrix(1:2, 1), widths = c(2, 1)); par(mar = c(4, 4, 1.5, 1), mgp = c(2.2, 0.6, 0), cex.axis = 0.8)
+png_open("fig1_site_map.png", 3300, 2000); layout(matrix(c(1, 1, 2, 3), 2), widths = c(2, 1.15), heights = c(1.15, 1)); par(mar = c(4, 4, 1.5, 1), mgp = c(2.2, 0.6, 0), cex.axis = 0.8)
 xl <- c(-105.0, -104.895); yl <- c(39.775, 39.835); asp <- 1/cos(39.81*pi/180)
 plot(NA, xlim = xl, ylim = yl, asp = asp, xlab = "Longitude", ylab = "Latitude", main = "a  Study area", adj = 0, font.main = 1, cex.main = 1)
 if (!is.null(rd)) { rr <- rd[lon > xl[1] - 0.01 & lon < xl[2] + 0.01 & lat > yl[1] - 0.01 & lat < yl[2] + 0.01]
@@ -38,15 +42,24 @@ if (!is.null(rd)) { rr <- rd[lon > xl[1] - 0.01 & lon < xl[2] + 0.01 & lat > yl[
   points(hw$lon, hw$lat, pch = 16, cex = 0.12, col = "grey70") }
 for (g in unique(polys$group)) for (p in unique(polys[group == g, paste(part, ring)])) { d <- polys[group == g & paste(part, ring) == p]
   polygon(d$lon, d$lat, col = if (g == "Hite main") "#c0392b55" else "#e67e2255", border = if (g == "Hite main") "#c0392b" else "#e67e22", lwd = 1) }
-sty <- list("CCND (T101 from 2025)" = c(21, "#1b6ca8"), "CCND (original sensor)" = c(24, "#7fb3d5"), "CDPHE Birch St (T101 reference)" = c(23, "#2e8b57"), "Refinery" = c(22, "#555555"), "Asphalt plant" = c(22, "#a0a0a0"))
+sty <- list("CCND (T101 from 2025)" = c(21, "#1b6ca8"), "CCND (original sensor)" = c(24, "#7fb3d5"), "CDPHE Birch St (T101 reference)" = c(23, "#2e8b57"), "Refinery" = c(22, "#555555"), "Asphalt plant" = c(22, "#a0a0a0"), "Fuel terminal" = c(25, "#8e6bb0"))
+polygon(SF$lon, SF$lat, col = "#55555533", border = "#555555"); bx <- c(-104.9565, -104.9365); by <- c(39.7945, 39.8108); rect(bx[1], by[1], bx[2], by[2], lty = 3, border = "grey30")
 for (ty in names(sty)) { d <- pts[type == ty]; points(d$lon, d$lat, pch = as.integer(sty[[ty]][1]), bg = sty[[ty]][2], cex = 1.3) }
-lp <- c(CM4 = 4, Birch = 2, Trumbull = 3, "Denver roofing" = 1, CM9 = 2, CM6 = 4); pp <- ifelse(pts$name %in% names(lp), lp[pts$name], 3)
-text(pts$lon, pts$lat, pts$name, pos = pp, cex = 0.6, offset = 0.5)
+d0 <- pts[!name %in% c("Phillips 66", "NuStar")]; lp <- c(CM4 = 4, Birch = 2, Trumbull = 3, "Denver roofing" = 1, CM9 = 2, CM6 = 4); pp <- ifelse(d0$name %in% names(lp), lp[d0$name], 3)
+text(d0$lon, d0$lat, d0$name, pos = pp, cex = 0.6, offset = 0.5)
 text(SOURCES$HiteMain[2] - 0.0045, SOURCES$HiteMain[1], "Hite\n(main)", cex = 0.65, col = "#922b21", font = 2, adj = 1); text(SOURCES$HiteNorth[2] - 0.0045, SOURCES$HiteNorth[1], "Hite\n(north)", cex = 0.6, col = "#a04000", font = 2, adj = 1)
 dx <- 1/(111.32*cos(39.81*pi/180)); segments(xl[2] - 0.004 - dx, yl[1] + 0.003, xl[2] - 0.004, yl[1] + 0.003, lwd = 2); text(xl[2] - 0.004 - dx/2, yl[1] + 0.0045, "1 km", cex = 0.65)
 arrows(xl[1] + 0.004, yl[2] - 0.008, xl[1] + 0.004, yl[2] - 0.002, length = 0.06, lwd = 1.5); text(xl[1] + 0.004, yl[2] - 0.0095, "N", cex = 0.7)
-legend("bottomleft", c(names(sty), "Hite outline (OSM)"), pch = c(sapply(sty, function(s) as.integer(s[1])), 15), pt.bg = c(sapply(sty, `[`, 2), NA), col = c(rep("black", 5), "#c0392b"), cex = 0.55, bg = "white", pt.cex = c(rep(1, 5), 1.4))
-par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = c(-1.15, 1.15), ylim = c(-1.15, 1.15), asp = 1, axes = FALSE, xlab = "", ylab = "", main = "b  Regional wind, 2025 (CM8 x 1/0.37)", adj = 0, font.main = 1, cex.main = 0.9)
+legend("bottomleft", c(names(sty), "Hite outline (OSM)"), pch = c(sapply(sty, function(s) as.integer(s[1])), 15), pt.bg = c(sapply(sty, `[`, 2), NA), col = c(rep("black", 6), "#c0392b"), cex = 0.55, bg = "white", pt.cex = c(rep(1, 6), 1.4))
+text(bx[2], by[1], "panel b", cex = 0.55, adj = c(1, 1.3), col = "grey30")
+# close-up of the refinery and the two fuel terminals, with the fenceline monitors
+par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = bx, ylim = by, asp = asp, axes = FALSE, xlab = "", ylab = "", main = "b  Fenceline monitors", adj = 0, font.main = 1, cex.main = 0.9); box(col = "grey60")
+polygon(SF$lon, SF$lat, col = "#55555522", border = "#555555"); polygon(NU$lon, NU$lat, col = "#8e6bb044", border = "#8e6bb0")
+segments(SP$lon1, SP$lat1, SP$lon2, SP$lat2, col = "#d35400", lwd = 2); segments(PP$analyzer_lon, PP$analyzer_lat, PP$reflector_lon, PP$reflector_lat, col = "#6c3483", lwd = 2)
+points(M3$lon, M3$lat, pch = 21, bg = "white", cex = 0.8); for (ty in names(sty)) { d <- pts[type == ty]; points(d$lon, d$lat, pch = as.integer(sty[[ty]][1]), bg = sty[[ty]][2], cex = 1.2) }
+d <- pts[lon > bx[1] & lon < bx[2] & lat > by[1] & lat < by[2]]; text(d$lon, d$lat, d$name, pos = fifelse(d$name == "Phillips 66", 1, fifelse(d$name == "NuStar", 4, 3)), cex = 0.6, offset = 0.5)
+legend("topright", c("Suncor light paths", "Phillips 66 light paths", "Method 325 benzene sampler", "Suncor fence"), lty = c(1, 1, NA, NA), lwd = c(2, 2, NA, NA), pch = c(NA, NA, 21, 22), pt.bg = c(NA, NA, "white", "#55555522"), col = c("#d35400", "#6c3483", "black", "#555555"), cex = 0.5, bg = "white")
+par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = c(-1.15, 1.15), ylim = c(-1.15, 1.15), asp = 1, axes = FALSE, xlab = "", ylab = "", main = "c  Regional wind, 2025 (CM8 x 1/0.37)", adj = 0, font.main = 1, cex.main = 0.9)
 mx <- max(rose[, .(f = sum(freq)), by = sector]$f); rings <- pretty(c(0, mx), 3); rings <- rings[rings > 0 & rings <= mx*1.05]
 for (r in rings) { th <- seq(0, 2*pi, length.out = 200); lines(r/mx*sin(th), r/mx*cos(th), col = "grey85"); text(r/mx*sin(pi*0.62), r/mx*cos(pi*0.62), sprintf("%.0f%%", 100*r), cex = 0.5, col = "grey40") }
 cols <- c("#d6eaf8", "#85c1e9", "#2e86c1", "#1b4f72")

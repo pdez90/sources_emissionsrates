@@ -152,6 +152,12 @@ tab("Suncor Method 325 delta-c vs the 9 ug/m3 action level (not health-based)", 
 tab("CCND benzene by site and year", "health_benchmarks/benzene_ccnd_site_year.csv", "scripts/131_health_benchmarks.R")
 tab("Open-path fenceline benzene by path", "health_benchmarks/benzene_open_path_by_path.csv", "scripts/131_health_benchmarks.R"); kn("health_benchmarks")
 # ================= street-leak algorithms on the car data (out-of-range comparison) =================
+w("## H2S plumes of 2025: SI table, timing and rates per plume (step 136)"); w("")
+tab("Plume counts and timing", "si/plume_summary.csv", "step 136", max_rows = 100)
+tab("Rates while a plume was seen, by approach (kg/h; conditional on detection, NOT annual averages)", "si/plume_rate_summary.csv", "step 136", filter = "n_valid > 0"); kn("si_plumes_2025")
+w("## Known-source calibration: zero-emission placebo and grid (step 112, 200 replicates)"); w("")
+tab("What the estimators return when the true emissions are zero, with one ingredient switched off at a time (t/yr)", "calibration/placebo_decomposition.csv", "step 112", max_rows = 60)
+tab("Estimate against true rate, all combinations (t/yr)", "calibration/grid_summary.csv", "step 112", max_rows = 120)
 w("## Street-leak algorithms on the car data, out of their calibration range (step 132; NOT Hite estimates)"); w("")
 tab("Hite car transects: Weller 2019 and Tettenborn 2025 street-leak algorithms beside step 71's mass balance", "car_leak_algorithms/hite_transects.csv", "scripts/132_car_leak_algorithms.R")
 tab("Context: both algorithms over car plumes narrower than 160 m (no source attribution)", "car_leak_algorithms/plume_distribution.csv", "scripts/132_car_leak_algorithms.R"); kn("car_leak_algorithms")

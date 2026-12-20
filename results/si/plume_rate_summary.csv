@@ -1,0 +1,31 @@
+attribution,approach,n_events,n_valid,n_zero,p5,q25,median,q75,p95,annual_zeros_retained_t_yr,annual_zeros_retained_kg_h
+Hite,centreline,75,74,0,0.816,2.39,10.9,24.4,78.3,21.4,2.44
+refinery (Suncor),centreline,15,15,0,0.349,0.905,1.16,3.21,13.6,7.7,0.879
+Hite,peak_5min,75,73,0,1.69,5.47,21.3,57.4,196,21.4,2.44
+refinery (Suncor),peak_5min,15,15,0,0.665,1.82,3.23,5.61,30.1,7.7,0.879
+Hite,zeros_retained,75,64,1,0.73,1.51,6.03,11.9,37.2,21.4,2.44
+refinery (Suncor),zeros_retained,15,15,0,0.286,0.984,2.42,3.66,22.1,7.7,0.879
+Hite,aermod,75,19,1,0.255,1.12,3.34,7.57,13.4,21.4,2.44
+refinery (Suncor),aermod,15,6,0,2.49,3.53,4.18,5.86,6.47,7.7,0.879
+Hite,joint_fit,75,71,0,0.646,1.67,5.67,11,31.1,21.4,2.44
+refinery (Suncor),joint_fit,15,15,0,0.315,0.702,1.04,2.76,19.2,7.7,0.879
+stagnation,centreline,426,0,,,,,,,,
+stagnation,peak_5min,426,0,,,,,,,,
+stagnation,zeros_retained,426,0,,,,,,,,
+stagnation,aermod,426,0,,,,,,,,
+stagnation,joint_fit,426,0,,,,,,,,
+ambiguous,centreline,214,0,,,,,,,,
+ambiguous,peak_5min,214,0,,,,,,,,
+ambiguous,zeros_retained,214,0,,,,,,,,
+ambiguous,aermod,214,0,,,,,,,,
+ambiguous,joint_fit,214,0,,,,,,,,
+other,centreline,194,0,,,,,,,,
+other,peak_5min,194,0,,,,,,,,
+other,zeros_retained,194,0,,,,,,,,
+other,aermod,194,0,,,,,,,,
+other,joint_fit,194,0,,,,,,,,
+no wind data,centreline,124,0,,,,,,,,
+no wind data,peak_5min,124,0,,,,,,,,
+no wind data,zeros_retained,124,0,,,,,,,,
+no wind data,aermod,124,0,,,,,,,,
+no wind data,joint_fit,124,0,,,,,,,,
