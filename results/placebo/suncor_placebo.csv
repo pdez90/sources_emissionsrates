@@ -1,0 +1,11 @@
+shape,node_set,nodes,placebo_median,placebo_p95,placebo_max,suncor_estimate,suncor_percentile
+point,all clean nodes,370,12.2,37.8,54.7,7.7,19.7
+fence,all clean nodes,376,16.6,44.8,62.8,17.8,55.3
+point,"clean, CM2 and CM8 distances matched",0,,,,7.7,
+fence,"clean, CM2 and CM8 distances matched",0,,,,17.8,
+point,"CM2 and CM8 distances matched, near a known source (not a placebo)",4,6.27,37,42.3,7.7,75
+fence,"CM2 and CM8 distances matched, near a known source (not a placebo)",4,25.9,59.1,63.6,17.8,25
+point,"clean, two nearest sites at matched distances",25,6.85,10,10.4,7.7,72
+fence,"clean, two nearest sites at matched distances",25,11.1,14.3,16.5,17.8,100
+point,"clean, median site distance matched",67,7.49,12.1,19.3,7.7,52.2
+fence,"clean, median site distance matched",67,10.6,16.8,23.8,17.8,95.5
