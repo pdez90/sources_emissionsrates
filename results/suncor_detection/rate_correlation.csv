@@ -1,0 +1,11 @@
+shape,source,Hite,Suncor,P66,Asphalt,Diffuse
+point,Hite,1,0.96,0.914,0.914,0.625
+point,Suncor,0.96,1,0.964,0.89,0.584
+point,P66,0.914,0.964,1,0.833,0.593
+point,Asphalt,0.914,0.89,0.833,1,0.601
+point,Diffuse,0.625,0.584,0.593,0.601,1
+fence,Hite,1,0.97,0.793,0.906,0.443
+fence,Suncor,0.97,1,0.818,0.889,0.417
+fence,P66,0.793,0.818,1,0.702,0.445
+fence,Asphalt,0.906,0.889,0.702,1,0.424
+fence,Diffuse,0.443,0.417,0.445,0.424,1

@@ -424,17 +424,17 @@
   },
   "aermod_osse_harmonised": {
     "real_gaussian": 27.753921,
-    "real_aermod": 15.99833,
+    "real_aermod": 20.657072,
     "gg15_slope": 0.738737,
     "gg15_implied": 22.994274,
-    "ag_slope": 0.365431,
-    "ag_ratio20": 0.724668,
-    "ag_implied": 56.067275,
-    "ga0_slope": 0.314228,
-    "ga0_ratio20": 0.574868,
-    "ga0_implied": 32.258311,
-    "aa_slope": 0.609726,
-    "aa_implied": 17.058812,
+    "ag_slope": 0.815013,
+    "ag_ratio20": 1.134533,
+    "ag_implied": 25.950768,
+    "ga0_slope": 0.383037,
+    "ga0_ratio20": 0.74365,
+    "ga0_implied": 32.200318,
+    "aa_slope": 0.664402,
+    "aa_implied": 20.707617,
     "nrep": 20
   },
   "night_methanethiol": {
@@ -679,5 +679,16 @@
     "moved_median_nohite": 2.699932,
     "moved_p95_nohite": 3.161619,
     "percentile_nohite": 100
+  },
+  "suncor_detection": {
+    "replicates": 100,
+    "threshold": 8.04347,
+    "detection_limit_80": 28.26087,
+    "p_real": 0.09,
+    "power_7p7": 0.33,
+    "detection_limit_80_realbg": 28.095238,
+    "threshold_realbg": 16.57605,
+    "p_real_realbg": 1,
+    "naive_false_positive": 1
   }
 }
