@@ -28,9 +28,10 @@ add("AERMOD truth, Gaussian 5-min estimate: recovery at 20 t/yr", "63", "key_num
 add("Gaussian truth, AERMOD 5-min estimate: calibration line and implied true rate", "63", "osse/aermod_osse_calibration.csv: GA0 ratio_transport_2025", "7.7 + 0.29 x true; from 16.2 -> 31 (26-39)", sc("GA0"))
 add("AERMOD single-value variant (step 52 configuration), t/yr", "86", "key_numbers transport_plausibility.aermod_step52_config", "23.4", function(o) f1(kn("transport_plausibility", "aermod_step52_config", o)))
 # factorial (step 78), AERMOD rows
-for (r in c("T101", "original", "all")) for (b in c("q10_6h", "crosswind", "gam")) local({ r <- r; b <- b
-  add(sprintf("Factorial, AERMOD, %s sites, %s background: estimate; simulation-calibrated", r, b), "78", sprintf("instrument_gap/instrument_background_factorial.csv: AERMOD %s %s", r, b), if (r == "T101" && b == "q10_6h") "calibrated 19.5 (15.8-21.6)" else "",
-      function(o) rd("instrument_gap/instrument_background_factorial.csv", o)[transport == "AERMOD" & row == r & background == b, sprintf("%s; %s", ci(Q, lo, hi), ci(calibrated, cal_p05, cal_p95))], note = if (b == "gam") "gam intervals not repeatable before the 20 Dec fix; step 78 rerun pending" else "") })
+# (loop names avoid the table's own columns, e.g. b)
+for (rw in c("T101", "original", "all")) for (bg in c("q10_6h", "crosswind", "gam")) local({ rw_ <- rw; bg_ <- bg
+  add(sprintf("Factorial, AERMOD, %s sites, %s background: estimate; simulation-calibrated", rw_, bg_), "78", sprintf("instrument_gap/instrument_background_factorial.csv: AERMOD %s %s", rw_, bg_), if (rw_ == "T101" && bg_ == "q10_6h") "calibrated 19.5 (15.8-21.6)" else "",
+      function(o) rd("instrument_gap/instrument_background_factorial.csv", o)[transport == "AERMOD" & row == rw_ & background == bg_, sprintf("%s; %s", ci(Q, lo, hi), ci(calibrated, cal_p05, cal_p95))], note = if (bg_ == "gam") "gam intervals not repeatable before the 20 Dec fix; step 78 rerun pending" else "") })
 # consistency scores (step 86)
 add("Consistency: log-ratio RMSE over all strata (base / alt / AERMOD)", "86", "transport_plausibility/transport_scores.csv: rmse_log_all_strata", "0.42-0.50", function(o) rd("transport_plausibility/transport_scores.csv", o)[, paste(f2(rmse_log_all_strata), collapse = " / ")])
 add("Consistency: distance slope (base / alt / AERMOD)", "86", "transport_plausibility/transport_scores.csv: dist_slope", "0.77-0.92", function(o) rd("transport_plausibility/transport_scores.csv", o)[, paste(f2(dist_slope), collapse = " / ")], note = "slope of log site estimate on log distance; 0 = no drift with distance")
