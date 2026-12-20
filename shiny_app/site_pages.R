@@ -115,6 +115,7 @@ overview_ui <- page(
       "Daytime state mobile laboratory surveys (2023-2025) give the lower figure; car-based surveys in October 2025 give the higher one. Hite has no methane inventory."),
     fact(if (is.null(BZ)) "n/a" else sprintf("~%s metric tons a year", f0(BZ$Q_suncor_tpy, 1)), "Benzene from Suncor near ground level",
       if (is.null(BZ)) NULL else sprintf("From the fence samplers (range %s to %s). Depends on the model, and misses releases from tall stacks and flares.", f0(BZ$Q_lo, 1), f0(BZ$Q_hi, 1)))),
+  p(goto("Compare our estimates with reported and permitted emissions", "Learned")),
   h3("What should change?"),
   quote_box("The effectiveness of emission controls should ultimately be evaluated by whether air quality improves where people live."),
   rec_table(),
@@ -796,6 +797,16 @@ learned_ui <- page(
   rec_table(),
   h4("Three kinds of numbers on this site"),
   tableOutput("three_kinds"),
+  h4("Estimated, reported and permitted emissions, side by side"),
+  intro("Metric tons per year unless stated. Estimates are ours, from measurements in the surrounding air. Reported figures are what each",
+    " facility files with EPA or the state. Permitted figures are limits in air permits."),
+  tableOutput("permit_tab"),
+  note(tags$b("None of these comparisons shows a permit exceedance."), " The columns cover different things: our estimates for the refinery",
+    " are near-ground only, reports often cover only some processes, and most permits limit individual units, not the whole facility.",
+    " The permitted column is provisional. For Suncor and Phillips 66 it comes from secondary documents (a state technical review and EPA",
+    " petition orders), because we have not yet read the operating permits themselves (96OPAD120, 95OPAD108, 96OPAD160).",
+    " Ranges in brackets are uncertainty ranges. TRI is EPA's Toxics Release Inventory, NEI its National Emissions Inventory, GHGRP its",
+    " Greenhouse Gas Reporting Program, and TAC the state's toxic air contaminant report."),
   h4("Keep exploring"),
   layout_column_wrap(width = 1/3,
     card(card_body(ul(goto("Hydrogen sulfide", "H2S"), goto("Benzene", "Benzene"), goto("Methane", "Methane")))),
@@ -806,6 +817,17 @@ learned_ui <- page(
 # ============================== server ==============================
 site_server <- function(input, output, session) {
   # ---------- alerts ----------
+  output$permit_tab <- renderTable(data.table(
+    Facility = c("Hite", "Suncor and Phillips 66 area", "Phillips 66", "Suncor", "Phillips 66", "Hite", "Suncor"),
+    Pollutant = c("Hydrogen sulfide", "Hydrogen sulfide", "Hydrogen sulfide", "Benzene", "Benzene", "Methane", "Methane"),
+    `Our estimate` = c(sprintf("%s (18.4 to 23.8)", f0(HITE_H2S, 1)), "7.7 (6.5 to 9.3), near-ground only, less certain", "No estimate",
+      "0.60 (0.32 to 0.92), near-ground only", "No estimate", "171 and 435 kg per hour (two daytime approaches)", "No estimate"),
+    Reported = c("1.93 (2024; digester-gas combustion only)", "Suncor: 2.43 (TRI 2024), 2.64 (2023), 4.10 (2022); 2.27 (TAC 2024); 2.21 (NEI 2020)", "None reported",
+      "2.17 (TRI 2024); 1.81 (TAC 2024); 0.66 (NEI 2022); 0.245 (NEI 2020)", "0.26 (TRI 2024); 1.25 (NEI 2020)", "Nothing reported",
+      "About 220 to 250 (GHGRP 2023); 308 (NEI 2020)"),
+    `Permitted (provisional)` = c("4.8 potential to emit (combustion units only)", "No facility-wide limit found", "Permit not yet read",
+      "No annual limit found; unit-level limits on fuel vapors and the fence action level of 9 micrograms per cubic meter", "Vapor combustion unit required; numeric limits not yet read",
+      "Nothing permitted", "Not checked")), width = "100%")
   output$three_kinds <- renderTable(data.table(Kind = c("Measured concentrations", "Estimated emissions", "Reported emissions"),
     `What it is` = c("How much of a pollutant an instrument recorded in the air at one place and time.",
       "How much a facility releases, worked out by us from measured concentrations, wind and a model of how air carries pollution.",
