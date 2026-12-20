@@ -353,6 +353,7 @@ ui <- page_navbar(
     ),
   nav_menu("Methods and records",
     nav_panel("Violations and enforcement", value = "Violations", violations_ui),
+    nav_panel("Timeline and documents", value = "Timeline", timeline_ui),
     nav_panel("Sources & emissions", value = "Sources",
       navset_card_tab(
         nav_panel("Why these sources",

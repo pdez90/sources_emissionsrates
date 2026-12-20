@@ -651,11 +651,13 @@ alerts_ui <- page(
       tags$li("How long elevated concentrations persisted."), tags$li("Relevant public health guidance."), tags$li("Whether the source has been identified.")),
     note("This is our reading of the data, not a regulatory finding."))),
   p(goto("Violations and enforcement at the three facilities", "Violations")),
+  p(goto("Timeline of permits, violations and reported events, with the documents", "Timeline")),
   WORKING)
 
 # ============================== Violations ==============================
 violations_ui <- page(
   h3("Violations and enforcement at the three facilities"),
+  p(goto(tags$b("See these on a timeline, with links to the documents"), "Timeline")),
   intro("From EPA's Enforcement and Compliance History Online (ECHO), which combines federal and state records. ECHO shows about five",
     " years of enforcement actions and three years (12 quarters) of compliance status under the Clean Air Act (CAA), Clean Water",
     " Act (CWA), hazardous-waste law (RCRA) and the emergency-reporting laws (EPCRA, CERCLA). A notice of violation states an agency's",
@@ -674,6 +676,32 @@ violations_ui <- page(
       " release notification, with a $240,000 community project."),
     tags$li(tags$b("Water."), " Repeated state warning letters under the refinery's discharge permit (CO0001147), which covers releases to Sand Creek.")),
     p("Phillips 66: a 2023 state order ($19,250) for gasoline stored in uncontrolled distillate tanks in 2021. Metro Water Recovery (Hite): no air violations on record; its Clean Water Act status shows violations in 8 of the last 12 quarters, none in the most serious category. ", textOutput("vi_missing", inline = TRUE)))),
+  WORKING)
+
+# ============================== Timeline ==============================
+TL <- ld("timeline.rds")
+TL_CAT <- c("Permit", "Notice", "Enforcement", "Petition", "Report", "Inspection", "Reported event", "Community notification")
+TL_COL <- c(Permit = "#2166ac", Notice = "#e08214", Enforcement = "#b2182b", Petition = "#7b3294", Report = "#1b7837", Inspection = "#666666", `Reported event` = "#f4a582", `Community notification` = "#92c5de")
+TL_FAC <- c("Suncor refinery", "Phillips 66 Denver terminal", "Metro Water Recovery (Hite)")
+timeline_ui <- page(
+  h3("Timeline of permits, violations and reported events"),
+  intro("Each dot is a dated public record for one of the three facilities: a permit, a notice of violation, an enforcement action, a petition, an inspection,",
+    " or an event the refinery itself reported. Click a dot, or a row in the table, to read what it is and open the official document."),
+  layout_columns(col_widths = c(4, 4, 4),
+    checkboxGroupInput("tl_fac", "Facilities", TL_FAC, TL_FAC),
+    checkboxGroupInput("tl_cat", "Kinds of record", TL_CAT, setdiff(TL_CAT, "Community notification")),
+    sliderInput("tl_yr", "Years", 2011, 2026, c(2019, 2026), step = 1, sep = "")),
+  plotlyOutput("tl_plot", height = "430px"),
+  uiOutput("tl_detail"),
+  card(card_header("All records shown above"), DTOutput("tl_table")),
+  takeaway("each row of dots is one facility; colors show the kind of record. Notices and enforcement actions are in orange and red.",
+    "the refinery has a notice or enforcement action in most years, and reports many events itself each year.",
+    "a notice of violation or compliance advisory states an agency's allegations. It is not a final finding."),
+  note("Sources: the Colorado Department of Public Health and Environment (orders, advisories and permits), the U.S. Environmental Protection Agency (notices, orders and the ECHO compliance database, which covers about the last five years),",
+    " and Suncor's own monthly summaries of reportable events (from February 2023) and community notifications (from June 2025). Links open the official copy. Where an agency does not post a document at its own address,",
+    " the link opens the agency page that lists it. Phillips 66 and Metro Water Recovery do not publish event summaries like Suncor's, so their rows hold fewer records; that does not by itself mean fewer events occurred.",
+    " Reported events are placed on the day they began."),
+  p(goto("Violations and enforcement: where each facility stands", "Violations")),
   WORKING)
 
 # ============================== Health benchmarks ==============================
@@ -952,6 +980,32 @@ site_server <- function(input, output, session) {
   CPL <- SITE$compliance; LAWN <- c(CAA = "Air (CAA)", CWA = "Water (CWA)", RCRA = "Hazardous waste (RCRA)", EPCRA = "Emergency reporting (EPCRA)", CERCLA = "Release reporting (CERCLA)")
   lawn <- function(x) ifelse(x %in% names(LAWN), LAWN[x], x); dol <- function(x) ifelse(is.na(x) | x == 0, "", paste0("$", formatC(x, format = "d", big.mark = ",")))
   bl <- function(x) ifelse(is.na(x), "", as.character(x))
+  # ---- Timeline ----
+  tl_dat <- reactive({ req(TL); d <- TL[facility %in% input$tl_fac & category %in% input$tl_cat & as.integer(format(date, "%Y")) >= input$tl_yr[1] & as.integer(format(date, "%Y")) <= input$tl_yr[2]]
+    d[, lane := match(facility, TL_FAC) + (match(category, TL_CAT) - 4.5) * 0.09]; d })
+  tl_sel <- reactiveVal(NULL)
+  output$tl_plot <- renderPlotly({ d <- tl_dat(); validate(need(nrow(d) > 0, "No records match these choices."))
+    p <- plot_ly(source = "tl")
+    for (k in intersect(TL_CAT, unique(d$category))) { x <- d[category == k]
+      p <- add_trace(p, data = x, x = ~date, y = ~lane, type = "scatter", mode = "markers", name = k, customdata = ~id,
+        marker = list(color = TL_COL[[k]], size = if (k %in% c("Reported event", "Community notification", "Inspection")) 7 else 12, line = list(color = "white", width = 1)),
+        text = ~sprintf("%s<br>%s", format(date, "%B %d, %Y"), title), hoverinfo = "text") }
+    p <- layout(p, xaxis = list(title = ""), yaxis = list(title = "", tickvals = seq_along(TL_FAC), ticktext = c("Suncor", "Phillips 66", "Metro Water<br>(Hite)"), range = c(3.6, 0.4), zeroline = FALSE),
+      legend = list(orientation = "h", y = -0.15), margin = list(t = 10))
+    event_register(p, "plotly_click") })
+  observeEvent(event_data("plotly_click", source = "tl"), { e <- event_data("plotly_click", source = "tl"); if (!is.null(e$customdata)) tl_sel(as.integer(e$customdata[[1]])) })
+  observeEvent(input$tl_table_rows_selected, { i <- input$tl_table_rows_selected; d <- tl_dat()[order(-as.numeric(date))]; if (length(i)) tl_sel(d$id[i]) })
+  output$tl_detail <- renderUI({ i <- tl_sel()
+    if (is.null(i)) return(div(class = "alert alert-light", "Click a dot or a table row to see the record and its document."))
+    r <- TL[id == i]; req(nrow(r) == 1)
+    card(class = "border-primary", card_body(
+      p(class = "mb-1", span(class = "badge", style = sprintf("background:%s;", TL_COL[[r$category]]), r$category), " ", tags$b(format(r$date, "%B %d, %Y")), " \u00b7 ", r$facility),
+      h5(r$title), p(r$what),
+      p(class = "mb-0", tags$a(href = r$url, target = "_blank", rel = "noopener", class = "btn btn-primary btn-sm", "Open the document"), span(class = "small text-muted ms-2", paste("Source:", r$source))))) })
+  output$tl_table <- renderDT({ d <- tl_dat()[order(-as.numeric(date))]
+    datatable(d[, .(Date = format(date), Facility = facility, Kind = category, Record = title,
+      Document = sprintf("<a href=\"%s\" target=\"_blank\" rel=\"noopener\">Open</a>", url))], escape = c(1, 2, 3, 4), rownames = FALSE, selection = "single",
+      options = list(pageLength = 10, dom = "ftp")) })
   output$vi_status <- renderTable({ d <- CPL$status; req(d)
     d[, .(Facility = facility, Law = lawn(law), `Current status` = bl(current_status), `Quarters in noncompliance` = bl(quarters_in_noncompliance),
       `...in the most serious category` = bl(quarters_in_significant_noncompliance), `Inspections (5 yr)` = bl(inspections_5yr), `Informal actions (5 yr)` = bl(informal_actions_5yr),
