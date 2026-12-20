@@ -1,4 +1,4 @@
-# "Become an air pollution investigator": four interactive activities. Sourced by app.R after site_pages.R.
+# "Become an air pollution investigator": five interactive activities. Sourced by app.R after site_pages.R.
 # Every activity carries a label: observed measurements, research model estimates, or illustrative simulation.
 # The two animations are client-side (www/investigator.js); the other two use aggregate results already in site.rds.
 
@@ -79,8 +79,22 @@ investigate_ui <- page(
       quote_box(tags$b("A nighttime increase in pollution does not necessarily mean a facility has increased its emissions.")),
       note("The mixing depths here are schematic (about 100 m at night and 1,500 m in mid-afternoon) and the wind is held constant. Real nights vary, and still air",
         " adds to the effect. See what the monitors recorded on the ", goto("hydrogen sulfide page", "H2S"), ".")),
-    # ------------------------------------------------------------ 3. discover what we miss
-    nav_panel("3. Discover what we miss",
+    # ------------------------------------------------------------ 3. find the source
+    nav_panel("3. Find the source",
+      p(badge("sim"), " A monitor has recorded elevated hydrogen sulfide. Which source is responsible? Choose, then reveal more evidence and see whether you change your mind."),
+      layout_sidebar(sidebar = sidebar(width = 320,
+          selectInput("fs_scn", "Case", c("Case 1: an evening reading" = "a", "Case 2: a late-afternoon reading" = "b", "Case 3: a 2 am reading" = "c")),
+          radioButtons("fs_guess", "Your answer so far", c("Hite", "Suncor", "Phillips 66", "A nearby sewer", "Multiple sources", "Insufficient information"), selected = character(0)),
+          actionButton("fs_next", "Reveal the next piece of evidence", class = "btn-primary btn-sm mb-1"),
+          actionButton("fs_show", "Show the answer", class = "btn-outline-primary btn-sm mb-1"),
+          actionButton("fs_reset", "Start this case again", class = "btn-outline-secondary btn-sm")),
+        uiOutput("fs_evidence"), uiOutput("fs_plausible"), uiOutput("fs_answer")),
+      quote_box(tags$b("Sometimes the honest answer is that the available measurements cannot identify the source.")),
+      note("These three cases are invented for teaching. They follow patterns in our data: from the monitor nearest Hite, the wastewater plant lies to the south-west and the refinery to the south,",
+        " about 45 degrees apart; methane tends to travel with wastewater emissions and benzene with petroleum; routine mobile surveys ran between 7 am and 5 pm.",
+        " Our research does this with a network of monitors and a model, described under ", goto("Sources and emissions", "Sources"), ".")),
+    # ------------------------------------------------------------ 4. discover what we miss
+    nav_panel("4. Discover what we miss",
       p(badge("observed"), " Plan a monitoring campaign and see what it would have caught. This uses the hourly hydrogen sulfide record from the community monitors in 2025."),
       layout_sidebar(sidebar = sidebar(width = 320,
           div(actionButton("mx_p_day", "Typical daytime monitoring", class = "btn-outline-primary btn-sm mb-1"),
@@ -101,8 +115,8 @@ investigate_ui <- page(
       quote_box(tags$b("When we measure pollution can be just as important as where we measure it.")),
       note("An episode is a run of consecutive hours above 10 parts per billion. \"Encountered\" means at least one of its hours fell inside the campaign;",
         " \"began during monitoring\" means its first hour did. Peak hours are the highest 1% of hours in the chosen season.")),
-    # ------------------------------------------------------------ 4. explore solutions
-    nav_panel("4. Explore solutions",
+    # ------------------------------------------------------------ 5. explore solutions
+    nav_panel("5. Explore solutions",
       p(badge("model"), " Reduce emissions and see how average hydrogen sulfide at each monitor would change, according to our research model for 2025."),
       layout_sidebar(sidebar = sidebar(width = 320,
           div(actionButton("rd_p_hite", "Hite reduces by 50%", class = "btn-outline-primary btn-sm mb-1"),
@@ -166,6 +180,47 @@ investigate_server <- function(input, output, session) {
   observeEvent(input$mx_p_day, { updateSliderInput(session, "mx_hours", value = c(7, 17)); updateSelectInput(session, "mx_days", selected = "wk") })
   observeEvent(input$mx_p_eve, { updateSliderInput(session, "mx_hours", value = c(17, 24)); updateSelectInput(session, "mx_days", selected = "all") })
   observeEvent(input$mx_p_all, { updateSliderInput(session, "mx_hours", value = c(0, 24)); updateSelectInput(session, "mx_days", selected = "all"); updateSelectInput(session, "mx_n", selected = "0") })
+
+  # ---------- 3. find the source (invented teaching cases) ----------
+  ALLS <- c("Hite", "Suncor", "Phillips 66", "A nearby sewer", "Multiple sources")
+  FS <- list(
+    a = list(answer = "Hite", ev = list(
+        list("One monitor", "The monitor nearest Hite reads 38 parts per billion of hydrogen sulfide at 9 pm.", ALLS),
+        list("Wind", "The wind is steady from the south-west at 3 meters per second. From this monitor, Hite lies to the south-west and the refinery to the south.", c("Hite", "A nearby sewer", "Multiple sources")),
+        list("Neighboring monitors", "A monitor farther along the same line reads 12 parts per billion a few minutes later. A monitor south of Hite, upwind, reads almost nothing.", c("Hite", "Multiple sources")),
+        list("Other pollutants", "Methane rises together with the hydrogen sulfide. Benzene does not change.", "Hite"),
+        list("Mobile laboratory", "A survey vehicle on the road between the plant and the monitor crosses a narrow hydrogen sulfide peak directly downwind of the treatment basins.", "Hite")),
+      why = "A steady wind, a second monitor on the same line, a clean upwind monitor and a wastewater chemical signature all point the same way. This is the easy kind of case, and it is rare at night."),
+    b = list(answer = "Multiple sources", ev = list(
+        list("One monitor", "The monitor nearest Hite reads 22 parts per billion of hydrogen sulfide at 6 pm.", ALLS),
+        list("Wind", "The wind is light, about 1.5 meters per second, and swings between south and south-west. That arc covers both Hite and the refinery.", c("Hite", "Suncor", "Phillips 66", "Multiple sources")),
+        list("Neighboring monitors", "A monitor to the north-east also reads high. Monitors to the west and far east read background.", c("Hite", "Suncor", "Phillips 66", "Multiple sources")),
+        list("Other pollutants", "Methane and benzene both rise with the hydrogen sulfide.", c("Multiple sources")),
+        list("Mobile laboratory", "A survey vehicle finds two separate peaks: one downwind of the treatment basins and one along the refinery's boundary.", "Multiple sources")),
+      why = "The wind covered two facilities, and the chemistry carried both a wastewater signature (methane) and a petroleum signature (benzene). One monitor read a mixture. How much came from each cannot be read from the concentration alone."),
+    c = list(answer = "Insufficient information", ev = list(
+        list("One monitor", "The monitor nearest Hite reads 61 parts per billion of hydrogen sulfide at 2 am, the highest reading of the month.", ALLS),
+        list("Wind", "The air is almost still: 0.3 meters per second, with the direction changing from minute to minute.", ALLS),
+        list("Neighboring monitors", "Several monitors in different directions read high at the same time, with no clear pattern.", ALLS),
+        list("Other pollutants", "Methane and benzene are both slightly raised, as they often are in still night air when everything accumulates.", ALLS),
+        list("Mobile laboratory", "No survey vehicle was operating. Routine surveys ran between 7 am and 5 pm.", ALLS)),
+      why = "This is the highest reading of the three cases and the one we can say least about. In still air there is no direction to follow, every pollutant builds up together, and nobody was measuring nearby. About four in five of the highest readings in our data came in conditions like these."))
+  fs_round <- reactiveVal(1); fs_done <- reactiveVal(FALSE); fs_hist <- reactiveVal(character(0))
+  fs_restart <- function() { fs_round(1); fs_done(FALSE); fs_hist(character(0)); updateRadioButtons(session, "fs_guess", selected = character(0)) }
+  observeEvent(input$fs_scn, fs_restart()); observeEvent(input$fs_reset, fs_restart())
+  fs_log <- function() { g <- input$fs_guess; h <- fs_hist(); h[fs_round()] <- if (is.null(g)) "no answer" else g; fs_hist(h) }
+  observeEvent(input$fs_next, { if (fs_done()) return(); fs_log(); if (fs_round() < 5) fs_round(fs_round() + 1) else fs_done(TRUE) })
+  observeEvent(input$fs_show, { if (!fs_done()) { fs_log(); fs_round(5); fs_done(TRUE) } })
+  output$fs_evidence <- renderUI({ sc <- FS[[input$fs_scn]]; req(sc)
+    tagList(lapply(seq_len(fs_round()), function(i) div(class = "card mb-2", div(class = "card-body py-2",
+      tags$b(sprintf("Round %d. %s: ", i, sc$ev[[i]][[1]])), sc$ev[[i]][[2]])))) })
+  output$fs_plausible <- renderUI({ sc <- FS[[input$fs_scn]]; req(sc); ok <- sc$ev[[fs_round()]][[3]]
+    div(class = "mb-2", tags$b("Still plausible after this evidence: "), lapply(ALLS, function(a)
+      span(class = paste("badge me-1", if (a %in% ok) "bg-warning text-dark" else "bg-light text-muted"), style = if (a %in% ok) NULL else "text-decoration: line-through;", a)),
+      if (fs_round() < 5) div(class = "small text-muted mt-1", sprintf("Evidence revealed: %d of 5. Choose an answer on the left, then reveal the next piece.", fs_round()))) })
+  output$fs_answer <- renderUI({ req(fs_done()); sc <- FS[[input$fs_scn]]; h <- fs_hist(); last <- if (length(h)) h[length(h)] else "no answer"
+    div(class = "alert alert-info", p(tags$b(paste0("Answer: ", sc$answer, ". ")), if (identical(last, sc$answer)) "You had it." else sprintf("Your last answer was: %s.", last)), p(sc$why),
+      if (length(h) > 1) p(class = "small mb-0", "Your answers by round: ", paste0(paste(sprintf("%d) %s", seq_along(h), ifelse(is.na(h), "no answer", h)), collapse = "; "), "."))) })
 
   # ---------- 4. what if emissions fell? ----------
   rd_dat <- reactive({ b <- SITE$burden_attr; req(b); b <- b[!site %in% c("CM6", "CM9")]

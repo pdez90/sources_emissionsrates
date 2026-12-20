@@ -140,7 +140,7 @@ overview_ui <- page(
   rec_table(),
   p(goto("See what additional monitoring and reporting would help", "Change")),
   h3("Become an air pollution investigator"),
-  card(class = "bg-light", card_body(p(tags$b("Try it yourself. "), "Change the weather and watch pollution travel, see why nights are worse, plan your own monitoring campaign",
+  card(class = "bg-light", card_body(p(tags$b("Try it yourself. "), "Change the weather and watch pollution travel, see why nights are worse, work out which source is responsible, plan your own monitoring campaign",
     " and test what would happen if facilities reduced their emissions."), p(class = "mb-0", goto(tags$b("Open the interactive activities"), "Investigate")))),
   h3("Explore"),
   layout_column_wrap(width = 1/3,
