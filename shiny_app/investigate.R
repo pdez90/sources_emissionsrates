@@ -54,12 +54,13 @@ investigate_ui <- page(
           tags$b(class = "small", "What the monitors read (highest first)"), div(id = "pl_bars", class = "mt-1"),
           div(class = "small", span(style = "color:#b2182b", "\u25a0 Hite "), span(style = "color:#2166ac", "\u25a0 Suncor "), span(style = "color:#1a9850", "\u25a0 Phillips 66")),
           div(id = "pl_readout", class = "alert alert-light small mt-2 mb-0"))),
+      div(id = "pl_take", class = "alert alert-warning py-2 mt-2", style = "max-width: 1000px;"),
       quote_box(tags$b("The same facility can release the same amount of pollution on two different days and produce very different concentrations in a neighborhood.")),
       note("This is an educational simulation. It moves particles with a steady wind plus random spreading, and treats still air very roughly.",
         " The emission rates are relative, not our estimates, and the readings have no units. Our research uses different models, described under ",
         goto("How the model works", "Model"), ".")),
     # ------------------------------------------------------------ 2. why nights are worse
-    nav_panel("2. Why nights are worse",
+    nav_panel("2. Why pollution can build up at night",
       p(badge("sim"), " Move through a day while the facility keeps emitting at the same rate. Watch how much air is available to dilute the pollution."),
       tags$canvas(id = "dn_canvas", width = 1000, height = 380, style = "width: 100%; border: 1px solid #ccc; border-radius: 4px;"),
       layout_columns(col_widths = c(5, 7),
@@ -76,6 +77,7 @@ investigate_ui <- page(
             c("How much reaches the neighborhood monitor", "dn_q_conc", "dn_b_conc", "#d6604d")), function(x)
             div(class = "mb-3", div(class = "small", tags$b(x[1]), ": ", span(id = x[2])),
               div(style = "height: 16px; background: #eee;", div(id = x[3], style = sprintf("height: 16px; width: 10%%; background: %s;", x[4]))))))),
+      div(id = "dn_take", class = "alert alert-warning py-2 mt-2", style = "max-width: 1000px;"),
       quote_box(tags$b("A nighttime increase in pollution does not necessarily mean a facility has increased its emissions.")),
       note("The mixing depths here are schematic (about 100 m at night and 1,500 m in mid-afternoon) and the wind is held constant. Real nights vary, and still air",
         " adds to the effect. See what the monitors recorded on the ", goto("hydrogen sulfide page", "H2S"), ".")),
@@ -109,6 +111,7 @@ investigate_ui <- page(
           actionButton("mx_draw", "Draw different days", class = "btn-outline-secondary btn-sm")),
         uiOutput("mx_stats"),
         plotlyOutput("mx_plot", height = "380px"),
+        uiOutput("mx_take"),
         takeaway("the shaded hours are your campaign. Compare the bars inside the shading with those outside it.",
           "at the monitor nearest Hite, daytime campaigns sample the cleanest hours of the day and miss most elevated episodes.",
           "a campaign of a few days depends heavily on which days are drawn. Press \"Draw different days\" to see how much the answer changes.")),
@@ -118,6 +121,9 @@ investigate_ui <- page(
     # ------------------------------------------------------------ 5. explore solutions
     nav_panel("5. Explore solutions",
       p(badge("model"), " Reduce emissions and see how average hydrogen sulfide at each monitor would change, according to our research model for 2025."),
+      div(class = "alert alert-info", style = "max-width: 1100px;", tags$b("How to read this. "),
+        "These scenarios show how much air quality could improve based on the pollution our model can currently attribute to each source. Some measured pollution remains unexplained.",
+        " Industrial facilities may contribute to this unexplained portion, particularly during calm conditions when identifying individual sources is difficult."),
       layout_sidebar(sidebar = sidebar(width = 320,
           div(actionButton("rd_p_hite", "Hite reduces by 50%", class = "btn-outline-primary btn-sm mb-1"),
             actionButton("rd_p_ref", "Refinery area reduces by 50%", class = "btn-outline-primary btn-sm mb-1"),
@@ -128,11 +134,18 @@ investigate_ui <- page(
           sliderInput("rd_asph", "Other identified source (asphalt plants): reduction", 0, 100, 0, step = 5, post = "%")),
         plotlyOutput("rd_plot", height = "420px"),
         uiOutput("rd_text"),
-        tableOutput("rd_tab")),
+        tableOutput("rd_tab"),
+        card(card_header(tags$b("Why does a 50% cut in emissions give a much smaller change at some monitors?")), card_body(
+          p("Because the model can only reduce the part of the pollution it has traced to a source. At most monitors that part is small, so halving it changes the total only slightly.",
+            " A small change here does not mean that cutting industrial emissions would achieve little. It means our current estimates explain only part of what the monitors measure."),
+          p(tags$b("What the gray, unassigned part could include:")),
+          tags$ul(tags$li(tags$b("Still-air hours. "), "Most of the highest readings come when winds are too weak to trace pollution to a source. The model leaves all of that unassigned, even though nearby facilities are the likeliest contributors."),
+            tags$li(tags$b("Background. "), "Hydrogen sulfide present across the region, and the lowest levels the instruments can register."),
+            tags$li(tags$b("Sources we did not model. "), "Sewers, other industrial sites and anything not included as a source."),
+            tags$li(tags$b("Releases the monitors under-sample. "), "Emissions from tall stacks and flares, and short events."),
+            tags$li(tags$b("Model uncertainty. "), "The model is a simplification, and the refinery-area estimate in particular is less certain."))))),
       quote_box(tags$b("Reducing emissions at the largest source may produce substantial improvements in some neighborhoods and relatively modest improvements in others.")),
-      note(tags$b("Read this before drawing conclusions. "), "The gray part of each bar is hydrogen sulfide the model could not assign to a source: regional background,",
-        " sources we did not model, and above all the still-air hours when pollution cannot be traced. Some of it very likely comes from these same facilities,",
-        " so the improvements shown are a lower bound, not a prediction. We keep the gray part visible and do not divide it among the facilities.",
+      note("The improvements shown are a lower bound, not a prediction. We keep the gray part visible and do not divide it among the facilities.",
         " Suncor and Phillips 66 are grouped because the measurements cannot separate them, and the refinery-area estimate is less certain than Hite's and covers near-ground releases only.",
         " Only hydrogen sulfide is shown, because it is the only pollutant with monitor-by-monitor model results.",
         " The tool assumes concentrations fall in proportion to emissions. CM3, CM4 and CM5 used the original low-cost sensors, which read less reliably.")),
@@ -146,7 +159,7 @@ investigate_ui <- page(
         div(class = "mt-2", tags$canvas(id = "mb_canvas", width = 900, height = 300, style = "width: 100%; border: 1px solid #ccc; border-radius: 4px;"),
           tags$canvas(id = "mb_trace", width = 900, height = 170, style = "width: 100%; margin-top: 6px;"),
           rng("mb_thr", "Detection threshold:", 0.5, 4, 1.5, 0.1, "mb_thr_l")),
-        div(class = "mt-2", id = "mb_table")),
+        div(class = "mt-2", div(id = "mb_table"), div(id = "mb_take", class = "alert alert-warning py-2 mt-2", style = "max-width: 1000px;"))),
       tech("Reveal: what our research found for the real surveys",
         p(badge("model"), " We repeated the peak-based method on simulated surveys along the vehicles' actual routes, with a known emission rate."),
         stat_table(c("Simulated source", "Overestimation with the peak-based method studied"), list(
@@ -201,6 +214,15 @@ investigate_server <- function(input, output, session) {
       layout(shapes = list(list(type = "rect", x0 = hrs[1] - 0.5, x1 = hrs[2] - 0.5, y0 = 0, y1 = 1, yref = "paper", fillcolor = "#2c7fb8", opacity = 0.12, line = list(width = 0))),
         xaxis = list(title = "Hour of day (local standard time)", tickvals = seq(0, 21, 3), ticktext = lab(seq(0, 21, 3))),
         yaxis = list(title = "Hydrogen sulfide (parts per billion)"), legend = list(orientation = "h", y = 1.12), margin = list(t = 30)) |> config(displayModeBar = FALSE) })
+  output$mx_take <- renderUI({ d <- mx_camp(); if (!any(d$inc)) return(NULL); hrs <- input$mx_hours
+    e <- d[!is.na(ep), .(enc = any(inc)), by = ep]; ne <- nrow(e); m_in <- mean(d[inc == TRUE]$v); m_all <- mean(d$v); nd <- uniqueN(d[inc == TRUE]$day)
+    lab <- function(h) if (h == 24 || h == 0) "midnight" else if (h == 12) "noon" else sprintf("%d %s", ifelse(h %% 12 == 0, 12, h %% 12), ifelse(h < 12, "am", "pm"))
+    msg <- if (!ne) "There were no episodes above 10 parts per billion at this monitor in this period, so any schedule looks the same. Try the monitor nearest Hite."
+      else if (mean(e$enc) > 0.999) sprintf("This campaign caught every one of the %d episodes. Only monitoring that covers the nights sees the full picture.", ne)
+      else sprintf("Monitoring from %s to %s on %d days would have caught %d of %d elevated episodes and reported an average %s the true one. %s",
+        lab(hrs[1]), lab(hrs[2]), nd, sum(e$enc), ne, if (m_in < m_all) sprintf("%.0f%% below", 100 * (1 - m_in / m_all)) else sprintf("%.0f%% above", 100 * (m_in / m_all - 1)),
+        if (mean(e$enc) < 0.25) "Someone reading only this campaign's report would conclude the air was much cleaner than it was." else if (mean(e$enc) < 0.75) "A sizable share of episodes still fell outside the campaign." else "This schedule covers most of the hours when episodes happen.")
+    div(class = "alert alert-warning py-2 mt-2", tags$b("What your choices show: "), msg) })
   observeEvent(input$mx_p_day, { updateSliderInput(session, "mx_hours", value = c(7, 17)); updateSelectInput(session, "mx_days", selected = "wk") })
   observeEvent(input$mx_p_eve, { updateSliderInput(session, "mx_hours", value = c(17, 24)); updateSelectInput(session, "mx_days", selected = "all") })
   observeEvent(input$mx_p_all, { updateSliderInput(session, "mx_hours", value = c(0, 24)); updateSelectInput(session, "mx_days", selected = "all"); updateSelectInput(session, "mx_n", selected = "0") })
@@ -241,7 +263,9 @@ investigate_server <- function(input, output, session) {
   output$fs_plausible <- renderUI({ sc <- FS[[input$fs_scn]]; req(sc); ok <- sc$ev[[fs_round()]][[3]]
     div(class = "mb-2", tags$b("Still plausible after this evidence: "), lapply(ALLS, function(a)
       span(class = paste("badge me-1", if (a %in% ok) "bg-warning text-dark" else "bg-light text-muted"), style = if (a %in% ok) NULL else "text-decoration: line-through;", a)),
-      if (fs_round() < 5) div(class = "small text-muted mt-1", sprintf("Evidence revealed: %d of 5. Choose an answer on the left, then reveal the next piece.", fs_round()))) })
+      if (fs_round() < 5) div(class = "small text-muted mt-1", sprintf("Evidence revealed: %d of 5. Choose an answer on the left, then reveal the next piece.", fs_round())),
+      div(class = "alert alert-warning py-2 mt-2", tags$b("What the evidence shows so far: "), if (length(ok) == length(ALLS)) "Nothing has been ruled out. A high reading alone says nothing about where it came from."
+        else if (length(ok) == 1) sprintf("Only one explanation is left: %s.", ok) else sprintf("%d of %d explanations are still possible. Each new kind of evidence narrows the list.", length(ok), length(ALLS)))) })
   output$fs_answer <- renderUI({ req(fs_done()); sc <- FS[[input$fs_scn]]; h <- fs_hist(); last <- if (length(h)) h[length(h)] else "no answer"
     div(class = "alert alert-info", p(tags$b(paste0("Answer: ", sc$answer, ". ")), if (identical(last, sc$answer)) "You had it." else sprintf("Your last answer was: %s.", last)), p(sc$why),
       if (length(h) > 1) p(class = "small mb-0", "Your answers by round: ", paste0(paste(sprintf("%d) %s", seq_along(h), ifelse(is.na(h), "no answer", h)), collapse = "; "), "."))) })
@@ -261,9 +285,10 @@ investigate_server <- function(input, output, session) {
       layout(barmode = "stack", xaxis = list(title = "Average hydrogen sulfide, 2025 (parts per billion)"), yaxis = list(title = ""), legend = list(orientation = "h", y = 1.15),
         margin = list(t = 30)) |> config(displayModeBar = FALSE) })
   output$rd_text <- renderUI({ d <- rd_dat(); d[, ch := 100 * (after / obs - 1)]; b <- d[which.min(ch)]; w <- d[which.max(ch)]
-    if (all(abs(d$ch) < 0.05)) return(p(class = "small", "Move a slider or press a button to see what changes. The black marks show today's measured averages."))
-    p(class = "small", sprintf("Largest improvement: %s, where the average falls by %.1f%%. Smallest: %s, %.1f%%. Across these monitors, between %.0f%% and %.0f%% of today's average is in the gray part that the model cannot assign.",
-      b$site, -b$ch, w$site, -w$ch, 100 * min(d$rest / d$obs), 100 * max(d$rest / d$obs))) })
+    msg <- if (all(abs(d$ch) < 0.05)) "Move a slider or press a button to see what changes. The black marks show today's measured averages."
+      else sprintf("With these reductions the largest improvement is at %s, where the average falls by %.1f%%, and the smallest at %s, %.1f%%. Between %.0f%% and %.0f%% of today's average at these monitors is in the gray part the model cannot yet assign to a source, so these figures are the least improvement to expect, not the most.",
+        b$site, -b$ch, w$site, -w$ch, 100 * min(d$rest / d$obs), 100 * max(d$rest / d$obs))
+    div(class = "alert alert-warning py-2 mt-2", tags$b("What your choices show: "), msg) })
   output$rd_tab <- renderTable({ d <- rd_dat()
     d[, .(Monitor = site, `Measured average (ppb)` = sprintf("%.2f", obs), `After the reductions (ppb)` = sprintf("%.2f", after), Change = sprintf("%.1f%%", 100 * (after / obs - 1)),
       `Share the model cannot assign` = sprintf("%.0f%%", 100 * rest / obs))] }, width = "100%")

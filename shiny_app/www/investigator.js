@@ -60,6 +60,12 @@
       $('dn_b_emis').style.width = Math.min(100, E * 50) + '%';
       $('dn_b_air').style.width = Math.min(100, depth / 15) + '%';
       $('dn_b_conc').style.width = Math.min(100, conc / 30 * 100) + '%';
+      var c = conc >= 10 ? Math.round(conc) : conc.toFixed(1), msg;
+      if (Math.abs(E - 1) < 0.03) msg = conc > 1.5 ? 'At ' + hourLabel(h) + ' the facility is emitting exactly as much as in mid-afternoon, yet the monitor reads about ' + c + ' times more, because the same pollution is mixed into only about ' + Math.round(depth / 10) * 10 + ' m of air.'
+        : 'At ' + hourLabel(h) + ' the air is well mixed, so the same emissions are spread through about ' + Math.round(depth / 10) * 10 + ' m of air and the monitor reads little.';
+      else if (conc > 1.5 && E < 1) msg = 'Emissions are down to ' + Math.round(E * 100) + '% of the usual rate, yet the monitor still reads about ' + c + ' times the mid-afternoon level. The shallow layer matters more than the cut.';
+      else msg = 'With emissions at ' + Math.round(E * 100) + '% and about ' + Math.round(depth / 10) * 10 + ' m of air to mix into, the monitor reads about ' + c + ' times the mid-afternoon level. Both the amount released and the air available decide what people breathe.';
+      $('dn_take').innerHTML = '<b>What your choices show: </b>' + msg;
     }
     function tick(t) {
       if (playing && visible(cv) && t - last > 120) { last = t; var s = $('dn_hour'); s.value = (parseFloat(s.value) + 0.25) % 24; draw(); }
@@ -160,6 +166,12 @@
           : 'Low. The monitor sees a mixture, and concentration alone cannot separate the sources.';
         txt = '<b>At ' + m.name + ':</b> ' + parts2 + '.<br><b>Could the source be identified?</b> ' + conf; }
       $('pl_readout').innerHTML = txt;
+      var hit = monitors.filter(function (q) { return q.c.hite + q.c.suncor + q.c.p66 >= 0.4; }).length, t2;
+      if (s.u < 0.8) t2 = 'In still air the pollution stays near the facilities and drifts in changing directions. ' + hit + ' of ' + monitors.length + ' monitors read something, but none can point to a source.';
+      else if (s.elevated && s.rate.suncor > 0) t2 = 'The tall-stack release (faint dots) travels above the ground before mixing down' + (s.night ? ', and at night it can pass over nearby monitors entirely.' : '. In daytime it reaches the ground sooner.') + ' ' + hit + ' of ' + monitors.length + ' monitors read something.';
+      else if (hit === 0) t2 = 'With the wind ' + $('pl_dir_l').textContent + ', the plumes pass between the monitors and none of them reads anything. Emissions can go unrecorded simply because of where the monitors stand.';
+      else t2 = (s.night ? 'At night the plumes stay narrow and concentrated near the ground. ' : 'By day the plumes spread and dilute quickly. ') + hit + ' of ' + monitors.length + ' monitors read something at ' + s.u.toFixed(1) + ' m/s' + (s.u >= 4 ? ', and each reading points clearly back upwind.' : '.');
+      $('pl_take').innerHTML = '<b>What your choices show: </b>' + t2;
     }
     var frame = 0;
     function loop() { if (visible(cv)) { var s = step(); draw(s); if (frame++ % 6 === 0) { panel(s); labels(); } } requestAnimationFrame(loop); }
@@ -221,13 +233,17 @@
       return '<tr><td>' + label + '<div class="small text-muted">' + note + '</div></td><td style="text-align:right">' + (ok ? q.toFixed(0) : 'n/a') +
         '</td><td style="text-align:right;color:' + col + '"><b>' + (ok ? (r >= 10 ? r.toFixed(0) : r.toFixed(1)) + ' times' : 'n/a') + '</b></td></tr>'; }
     function table() { var r = results();
-      if (!r.n) { $('mb_table').innerHTML = '<p class="small text-muted">Press a button to send the survey vehicle across the plume.</p>'; return; }
+      if (!r.n) { $('mb_table').innerHTML = '<p class="small text-muted">Press a button to send the survey vehicle across the plume.</p>'; $('mb_take').innerHTML = '<b>What your choices show: </b>Nothing yet. Send the vehicle across the plume.'; return; }
       $('mb_table').innerHTML = '<p class="small mb-1">' + r.n + ' drives so far; a plume was detected on ' + r.det + '. True emission rate: <b>' + TRUE_Q + '</b> tons a year.</p>' +
         '<table class="table table-sm"><thead><tr><th>How the rate is estimated</th><th style="text-align:right">Estimate</th><th style="text-align:right">Compared with the truth</th></tr></thead><tbody>' +
         row('Use only the highest reading', r.peak, 'The single highest value from all drives, treated as typical.') +
         row('Use readings above the detection threshold', r.above, 'Average of the elevated readings, on drives where a plume was detected.') +
         row('Average across the whole crossing, detected plumes only', r.det_int, 'Uses every reading on the road, but drops drives with no clear plume.') +
-        row('Average across the whole crossing, every drive', r.all, 'Keeps the drives where little or nothing was found.') + '</tbody></table>'; }
+        row('Average across the whole crossing, every drive', r.all, 'Keeps the drives where little or nothing was found.') + '</tbody></table>';
+      var f = function (v) { return v >= 10 ? v.toFixed(0) : v.toFixed(1); };
+      $('mb_take').innerHTML = '<b>What your choices show: </b>' + (r.n < 5 ? 'After ' + r.n + (r.n === 1 ? ' drive' : ' drives') + ' every method is unreliable. Drive more times to see the methods separate.'
+        : 'After ' + r.n + ' drives, the highest single reading gives ' + f(r.peak) + ' times the true rate, while averaging every crossing gives ' + f(r.all) + ' times. ' +
+          (r.det < r.n ? 'A plume was clearly detected on only ' + r.det + ' drives; leaving out the other ' + (r.n - r.det) + ' pushes the estimate up.' : 'Raise the detection threshold to see what happens when weak plumes are left out.')); }
     function draw(frac) { var P = cur || shown;
       ctx.fillStyle = '#f3f1ea'; ctx.fillRect(0, 0, W, H);
       var sx = 70, sy = H / 2, rx = W - 150, k = (H / 2 - 20) / HALF;
