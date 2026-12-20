@@ -166,7 +166,7 @@ for (nm in names(PER)) {
   png_open(sprintf("polarfreq_h2s_regional_wind_%s.png", nm), 14, 10); polarFreq(d, pollutant = "h2s", statistic = "weighted.mean", type = "site", main = sprintf("H2S contribution (weighted mean), %s", PER_LAB[[nm]])); dev.off()
   png_open(sprintf("polarannulus_h2s_hour_%s.png", nm), 14, 10); polarAnnulus(d, pollutant = "h2s", period = "hour", type = "site", main = sprintf("H2S by hour of day and wind direction, %s", PER_LAB[[nm]])); dev.off()
   ds <- as.data.frame(H[date >= as.POSIXct(PER[[nm]][1], tz = "GMT") & date < as.POSIXct(PER[[nm]][2], tz = "GMT") & is.finite(h2s) & is.finite(ws_site), .(date, site = factor(site, SITE_LIST), h2s, ws = ws_site, wd = wd_site)])
-  png_open(sprintf("polarplot_h2s_site_wind_%s.png", nm), 14, 10); polarPlot(ds, pollutant = "h2s", type = "site", main = sprintf("H2S mean, each site's own wind (sensitivity), %s", PER_LAB[[nm]])); dev.off()
+  png_open(sprintf("polarplot_h2s_site_wind_%s.png", nm), 14, 10); polarPlot(ds, pollutant = "h2s", type = "site", main = sprintf("H2S mean, each site's own wind as recorded, vanes NOT corrected (CM2 reads 70-90 deg off from Feb 2025; wind_qa_vs_den.csv), %s", PER_LAB[[nm]])); dev.off()
 }
 db <- as.data.frame(BH[is.finite(h2s) & is.finite(ws), .(date, h2s, ws, wd)])
 png_open("polar_birch_h2s.png", 15, 5); par(mfrow = c(1, 3))

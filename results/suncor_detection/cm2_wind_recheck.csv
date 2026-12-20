@@ -1,0 +1,41 @@
+wind,step,item,value,lo,hi,compare_p90,clears
+recorded,05 CM2 rate,benz t/yr,0.163,0.121,0.213,0.428,FALSE
+recorded,05 CM2 rate,co t/yr,105,85.8,128,166,FALSE
+recorded,05 CM2 rate,ebz t/yr,0.184,0.148,0.231,0.605,FALSE
+recorded,05 CM2 rate,h2s t/yr,5.56,4.77,6.51,2.33,TRUE
+recorded,05 CM2 rate,no2 t/yr,9.22,7.94,10.4,13.2,FALSE
+recorded,05 CM2 rate,so2 t/yr,0.171,0.13,0.222,0.373,FALSE
+recorded,05 CM2 rate,tol t/yr,0.259,0.217,0.308,0.65,FALSE
+recorded,05 CM2 rate,xyl t/yr,0.532,0.453,0.619,1.34,FALSE
+recorded,18 sulfur events,Suncor NE dH2S ppb,-0.16,-0.69,0.32,,FALSE
+recorded,18 sulfur events,Suncor NE dSO2 ppb,-0.2,-0.43,0.02,,FALSE
+recorded,18 sulfur events,"Suncor NE, flare events only dH2S ppb",-0.18,-1.07,0.47,,FALSE
+recorded,18 sulfur events,"Suncor NE, flare events only dSO2 ppb",-0.27,-0.54,-0.01,,FALSE
+recorded,13 canisters,butane rank correlation with the Suncor footprint,0.24,,,,TRUE
+recorded,13 canisters,isobutane rank correlation with the Suncor footprint,0.26,,,,TRUE
+recorded,13 canisters,isopentane rank correlation with the Suncor footprint,0.28,,,,TRUE
+recorded,13 canisters,n-pentane rank correlation with the Suncor footprint,0.24,,,,TRUE
+recorded,13 canisters,propane rank correlation with the Suncor footprint,0.24,,,,TRUE
+recorded,13 canisters,ethane rank correlation with the Suncor footprint,0.1,,,,FALSE
+recorded,13 canisters,benzene rank correlation with the Suncor footprint,0.24,,,,TRUE
+recorded,13 canisters,toluene rank correlation with the Suncor footprint,0.28,,,,TRUE
+corrected,05 CM2 rate,benz t/yr,0.314,0.238,0.39,0.289,FALSE
+corrected,05 CM2 rate,co t/yr,97.2,74.8,124,149,FALSE
+corrected,05 CM2 rate,ebz t/yr,0.363,0.262,0.489,0.335,FALSE
+corrected,05 CM2 rate,h2s t/yr,2.18,1.81,2.63,3.46,FALSE
+corrected,05 CM2 rate,no2 t/yr,8.17,6.53,9.63,11.5,FALSE
+corrected,05 CM2 rate,so2 t/yr,0.265,0.177,0.378,0.164,TRUE
+corrected,05 CM2 rate,tol t/yr,0.427,0.339,0.536,0.383,FALSE
+corrected,05 CM2 rate,xyl t/yr,0.865,0.664,1.1,0.817,FALSE
+corrected,18 sulfur events,Suncor NE dH2S ppb,0.1,-0.23,0.45,,FALSE
+corrected,18 sulfur events,Suncor NE dSO2 ppb,-0.08,-0.29,0.13,,FALSE
+corrected,18 sulfur events,"Suncor NE, flare events only dH2S ppb",0.2,-0.17,0.61,,FALSE
+corrected,18 sulfur events,"Suncor NE, flare events only dSO2 ppb",-0.13,-0.39,0.1,,FALSE
+corrected,13 canisters,butane rank correlation with the Suncor footprint,0.22,,,,TRUE
+corrected,13 canisters,isobutane rank correlation with the Suncor footprint,0.26,,,,TRUE
+corrected,13 canisters,isopentane rank correlation with the Suncor footprint,0.26,,,,TRUE
+corrected,13 canisters,n-pentane rank correlation with the Suncor footprint,0.23,,,,TRUE
+corrected,13 canisters,propane rank correlation with the Suncor footprint,0.24,,,,TRUE
+corrected,13 canisters,ethane rank correlation with the Suncor footprint,0.11,,,,FALSE
+corrected,13 canisters,benzene rank correlation with the Suncor footprint,0.2,,,,TRUE
+corrected,13 canisters,toluene rank correlation with the Suncor footprint,0.27,,,,TRUE
