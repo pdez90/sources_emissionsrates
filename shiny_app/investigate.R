@@ -169,7 +169,8 @@ investigate_ui <- page(
             actionButton("rd_p_both", "Both reduce by 50%", class = "btn-outline-primary btn-sm mb-1"),
             actionButton("rd_p_zero", "Start over", class = "btn-outline-secondary btn-sm mb-1")),
           sliderInput("rd_hite", "Hite wastewater treatment: reduction", 0, 100, 0, step = 5, post = "%"),
-          sliderInput("rd_ref", "Suncor and Phillips 66 area, near-ground: reduction", 0, 100, 0, step = 5, post = "%"),
+          sliderInput("rd_ref", "Suncor and Phillips 66 area, near-ground: reduction (uncertain, see note)", 0, 100, 0, step = 5, post = "%"),
+          div(class = "alert alert-warning small py-2", tags$b("The refinery figure is uncertain. "), "We cannot yet reliably say how much hydrogen sulfide the refinery releases. Our model produced similar estimates at locations where no major hydrogen sulfide source is known to exist. The refinery slider is kept so you can explore it, but the size of any improvement from reducing refinery emissions remains uncertain. It does not mean that the refinery releases no hydrogen sulfide."),
           sliderInput("rd_asph", "Other identified source (asphalt plants): reduction", 0, 100, 0, step = 5, post = "%")),
         plotlyOutput("rd_plot", height = "420px"),
         uiOutput("rd_text"),
@@ -344,6 +345,7 @@ investigate_server <- function(input, output, session) {
     msg <- if (all(abs(d$ch) < 0.05)) "Move a slider or press a button to see what changes. The black marks show today's measured averages."
       else sprintf("With these reductions the largest improvement is at %s, where the average falls by %.1f%%, and the smallest at %s, %.1f%%. Between %.0f%% and %.0f%% of today's average at these monitors is in the gray part the model cannot yet assign to a source, so these figures are the least improvement to expect, not the most.",
         b$site, -b$ch, w$site, -w$ch, 100 * min(d$rest / d$obs), 100 * max(d$rest / d$obs))
+    if (input$rd_ref > 0) msg <- paste(msg, "The part of this change that comes from the refinery slider is uncertain, because the network cannot yet reliably determine how much hydrogen sulfide the refinery releases.")
     div(class = "alert alert-warning py-2 mt-2", tags$b("What your choices show: "), msg) })
   output$rd_tab <- renderTable({ d <- rd_dat()
     d[, .(Monitor = site, `Measured average (ppb)` = sprintf("%.2f", obs), `After the reductions (ppb)` = sprintf("%.2f", after), Change = sprintf("%.1f%%", 100 * (after / obs - 1)),
