@@ -37,6 +37,7 @@ gmt_label <- function(tnum) .POSIXct(tnum - 7*3600, tz = "GMT")      # MST wall 
 png_open <- function(f, w = 12, h = 8) png(file.path(OUT, f), width = w, height = h, units = "in", res = 200)
 CHANGES <- as.POSIXct(c("2023-10-01", "2025-01-01", "2025-03-13", "2025-04-02"), tz = "GMT")
 
+set.seed(129)   # timeVariation bootstraps its confidence intervals
 # ---------------- hourly CCND H2S, segment labels, winds ----------------
 P <- apply_conc_exclusions(load_panel()); W <- regional_wind(P, P$t)
 hb <- floor((as.numeric(P$t) - 1)/3600)*3600                       # hour beginning (5-min stamps are interval ends)
