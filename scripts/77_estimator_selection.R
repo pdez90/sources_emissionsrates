@@ -75,7 +75,8 @@ EL_real <- enh_list(A$real); real <- methods_q(A$real, A$FP, EL = EL_real); prin
 BOOT <- rbindlist(lapply(names(EL_real), function(k) { r <- rq(EL_real[[k]], A$FP); b <- boot_site_median(r$daily, 500, 77)
   data.table(method = k, Q = real[[k]], boot_lo = b[1], boot_hi = b[3]) }))
 udays <- sort(unique(A$day[base])); set.seed(77)
-gb <- unlist(parallel::mclapply(1:40, function(i) gam_fit(A$real, A$FP, days = sample(udays, length(udays), TRUE)), mc.cores = CORES))
+DS <- lapply(1:40, function(i) sample(udays, length(udays), TRUE))   # drawn here, not in the workers, so the interval repeats
+gb <- unlist(parallel::mclapply(DS, function(d) gam_fit(A$real, A$FP, days = d), mc.cores = CORES))
 BOOT <- rbind(BOOT, data.table(method = "gam", Q = real[["gam"]], boot_lo = quantile(gb, 0.025, na.rm = TRUE, names = FALSE), boot_hi = quantile(gb, 0.975, na.rm = TRUE, names = FALSE)))
 BOOT[, rel_width := (boot_hi - boot_lo)/abs(Q)]
 
