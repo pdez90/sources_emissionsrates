@@ -34,8 +34,8 @@ TPTS <- PTS; TPTS$SunF <- thin(F3, 4); TPTS$Drains <- thin(PTS$Drains, 4); stopi
 # footprint with changed plume spread (equals fp_table when sy = sz = 1 and neutral = FALSE)
 fpm <- function(rec, U, V, hr, pts, sy = 1, sz = 1, neutral = FALSE, zr = 3, umin = 0.5) { n <- sqrt(U^2 + V^2); sp <- pmax(n, umin); wf <- wind_from(U, V); cls <- stab(sp, hr); if (neutral) cls[cls == 4] <- 3; out <- numeric(length(U))
   for (k in seq_len(nrow(pts))) { bd <- bearing(rec, c(pts$lat[k], pts$lon[k])); H <- if (is.na(pts$H[k])) pts$hs[k] + briggs_dh(n, cls, pts$d[k], pts$Ts[k], pts$vs[k]) else pts$H[k]
-    dth <- angdiff(wf, bd["bearing"])*pi/180; xd <- bd["dist"]*cos(dth); yd <- bd["dist"]*sin(dth); xd[xd <= 10] <- NA; g <- sig(xd, cls); a <- g$sy*sy; b <- g$sz*sz
-    cc <- pts$w[k]/(2*pi*sp*a*b)*exp(-yd^2/(2*a^2))*(exp(-(zr - H)^2/(2*b^2)) + exp(-(zr + H)^2/(2*b^2))); cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3 }
+    dth <- (wf - bd[["bearing"]])*pi/180; xd <- bd[["dist"]]*cos(dth); i <- which(xd > 10); yd <- bd[["dist"]]*sin(dth[i]); g <- sig(xd[i], cls[i]); a <- g$sy*sy; b <- g$sz*sz; if (length(H) > 1) H <- H[i]   # upwind steps add nothing
+    out[i] <- out[i] + pts$w[k]/(2*pi*sp[i]*a*b)*exp(-yd^2/(2*a^2))*(exp(-(zr - H)^2/(2*b^2)) + exp(-(zr + H)^2/(2*b^2)))*1e6*PPB_PER_UGM3 }
   out[!is.finite(U) | !is.finite(V)] <- NA; out }
 all_fp <- function(U, V, L, ...) setNames(lapply(names(L), function(g) sapply(S, function(s) fpm(SITES[[s]], U, V, A$hr, L[[g]], ...))), names(L))     # group -> time x site
 FE <- setNames(parallel::mclapply(names(PTS), function(g) all_fp(A$U, A$V, PTS[g])[[1]], mc.cores = CORES), names(PTS)); z <- fp_table(SITES$CM2, A$U, A$V, A$hr, PTS$SunF); stopifnot(max(abs(z - FE$SunF[, "CM2"]), na.rm = TRUE) < 1e-9)
@@ -44,13 +44,23 @@ fset <- function(v) setNames(lapply(S, function(s) lapply(v, function(g) FE[[g]]
 FPr <- list(point = fset(c(Hite = "Hite", Suncor = "SunP", Asphalt = "Asphalt")), fence = fset(c(Hite = "Hite", Suncor = "SunF", Asphalt = "Asphalt")), mix = fset(c(Hite = "Hite", Suncor = "Mix", Asphalt = "Asphalt")))
 FPj <- list(point = fset(c(Hite = "Hite", Suncor = "SunP", P66 = "P66", Asphalt = "Asphalt", Diffuse = "Diffuse")), fence = fset(c(Hite = "Hite", Suncor = "SunF", P66 = "P66", Asphalt = "Asphalt", Diffuse = "Diffuse")),
   parts = fset(c(Hite = "Hite", Tanks = "Tanks", Drains = "Drains", Stack = "Stack", P66 = "P66", Asphalt = "Asphalt", Diffuse = "Diffuse")))
-# ---- estimates from one enhancement matrix ----
-est <- function(enh, boot = FALSE, mix = FALSE) { o <- list(); rr <- function(FP, tg, nm) { r <- ratio_by_site(enh, FP, tg, TRANS, A$day, A$t, site_mask = A$site_mask); o[[paste0(nm, "_", tg)]] <<- if (length(r$q)) median(r$q) else NA_real_; if (tg == "Suncor") { o[[paste0(nm, "_cm2")]] <<- if ("CM2" %in% names(r$q)) r$q[["CM2"]] else NA_real_
-      if (boot) o[[paste0(nm, "_lo")]] <<- boot_site_median(r$daily, nb = 200)[1] } }
-  for (g in c("point", "fence", if (mix) "mix")) { rr(FPr[[g]], "Suncor", g); rr(FPr[[g]], "Hite", g) }
-  for (g in c("point", "fence", if (mix) "parts")) { f <- tryCatch(binned_nnls(enh, FPj[[g]], TRANS, WFA, spA, A$hr, A$t, site_mask = A$site_mask), error = function(e) NULL); if (!is.null(f)) o[paste0("joint_", g, "_", names(f))] <- as.list(f) }
+GA <- osse_gain(S, A$t); colnames(GA) <- S; TN <- as.numeric(A$t); site_gain <- function(site, t, scheme = GAIN_SCHEME) unname(GA[match(as.numeric(t), TN), site])   # same values as R/config.R, looked up (its date search is slow)
+
+# ---- estimates from one enhancement matrix ---- (ratio_by_site and binned_nnls of R/invert.R with the unchanging parts worked out once; checked equal below)
+pre_ratio <- function(FP, tg) setNames(lapply(S, function(s) { q <- target_split(FP[[s]], tg); m <- TRANS & q$oth < 0.3*q$pt & q$pt > 0.05; if (!is.null(A$site_mask[[s]])) m <- m & A$site_mask[[s]]; i <- which(m); list(i = i, p = q$pt[i], g = GA[i, s], d = A$day[i]) }), S)
+fast_ratio <- function(enh, PR) { q <- c(); daily <- list(); for (s in S) { r <- PR[[s]]; x <- enh[r$i, s]/r$g; k <- is.finite(x); if (sum(k) < 20) next; q[s] <- sum(x[k])/sum(r$p[k])*TPY_PER_GS; daily[[s]] <- list(x = x[k], p = r$p[k], d = r$d[k]) }; list(q = q, daily = daily) }
+daily_dt <- function(r) lapply(r$daily, function(z) as.data.table(z)[, .(o = sum(x), p = sum(p)), by = d])
+NB_ <- (WFA %/% 10)*10 + findInterval(spA, c(1.5, 3))*2 + as.integer(A$hr < 7 | A$hr >= 19)
+pre_nnls <- function(FP) setNames(lapply(S, function(s) { m <- TRANS & is.finite(FP[[s]]$Hite); if (!is.null(A$site_mask[[s]])) m <- m & A$site_mask[[s]]; i <- which(m); list(i = i, b = NB_[i], g = GA[i, s], F = do.call(cbind, lapply(FP[[s]], `[`, i))) }), S)
+fast_nnls <- function(enh, PN) { G <- do.call(rbind, lapply(S, function(s) { r <- PN[[s]]; x <- enh[r$i, s]/r$g; k <- is.finite(x); if (!any(k)) return(NULL); rowsum(cbind(c = 1, o = x[k], r$F[k, , drop = FALSE]), r$b[k]) })); G <- G[G[, 1] >= 12, , drop = FALSE]; w <- 1/sqrt(G[, 1]); f <- nnls::nnls(G[, -(1:2), drop = FALSE]*w, G[, 2]*w); setNames(f$x*TPY_PER_GS, colnames(G)[-(1:2)]) }
+PRr <- lapply(FPr, function(f) list(Suncor = pre_ratio(f, "Suncor"), Hite = pre_ratio(f, "Hite"))); PRj <- lapply(FPj, pre_nnls)
+local({ e <- enhancement(A$real); for (g in names(FPr)) for (tg in c("Suncor", "Hite")) { a <- ratio_by_site(e, FPr[[g]], tg, TRANS, A$day, A$t, site_mask = A$site_mask); b <- fast_ratio(e, PRr[[g]][[tg]]); stopifnot(isTRUE(all.equal(a$q, b$q))); if (g == "point") stopifnot(isTRUE(all.equal(boot_site_median(a$daily, 50), boot_site_median(daily_dt(b), 50)))) }
+  for (g in names(FPj)) stopifnot(isTRUE(all.equal(binned_nnls(e, FPj[[g]], TRANS, WFA, spA, A$hr, A$t, site_mask = A$site_mask), fast_nnls(e, PRj[[g]]), tolerance = 1e-6))); cat("fast estimators equal the repo's\n") })
+est <- function(enh, boot = FALSE, mix = FALSE) { o <- list()
+  for (g in c("point", "fence", if (mix) "mix")) { r <- fast_ratio(enh, PRr[[g]]$Suncor); o[[paste0(g, "_Suncor")]] <- if (length(r$q)) median(r$q) else NA_real_; o[[paste0(g, "_cm2")]] <- if ("CM2" %in% names(r$q)) r$q[["CM2"]] else NA_real_; if (boot) o[[paste0(g, "_lo")]] <- boot_site_median(daily_dt(r), nb = 200)[1]; o[[paste0(g, "_Hite")]] <- median(fast_ratio(enh, PRr[[g]]$Hite)$q) }
+  for (g in c("point", "fence", if (mix) "parts")) { f <- fast_nnls(enh, PRj[[g]]); o[paste0("joint_", g, "_", names(f))] <- as.list(f) }
   data.table(stat = names(o), value = as.numeric(unlist(o))) }
-GA <- osse_gain(S, A$t); REALX <- A$real; REALX[A$t < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA
+REALX <- A$real; REALX[A$t < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA
 SC <- list(A = c(21, 0), B = c(21, 2), C = c(21, 5), D = c(21, 7.7), E = c(21, 10), F = c(21, 15), G = c(21, 20), H = c(5, 20), A15 = c(15, 0), A30 = c(30, 0), X30 = c(21, 30), X40 = c(21, 40))
 run_rep <- function(rep) { t1 <- Sys.time(); rnd <- osse_draw(fr, rep); set.seed(141000 + rep); bias <- rnorm(1, 0, 5); sy <- exp(rnorm(1, 0, 0.2)); sz <- exp(rnorm(1, 0, 0.3)); ne <- runif(1) < 0.5; dsh <- sample(30:335, 1)
   W <- rotate_wind(A$U, A$V, bias + 15*rnd$dirA, exp(OSSE_SPEED_SD*rnd$spdA)); FT <- all_fp(W$U, W$V, TPTS, sy = sy, sz = sz, neutral = ne); B0 <- background(A$t, rnd$slowA); OFF <- matrix(rnd$off[S], NT, length(S), byrow = TRUE)
@@ -63,6 +73,7 @@ run_rep <- function(rep) { t1 <- Sys.time(); rnd <- osse_draw(fr, rep); set.seed
   for (q in c(0, 7.7, 20)) add(est(syn(list(Hite = 21, Asphalt = 9.3, Tanks = q/3, Drains = q/3, Stack = q/3), "model"), mix = TRUE), part = "distributed", scen = sprintf("S%g", q), truth = "parts", bg = "model")
   for (n in c("zero", "Hite", "SunP", "SunF", "P66", "Diffuse", "Asphalt")) add(est(syn(setNames(list(if (n == "Hite") 21 else if (n == "zero") 0 else 10), if (n == "zero") "Hite" else n), "model")), part = "unit", scen = n, truth = n, bg = "model")
   rbindlist(o)[, `:=`(rep = rep, bias = bias, sy = sy, sz = sz, neutral = ne, shift = dsh, seconds = as.numeric(Sys.time() - t1, units = "secs"))] }
+if (nzchar(Sys.getenv("SD_PROF"))) { Rprof("../p141.out"); X <- run_rep(1); Rprof(NULL); print(head(summaryRprof("../p141.out")$by.total, 45)); print(X$seconds[1]); quit() }
 R <- rbindlist(parallel::mclapply(seq(FIRST, length.out = NREP), function(r) tryCatch(run_rep(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
 real <- est(enhancement(A$real), boot = TRUE, mix = TRUE); fwrite(real, file.path(OUT, "real_statistics.csv"))
 num <- names(R)[sapply(R, is.double)]; R[, (num) := lapply(.SD, signif, 5), .SDcols = num]; fwrite(R, file.path(OUT, sprintf("sim_rows_%d.csv.gz", FIRST)))
