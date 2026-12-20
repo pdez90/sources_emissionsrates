@@ -1,4 +1,4 @@
-# "Become an air pollution investigator": six interactive activities. Sourced by app.R after site_pages.R.
+# "Become an air pollution investigator": seven interactive activities. Sourced by app.R after site_pages.R.
 # Every activity carries a label: observed measurements, research model estimates, or illustrative simulation.
 # The two animations are client-side (www/investigator.js); the other two use aggregate results already in site.rds.
 
@@ -26,6 +26,45 @@ INV_GEO <- local({
     centers = list(hite = ctr(hb, 300), suncor = ctr(g$suncor_fence, 350), p66 = ctr(p66, 120)),
     monitors = m[, .(site, lat, lon)]), auto_unbox = TRUE, digits = 6)
 })
+
+
+# "What can satellites see?": results of our own checks of public satellite data over the three facilities (December 2026).
+# w and h are nominal pixel sizes in km; the squares on the chart are drawn to scale but their placement is only an example.
+SAT <- data.table(
+  id = c("s2", "ls", "viirs", "tempo_no2", "trop_so2", "oco", "emit_co2", "tan_co2", "emit_ch4", "tan_ch4", "s2_ch4"),
+  name = c("Sentinel-2: flares (heat)", "Landsat 8 and 9: flares (heat)", "VIIRS: flares at night (heat)", "TEMPO: nitrogen dioxide", "TROPOMI: sulfur dioxide",
+    "OCO-2 and OCO-3: carbon dioxide", "EMIT: carbon dioxide", "Tanager-1: carbon dioxide", "EMIT: methane", "Tanager-1: methane", "Sentinel-2: methane"),
+  w = c(0.02, 0.03, 0.375, 2.4, 3.5, 2, 0.06, 0.03, 0.06, 0.03, 0.02), h = c(0.02, 0.03, 0.375, 4.8, 5.5, 2, 0.06, 0.03, 0.06, 0.03, 0.02),
+  pixel = c("20 meters", "30 meters", "375 meters", "about 11.5 square kilometers", "3.5 by 5.5 kilometers", "about 2 kilometers", "60 meters", "30 meters", "60 meters", "30 meters", "20 meters"),
+  when = c("About 11 am, every few days", "About 11 am, about every 8 days", "About 1:30 am and pm, several passes a night", "Every daylight hour", "About 1:30 pm, daily",
+    "Irregular", "Irregular (on the Space Station)", "Only when pointed at a target", "Irregular (on the Space Station)", "Only when pointed at a target", "About 11 am, every few days"),
+  used = c("701 clear scenes, November 2017 to December 2026", "Clear scenes over the same years", "6,357 clear night passes, 2018 to December 2026",
+    "About 6,000 clear scans on 937 days, August 2023 to December 2026", "1,128 overpasses, April 2018 to November 2026", "The 38 best of 110 overpasses within 30 km",
+    "15 usable scenes", "1 usable scene (25 March 2026)", "11 scenes over the wastewater plant and 10 over the refinery, April 2023 to April 2026", "1 scene (25 March 2026)", "518 overpasses over the wastewater plant"),
+  verdict = c("Seen", "Seen", "Not reliable", "Seen, but cannot say whose", "Not seen", "Not seen", "Not seen", "Not seen", "Not seen", "Not seen", "Not useful"),
+  result = c("At least one of three refinery flares was lit in about half of clear scenes (49%; 22 to 61% depending on how strict the test is).",
+    "Flares were lit in 73% of clear scenes, using a different test from Sentinel-2.",
+    "A heat source appeared on 9% of passes, but with a seasonal pattern shared by unrelated places 16 to 26 km away, so we do not trust it.",
+    "The area around the refinery and the Cherokee power station is a nitrogen dioxide hotspot, near the top 1% of urban Denver. The peak sits about 3.7 km west, near Interstate 25.",
+    "No sulfur dioxide signal. The satellite could only have seen releases of about 6,000 to 15,000 tons a year, roughly 30 times what the refinery reports (about 208 tons).",
+    "The refinery alone was not detected. The refinery and the power station together gave only a weak hint.",
+    "The refinery was not detected. As a check, the Cherokee power station, whose output is known, was detected in only 3 of 13 scenes.",
+    "Neither the refinery nor the power station was detected in the one usable scene.",
+    "No convincing methane plume at the wastewater plant or the refinery. One odd scene was degraded by cloud and is probably not real.",
+    "No methane plume at the wastewater plant or the refinery. The same scene did find two landfill plumes elsewhere.",
+    "Far too insensitive: a release of about 30 metric tons an hour would be needed for an even chance of detection."),
+  limit = c("Tells us a flare is lit or not. It cannot tell how much gas is burned, how much sulfur it holds, or how well it burns. A separate hot spot near Phillips 66 is very likely that terminal's own vapor combustor, not the refinery.",
+    "As for Sentinel-2: on or off only.",
+    "One pixel covers the refinery, the wastewater plant and the fuel terminal together, so it cannot separate them.",
+    "One pixel is larger than the refinery, and the hotspot spreads over the refinery, the power station and busy highways. The pattern drops on weekends much as traffic does. This hotspot must not be attributed to the refinery.",
+    "Not seeing it says nothing about whether the reported figure is right: the report is far below what the satellite can detect.",
+    "The pixels cannot separate the refinery from the power station 1.8 km away.",
+    "A sensor that misses a known power station most of the time cannot give a trustworthy upper limit for the refinery.",
+    "At the refinery's expected output the chance of detection was under half (about 43%).",
+    "In the best case the sensor needed about 1.4 to 1.5 metric tons of methane an hour to see a plume. That is a best case, not a firm limit.",
+    "In the best case the sensor needed about 0.64 metric tons of methane an hour. That is a best case, not a firm limit.",
+    "Sharp pixels do not help if the sensor is not sensitive to the gas."))
+SAT_CH <- setNames(SAT$id, SAT$name)
 
 MX_SITES <- c("CM8 (nearest Hite)" = "CM8", "CM2" = "CM2", "CM10" = "CM10", "CM7" = "CM7", "CM1" = "CM1")
 
@@ -172,7 +211,24 @@ investigate_ui <- page(
       note("Why the methods differ. At any moment a plume is a narrow, wandering ribbon, several times more concentrated than its long-term average, and on some days it is far more diluted than on others.",
         " The highest reading catches the ribbon at its strongest on the least diluted day. Dropping the drives with no clear plume keeps only the strong days.",
         " Averaging across the whole road on every drive, including the drives that found little, recovers the true rate. The numbers here are illustrative; the size of the effect in our research is described on the ",
-        goto("hydrogen sulfide page", "H2S"), " under mobile peaks."))),
+        goto("hydrogen sulfide page", "H2S"), " under mobile peaks.")),
+
+    nav_panel("7. What can satellites see?",
+      p(badge("observed"), " Satellites pass over north Denver every day. Choose one and see how much ground a single measurement covers, and what we found when we checked its public data over these facilities."),
+      layout_columns(col_widths = c(4, 8),
+        div(selectInput("sat_inst", "Choose a satellite and what it looks for", SAT_CH, selected = "tempo_no2"),
+          uiOutput("sat_card")),
+        div(plotlyOutput("sat_plot", height = "440px"),
+          p(class = "small text-muted", "The orange square is one measurement (one pixel), drawn to scale and centered on the refinery as an example. Real pixels fall in a different place on every pass."))),
+      uiOutput("sat_take"),
+      card(card_header(tags$b("Everything we checked")), card_body(
+        stat_table(c("Satellite", "Looks for", "One pixel covers", "What we found"), lapply(seq_len(nrow(SAT)), function(i)
+          c(sub(":.*", "", SAT$name[i]), sub(".*: ", "", SAT$name[i]), SAT$pixel[i], SAT$verdict[i]))),
+        p(class = "small mb-0", "Not checked yet: VIIRS Nightfire (license applied for) and GHGSat (a commercial satellite with no public scenes of Denver that we could find).",
+          " The Carbon Mapper catalog of 13 public methane scenes over the refinery lists no plume at any of the three facilities; one scene needed 355 to 2,135 kilograms an hour for a 90% chance of detection."))),
+      quote_box(tags$b("No satellite measures hydrogen sulfide or benzene, the two pollutants residents here are most exposed to. And when a satellite does not see something, that does not show the facility's reported emissions are right or wrong.")),
+      note("Satellites complement monitors on the ground; they do not replace them. Most pass at about the same time each day, usually around midday, while hydrogen sulfide here is highest at night.",
+        " Data sources: NASA (TEMPO, EMIT, OCO-2 and OCO-3, VIIRS), the European Space Agency and Copernicus (Sentinel-2, TROPOMI), the U.S. Geological Survey (Landsat) and Carbon Mapper (Tanager-1 and its plume catalog)."))),
   if (!is.null(INV_GEO)) tags$script(HTML(sprintf("window.INV_GEO = %s;", INV_GEO))),
   tags$script(src = "investigator.js"),
   p(class = "mt-3", goto("Hydrogen sulfide: why is it highest at night?", "H2S"), " \u00b7 ", goto("What are monitoring systems missing?", "Questions"), " \u00b7 ",
@@ -296,4 +352,38 @@ investigate_server <- function(input, output, session) {
   observeEvent(input$rd_p_ref, { updateSliderInput(session, "rd_hite", value = 0); updateSliderInput(session, "rd_ref", value = 50); updateSliderInput(session, "rd_asph", value = 0) })
   observeEvent(input$rd_p_both, { updateSliderInput(session, "rd_hite", value = 50); updateSliderInput(session, "rd_ref", value = 50); updateSliderInput(session, "rd_asph", value = 0) })
   observeEvent(input$rd_p_zero, { for (i in c("rd_hite", "rd_ref", "rd_asph")) updateSliderInput(session, i, value = 0) })
+  # 7. What can satellites see?
+  sat_geo <- local({ g <- SITE$geo; if (is.null(g)) return(NULL)
+    hb <- g$hite_areas[kind == "plant_boundary"]; hb <- hb[osm_way_id == hb$osm_way_id[1]]
+    pp <- g$p66_sources[source == "P66_TANKS_AREA"]
+    p66 <- if (nrow(pp)) data.table(lon = c(pp$lon_min, pp$lon_min, pp$lon_max, pp$lon_max), lat = c(pp$lat_min, pp$lat_max, pp$lat_max, pp$lat_min)) else NULL
+    sf <- as.data.table(g$suncor_fence); lon0 <- mean(range(sf$lon)); lat0 <- mean(range(sf$lat))
+    km <- function(d, nm) { if (is.null(d) || !nrow(d)) return(NULL); d <- rbind(d[, .(lon, lat)], d[1, .(lon, lat)])
+      data.table(x = (d$lon - lon0) * 111.32 * cos(lat0 * pi / 180), y = (d$lat - lat0) * 110.57, nm = nm) }
+    list(polys = list(km(sf, "Suncor refinery"), km(hb, "Hite wastewater plant"), km(p66, "Phillips 66 terminal")),
+      cher = c((-104.9639 - lon0) * 111.32 * cos(lat0 * pi / 180), (39.8074 - lat0) * 110.57)) })
+  output$sat_plot <- renderPlotly({ req(sat_geo); r <- SAT[id == input$sat_inst]; req(nrow(r) == 1)
+    half <- max(2.6, 0.75 * max(r$w, r$h)); cols <- c("#b2182b", "#2166ac", "#1b7837")
+    p <- plot_ly()
+    for (i in seq_along(sat_geo$polys)) { d <- sat_geo$polys[[i]]; if (is.null(d)) next
+      p <- add_trace(p, data = d, x = ~x, y = ~y, type = "scatter", mode = "lines", fill = "toself", name = d$nm[1], line = list(color = cols[i], width = 1), fillcolor = paste0(cols[i], "55"), hoverinfo = "name") }
+    p <- add_trace(p, x = sat_geo$cher[1], y = sat_geo$cher[2], type = "scatter", mode = "markers+text", text = "Cherokee power station", textposition = "middle left",
+      marker = list(color = "black", size = 8, symbol = "diamond"), name = "Cherokee power station", hoverinfo = "name")
+    px <- data.table(x = c(-1, 1, 1, -1, -1) * r$w / 2, y = c(-1, -1, 1, 1, -1) * r$h / 2)
+    p <- add_trace(p, data = px, x = ~x, y = ~y, type = "scatter", mode = "lines", fill = "toself", name = "One satellite pixel", line = list(color = "#e66101", width = 2), fillcolor = "#e6610133", hoverinfo = "name")
+    if (max(r$w, r$h) < 0.2) p <- add_annotations(p, x = 0, y = 0, text = sprintf("One pixel (%s) is this small", r$pixel), showarrow = TRUE, arrowhead = 2, ax = 60, ay = -50, font = list(color = "#e66101"))
+    layout(p, xaxis = list(title = "Kilometers east of the refinery", range = c(-half, half), zeroline = FALSE),
+      yaxis = list(title = "Kilometers north of the refinery", range = c(-half, half), scaleanchor = "x", zeroline = FALSE),
+      legend = list(orientation = "h", y = -0.2), margin = list(t = 10)) })
+  output$sat_card <- renderUI({ r <- SAT[id == input$sat_inst]; req(nrow(r) == 1)
+    cls <- if (r$verdict == "Seen") "bg-success" else if (grepl("^Seen", r$verdict)) "bg-warning text-dark" else "bg-secondary"
+    card(card_body(p(span(class = paste("badge", cls), r$verdict)),
+      p(tags$b("One pixel covers: "), r$pixel), p(tags$b("Passes over: "), r$when), p(tags$b("Data we checked: "), r$used),
+      p(tags$b("What we found: "), r$result), p(class = "mb-0", tags$b("What it cannot tell us: "), r$limit))) })
+  output$sat_take <- renderUI({ r <- SAT[id == input$sat_inst]; req(nrow(r) == 1); big <- max(r$w, r$h)
+    msg <- if (big >= 2) sprintf("One pixel of this satellite (%s) is larger than the refinery, and also takes in neighbors such as the wastewater plant, the power station or the highways. It can show that an area is polluted, but not which facility is responsible.", r$pixel)
+      else if (big >= 0.3) sprintf("One pixel (%s) covers much of the refinery and reaches its neighbors, so nearby sources blur together.", r$pixel)
+      else if (r$verdict == "Seen") sprintf("With pixels of %s this satellite can pick out a single flare. It sees heat, though, not the gases residents breathe.", r$pixel)
+      else sprintf("The pixels (%s) are sharp enough to pick out a single tank or stack, yet nothing was seen. Sharp pixels are not enough: the release also has to be large enough for the sensor to detect, and the facilities here are below that size or close to it.", r$pixel)
+    div(class = "alert alert-warning py-2 mt-2", tags$b("What your choice shows: "), msg) })
 }

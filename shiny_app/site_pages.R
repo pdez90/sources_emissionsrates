@@ -101,7 +101,7 @@ overview_ui <- page(
         if (is.null(HID1)) "" else sprintf(" Our simulations suggest a single steady source above about %s kilograms an hour would very likely have been seen; the same amount spread across the plant could be missed.", f0(HID1$rate_95pct_chance_kg_hr)),
         " This is a small number of observations and does not show that satellites generally miss wastewater methane."))),
   h3("Become an air pollution investigator"),
-  card(class = "bg-light", card_body(p(tags$b("Try it yourself. "), "Change the weather and watch pollution travel, see why nights are worse, work out which source is responsible, plan your own monitoring campaign",
+  card(class = "bg-light", card_body(p(tags$b("Try it yourself. "), "Change the weather and watch pollution travel, see why nights are worse, work out which source is responsible, plan your own monitoring campaign, see what satellites can and cannot detect",
     " and test what would happen if facilities reduced their emissions."), p(class = "mb-0", goto(tags$b("Open the interactive activities"), "Investigate")))),
   h3("Different facilities, different pollution concerns"),
   stat_table(c("Facility", "What we found", "What remains uncertain"), list(
