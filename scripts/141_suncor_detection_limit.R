@@ -17,7 +17,7 @@
 #   stack that reports most of the H2S, with plume rise). Does a fit with three parts recover the total better than one source? The split is hypothetical.
 # PART 5: joint non-negative fit of Hite, Suncor, Phillips 66, asphalt and a diffuse ground-level term (uniform over the monitored area, standing for sewers).
 #   One facility at a time emits (10 t/yr; Hite 21); the matrix is the fitted rates minus those with every facility at zero, per t/yr emitted.
-# Env: SD_NREP (500), SD_CORES (8), SD_FIRST (1). Outputs: results/suncor_detection/ (sim_rows_<first>.csv.gz; tables from scripts/142).
+# Env: SD_NREP (500), SD_CORES (8), SD_FIRST (1). Outputs: results/suncor_detection/ (sim_rows_<first>.csv.gz; tables from scripts/143).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "osse.R")); source(file.path(REPO, "R", "p66.R")); data.table::setDTthreads(1)
 OUT <- file.path(RESULTS, "suncor_detection"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE); NREP <- as.integer(envpath("SD_NREP", "500")); CORES <- as.integer(envpath("SD_CORES", "8")); FIRST <- as.integer(envpath("SD_FIRST", "1")); T0 <- Sys.time()
