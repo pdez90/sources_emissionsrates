@@ -1,5 +1,5 @@
-# Pages organised by pollutant, facility and question: Overview, Benzene, Methane, Suncor, Metro Water (Hite), Phillips 66,
-# Health benchmarks, Descriptive statistics and Methodological questions. Sourced by app.R after its helpers are defined.
+# Public-facing pages: Overview, the hydrogen sulfide story, Benzene, Methane, Suncor, Metro Water (Hite), Phillips 66, Public notifications,
+# Violations, Health, patterns (openair figures), monitoring gaps and What have we learned. Sourced by app.R after its helpers are defined.
 # Data: site.rds (prep_site.R) and openair_index.rds + www/openair/ (prep_openair.R).
 SITE <- ld("site.rds"); OAI <- ld("openair_index.rds")
 K <- if (is.null(SITE)) list() else SITE$K
@@ -22,8 +22,18 @@ page <- function(...) div(style = "max-width: 1150px;", ...)
 step <- function(n, title, ...) card(card_header(tags$b(sprintf("%s. %s", n, title))), card_body(...))
 fact <- function(value, label, sub = NULL) value_box(title = label, value = value, if (!is.null(sub)) p(sub), theme = "light")
 ul <- function(...) tags$ul(lapply(list(...), tags$li))
-WORKING <- note("Working results for manuscripts in preparation, not final values. Numbers on these pages are read from the analysis",
-  " outputs (", if (!is.null(SITE)) SITE$numbers_built else "n/a", ").")
+UPDATED <- if (!is.null(SITE$built)) gsub(" +", " ", format(SITE$built, "%B %e, %Y", tz = "America/Denver")) else NULL
+WORKING <- div(class = "text-muted small border-top pt-2 mt-4", tags$b("About this research. "),
+  "This website presents preliminary findings from an ongoing University of Colorado Denver study. Results may change as",
+  " additional measurements and analyses become available.", if (!is.null(UPDATED)) paste0(" Last updated ", UPDATED, "."))
+# expandable section for technical detail; a short lead paragraph; the three-line guide under a figure
+tech <- function(title, ...) accordion(open = FALSE, class = "mb-3", accordion_panel(title, ...))
+finding <- function(value, label, sub = NULL) card(class = "bg-light", card_body(div(style = "font-size: 2.6rem; font-weight: 600; line-height: 1.1;", value),
+  p(class = "mb-1", tags$b(label)), if (!is.null(sub)) p(class = "small text-muted mb-0", sub)))
+lead <- function(...) p(class = "lead", style = "max-width: 1000px;", ...)
+takeaway <- function(look, found, unsure) div(class = "small mb-2", tags$b("What to look for: "), look, tags$br(),
+  tags$b("What we found: "), found, tags$br(), tags$b("What remains uncertain: "), unsure)
+quote_box <- function(...) tags$blockquote(class = "blockquote border-start border-4 ps-3 my-3", style = "max-width: 1000px; font-size: 1.1rem;", p(...))
 
 # polygons on a mapbox map; several rings in one trace are separated by NA
 add_poly <- function(p, lat, lon, name, col, a = 0.25, group = name, show = TRUE, hover = name) add_trace(p, type = "scattermapbox", mode = "lines",
@@ -49,28 +59,96 @@ CM2H <- if (!is.null(SITE$suncor$cm2_rates)) SITE$suncor$cm2_rates[species == "h
 
 # ============================== Overview ==============================
 overview_ui <- page(
-  h3("Three facilities, three pollutants, three blind spots"),
-  intro("North Denver and Commerce City host the Suncor refinery, Metro Water Recovery's Robert W. Hite Treatment Facility (the",
-    " region's largest wastewater plant) and the Phillips 66 fuel terminal within about 2 km of each other, next to the",
-    " Elyria-Swansea, Globeville and Commerce City neighbourhoods. This site brings together community monitors, state",
-    " reference and mobile laboratories, refinery fenceline systems, car-based methane surveys and satellite data to ask which",
-    " facility emits what, how much, and how well current monitoring can tell."),
-  tableOutput("ov_frame"),
+  h2("Where does air pollution in north Denver come from?"),
+  h4(class = "text-muted", "Three facilities, three pollutants, three monitoring blind spots"),
+  lead("Within about two kilometers of one another, north Denver and Commerce City are home to a large wastewater treatment",
+    " plant, an oil refinery and a petroleum storage and distribution terminal. Thousands of people live in the surrounding",
+    " neighborhoods of Elyria-Swansea, Globeville and Commerce City."),
+  intro("Each facility releases different pollutants into the air. But when residents notice an odor or experience elevated",
+    " pollution, how can we determine where it came from? And how much pollution escapes detection?"),
+  intro("We combined measurements from community air monitors, mobile laboratories, industrial fenceline monitors and satellites",
+    " to investigate emissions from three major facilities:"),
+  tags$ul(style = "max-width: 1000px;",
+    tags$li(goto(tags$b("Metro Water Recovery's Hite Treatment Facility"), "Hite"), ", which treats wastewater from across the Denver metropolitan area."),
+    tags$li(goto(tags$b("Suncor's Commerce City refinery"), "Suncor"), ", which processes crude oil into fuels."),
+    tags$li(goto(tags$b("Phillips 66's Denver Terminal"), "P66"), ", which stores and distributes petroleum products.")),
+  intro("Our research examines what these monitoring systems reveal about industrial pollution, where they disagree and what",
+    " additional measurements could help protect surrounding communities."),
+  p(tags$em("These findings are preliminary and form part of an ongoing University of Colorado Denver research study.")),
+  h3("What we found"),
   layout_column_wrap(width = 1/4,
-    fact(paste0("~", f0(HITE_H2S), " t/yr"), "H2S from Hite (2025)", "Community network inversion; about ten times the 1.9 t/yr reported for the plant's cogeneration"),
-    fact(paste0("~", f0(SUN_H2S), " t/yr"), "H2S from Suncor (2025)", "Same inversion; Suncor reports about 2.3 t/yr"),
-    fact(if (is.null(CAR)) "n/a" else sprintf("%s-%s kg/h", f0(VAN$Q_tpy / 8.76), f0(CAR$Q_median)), "Methane from Hite",
-      "CDPHE vans (2023-25) to car transects (Oct 2025); no facility inventory"),
-    fact(if (is.null(BZ)) "n/a" else sprintf("%s t/yr", f0(BZ$Q_suncor_tpy, 2)), "Benzene from Suncor", "From EPA Method 325 fenceline samplers; south tank-farm samplers read twice the rest")),
+    finding("81%", "of the highest hydrogen sulfide readings came when there was very little wind",
+      "Each monitor's highest 1% of hours, eight community monitors, April to December 2025. Very little wind: below 0.8 m/s."),
+    finding("About 3\u00d7", "more hydrogen sulfide from wastewater treatment than from the refinery and terminal area",
+      paste0("Estimated annual emissions in 2025: about ", f0(HITE_H2S), " against about ", f0(SUN_H2S), " metric tons.")),
+    finding("About 2\u00d7", "higher benzene near Suncor's southern tank farm than along the rest of its fence",
+      "Two-week samplers on the refinery fence, every year since 2018."),
+    finding(as.character(N_SC), "satellite passes over Hite, and none detected a methane plume",
+      "Ground measurements point to hundreds of kilograms of methane per hour.")),
+  h4("Why this matters"),
+  quote_box("The largest source of one pollutant may contribute relatively little to another. Monitoring systems that successfully",
+    " detect pollution may struggle to identify its source. And some of the highest concentrations occur when atmospheric",
+    " conditions make it particularly difficult to determine where the pollution originated."),
   card(full_screen = TRUE, card_header("The three facilities and the monitors"), plotlyOutput("ov_map", height = "520px")),
-  h4("Where to go"),
+  h3("How much does each facility emit?"),
+  intro("These are estimates from measurements in the surrounding air, not figures reported by the facilities. Each depends on a",
+    " model of how air carries pollution, so treat them as approximate."),
+  layout_column_wrap(width = 1/4,
+    fact(paste0("~", f0(HITE_H2S), " metric tons a year"), "Hydrogen sulfide from Hite (2025)",
+      "Estimated from community monitoring data. About ten times the 1.9 metric tons reported for the plant's energy-generating equipment; the available inventory covers a smaller set of processes than our measurements."),
+    fact("~7\u20138 metric tons a year", "Hydrogen sulfide from the refinery and neighboring terminal area (2025)",
+      "Estimated from community monitoring data. The monitors cannot fully separate Suncor from the neighboring terminal and nearby sewers."),
+    fact(if (is.null(CAR) || is.null(VAN)) "n/a" else sprintf("~%s and ~%s kg an hour", f0(VAN$Q_tpy / 8.76), f0(CAR$Q_median)), "Methane from Hite, two approaches",
+      "Daytime state mobile laboratory surveys (2023-2025) give the lower figure; car-based surveys in October 2025 give the higher one. Hite has no methane inventory."),
+    fact(if (is.null(BZ)) "n/a" else sprintf("~%s metric tons a year", f0(BZ$Q_suncor_tpy, 1)), "Benzene from Suncor near ground level",
+      if (is.null(BZ)) NULL else sprintf("From the fence samplers (range %s to %s). Depends on the model, and misses releases from tall stacks and flares.", f0(BZ$Q_lo, 1), f0(BZ$Q_hi, 1)))),
+  h4("Each pollutant has its own blind spot"),
+  tableOutput("ov_frame"),
+  h3("Explore"),
   layout_column_wrap(width = 1/3,
-    card(card_header("By pollutant"), card_body(ul(goto("Hydrogen sulfide (H2S)", "H2S"), goto("Benzene", "Benzene"), goto("Methane", "Methane")))),
-    card(card_header("By facility"), card_body(ul(goto("Suncor refinery: what it reports", "Suncor"), goto("Metro Water Recovery (Hite): processes and biogas plans", "Hite"),
-      goto("Phillips 66 terminal: map and story", "P66")))),
-    card(card_header("By question"), card_body(ul(goto("How severe are the concentrations?", "Health"), goto("Methodological questions", "Questions"),
-      goto("Descriptive statistics of the data", "Descriptive"))))),
+    card(card_header("What is in the air?"), card_body(ul(goto("Hydrogen sulfide: why is it highest at night?", "H2S"), goto("Benzene: a persistent hotspot", "Benzene"),
+      goto("Methane: why didn't satellites see it?", "Methane")))),
+    card(card_header("What does it mean for people?"), card_body(ul(goto("What do these measurements mean for health?", "Health"),
+      goto("Do industrial alerts tell residents when pollution is high?", "Alerts"), goto("Violations and enforcement", "Violations")))),
+    card(card_header("What should change?"), card_body(ul(goto("How well does monitoring work?", "Questions"), goto("What have we learned?", "Learned"),
+      goto("How pollution changes by place, season and time of day", "Descriptive"))))),
   WORKING)
+
+# ============================== Hydrogen sulfide (story; the technical tabs are in app.R) ==============================
+h2s_story_ui <- page(
+  h2("Why are hydrogen sulfide concentrations highest at night?"),
+  h4(class = "text-muted", "Pollution can accumulate when the air is still"),
+  lead("Hydrogen sulfide (H2S) is a gas with a characteristic rotten-egg odor. It can be released during wastewater treatment,",
+    " petroleum refining and other industrial processes."),
+  intro("Community monitors in north Denver frequently recorded elevated H2S at night. At the monitor nearest the wastewater plant,",
+    " 94% of the 211 episodes above 10 parts per billion (April to December 2025) began between 6 pm and 8 am."),
+  intro("One reason is that the atmosphere behaves differently after sunset. During the day, sunlight warms the ground and",
+    " encourages air to mix vertically. At night, a shallow layer of air can form near the ground, allowing pollution to",
+    " accumulate even when facilities continue emitting at the same rate."),
+  h4("When pollution is highest, its source is hardest to identify"),
+  intro("Across eight community monitors between April and December 2025, periods with very little wind (below 0.8 meters per second) accounted for:"),
+  layout_column_wrap(width = 1/3,
+    finding("32%", "of monitoring hours"),
+    finding("57%", "of hydrogen sulfide above background levels"),
+    finding("81%", "of the highest 1% of hourly concentrations")),
+  intro("When winds are steady, we can use their direction and speed to help identify where pollution originated. When winds are",
+    " weak or variable, emissions from several sources can accumulate and mix together."),
+  quote_box("Some of the pollution episodes of greatest concern to residents are also the most difficult to trace."),
+  h4("Which facilities contribute the most?"),
+  tableOutput("h2s_fac"),
+  intro("Our measurements suggest that wastewater treatment is a larger source of H2S than previously recognized. However, each",
+    " facility's contribution to neighborhood air quality depends on its location, the weather and how emissions are released.",
+    " Pollution that builds up in still air is not assigned to any facility in these estimates."),
+  h4("How certain are these estimates?"),
+  intro("Several independent analyses support the conclusion that Hite releases about 20 to 25 metric tons of H2S a year. The precise",
+    " amount remains uncertain because different models represent the movement of pollution through the atmosphere differently,",
+    " especially at night."),
+  h4("What would help"),
+  tags$ul(style = "max-width: 1000px;",
+    tags$li("Monitoring at night. Every routine state mobile laboratory drive in this record was between 7 am and 5 pm, when only about a fifth of Hite's H2S reaches the monitors."),
+    tags$li("Local wind measurements at more monitors, so that still-air episodes can be traced."),
+    tags$li("Reference-grade instruments. The original low-cost sensors read about 70% of true concentrations and give unstable emission estimates.")),
+  p(goto("What does this mean for health?", "Health"), " \u00b7 ", goto("See daily and seasonal patterns", "Patterns"), " \u00b7 ", goto("Metro Water Recovery (Hite)", "Hite")))
 
 # ============================== Benzene ==============================
 # action level and health benchmarks answer different questions (used on the Benzene and Health pages); numbers from step 131
@@ -92,51 +170,88 @@ bz_two_questions <- function(id) { BH <- SITE$benz_health; if (is.null(BH$ccnd) 
     tableOutput(paste0(id, "_tab")))) }
 
 benzene_ui <- page(
-  h3("Benzene: fenceline monitoring finds a persistent hotspot, but not the equipment behind it"),
-  intro("Benzene is a carcinogen found in crude oil, gasoline and refinery streams. Here it is measured four ways: Suncor's EPA",
-    " Method 325 passive samplers around the refinery fence (two-week averages since 2018), the open-path fenceline systems at",
-    " Suncor and Phillips 66 required by Colorado House Bill 21-1189 (5-minute values since 2024), six CCND community monitors",
-    " (2025) and CDPHE's mobile laboratories (2023-2025)."),
-  card(full_screen = TRUE, card_header("Benzene around the refinery and terminal"), plotlyOutput("bz_map", height = "560px"),
-    note("Method 325 samplers coloured by their 2018-2026 mean (\u00b5g/m\u00b3). Phillips 66 fence paths coloured by the share of 5-min values",
-      " above detection. CCND sites coloured by 2025 mean benzene (ppb).")),
+  h2("A persistent benzene hotspot near Suncor's southern boundary"),
+  lead("Benzene is a cancer-causing chemical found in crude oil and gasoline. It can enter the air during petroleum refining,",
+    " storage, transportation and fuel distribution."),
+  intro("Since 2018, samplers along Suncor's southern boundary have consistently recorded higher benzene than samplers elsewhere",
+    " along the refinery fence."),
+  card(full_screen = TRUE, card_header("Where benzene is measured around the refinery and terminal"), plotlyOutput("bz_map", height = "560px"),
+    takeaway("the darker sampler points along the refinery's southern edge, next to the tank farm and the two fuel terminals.",
+      "the four southern samplers average about twice the rest of the fence.",
+      "the map shows where benzene is highest, not which tank or piece of equipment it comes from."),
+    note("Fence samplers (EPA Method 325) colored by their 2018-2026 average (\u00b5g/m\u00b3). Phillips 66 fence paths colored by how often benzene",
+      " was detected. Community monitors colored by their 2025 average (ppb).")),
+  h4("How much higher?"),
   layout_column_wrap(width = 1/2,
-    card(card_header("Method 325 samplers by year"), plotlyOutput("bz_m325", height = "360px"),
-      note("The four south samplers (FL6, FL7, FL8, FL10) face Suncor's south tank farm, NuStar and Phillips 66.")),
-    card(card_header("What the samplers imply for Suncor's emissions"), card_body(
-      p(sprintf("A model that explains each sampler's two-week value by sampler and period effects plus Suncor's modelled footprint gives %s t/yr (%s-%s) of benzene from Suncor; shuffled-period placebos give at most %s t/yr. Adding Phillips 66 and Hite as sources leaves Suncor unchanged and gives both zero.",
-        f0(BZ$Q_suncor_tpy, 2), f0(BZ$Q_lo, 2), f0(BZ$Q_hi, 2), f0(BZ$shuffled_p95, 2))),
-      p("Suncor reports 1.6 t/yr (TRI 2025) and about 2 t/yr (NEI 2023), so the fenceline-based estimate is of the same order as",
-        " the inventory but cannot say which tanks or units the benzene comes from: the model has no spatial resolution inside the fence."),
-      p("CDPHE's vans measured higher benzene near the south samplers than near the others on about three days in four (median",
-        " 0.50 against 0.20 ppb), so the hotspot is not an artefact of the passive samplers.")))),
-  card(card_header("Phillips 66 fenceline: benzene detections by month"), plotlyOutput("bz_p66", height = "360px"),
-    note("Share of valid 5-min values above the detection limit. Dashed line: August 2025, when tank T201 was taken off the vapor",
-      " combustion unit and the analyser software changed. ", goto("More on Phillips 66", "P66"))),
+    card(card_header("Which parts of the refinery boundary consistently have the highest benzene?"), plotlyOutput("bz_m325", height = "360px"),
+      note("The four south samplers (FL6, FL7, FL8, FL10) face Suncor's south tank farm and the NuStar and Phillips 66 terminals.")),
+    card(card_body(
+      p("In every year since 2018, benzene at the four southern samplers has been about ", tags$b("twice"), " that measured along the rest of the refinery fence."),
+      p("Independent measurements from Colorado's mobile air monitoring laboratories found the same pattern: higher benzene near the",
+        " southern samplers than near the others on about three days in four (typically 0.50 against 0.20 parts per billion)."),
+      p("So the hotspot is real, and not a quirk of one kind of instrument."))) ),
+  h4("Where is the benzene coming from?"),
+  intro("Several petroleum storage facilities sit next to the hotspot: Suncor's southern tank farm, the NuStar terminal and the Phillips 66",
+    " terminal. The fence samplers point to this area as a whole. In our analysis the pattern is explained by benzene from Suncor,",
+    " and adding Phillips 66 as a separate source does not change that, but the neighboring terminals are too close to rule out."),
+  card(card_header("Phillips 66 fence: how often benzene is detected, by month"), plotlyOutput("bz_p66", height = "360px"),
+    note("Share of valid 5-minute values above the level the instrument can measure reliably. Dashed line: August 2025, when tank T201 was taken off the vapor",
+      " combustion unit and the analyzer software changed. ", goto("More on Phillips 66", "P66"))),
+  h4("Can we identify the leaking equipment?"),
+  intro("Not yet. We can identify areas where benzene is consistently elevated. Identifying the individual tanks, valves or other",
+    " equipment responsible requires more detailed measurements inside the fence."),
   card(card_header("What the fence samplers cannot see"), card_body(
-    p("The Method 325 samplers sit about 1 to 2 m above the ground, so they mostly measure near-ground releases such as tank",
+    p("The fence samplers sit about 1 to 2 m above the ground, so they mostly measure near-ground releases such as tank",
       " and equipment leaks. Hot or tall releases from flares, heaters, the catalytic cracker and other stacks rise above them and",
-      " reach the ground farther away, often a kilometre or more downwind. Fenceline-based estimates therefore describe",
-      " near-ground sources only, and larger elevated plumes are missed. Suncor's TRI report puts about half of its benzene",
-      " (1.10 of 2.17 t in 2024) in stack releases."))),
+      " reach the ground farther away, often a kilometer or more downwind. Fence-based estimates therefore describe",
+      " near-ground sources only, and larger elevated plumes are missed. Suncor's own report to EPA puts about half of its benzene",
+      " (1.10 of 2.17 metric tons in 2024) in stack releases."))),
+  h4("What does this mean for nearby residents?"),
+  intro("Measurements along an industrial fence help identify potential emission sources. Community monitors give a better indication",
+    " of outdoor concentrations in surrounding neighborhoods. Both are needed to understand how industrial emissions affect",
+    " residential air quality."),
   bz_two_questions("bzq"),
-  card(card_header("Community monitors, 2025"), DTOutput("bz_ccnd"),
-    note("Published 1-h means, ppb. Compare with health benchmarks on the ", goto("Health benchmarks", "Health"), " page.")),
+  card(card_header("Benzene at the community monitors, 2025"), DTOutput("bz_ccnd"),
+    note("Hourly values in parts per billion. Compare with health benchmarks on the ", goto("health page", "Health"), ".")),
+  tech("Technical detail: how much benzene do the fence samplers imply Suncor emits?",
+    p(sprintf("A model that explains each sampler's two-week value by sampler and period effects plus Suncor's modeled footprint (the area from which pollution could reach each sampler) gives %s t/yr (%s-%s) of benzene from Suncor; shuffled-period placebos give at most %s t/yr. Adding Phillips 66 and Hite as sources leaves Suncor unchanged and gives both zero.",
+      f0(BZ$Q_suncor_tpy, 2), f0(BZ$Q_lo, 2), f0(BZ$Q_hi, 2), f0(BZ$shuffled_p95, 2))),
+    p("Suncor reports 1.6 t/yr (TRI 2025) and about 2 t/yr (NEI 2023), so the fence-based estimate is of the same order as",
+      " the inventory but cannot say which tanks or units the benzene comes from: the model has no spatial resolution inside the fence.",
+      " Other model set-ups give different values, so this figure is model-dependent and covers near-ground releases only."),
+    p("Benzene is measured four ways here: Suncor's EPA Method 325 passive samplers around the refinery fence (two-week averages since 2018),",
+      " the open-path fence systems (instruments that measure pollution along a beam of light) at Suncor and Phillips 66 required by",
+      " Colorado House Bill 21-1189 (5-minute values since 2024), six community monitors (2025) and the state's mobile laboratories (2023-2025).")),
   WORKING)
 
 # ============================== Methane ==============================
 methane_ui <- page(
-  h3("Methane: how we estimated what Hite emits"),
-  intro("Methane is a potent greenhouse gas. Wastewater plants emit it from sewers, treatment basins and the anaerobic digesters",
-    " that make biogas. Hite has no facility-level methane inventory: it does not report to EPA's Greenhouse Gas Reporting",
-    " Program, and its air permits do not quantify methane. We combined five independent approaches. Each has blind spots, so",
-    " the point is where they agree."),
-  layout_column_wrap(width = 1/3,
-    fact(if (is.null(CH4_HITE)) "n/a" else sprintf("+%s ppb", f0(CH4_HITE$ch4_excess_minus_control_ppb)), "Downwind of Hite only",
-      if (is.null(CH4_HITE)) NULL else sprintf("%s to %s ppb over control, %d van days", f0(CH4_HITE$lo), f0(CH4_HITE$hi), CH4_HITE$days)),
-    fact(if (is.null(CH4_SUN)) "n/a" else sprintf("+%s ppb", f0(CH4_SUN$ch4_excess_minus_control_ppb)), "Downwind of Suncor only",
-      if (is.null(CH4_SUN)) NULL else sprintf("%s to %s ppb, %d van days: not distinguishable from control", f0(CH4_SUN$lo), f0(CH4_SUN$hi), CH4_SUN$days)),
-    fact("several hundred kg/h", "Hite's methane", "A sustained 200 kg/h is about 1,750 t/yr")),
+  h2("Why didn't satellites detect methane from Denver's largest wastewater treatment plant?"),
+  lead("Methane is a powerful greenhouse gas. Wastewater treatment plants produce methane as microorganisms break down organic",
+    " material in wastewater and sewage sludge."),
+  intro("At Hite, much of this methane is captured and burned to make electricity and heat. Some may escape during treatment, storage",
+    " and handling. Hite has no facility-wide methane inventory: it does not report to EPA's Greenhouse Gas Reporting Program,",
+    " and its air permits do not quantify methane."),
+  h4("What did we measure on the ground?"),
+  intro("During daytime surveys, the state's mobile laboratories recorded substantially higher methane downwind of Hite than in",
+    " comparison areas away from both facilities."),
+  layout_column_wrap(width = 1/2,
+    fact(if (is.null(CH4_HITE)) "n/a" else sprintf("+%s parts per billion", f0(CH4_HITE$ch4_excess_minus_control_ppb)), "Downwind of Hite: average increase above comparison measurements",
+      if (is.null(CH4_HITE)) NULL else sprintf("Range %s to %s, %d survey days. A clear signal.", f0(CH4_HITE$lo), f0(CH4_HITE$hi), CH4_HITE$days)),
+    fact(if (is.null(CH4_SUN)) "n/a" else sprintf("+%s parts per billion", f0(CH4_SUN$ch4_excess_minus_control_ppb)), "Downwind of Suncor: average increase above comparison measurements",
+      if (is.null(CH4_SUN)) NULL else sprintf("Range %s to %s, %d survey days. Cannot be reliably distinguished from background variation.", f0(CH4_SUN$lo), f0(CH4_SUN$hi), CH4_SUN$days))),
+  h4("How much methane could Hite be releasing?"),
+  intro(if (is.null(CAR) || is.null(VAN)) "Ground-based approaches suggest emissions on the order of hundreds of kilograms per hour." else
+    sprintf("Different ground-based approaches suggest emissions on the order of hundreds of kilograms per hour. Our analysis of the state mobile laboratory measurements gives approximately %s kilograms per hour. Car-based surveys in October 2025 give a higher estimate of approximately %s kilograms per hour.",
+      f0(VAN$Q_tpy / 8.76), f0(CAR$Q_median)),
+    " The difference illustrates the uncertainty in estimating a facility's emissions from measurements collected at different",
+    " times and places. For scale, a steady 200 kilograms per hour is about 1,750 metric tons a year."),
+  h4("Why didn't satellites see it?"),
+  intro(paste(N_SC, "available satellite observations detected no methane plume from Hite."),
+    " Satellites are more likely to detect a large, concentrated release than the same amount of methane spread across several",
+    " wastewater treatment processes. They can also miss releases that come and go between satellite passes."),
+  quote_box("A satellite passing over a facility without detecting a plume does not establish that the facility is emitting little or no methane."),
+  h4("The analysis, step by step"),
   navset_card_tab(
     nav_panel("1. Fingerprint",
       intro("Step one asks whether methane separates the two big neighbours at all. Every 5-second reading from CDPHE's vans",
@@ -154,6 +269,9 @@ methane_ui <- page(
       plotlyOutput("mt_forest", height = "420px"),
       tableOutput("mt_methods")),
     nav_panel("3. Satellites",
+      takeaway("how the chance of detection falls as the same total is split among more sources.",
+        "one large source would very likely have been seen; the same amount from six or more sources often would not.",
+        "how Hite's methane is actually divided among its basins, digesters and gas system."),
       intro(paste("Imaging spectrometers (EMIT and Tanager, via Carbon Mapper) passed over Hite", N_SC, "times without detecting a plume. That"),
         " sounds like evidence of low emissions, but a satellite detects concentrated plumes, not emissions spread over a 66 ha",
         " plant. We simulated each scene's detection limit for different arrangements of the same total rate."),
@@ -177,7 +295,7 @@ methane_ui <- page(
         " benefit at roughly 2-10%. See ", goto("Metro Water Recovery", "Hite"), " for the plant's switch from cogeneration to renewable natural gas.")),
     nav_panel("Suncor's methane",
       intro("Suncor's HB21-1189 fenceline includes open-path methane. With east winds, the west (downwind) fence reads more",
-        " than the east (upwind) fence; with modelled footprints that gives an emission rate. A factor analysis that separates the",
+        " than the east (upwind) fence; with modeled footprints that gives an emission rate. A factor analysis that separates the",
         " refinery's hydrocarbon signature from methane that travels with ammonia (likely from elsewhere) gives a lower bound."),
       tableOutput("mt_suncor"),
       note("Suncor reports greenhouse gases to EPA (GHGRP facility 1007923), mostly carbon dioxide from combustion."))),
@@ -185,10 +303,24 @@ methane_ui <- page(
 
 # ============================== Suncor ==============================
 suncor_ui <- page(
-  h3("Suncor Commerce City refinery: what it reports, and what the monitors see"),
-  intro("Suncor's Commerce City refinery processes crude oil in three plants just north of the Phillips 66 and NuStar terminals",
-    " and south-east of Hite. It reports to regulators through several channels. This page walks through each one, what it",
-    " can tell residents, and how it compares with independent monitoring."),
+  h2("Suncor refinery: what reaches the surrounding community?"),
+  lead("Suncor's Commerce City refinery processes crude oil into gasoline, diesel and other petroleum products. Air pollutants can",
+    " be released through smokestacks, storage tanks, wastewater treatment systems, flares and leaking equipment."),
+  intro("Different monitoring systems capture different parts of these emissions. Stack monitors measure gases from selected",
+    " equipment, fence monitors measure concentrations around the property boundary, and community monitors measure outdoor air",
+    " in surrounding neighborhoods."),
+  intro("We examined these records together to understand where emissions originate and whether reported industrial events coincide",
+    " with elevated community pollution."),
+  card(card_header(tags$b("In brief")), card_body(tags$ul(
+    tags$li(tags$b("What happens here: "), "crude oil is refined in three plants just north of the Phillips 66 and NuStar terminals and south-east of Hite."),
+    tags$li(tags$b("What it can release: "), "sulfur dioxide, hydrogen sulfide, benzene and other fuel vapors, and methane."),
+    tags$li(tags$b("What is reported: "), "about 2 metric tons of benzene and 2.3 to 2.6 metric tons of hydrogen sulfide a year."),
+    tags$li(tags$b("What we measured: "), "a persistent benzene hotspot on the southern fence; about 7 to 8 metric tons of hydrogen sulfide a year from the",
+      " refinery and neighboring terminal area; reported flaring and upset events leave no measurable mark on hydrogen sulfide at the nearest community monitor."),
+    tags$li(tags$b("What remains uncertain: "), "which equipment the benzene comes from, how much leaves through tall stacks and flares that fence monitors miss,",
+      " and how to separate the refinery from its neighbors."),
+    tags$li(tags$b("What would help: "), "measurements inside the fence, monitoring that reaches elevated plumes, and emission reports split by process for every year.")))),
+  h4("The public record, step by step"),
   step(1, "Permits and excess-emission reports",
     p("The refinery runs under Colorado Title V operating permits (96OPAD120 and related) with continuous emission monitors (CEMS)",
       " on flares, fuel gas and the sulfur recovery unit. When a limit is exceeded, Suncor files an excess-emission report.",
@@ -208,7 +340,7 @@ suncor_ui <- page(
       " notification page). Since mid-2025 most alerts are about maintenance and start-ups."),
     DTOutput("su_notif")),
   step(4, "Fenceline monitoring (HB21-1189)",
-    p("Since October 2024 Suncor runs open-path analysers along its fence (paths A1 to E2), reporting H2S, benzene, methane,",
+    p("Since October 2024 Suncor runs open-path analyzers along its fence (paths A1 to E2), reporting H2S, benzene, methane,",
       " butane and other gases every 5 minutes on a public portal. During the 2026 flaring and maintenance alert windows the",
       " fence showed more butane than on other days (about +12%), but not more benzene or H2S. The open-path benzene readings",
       " scatter by roughly 20 to 40 ppb either side of zero at 5 minutes, so they cannot be compared with health benchmarks",
@@ -221,7 +353,7 @@ suncor_ui <- page(
       " flares, heaters and stacks pass over them and come down farther away, so the fenceline estimate is a partial (near-ground)",
       " figure, not the refinery's total.")),
   step(6, "What the community monitors see",
-    p(sprintf("Using CCND monitor CM2 as a downwind site in north-east winds, Suncor's H2S comes out at %s t/yr (%s-%s), well above what fictitious sources in empty directions produce. The network-wide inversion gives about %s t/yr. Suncor reports about 2.3 t/yr (CDPHE 2024) and 2.6 t/yr (NEI 2023).",
+    p(sprintf("Using CCND monitor CM2 as a downwind site in north-east winds, Suncor's H2S comes out at %s t/yr (%s-%s), well above what hypothetical test sources placed in empty directions produce. The estimate from the whole monitor network gives about %s t/yr. Suncor reports about 2.3 t/yr (CDPHE 2024) and 2.6 t/yr (NEI 2023).",
       f0(CM2H$Q_tpy, 1), f0(CM2H$Q_lo, 1), f0(CM2H$Q_hi, 1), f0(SUN_H2S, 1))),
     tableOutput("su_tests"),
     note("Differences are CM2 minus CM8 H2S (ppb) in event hours against other hours of the same months, adjusted for hour and",
@@ -254,13 +386,24 @@ suncor_ui <- page(
 
 # ============================== Metro Water (Hite) ==============================
 hite_ui <- page(
-  h3("Metro Water Recovery: the Robert W. Hite Treatment Facility"),
-  intro("Hite treats about 130 million gallons of wastewater a day from roughly 2.2 million people across 805 square miles of the",
-    " Denver metro area. It is a publicly owned treatment works, so it is outside EPA's Toxics Release Inventory, and it has no",
-    " facility-level methane inventory. Its air permits do not quantify H2S or methane from the open liquid and solids processes."),
+  h2("Metro Water Recovery: a major source of sulfur pollution and methane"),
+  lead("Every day, the Robert W. Hite Treatment Facility processes approximately 130 million gallons of wastewater from around",
+    " 2.2 million people across metropolitan Denver."),
+  intro("Treating wastewater protects rivers and public health. The biological processes involved can also release hydrogen sulfide,",
+    " methane and other gases into the air."),
+  intro("Our measurements suggest that emissions from wastewater treatment extend beyond the sources currently represented in",
+    " available facility inventories."),
+  card(card_header(tags$b("In brief")), card_body(tags$ul(
+    tags$li(tags$b("What happens here: "), "sewage is screened, settled, treated biologically and disinfected; the leftover solids are digested to make biogas, which is burned for power and heat."),
+    tags$li(tags$b("What it can release: "), "hydrogen sulfide and other odorous sulfur gases, and methane, from open basins, incoming sewers, digesters and the gas system."),
+    tags$li(tags$b("What is reported: "), "1.9 metric tons of hydrogen sulfide a year, from the energy-generating equipment only. No methane inventory. As a publicly owned",
+      " treatment works it is outside EPA's Toxics Release Inventory, and its air permits do not quantify gases from the open processes."),
+    tags$li(tags$b("What we measured: "), "about 21 metric tons of hydrogen sulfide a year and hundreds of kilograms of methane an hour."),
+    tags$li(tags$b("What remains uncertain: "), "the exact amounts, which processes they come from, and how much reaches neighborhoods on still nights."),
+    tags$li(tags$b("What would help: "), "nighttime monitoring, a methane and hydrogen sulfide inventory for the whole plant, and measurements before and after the switch to renewable natural gas.")))),
   layout_column_wrap(width = 1/2,
     card(full_screen = TRUE, card_header("Process areas (OpenStreetMap)"), plotlyOutput("hi_map", height = "520px"),
-      note("Blue: treatment basins. Brown: digesters and tanks. Red points: the centres of the plant's main (52 ha) and north (14 ha) areas used",
+      note("Blue: treatment basins. Brown: digesters and tanks. Red points: the centers of the plant's main (52 ha) and north (14 ha) areas used",
         " as H2S and methane sources in the model.")),
     card(card_header("How the plant works"), card_body(
       tags$ol(
@@ -297,11 +440,21 @@ hite_ui <- page(
 
 # ============================== Phillips 66 ==============================
 p66_ui <- page(
-  h3("Phillips 66 Denver terminal: what is going on"),
-  intro("Phillips 66's Denver Terminal (3960 E 56th Ave) is a fuel terminal, not a refinery. Gasoline, ethanol, jet fuel and",
-    " diesel arrive by pipeline, are stored in tanks and are loaded into tanker trucks at a loading rack whose vapors are",
-    " burned in a vapor combustion unit. It sits south of Suncor across 56th Avenue, with the NuStar (now Sunoco) terminal in",
-    " between. It reports benzene and VOCs but no H2S or methane, and because it is not a refinery it has no Method 325 samplers."),
+  h2("Phillips 66: tracing emissions from fuel storage and distribution"),
+  lead("The Phillips 66 Denver Terminal receives, stores and distributes fuel. Gasoline and other petroleum products arrive by",
+    " pipeline, are stored in large tanks and are transferred into tanker trucks."),
+  intro("Fuel vapors can escape during storage and loading. Because the terminal is close to Suncor and other petroleum facilities,",
+    " identifying the origin of these vapors requires measurements from several locations and careful analysis of wind direction."),
+  intro("Our results suggest that some benzene detected along the terminal's northern boundary originates within the facility. The",
+    " exact equipment responsible remains uncertain."),
+  card(card_header(tags$b("In brief")), card_body(tags$ul(
+    tags$li(tags$b("What happens here: "), "gasoline, ethanol, jet fuel and diesel are stored in tanks and loaded into trucks at a loading rack whose vapors are burned in a vapor combustion unit.",
+      " It is a terminal, not a refinery, at 3960 E 56th Ave, south of Suncor with the NuStar (now Sunoco) terminal in between."),
+    tags$li(tags$b("What it can release: "), "benzene and other fuel vapors."),
+    tags$li(tags$b("What is reported: "), "0.25 metric tons of benzene a year. It reports no hydrogen sulfide or methane."),
+    tags$li(tags$b("What we measured: "), "benzene detected most often on the north fence, and more often when the wind blows from inside the terminal."),
+    tags$li(tags$b("What remains uncertain: "), "whether the loading rack or the tanks are responsible, and how much of the August 2025 increase is real."),
+    tags$li(tags$b("What would help: "), "fence instruments able to measure lower concentrations, and the two-week benzene samplers that refineries must use but terminals need not.")))),
   layout_sidebar(sidebar = sidebar(width = 280,
       checkboxGroupInput("pp_layers", "Show", c("Fence paths (benzene detection)" = "paths", "Tanks" = "tanks", "Loading rack and vapor combustion unit" = "rack",
         "NuStar terminal" = "nustar", "Suncor fence and south tank farm" = "suncor", "Source-location scan" = "scan"),
@@ -321,7 +474,7 @@ p66_ui <- page(
       tags$li(tags$b("The loading rack is the likeliest spot."), " A scan of possible source locations peaks 30-60 m from the fuel",
         " loading rack in the north-east parcel, not over the tank farm, though rack and tanks cannot be fully separated."),
       tags$li(tags$b("A step change in August 2025."), " Detections on the north paths jumped from 0-10% to 15-34% of values. In",
-        " the same month CDPHE allowed gasoline tank T201 to be taken off the vapor combustion unit, and the analyser software",
+        " the same month CDPHE allowed gasoline tank T201 to be taken off the vapor combustion unit, and the analyzer software",
         " was updated, so the two cannot be separated."),
       tags$li(tags$b("H2S data are not usable."), " The terminal's H2S detection limits (9-47 ppb) are above almost all community",
         " H2S levels, and the terminal stores no sulfur-bearing product.")))),
@@ -341,38 +494,44 @@ p66_ui <- page(
 
 # ============================== Alerts ==============================
 alerts_ui <- page(
-  h3("Do the Suncor and Phillips 66 alerts help residents?"),
-  intro("Both facilities have ways of telling the public about releases. This page looks at what each alert is, what triggers it,",
-    " and whether it lines up with what the community monitors measured."),
-  card(card_header("What the alerts are"), card_body(tags$ul(
-    tags$li(tags$b("Suncor text and email notifications."), " Sent by the refinery (through Everbridge) before or during flaring, smoke,",
-      " odours, start-ups, shutdowns and maintenance. They describe operations, not measured concentrations, and give no",
-      " advice on what residents should do. We have 19 of them from June 2025 to December 2026."),
-    tags$li(tags$b("Fenceline notification thresholds (Colorado HB21-1189)."), " Both facilities run fenceline analysers and must notify the",
-      " public when a 1-hour average crosses a set threshold. At Phillips 66 the thresholds are 18 ppm for benzene, 0.36 ppm for H2S and",
-      " 1.3 ppm for hydrogen cyanide. Its notifications page lists none, and every quarterly report states that no threshold was exceeded.",
-      " We have not confirmed the values in Suncor's plan."),
-    tags$li(tags$b("Suncor monthly event summaries."), " Published after the fact; they describe each reportable event and state that community",
-      " monitors showed nothing above acute health guidelines.")))),
-  card(card_header("The notification thresholds are far above health benchmarks"), tableOutput("al_thr"),
+  h2("Do industrial alerts tell residents when air pollution is high?"),
+  lead("Residents may receive notifications when industrial facilities conduct maintenance, experience equipment problems or",
+    " increase flaring. But what do these notifications tell us about the air people are breathing?"),
+  card(card_header("Three different kinds of notifications"), card_body(
+    tableOutput("al_kinds"),
+    tags$ul(
+      tags$li(tags$b("Operational notifications."), " Suncor sends text and email notifications (through Everbridge) before or during flaring, smoke,",
+        " odors, start-ups, shutdowns and maintenance. They describe operations, not measured concentrations. We have 19 of them from June 2025 to December 2026."),
+      tags$li(tags$b("Fenceline notifications (Colorado HB21-1189)."), " Both facilities run fence analyzers and must notify the",
+        " public when a 1-hour average crosses a set threshold. At Phillips 66 the thresholds are 18 ppm for benzene, 0.36 ppm for hydrogen sulfide and",
+        " 1.3 ppm for hydrogen cyanide. We have not confirmed the values in Suncor's plan."),
+      tags$li(tags$b("Monthly incident reports."), " Suncor publishes these after the fact. They describe each reportable event and state that community",
+        " monitors showed nothing above acute health guidelines.")))),
+  card(card_header("How the fenceline notification thresholds compare with health benchmarks"), tableOutput("al_thr"),
     note("ppm values converted to ppb (1 ppm = 1,000 ppb). Highest measured values: Phillips 66 fence paths, 5-minute path averages (2024-2026); community",
-      " monitors, hourly means with reference-grade analysers (2025). A threshold this high can only be reached in an emergency, so the absence of",
-      " notifications says little about everyday air quality.")),
-  card(card_header("Suncor's alerts and H2S at the monitors"), card_body(
-    p("If the alerts flagged the times when air quality is worst, hours with high H2S would cluster in the two days after an alert.",
-      " They do not: the share of high-H2S hours that follow an alert is about what chance alone would give."),
+      " monitors, hourly averages from reference-grade analyzers (2025). The thresholds are set to flag emergencies, a different purpose from health screening.")),
+  card(card_header("Fenceline notification history"), card_body(
+    p("Phillips 66's notifications page lists no fenceline notification, and each of its quarterly reports states that no threshold was exceeded."))),
+  card(card_header("Do alerts coincide with elevated community pollution?"), card_body(
+    p("We compared Suncor's operational notifications with hydrogen sulfide measurements from nearby community monitors. Most hours with",
+      " elevated H2S occurred outside the 48 hours following a notification, and the share that did follow one is about what chance alone would give.",
+      " Many occurred on calm nights, when pollution can accumulate from multiple sources."),
+    p(tags$b("Consequently, residents may experience elevated H2S without receiving an industrial notification.")),
     tableOutput("al_site"),
     p("H2S in the 48 hours after each alert, and how that compares with any other 48 hours at the same monitor (percentile 50 = typical):"),
     tableOutput("al_each")),
-    note("CM2 and CM8 (2025) and CDPHE's Birch Street analyser (October 2025 to June 2026), hourly means. Most H2S here comes from the wastewater plant, and the highest",
+    note("CM2 and CM8 (2025) and CDPHE's Birch Street analyzer (October 2025 to June 2026), hourly means. Most H2S here comes from the wastewater plant, and the highest",
       " values occur on calm nights, so this does not test whether flaring raises other pollutants. At Suncor's own fence, the 2026 alert windows showed more butane",
       " (about +12%) but not more benzene or H2S (see the ", goto("Suncor page", "Suncor"), ").")),
-  card(card_header("What this means"), card_body(tags$ul(
-    tags$li("The notifications tell residents about visible or planned operations (flaring, smoke, maintenance). They are not air-quality alerts."),
-    tags$li("The highest H2S at the monitors arrives without any alert: nearly all hours above 10 ppb fall outside the two days after a notification."),
-    tags$li("The fenceline thresholds sit about 2,100 times above the acute health benchmark for benzene and 12 times above it for H2S, so they have never triggered."),
-    tags$li("An alert that served residents would be based on measured concentrations at community monitors, use health-based levels, cover night-time",
-      " stagnation, and say what was measured, where, and for how long. This is our reading of the data, not a regulatory finding.")))),
+  card(card_header("What this means"), card_body(
+    p("Operational notifications and air-quality warnings do different jobs. The existing notifications tell residents about visible or",
+      " planned operations, as they are designed to. They are not designed to report the air people are breathing, and our comparison",
+      " shows the gap between the two."),
+    p(tags$b("What information would be useful to residents?"), " A community air-quality notification could provide:"),
+    tags$ul(tags$li("The pollutant detected."), tags$li("Where and when it was measured."), tags$li("How high concentrations were."),
+      tags$li("How long elevated concentrations persisted."), tags$li("Relevant public health guidance."), tags$li("Whether the source has been identified.")),
+    note("This is our reading of the data, not a regulatory finding."))),
+  p(goto("Violations and enforcement at the three facilities", "Violations")),
   WORKING)
 
 # ============================== Violations ==============================
@@ -400,12 +559,39 @@ violations_ui <- page(
 
 # ============================== Health benchmarks ==============================
 health_ui <- page(
-  h3("How severe are the concentrations?"),
-  intro("Health benchmarks are concentrations below which no harm is expected for a given exposure time. Exceeding one does not",
-    " mean people will be harmed; it means the exposure deserves attention. Different agencies set different values, and",
-    " several H2S values are based on odor rather than health. We compare each benchmark with the matching average: hourly",
-    " values with 1-hour benchmarks, daily means with 1-14-day values, monthly means with intermediate values and annual means",
-    " with chronic values. This is a screening comparison, not a health risk assessment."),
+  h2("What do these measurements mean for health?"),
+  h4(class = "text-muted", "Understanding health benchmarks"),
+  lead("Health agencies develop concentration benchmarks to help evaluate potential health concerns. Some apply to brief exposures",
+    " lasting an hour, while others address exposure over months or years."),
+  intro("A concentration above a benchmark warrants closer attention. It does not establish that an individual experienced a health",
+    " effect. The meaning of a measurement depends on the pollutant, its concentration and how long people are exposed."),
+  h4("What did we find?"),
+  layout_column_wrap(width = 1/3,
+    card(card_header(tags$b("Hydrogen sulfide")), card_body(
+      p("Some community monitors recorded repeated periods of elevated hydrogen sulfide, particularly during calm nights. At the monitor nearest",
+        " the wastewater plant (CM8), hourly concentrations exceeded California's acute health benchmark (30 parts per billion) in 47 of 4,720",
+        " monitored hours in 2025. Three other monitors exceeded it in 10 to 27 hours."),
+      p("The smell is noticeable at far lower levels. Repeated odor episodes are themselves linked to headaches, nausea and poorer sleep."))),
+    card(card_header(tags$b("Benzene")), card_body(
+      p("Annual average benzene at the community monitors with enough data was roughly 1 to 3 micrograms per cubic meter (details below). These",
+        " concentrations warrant evaluation of long-term exposure and of the contributions from multiple sources, including traffic."))),
+    card(card_header(tags$b("Methane")), card_body(
+      p("At the concentrations observed in this study, methane is primarily a concern because of its contribution to climate change. It has no",
+        " health benchmark at outdoor levels.")))),
+  card(card_header("What these measurements cannot tell us"), card_body(
+    p("Outdoor monitors cannot determine how much pollution an individual person breathes. Personal exposure depends on where people spend",
+      " their time, conditions inside buildings and other sources of pollution. This page is a screening comparison, not a health risk assessment."))),
+  h4("Each monitor against each benchmark"),
+  intro("We compare each benchmark with the matching average: hourly values with 1-hour benchmarks, daily averages with 1 to 14-day values,",
+    " monthly averages with intermediate values and annual averages with long-term values. Different agencies set different values, and several",
+    " hydrogen sulfide values are based on odor, not health."),
+  layout_column_wrap(width = 1/2,
+    card(card_header("How to read the chart"), card_body(tableOutput("hb_guide"),
+      note("Each cell is the measured concentration divided by the benchmark. Darker cells are higher relative to the benchmark."))),
+    card(card_header("Data completeness and instruments"), card_body(
+      p("Annual averages are shown only where at least 75% of the year's hours have data. Monitors CM3, CM4, CM5 and CM9 kept their original",
+        " low-cost sensors, which are less reliable at high concentrations. Where a monitor switched to a reference-grade analyzer during the year",
+        " (CM8, April 2, 2025), only the hours from that analyzer are shown. Hydrogen sulfide uses hourly averages with at least 9 of 12 five-minute values.")))),
   layout_sidebar(sidebar = sidebar(width = 280,
       radioButtons("hb_sp", "Pollutant", c("Hydrogen sulfide (H2S)" = "h2s", "Benzene" = "benz", "Toluene" = "tol"), "h2s"),
       selectInput("hb_year", "Year", as.character(2025:2022), "2025"),
@@ -415,8 +601,8 @@ health_ui <- page(
     card(full_screen = TRUE, card_header("Benchmarks"), DTOutput("hb_bench")),
     card(full_screen = TRUE, card_header("Each site against each benchmark"), plotlyOutput("hb_plot", height = "520px"),
       note("Each cell: the highest hourly, daily or monthly mean in the year (or the annual mean, for chronic benchmarks) divided",
-        " by the benchmark. Red cells (above 1) mean the benchmark was exceeded at least once, or on average for chronic values (annual means only where at least 75% of the year's hours have data).",
-        " CM3, CM4, CM5 and CM9 kept the original low-cost sensors, which are less reliable at high concentrations. H2S uses hourly means of the 5-min data, as in the paper; where a site switched to a T101 analyser during the year (CM8, 2 Apr 2025) only the T101 hours are shown.")),
+        " by the benchmark. Cells above 1 mean the benchmark was exceeded at least once, or on average for long-term values (annual means only where at least 75% of the year's hours have data).",
+        " CM3, CM4, CM5 and CM9 kept the original low-cost sensors, which are less reliable at high concentrations. H2S uses hourly means of the 5-min data, as in the paper; where a site switched to a T101 analyzer during the year (CM8, 2 Apr 2025) only the T101 hours are shown.")),
     card(card_header("How often each benchmark was exceeded (periods above / periods with data)"), DTOutput("hb_tab"))),
   card(card_header("Short, high peaks"), card_body(
     p(sprintf("CDPHE's night surveys recorded H2S peaks of %s ppb (8 Jun 2026) and %s ppb (24 Aug 2026) beside the plant and the Delgany interceptor. These are one-second readings, so they are not directly comparable with 1-hour benchmarks, but sustained readings above 100 ppb lasted tens of minutes on those nights.",
@@ -424,8 +610,6 @@ health_ui <- page(
     p("H2S's smell is noticeable to most people at a few ppb. Repeated odor episodes are themselves linked to headaches, nausea",
       " and poorer sleep and quality of life, even where toxicological benchmarks are not exceeded."))),
   bz_two_questions("hbq"),
-  card(card_header("Methane"), card_body(p("Methane has no health benchmark at outdoor levels (background is about 2,000 ppb; the",
-    " flammable range starts at 5%, 50 million ppb). It matters here for the climate and as a marker of wastewater and gas leaks."))),
   WORKING)
 
 # ============================== Descriptive statistics ==============================
@@ -434,12 +618,13 @@ OA_TYPES <- c("Polar plot: mean by wind speed and direction" = "polar", "Polar p
   "Long-term trend (Theil-Sen)" = "theilsen")
 OA_SP <- c("H2S" = "h2s", "Benzene" = "benz", "Toluene" = "tol", "SO2" = "so2", "NO2" = "no2", "CO" = "co", "tVOC" = "tvoc")
 descriptive_ui <- page(
-  h3("Descriptive statistics"),
-  intro("Plots in the style of the openair package, made with openair from the CCND community monitors' published 1-hour means",
-    " (Aug 2021 - Dec 2025) and CDPHE's Birch Street analyser (Oct 2025 - Jun 2026). Polar plots use the regional transport wind",
+  h2("How air pollution changes across locations, seasons and times of day"),
+  lead("Pick a kind of plot, a pollutant and a monitor to see when and from which direction pollution arrives."),
+  intro("Plots made with the openair package from the CCND community monitors' published 1-hour means",
+    " (Aug 2021 - Dec 2025) and CDPHE's Birch Street analyzer (Oct 2025 - Jun 2026). Polar plots use the regional transport wind",
     " (CM8 vane, speed scaled to Birch), except Birch, which uses its own wind; a bright area shows the wind speed and direction",
     " that bring high concentrations. H2S from the original low-cost sensors is divided by 0.70 (their measured gain) so that",
-    " the switch to Teledyne T101 analysers in 2025 does not show up as a trend."),
+    " the switch to Teledyne T101 analyzers in 2025 does not show up as a trend."),
   layout_sidebar(sidebar = sidebar(width = 300,
       selectInput("oa_type", "Plot", OA_TYPES, "polar"),
       selectInput("oa_sp", "Pollutant", OA_SP, "h2s"),
@@ -447,7 +632,7 @@ descriptive_ui <- page(
       uiOutput("oa_period_ui"),
       note("Interactive versions of several of these are under ", goto("Patterns", "Patterns"), " and ", goto("Time series", "Time series"), ".")),
     card(full_screen = TRUE, uiOutput("oa_img"))),
-  card(card_header("Long-term trends at every site (Theil-Sen slope of deseasonalised monthly means, units per year)"), DTOutput("oa_trends"),
+  card(card_header("Long-term trends at every site (Theil-Sen slope of deseasonalized monthly means, units per year)"), DTOutput("oa_trends"),
     note("Asterisks in the figures mark significance (* p < 0.05, ** p < 0.01, *** p < 0.001). Most sites show H2S rising",
       " over 2021-2025, including the four that kept their original sensors (CM3, CM4, CM5, CM9, decommissioned in 2026).",
       " Low-cost sensors can drift, and the record has gaps and instrument changes, so treat these slopes as descriptive,",
@@ -460,9 +645,9 @@ descriptive_ui <- page(
 Q <- function(q, ...) { x <- list(...); k <- which(!vapply(x, is.character, TRUE))[1]; if (is.na(k)) k <- length(x) + 1
   card(card_header(tags$b(q)), card_body(p(paste0(unlist(x[seq_len(k - 1)]), collapse = "")), if (k <= length(x)) do.call(p, c(list("Go to: "), x[k:length(x)])))) }
 questions_ui <- page(
-  h3("Methodological questions"),
-  intro("The study is as much about how to monitor industrial emissions as about the numbers. Each pollutant exposes a different",
-    " blind spot."),
+  h2("How well does monitoring work?"),
+  lead("Each monitoring system reveals a different part of the picture, and each has a blind spot. This page lists what current",
+    " monitoring can and cannot tell us, and what would help."),
   Q("Which facility does a plume come from?",
     "Wind direction alone often cannot tell: Hite and Suncor are about 50 degrees apart as seen from the nearest monitor, and most of",
     " the highest H2S occurs in calm, variable air at night, when no direction is meaningful. We use a network of monitors, chemistry",
@@ -477,10 +662,10 @@ questions_ui <- page(
     " concentrations in the hundreds of ppb that daytime work missed.", goto("H2S: monitoring design", "H2S"), " \u00b7 ", goto("Descriptive statistics", "Descriptive")),
   Q("Are low-cost sensors good enough?",
     "Not for emission estimates: the original CCND sensors read about 70% of true plumes and their estimates swing widely with",
-    " the background method. The reference-grade analysers installed in 2025 give stable results.", goto("H2S: estimate", "H2S")),
+    " the background method. The reference-grade analyzers installed in 2025 give stable results.", goto("H2S: estimate", "H2S")),
   Q("Which dispersion model should we trust?",
-    "AERMOD and a Gaussian plume model each recover their own simulated truth but disagree when crossed; night-time stability is",
-    " the main reason. We report both and use meteorology to judge which night-time assumption is supported.", goto("How the model works", "Model")),
+    "AERMOD and a Gaussian plume model each recover their own simulated truth but disagree when crossed; nighttime stability is",
+    " the main reason. We report both and use meteorology to judge which nighttime assumption is supported.", goto("How the model works", "Model")),
   Q("Can satellites see wastewater methane?",
     paste("Only when it is concentrated.", N_SC, "satellite scenes without a plume rule out a single large point source but not several hundred kg/h"),
     " spread over the plant.", goto("Methane: satellites", "Methane")),
@@ -489,11 +674,71 @@ questions_ui <- page(
     " Short open paths also have high detection limits for H2S.", goto("Benzene", "Benzene"), " \u00b7 ", goto("Phillips 66", "P66")),
   Q("Do reported refinery events show up in community air?",
     "Not measurably for H2S at the nearest monitor; routine, unreported emissions dominate what residents breathe.", goto("Suncor", "Suncor")),
+  card(card_header(tags$b("What additional monitoring would help")), card_body(tags$ul(
+    tags$li("Monitoring at night, when most hydrogen sulfide reaches neighborhoods."),
+    tags$li("Local wind measurements at more monitors, so that still-air episodes can be traced."),
+    tags$li("Reference-grade instruments at community monitors."),
+    tags$li("Measurements inside facility fences and of elevated plumes from stacks and flares."),
+    tags$li("Emission inventories that cover whole facilities, including open wastewater processes, and that are split by process."),
+    tags$li("More detailed industrial operating records, to compare with what the monitors see."),
+    tags$li("Community notifications based on measured concentrations.")))),
+  tech("Plain-language guide to the technical terms used on this site", tableOutput("glossary")),
+  p(goto("What have we learned?", "Learned")),
+  WORKING)
+
+# ============================== What have we learned? ==============================
+learned_ui <- page(
+  h2("What have we learned?"),
+  quote_box(tags$b("The highest pollution concentrations often occur when it is hardest to determine where the pollution came from.")),
+  lead("Air pollution in north Denver and Commerce City comes from multiple industrial activities. Our research suggests that",
+    " wastewater treatment contributes substantially to sulfur pollution and methane emissions, while petroleum refining and fuel",
+    " distribution contribute to persistent benzene hotspots."),
+  intro("Each monitoring system reveals a different part of this picture. Community monitors capture pollution episodes that daytime",
+    " mobile surveys frequently miss. Mobile laboratories help identify where pollution is concentrated. Fence instruments reveal",
+    " persistent patterns around industrial facilities. Satellites provide broader coverage but can overlook emissions distributed",
+    " across a large area."),
+  intro("One of our most important findings is that the highest hydrogen sulfide concentrations occur when the air is calm and",
+    " pollution is hardest to trace. Improving local wind measurements, expanding nighttime monitoring and obtaining more detailed",
+    " industrial operating records could help identify the sources responsible."),
+  intro("Reducing pollution in industrial communities requires attention to multiple facilities and pollutants. Ultimately, the",
+    " effectiveness of emission controls should be evaluated by whether air quality improves where people live."),
+  h4("Three kinds of numbers on this site"),
+  tableOutput("three_kinds"),
+  h4("Keep exploring"),
+  layout_column_wrap(width = 1/3,
+    card(card_body(ul(goto("Hydrogen sulfide", "H2S"), goto("Benzene", "Benzene"), goto("Methane", "Methane")))),
+    card(card_body(ul(goto("Metro Water Recovery (Hite)", "Hite"), goto("Suncor refinery", "Suncor"), goto("Phillips 66 terminal", "P66")))),
+    card(card_body(ul(goto("Health", "Health"), goto("Public notifications", "Alerts"), goto("How well does monitoring work?", "Questions"))))),
   WORKING)
 
 # ============================== server ==============================
 site_server <- function(input, output, session) {
   # ---------- alerts ----------
+  output$three_kinds <- renderTable(data.table(Kind = c("Measured concentrations", "Estimated emissions", "Reported emissions"),
+    `What it is` = c("How much of a pollutant an instrument recorded in the air at one place and time.",
+      "How much a facility releases, worked out by us from measured concentrations, wind and a model of how air carries pollution.",
+      "How much a facility tells regulators it releases, usually calculated from standard factors and not measured."),
+    `How sure` = c("Most direct; limited by the instrument and where it stands.", "Approximate; changes with the model and the data used.",
+      "Covers only the processes the rules require; may leave out whole parts of a facility.")), width = "100%")
+  output$glossary <- renderTable(data.table(
+    `Technical term` = c("Community network inversion", "Transport hours", "Stagnation", "Enhancement", "Plume encounter", "Zeros-retained estimator",
+      "Known-source simulation", "Fictitious source", "Source footprint", "Crosswind controls", "Estimator sensitivity", "Transport structure",
+      "Held-out predictive skill", "Below detection", "t/yr", "kg/h", "Open-path analyzer", "CEMS", "Cogeneration", "Fugitives"),
+    `In plain language` = c("Emissions estimated from community monitoring data", "Hours with sufficiently steady winds to trace pollution",
+      "Periods with very little wind", "Increase above background concentrations", "A measurement taken while crossing a stream of polluted air",
+      "Estimate using all valid measurements, including periods without elevated pollution", "A computer experiment in which the true emissions are known",
+      "A hypothetical source used to test the model", "The area from which pollution could reach a monitor",
+      "Comparison measurements taken outside the expected plume", "How the result changes when we use a different calculation",
+      "How the model represents the movement of pollution", "How well the model predicts measurements it has not previously seen",
+      "Too low for the instrument to measure reliably", "Metric tons per year", "Kilograms per hour",
+      "An instrument that measures pollution along a beam of light", "Continuous monitoring of emissions from industrial equipment",
+      "Producing electricity and heat from captured gas", "Emissions that escape from equipment, tanks and other sources")), width = "100%")
+  output$hb_guide <- renderTable(data.table(Value = c("0.5", "1.0", "2.0", "5.0"),
+    Meaning = c("Half the benchmark", "Equal to the benchmark", "Twice the benchmark", "Five times the benchmark")), width = "100%")
+  output$al_kinds <- renderTable(data.table(Notification = c("Operational notification", "Fenceline notification", "Monthly incident report"),
+    `What does it tell you?` = c("A facility is undertaking an activity or experiencing an incident.",
+      "A monitor at the facility boundary has recorded concentrations above a specified notification threshold.",
+      "A facility has documented an earlier event or regulatory deviation.")), width = "100%")
   output$al_thr <- renderTable({
     data.table(Pollutant = c("Benzene", "Hydrogen sulfide"), `Notification threshold, 1-hour (ppb)` = c("18,000", "360"),
       `Acute health benchmark, 1-hour (ppb)` = c("8.5 (OEHHA)", "30 (OEHHA)"), `Threshold / benchmark` = c("about 2,100 times", "12 times"),
@@ -532,11 +777,14 @@ site_server <- function(input, output, session) {
   observeEvent(input$goto, nav_select("main", input$goto))
   S <- SITE
   # ---------- overview ----------
+  output$h2s_fac <- renderTable(data.table(Facility = c("Hite wastewater treatment facility", "Suncor refinery and neighboring Phillips 66 terminal area, combined"),
+    `Estimated annual H2S emissions (2025)` = c(sprintf("Approximately %s metric tons", f0(HITE_H2S)), "Approximately 7 to 8 metric tons"),
+    `Reported to regulators` = c("1.9 metric tons (energy-generating equipment only)", "2.3 to 2.6 metric tons (Suncor); none reported by Phillips 66")), width = "100%")
   output$ov_frame <- renderTable(data.table(Pollutant = c("H2S", "Benzene", "Methane"),
-    `Main source here` = c("Hite (wastewater), with Suncor", "Suncor and the fuel terminals", "Hite"),
-    `Blind spot` = c("Community monitors capture extreme concentrations during calm, variable conditions that undermine attribution",
-      "Fenceline monitoring identifies persistent hotspots, but equipment-level attribution remains uncertain",
-      "Substantial distributed emissions can go undetected by satellites and are absent from facility inventories")), striped = TRUE, width = "100%")
+    `Main source here` = c("Hite (wastewater), then the refinery and terminal area", "Suncor and the fuel terminals", "Hite"),
+    `Blind spot` = c("The highest concentrations come in still air, when the source is hardest to trace",
+      "Fence monitors find persistent hotspots, but not the tank or equipment responsible",
+      "Emissions spread across a large plant can go unseen by satellites and are missing from inventories")), striped = TRUE, width = "100%")
   output$ov_map <- renderPlotly({
     p <- plot_ly()
     if (!is.null(S$geo$suncor_fence)) { g <- closed(S$geo$suncor_fence); p <- add_poly(p, g$lat, g$lon, "Suncor fence", "#2166ac", 0.15) }
@@ -578,7 +826,7 @@ site_server <- function(input, output, session) {
   output$bz_p66 <- renderPlotly({ m <- S$p66$monthly; req(m); m <- copy(m)[, date := as.Date(paste0(mon, "-01"))]
     plot_ly(m, x = ~date, y = ~pct_detect, color = ~factor(path), type = "scatter", mode = "lines") |>
       layout(yaxis = list(title = "% of 5-min values above detection"), xaxis = list(title = ""), legend = list(title = list(text = "Path")),
-        shapes = list(list(type = "line", x0 = as.Date("2025-08-01"), x1 = as.Date("2025-08-01"), y0 = 0, y1 = 1, yref = "paper", line = list(dash = "dash", color = "grey"))))
+        shapes = list(list(type = "line", x0 = as.Date("2025-08-01"), x1 = as.Date("2025-08-01"), y0 = 0, y1 = 1, yref = "paper", line = list(dash = "dash", color = "gray"))))
   })
   output$bz_ccnd <- renderDT({ req(H$benz); i <- format(H$t, "%Y", tz = TZ) == "2025"
     d <- rbindlist(lapply(colnames(H$benz), function(s) { v <- H$benz[i, s]; v <- v[is.finite(v)]; if (length(v) < 500) return(NULL)
@@ -712,7 +960,7 @@ site_server <- function(input, output, session) {
   output$pp_month <- renderPlotly({ m <- S$p66$monthly; req(m); m <- copy(m)[, date := as.Date(paste0(mon, "-01"))]
     plot_ly(m, x = ~date, y = ~pct_detect, color = ~paste("Path", path), type = "scatter", mode = "lines") |>
       layout(yaxis = list(title = "% of 5-min values above detection"), xaxis = list(title = ""), legend = list(orientation = "h"),
-        shapes = list(list(type = "line", x0 = as.Date("2025-08-01"), x1 = as.Date("2025-08-01"), y0 = 0, y1 = 1, yref = "paper", line = list(dash = "dash", color = "grey"))))
+        shapes = list(list(type = "line", x0 = as.Date("2025-08-01"), x1 = as.Date("2025-08-01"), y0 = 0, y1 = 1, yref = "paper", line = list(dash = "dash", color = "gray"))))
   })
   output$pp_tri <- renderPlotly({ t <- S$p66$tri; req(t); t <- melt(t[chemical == "Benzene"], id.vars = c("chemical", "medium"), variable.name = "year", value.name = "lb")
     t[, year := as.integer(as.character(year))]
@@ -755,7 +1003,7 @@ site_server <- function(input, output, session) {
     lv <- unique(s[order(value)]$lab); s[, lab := factor(lab, levels = lv)]
     s[, site := factor(site, levels = intersect(c(paste0("CM", 1:10), "BIRCH"), unique(site)))]
     plot_ly(s, x = ~site, y = ~lab, z = ~log10(pmax(ratio, 0.01)), type = "heatmap", zmin = -1.5, zmax = 1.5,
-      colorscale = list(c(0, "#2166ac"), c(0.5, "#f7f7f7"), c(1, "#b2182b")), text = ~ifelse(ratio >= 10, sprintf("%.0f", ratio), sprintf("%.1f", ratio)), texttemplate = "%{text}",
+      colorscale = list(c(0, "#f7fbff"), c(0.5, "#9ecae1"), c(1, "#08306b")), text = ~ifelse(ratio >= 10, sprintf("%.0f", ratio), sprintf("%.1f", ratio)), texttemplate = "%{text}",
       hovertext = ~sprintf("%s<br>%s: highest %s mean %.2f ppb = %.2f times the benchmark; above it %d of %d %s periods", benchmark, site, unit, worst, ratio, n_over, n, unit), hoverinfo = "text",
       colorbar = list(title = "times the<br>benchmark", tickvals = c(-1, 0, 1), ticktext = c("0.1", "1", "10"))) |>
       layout(xaxis = list(title = ""), yaxis = list(title = ""), margin = list(l = 10))
