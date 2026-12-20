@@ -195,6 +195,75 @@
     labels(); requestAnimationFrame(loop);
   }
 
-  function boot() { initDayNight(); initPlume(); }
+
+  // ------------------------------------------------------------------ mobile survey: why peaks mislead
+  function initMobile() {
+    var cv = $('mb_canvas'), tr = $('mb_trace'); if (!cv || !tr) return;
+    var ctx = cv.getContext('2d'), tx = tr.getContext('2d'), W = cv.width, H = cv.height, TW = tr.width, TH = tr.height;
+    var TRUE_Q = 20, SY = 60, SI = SY / 3, SM = Math.sqrt(SY * SY - SI * SI), NOISE = 0.12, HALF = 260, N = 261;   // road positions -260..260 m
+    var passes = [], cur = null, shown = null, anim = 0, queue = 0;
+    function newPass() {                                   // one drive across the plume
+      var s = 0.9, L = Math.exp(-s * s / 2 + s * gauss());  // how diluted the plume is on this drive (mean 1); the analyst does not know it
+      var m = SM * gauss(), c = [], peak = 0, integ = 0;
+      for (var i = 0; i < N; i++) { var y = -HALF + i * 2, v = L * (SY / SI) * Math.exp(-(y - m) * (y - m) / (2 * SI * SI)) + NOISE * gauss();
+        c.push(v); if (v > peak) peak = v; integ += v * 2; }
+      return { m: m, L: L, c: c, peak: peak, integ: integ / (SY * Math.sqrt(2 * Math.PI)) };   // both in units of the long-term average plume
+    }
+    function results() {
+      var thr = parseFloat($('mb_thr').value), n = passes.length, out = { n: n, det: 0 };
+      if (!n) return out;
+      var mx = 0, sa = 0, na = 0, sd = 0, sall = 0;
+      passes.forEach(function (p) { if (p.peak > mx) mx = p.peak; sall += p.integ;
+        if (p.peak > thr) { out.det++; sd += p.integ; var a = 0, k = 0; p.c.forEach(function (v) { if (v > thr) { a += v; k++; } }); sa += a / k; na++; } });
+      out.peak = mx; out.above = na ? sa / na : NaN; out.det_int = out.det ? sd / out.det : NaN; out.all = sall / n; return out;
+    }
+    function row(label, r, note) { var ok = isFinite(r), q = ok ? (r * TRUE_Q) : NaN, col = !ok ? '#777' : (r > 1.5 || r < 0.67) ? '#b2182b' : '#1a7f37';
+      return '<tr><td>' + label + '<div class="small text-muted">' + note + '</div></td><td style="text-align:right">' + (ok ? q.toFixed(0) : 'n/a') +
+        '</td><td style="text-align:right;color:' + col + '"><b>' + (ok ? (r >= 10 ? r.toFixed(0) : r.toFixed(1)) + ' times' : 'n/a') + '</b></td></tr>'; }
+    function table() { var r = results();
+      if (!r.n) { $('mb_table').innerHTML = '<p class="small text-muted">Press a button to send the survey vehicle across the plume.</p>'; return; }
+      $('mb_table').innerHTML = '<p class="small mb-1">' + r.n + ' drives so far; a plume was detected on ' + r.det + '. True emission rate: <b>' + TRUE_Q + '</b> tons a year.</p>' +
+        '<table class="table table-sm"><thead><tr><th>How the rate is estimated</th><th style="text-align:right">Estimate</th><th style="text-align:right">Compared with the truth</th></tr></thead><tbody>' +
+        row('Use only the highest reading', r.peak, 'The single highest value from all drives, treated as typical.') +
+        row('Use readings above the detection threshold', r.above, 'Average of the elevated readings, on drives where a plume was detected.') +
+        row('Average across the whole crossing, detected plumes only', r.det_int, 'Uses every reading on the road, but drops drives with no clear plume.') +
+        row('Average across the whole crossing, every drive', r.all, 'Keeps the drives where little or nothing was found.') + '</tbody></table>'; }
+    function draw(frac) { var P = cur || shown;
+      ctx.fillStyle = '#f3f1ea'; ctx.fillRect(0, 0, W, H);
+      var sx = 70, sy = H / 2, rx = W - 150, k = (H / 2 - 20) / HALF;
+      // long-term average plume (wide, pale) and this drive's plume (narrow)
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(rx + 120, sy - 2.4 * SY * k * 1.2); ctx.lineTo(rx + 120, sy + 2.4 * SY * k * 1.2); ctx.closePath(); ctx.fillStyle = 'rgba(178,24,43,0.10)'; ctx.fill();
+      if (P) { var off = P.m * k, a = Math.min(0.75, 0.18 + 0.25 * P.L);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(rx + 120, sy + off * 1.2 - 2 * SI * k * 1.2); ctx.lineTo(rx + 120, sy + off * 1.2 + 2 * SI * k * 1.2); ctx.closePath();
+        ctx.fillStyle = 'rgba(178,24,43,' + a.toFixed(2) + ')'; ctx.fill(); }
+      ctx.fillStyle = '#555'; ctx.fillRect(sx - 30, sy - 22, 44, 44); ctx.fillStyle = '#111'; ctx.font = '12px sans-serif'; ctx.fillText('Facility', sx - 32, sy + 40);
+      ctx.fillText('Wind \u2192', sx + 40, 22); ctx.fillStyle = '#999'; ctx.fillRect(rx - 7, 10, 14, H - 20); ctx.fillStyle = '#111'; ctx.fillText('Road', rx - 14, H - 2);
+      ctx.fillStyle = 'rgba(178,24,43,0.8)'; ctx.fillText('Pale: where the plume is on average. Dark: where it is during this drive.', sx + 110, H - 6);
+      if (P) { var vy = 10 + frac * (H - 20); ctx.fillStyle = '#1f4e9c'; ctx.fillRect(rx - 9, vy - 12, 18, 24); }
+      // trace
+      tx.fillStyle = '#fff'; tx.fillRect(0, 0, TW, TH); tx.strokeStyle = '#ccc'; tx.strokeRect(0.5, 0.5, TW - 1, TH - 1);
+      var thr = parseFloat($('mb_thr').value), top = 8, Y = function (v) { return TH - 14 - Math.max(-0.3, Math.min(top, v)) / top * (TH - 28); };
+      tx.setLineDash([5, 4]); tx.strokeStyle = '#d6604d'; tx.beginPath(); tx.moveTo(0, Y(thr)); tx.lineTo(TW, Y(thr)); tx.stroke(); tx.setLineDash([]);
+      tx.strokeStyle = '#888'; tx.beginPath(); tx.moveTo(0, Y(1)); tx.lineTo(TW, Y(1)); tx.stroke();
+      tx.fillStyle = '#d6604d'; tx.font = '11px sans-serif'; tx.fillText('detection threshold', 6, Y(thr) - 3); tx.fillStyle = '#666'; tx.fillText('long-term average at the plume center', TW - 215, Y(1) - 3);
+      tx.fillStyle = '#111'; tx.fillText('What the vehicle reads as it crosses the road', 6, 12);
+      if (P) { tx.strokeStyle = '#1f4e9c'; tx.lineWidth = 1.5; tx.beginPath(); var n = Math.floor(frac * N);
+        for (var i = 0; i < n; i++) { var X = i / (N - 1) * TW; if (i) tx.lineTo(X, Y(P.c[i])); else tx.moveTo(X, Y(P.c[i])); } tx.stroke(); tx.lineWidth = 1; }
+    }
+    function tick() {
+      if (!visible(cv)) { requestAnimationFrame(tick); return; }
+      if (!cur && queue > 0) { cur = newPass(); anim = 0; queue--; }
+      if (cur) { anim += queue > 3 ? 0.2 : 0.03; if (anim >= 1) { passes.push(cur); shown = cur; cur = null; table(); draw(1); } else draw(anim); }
+      requestAnimationFrame(tick);
+    }
+    $('mb_one').addEventListener('click', function () { queue += 1; });
+    $('mb_many').addEventListener('click', function () { queue += 30; });
+    $('mb_reset').addEventListener('click', function () { passes = []; queue = 0; cur = null; shown = null; table(); draw(0); });
+    $('mb_thr').addEventListener('input', function () { $('mb_thr_l').textContent = parseFloat(this.value).toFixed(1) + ' times the average plume center'; table(); draw(1); });
+    $('mb_thr_l').textContent = parseFloat($('mb_thr').value).toFixed(1) + ' times the average plume center';
+    table(); draw(0); requestAnimationFrame(tick);
+  }
+
+  function boot() { initDayNight(); initPlume(); initMobile(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

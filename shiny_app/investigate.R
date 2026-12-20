@@ -1,4 +1,4 @@
-# "Become an air pollution investigator": five interactive activities. Sourced by app.R after site_pages.R.
+# "Become an air pollution investigator": six interactive activities. Sourced by app.R after site_pages.R.
 # Every activity carries a label: observed measurements, research model estimates, or illustrative simulation.
 # The two animations are client-side (www/investigator.js); the other two use aggregate results already in site.rds.
 
@@ -135,7 +135,31 @@ investigate_ui <- page(
         " so the improvements shown are a lower bound, not a prediction. We keep the gray part visible and do not divide it among the facilities.",
         " Suncor and Phillips 66 are grouped because the measurements cannot separate them, and the refinery-area estimate is less certain than Hite's and covers near-ground releases only.",
         " Only hydrogen sulfide is shown, because it is the only pollutant with monitor-by-monitor model results.",
-        " The tool assumes concentrations fall in proportion to emissions. CM3, CM4 and CM5 used the original low-cost sensors, which read less reliably."))),
+        " The tool assumes concentrations fall in proportion to emissions. CM3, CM4 and CM5 used the original low-cost sensors, which read less reliably.")),
+    # ------------------------------------------------------------ 6. test a mobile survey
+    nav_panel("6. Test a mobile survey",
+      p(badge("sim"), " A survey vehicle drives across the plume from a facility whose emission rate we know: 20 tons a year. Try four ways of turning its readings into an emission rate."),
+      div(tags$button(id = "mb_one", type = "button", class = "btn btn-primary btn-sm me-1", "Drive across once"),
+        tags$button(id = "mb_many", type = "button", class = "btn btn-outline-primary btn-sm me-1", "Drive across 30 times"),
+        tags$button(id = "mb_reset", type = "button", class = "btn btn-outline-secondary btn-sm", "Start over")),
+      layout_columns(col_widths = c(7, 5),
+        div(class = "mt-2", tags$canvas(id = "mb_canvas", width = 900, height = 300, style = "width: 100%; border: 1px solid #ccc; border-radius: 4px;"),
+          tags$canvas(id = "mb_trace", width = 900, height = 170, style = "width: 100%; margin-top: 6px;"),
+          rng("mb_thr", "Detection threshold:", 0.5, 4, 1.5, 0.1, "mb_thr_l")),
+        div(class = "mt-2", id = "mb_table")),
+      tech("Reveal: what our research found for the real surveys",
+        p(badge("model"), " We repeated the peak-based method on simulated surveys along the vehicles' actual routes, with a known emission rate."),
+        stat_table(c("Simulated source", "Overestimation with the peak-based method studied"), list(
+          c("Hite, hydrogen sulfide", "about 27 times (range 14 to 63)"),   # steps 55 and 85, full van record; not the 28 of step 82 (four encounter days)
+          c("Suncor, hydrogen sulfide", sprintf("about %s times (range 30 to 157)", f0(kv("suncor_peak", "h2s_peak_inflation")))),
+          c("Suncor, benzene", sprintf("about %s times (range 86 to 291)", f0(kv("suncor_peak", "bz_peak_inflation")))))),
+        p(class = "small text-muted", "These factors apply to the particular simulated conditions and to the peak-based procedure studied. They are not a general correction factor.",
+          " The same effect appears at both facilities, so it is a property of the method and not of either plant.")),
+      quote_box(tags$b("Measuring the most polluted part of a plume and using it to estimate typical emissions can substantially exaggerate how much a facility releases.")),
+      note("Why the methods differ. At any moment a plume is a narrow, wandering ribbon, several times more concentrated than its long-term average, and on some days it is far more diluted than on others.",
+        " The highest reading catches the ribbon at its strongest on the least diluted day. Dropping the drives with no clear plume keeps only the strong days.",
+        " Averaging across the whole road on every drive, including the drives that found little, recovers the true rate. The numbers here are illustrative; the size of the effect in our research is described on the ",
+        goto("hydrogen sulfide page", "H2S"), " under mobile peaks."))),
   if (!is.null(INV_GEO)) tags$script(HTML(sprintf("window.INV_GEO = %s;", INV_GEO))),
   tags$script(src = "investigator.js"),
   p(class = "mt-3", goto("Hydrogen sulfide: why is it highest at night?", "H2S"), " \u00b7 ", goto("What are monitoring systems missing?", "Questions"), " \u00b7 ",
