@@ -27,7 +27,7 @@ frame <- function(tt, sites, birch) {
   rbindlist(lapply(sites, function(s) { g <- site_gain(s, tt); h <- floor((as.numeric(tt) - 1)/3600)
     d <- data.table(h, obs = M[, s]/g, enh = E[, s]/g, u = W$U, v = W$V, wf = wind_from(W$U, W$V), hite = QH*FP[[s]]$Hite/TPY_PER_GS, suncor = QS*FP[[s]]$Suncor/TPY_PER_GS, asphalt = QA*FP[[s]]$Asphalt/TPY_PER_GS)
     if (s == "CM8" && !birch) d[tt < as.POSIXct("2025-04-01", tz = TZ_MST), obs := NA]
-    d <- d[, .(obs = mean(obs, na.rm = TRUE), enh = mean(enh, na.rm = TRUE), u = mean(u, na.rm = TRUE), v = mean(v, na.rm = TRUE), wsd = circsd(wf),
+    d <- d[, .(n_valid = sum(is.finite(obs)), obs = mean(obs, na.rm = TRUE), enh = mean(enh, na.rm = TRUE), u = mean(u, na.rm = TRUE), v = mean(v, na.rm = TRUE), wsd = circsd(wf),
               hite = mean(hite, na.rm = TRUE), suncor = mean(suncor, na.rm = TRUE), asphalt = mean(asphalt, na.rm = TRUE)), by = h][is.finite(obs)]
     d[, `:=`(site = s, t = as.POSIXct(h*3600 + 3600, origin = "1970-01-01", tz = TZ_MST), ws = sqrt(u^2 + v^2))]
     d[, regime := fifelse(!is.finite(ws), "missing wind", fifelse(ws < TRANSPORT_MIN_WS, "stagnation", fifelse(is.finite(wsd) & wsd > 45, "variable", "transport")))]
@@ -50,13 +50,19 @@ SH <- H[, .(period = period[1], hours = .N, observed_mean_ppb = mean(obs), obser
 fwrite(SH[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "burden_attribution_by_site.csv")); print(SH)
 
 # ---- episodes ----------------------------------------------------------------------------------------------------------
+# Two hourly completeness rules: any valid 5-min value, and at least 9 of 12 (the count quoted for CM8). Every row names the instrument;
+# CM8 is T101 only, its sensor quarter (January-March 2025) being excluded above. Starts are classed by the hour in which the episode begins.
+episodes <- function(H, rule) {
 EP <- rbindlist(lapply(c(5, 10), function(thr) H[order(site, t)][, { a <- obs > thr; gap <- c(TRUE, diff(as.numeric(t)) != 3600); r <- cumsum(a != shift(a, fill = FALSE) | gap)
   d <- data.table(t, obs, regime, a, r)[a == TRUE, .(dur_h = .N, mean_ppb = mean(obs), peak_ppb = max(obs), start = min(t), stagn = mean(regime == "stagnation"),
        transport = mean(regime == "transport"), variable = mean(regime == "variable")), by = r]; d }, by = .(site, period)][, threshold := thr]))
 ES <- EP[, .(n_episodes = .N, episode_hours = as.numeric(sum(dur_h)), median_dur_h = as.numeric(median(dur_h)), max_dur_h = as.numeric(max(dur_h)), mean_ppb = weighted.mean(mean_ppb, dur_h), peak_ppb = max(peak_ppb),
              share_hours_stagnation = sum(stagn*dur_h)/sum(dur_h), share_hours_transport = sum(transport*dur_h)/sum(dur_h), share_hours_variable = sum(variable*dur_h)/sum(dur_h),
-             share_night_start = mean(as.integer(format(start, "%H", tz = TZ_MST)) %in% c(18:23, 0:7))), by = .(site, period, threshold)]
-hrs <- H[, .(hours = .N), by = site]; ES <- merge(ES, hrs, by = "site")[, episodes_per_1000h := 1000*n_episodes/hours]
+             share_night_start = mean(as.integer(format(start - 3600, "%H", tz = TZ_MST)) %in% c(18:23, 0:7))), by = .(site, period, threshold)]
+hrs <- H[, .(hours = .N), by = site]; merge(ES, hrs, by = "site")[, `:=`(episodes_per_1000h = 1000*n_episodes/hours, hourly_rule = rule)] }
+ES <- rbind(episodes(H, "any valid 5-min value"), episodes(H[n_valid >= 9], "at least 9 of 12"))
+inst <- H[, .(instrument = paste(unique(if (site == "BIRCH") "MT GOAT" else site_instrument(site, t)), collapse = " then "), first_hour = format(min(t) - 3600, "%Y-%m-%d"), last_hour = format(max(t) - 3600, "%Y-%m-%d")), by = site]
+ES <- merge(inst, ES, by = "site"); setcolorder(ES, c("site", "instrument", "period", "first_hour", "last_hour", "hourly_rule")); setorder(ES, hourly_rule, site, threshold)
 fwrite(ES[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "burden_episodes.csv")); print(ES)
 # Hite burden by hour of day
 HD <- H[, .(hite_mod = sum(hite), obs = sum(obs)), by = .(site, hr)][, `:=`(hite_share_of_day = hite_mod/sum(hite_mod), obs_share_of_day = obs/sum(obs)), by = site]
