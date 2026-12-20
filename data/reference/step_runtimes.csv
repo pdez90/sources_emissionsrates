@@ -70,3 +70,7 @@ script,exit,minutes,run_date,machine
 130_methane_figure.R,0,0,2026-12-19,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"
 131_health_benchmarks.R,0,0,2026-12-19,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"
 132_car_leak_algorithms.R,0,0,2026-12-19,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"
+140_suncor_reconciliation.R,0,45,2026-12-20,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"
+141_suncor_detection_limit.R,0,187,2026-12-20,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"
+143_suncor_detection_tables.R,0,1,2026-12-20,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"
+145_flare_signal_test.R,0,2,2026-12-20,"MacBook Pro, Intel Core i9-9980HK 8 cores/16 threads, macOS 26.7, R 4.3.3"

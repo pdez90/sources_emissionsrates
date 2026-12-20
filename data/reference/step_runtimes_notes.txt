@@ -1,1 +1,2 @@
 Placeholder: filled at the end of the rerun.
+Steps 140, 141, 143 and 145 (20 Dec 2026) were run alongside other jobs, not in a full rerun; step 141 is its three chunks (500 replicates, 9 cores). Steps 142 and 144 were not timed.
