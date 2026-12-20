@@ -126,7 +126,7 @@ overview_ui <- page(
     " model of how air carries pollution, so treat them as approximate."),
   layout_column_wrap(width = 1/4,
     fact(paste0("~", f0(HITE_H2S), " metric tons a year"), "Hydrogen sulfide from Hite (2025)",
-      "Estimated from community monitoring data. Wastewater treatment appears to be an important source. About ten times the 1.9 metric tons reported for the plant's energy-generating equipment: the inventory covers a smaller set of processes, a coverage gap and not by itself evidence of under-reporting."),
+      paste0("Estimated from community monitoring data. Wastewater treatment appears to be an important source. About ", round(HITE_H2S/1.93), " times the 1.9 metric tons reported for the plant's energy-generating equipment: the inventory covers a smaller set of processes, a coverage gap and not by itself evidence of under-reporting.")),
     fact("Less certain", "Hydrogen sulfide from the refinery, fuel terminals, sewers and other sources",
       "Our near-ground estimate for the refinery and terminal area cannot be told apart from what hypothetical test sources give, and it leaves out releases from stacks and flares. This does not show that the refinery emits little."),
     fact(if (is.null(CAR) || is.null(VAN)) "n/a" else sprintf("~%s and ~%s kg an hour", f0(VAN$Q_tpy / 8.76), f0(CAR$Q_median)), "Methane from Hite, two approaches",
@@ -537,7 +537,7 @@ hite_ui <- page(
       tags$li(tags$b("H2S."), " Biogas upgrading strips H2S. Where the tail gas goes (flared, oxidized, vented or recovered) changes the",
         " local H2S and SO2 footprint. The community H2S network runs through the transition and gives a before-and-after record."),
       tags$li(tags$b("Reporting."), " The cogeneration plant reports 1.9 t/yr of H2S to CDPHE (2024). Our network estimate for the whole",
-        " site is about ten times that, because the open processes are not inventoried. The difference reflects, at least in part, which processes existing inventories include: the reported figure covers energy-generating equipment, while our measurements also capture releases from wastewater treatment and handling. The comparison does not establish that the facility has failed to meet its reporting obligations.")),
+        " site is about ", round(HITE_H2S/1.93), " times that, because the open processes are not inventoried. The difference reflects, at least in part, which processes existing inventories include: the reported figure covers energy-generating equipment, while our measurements also capture releases from wastewater treatment and handling. The comparison does not establish that the facility has failed to meet its reporting obligations.")),
     note("A follow-up study is planned to measure Hite's methane before and after RNG start-up."))),
   card(card_header("What we estimate for Hite"), tableOutput("hi_tab")),
   WORKING)

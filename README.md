@@ -108,34 +108,35 @@ Steps 40-42 run from the committed files; the mobile parts of 40-41 are skipped 
    - Stagnation events (wind below 0.8 m/s, or seen at six or more sites for more than 5 h) are flagged as not plume-resolvable.
 4. **Estimate emissions.**
    - *Primary: the zeros-retained ratio.* Q = Σ observed enhancement / Σ Gaussian footprint, summed over every time the site is downwind of the target source and the target dominates the modelled footprint (other sources < 0.3 × target). Downwind times with no detected plume are included as zeros.
-   - **Instrument-specific gain:** enhancements from the original sensors (all sites in 2024, and CM3, CM4, CM5, CM9 in 2025) are divided by 0.70. T101 sites from 2025-01-01 are not corrected. The exact installation dates are pending, so 2025-01-01 is assumed.
-   - The result is the median over sites (CM9 excluded), with a day-block bootstrap. Earlier runs applied 0.70 everywhere; that version is kept as a sensitivity case (`EMIS_GAIN_SCHEME=uniform`).
+   - **Instrument-specific gain:** enhancements from the original sensors (all sites in 2024, and CM3, CM4, CM5, CM9 in 2025) are divided by 0.70. T101 periods are not corrected (dates from `data/reference/ccnd_site_history.csv`, Onterris, 18 Dec 2026: 2025-01-01 for CM1, CM2, CM6, CM7 and CM10; 2025-04-02 for CM8; CM8 Q1 2025 is masked).
+   - The result is the median over sites, with a day-block bootstrap (CM9 excluded everywhere; CM6, which reported no H2S in Q4 2025, is also excluded from the 2024-2025 estimates). Earlier runs applied 0.70 everywhere; that version is kept as a sensitivity case (`EMIS_GAIN_SCHEME=uniform`).
    - *Sensitivities:* geometry (Hite main and north polygons, point), the gain scheme and the original-sensor gain, the dominance filter, regime, a joint binned NNLS, and the native 5-min H2S with a 15-min wind (Part C).
-   - *Plume-conditioned* (Patel et al. 2026 centerline): reported as an **upper bound**. Only about 9% of Hite-downwind transport time contains a detected Hite plume, so selecting on plumes biases this estimate high, and it is unstable (heavy tail).
+   - *Plume-conditioned* (Patel et al. 2026 centerline): reported as an **upper bound**. Only about 10% of Hite-downwind transport time contains a detected Hite plume, so selecting on plumes biases this estimate high, and it is unstable (heavy tail).
 
-## Key results (t/yr; preliminary; updated 2026-12-04: H2S sources are the facilities that report H2S)
+## Key results (t/yr; preliminary; updated 2026-12-20 to the full rerun of 2026-12-19, `results/estimates.csv`)
 
 | Estimate | Hite WWTP | Suncor refinery | Asphalt plants |
 |---|---|---|---|
-| 2025, zeros-retained, transport (CM8-scaled wind) | **21** (18–23) | **7.3** (6.3–9.0) | 19 (13–26) |
-| 2025, all hours | 14 | 7.2 | 11 |
-| 2025, joint binned NNLS, transport | 12 | 3.9 | 22 |
-| 2025, native 5-min H2S (sensitivity) | 21 (19–24) | 8.2 | |
-| Q4 2025, zeros-retained, transport (Birch wind) | 19 (15–25) | 10 (9–17) | |
-| Q4 2025, plume-conditioned per-event median (upper bound; unstable) | ~140 | ~20 | |
-| 2024 (diagnostic only; 91% of 5-min values are zero) | 5 | 1.8 | 3 |
-| Earlier source set (Hite, Suncor + P66, no asphalt plants), 2025 transport | 21 | 8.0 | |
+| 2025, zeros-retained, transport (CM8-scaled wind) | **21.4** (18.4–23.8) | **7.7** (6.6–9.2) | 19 (14–26) |
+| 2025, all hours | 15 | 7.5 | 12 |
+| 2025, joint binned NNLS, transport | 14 | 3.7 | 21 |
+| 2025, native 5-min H2S (sensitivity) | 22 (19–25) | 8.6 (7.2–10.3) | |
+| Q4 2025, zeros-retained, transport (Birch wind) | 20 (15–26) | 10 (8–16) | |
+| Q4 2025, plume-conditioned per-event median (upper bound; unstable) | ~146 | ~20 | |
+| 2024 (diagnostic only; 91% of 5-min values are zero) | 5.2 | 1.8 | 2.7 |
+| Earlier source set (Hite, Suncor + P66, no asphalt plants), 2025 transport, run of 2026-12-04 | 21 | 8.0 | |
 | Reported (CDPHE HB22-1244 TAC, CY2024) | 1.9 (ENGIE cogeneration only) | 2.3 | 9.3 (5.4 + 3.9) |
 
 Notes:
 
-- For 2025 Hite, T101 sites alone give 17 t/yr and the original-sensor sites alone give 44 t/yr.
+- For 2025 Hite, T101 sites alone give 16.5 t/yr and the original-sensor sites alone give 43.6 t/yr.
+- The dated sections below (steps 42-44, 60-75) give the numbers of the run on the date in their heading; several moved slightly in the full rerun of 2026-12-19. The current values are in `results/key_numbers.json` and `results/manuscript_numbers.md`.
 - The asphalt plants are 2.4-9 km from the monitors; their ratio estimate (19) equals the largest null-point value
   (5-19), so the measurements do not constrain how much they emit. They contribute little at the monitors: at 19 t/yr
   the model gives them 0.01-0.04 ppb of mean H2S enhancement per site (about 8% of the modelled source contribution
   across the network, against 59% for Hite and 33% for Suncor), above 1 ppb in <1% of transport hours, and adding them
   leaves the 2025 Hite estimate unchanged.
-- The area-split geometry (main 79% / north 21%) fits better than north-only (site spread 0.32 vs 0.73).
+- The area-split geometry (main 79% / north 21%) fits better than north-only (Q4 2025 site spread 0.34 vs 0.79).
 - CM9 sees a broad NNW sector that is not explained by Hite.
 
 ## Other pollutants and the mobile labs (added 2026-12-02; exploratory)
@@ -143,10 +144,10 @@ Notes:
 CCND also reports SO2, NO2, CO, tVOC and (2025, six sites) benzene, toluene, ethylbenzene and xylenes. Only H2S has a
 reference check (Birch); the other species are used as published.
 
-- **Descriptive statistics** (`results/descriptive_*.csv`). 2025 network means: H2S 2.2 ppb (p99 21), SO2 0.47 ppb
+- **Descriptive statistics** (`results/descriptive_*.csv`). 2025 network means: H2S 1.9 ppb (p99 16; full rerun of 2026-12-19), SO2 0.47 ppb
   (40% zeros), NO2 15.9 ppb, CO 0.14 ppm, tVOC 0.05 ppm, benzene 0.57, toluene 0.67, ethylbenzene 1.17, xylenes 2.98 ppb.
   Benzene-toluene and ethylbenzene-xylene correlate (Spearman 0.68); H2S correlates weakly with everything (<= 0.24).
-- **Mobile vs fixed sites** (`results/mobile_vs_ccnd_*.csv`; 938 passes within 300 m of a site, 2023-2025). Pass-level
+- **Mobile vs fixed sites** (`results/mobile_vs_ccnd_*.csv`; 865 passes within 300 m of a site in the full rerun of 2026-12-19 (938 earlier), 2023-2025). Pass-level
   agreement is poor for every species (Spearman -0.19 to 0.17). Mobile H2S reads in 0.5-1 ppb steps with a drifting
   offset; at these low concentrations neither record resolves short-term variation. CCND xylenes are 4-7x the mobile values
   at the same places and times (median 0.94 vs 0.21 ppb; mean 2.0 vs 0.27) and ethylbenzene exceeds benzene, so the CCND xylene/ethylbenzene
@@ -373,7 +374,7 @@ not in TRI.
 
 - The original-sensor gain (0.70) comes from one collocated sensor (CM4) over one quarter.
 - The T101 sites are assumed to need no correction because they use the same analyzer model as Birch; they have not been collocated with Birch.
-- The T101 installation dates are pending from Onterris.
+- The T101 installation dates come from Onterris (18 Dec 2026) at day resolution; times of day are not given.
 - The original-sensor sites (44 t/yr) and the T101 sites (17 t/yr) still disagree for 2025 Hite. The far original-sensor sites (CM3, CM5) may also see other sources, or their gain may differ from CM4's.
 - The regional-wind assumption is weakest at night and in stagnation.
 - The rolling-percentile background can absorb part of broad plumes.

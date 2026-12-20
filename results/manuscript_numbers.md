@@ -297,7 +297,7 @@ key_numbers.json `invert_2024_2025`: hite_2025_transport = 21.4; hite_2025_all =
 
 key_numbers.json `invert_native5`: hite_2025_transport = 21.8; refinery_2025_transport = 8.55; hite_q4_transport = 29.6
 
-key_numbers.json `invert_q4_2025`: hite_downwind_frac = 0.273; hite_event_coverage = 0.105; plumecond_Hite_n_obs = 64; plumecond_Hite_n_events = 33; plumecond_Hite_median = 145.8; plumecond_Hite_mean = 274.8; plumecond_Hite_boot_lo = 148.1; plumecond_Hite_boot_hi = 454.9; plumecond_Refinery_n_obs = 30; plumecond_Refinery_n_events = 13; plumecond_Refinery_median = 19.5; plumecond_Refinery_mean = 84.7; plumecond_Refinery_boot_lo = 16.2; plumecond_Refinery_boot_hi = 206.4; hite_split_transport = 20; hite_split_transport_uniformgain = 28.5; hite_split_all = 13.1; spread_split = 0.341; spread_north = 0.788; refinery_transport = 10.1
+key_numbers.json `invert_q4_2025`: hite_downwind_frac = 0.273; hite_event_coverage = 0.105; plumecond_Hite_n_obs = 64; plumecond_Hite_n_events = 33; plumecond_Hite_median = 145.8; plumecond_Hite_mean = 274.8; plumecond_Hite_boot_lo = 56.3; plumecond_Hite_boot_hi = 226.8; plumecond_Hite_mean_boot_lo = 148.1; plumecond_Hite_mean_boot_hi = 454.9; plumecond_Refinery_n_obs = 30; plumecond_Refinery_n_events = 13; plumecond_Refinery_median = 19.5; plumecond_Refinery_mean = 84.7; plumecond_Refinery_boot_lo = 15.6; plumecond_Refinery_boot_hi = 31.7; plumecond_Refinery_mean_boot_lo = 16.2; plumecond_Refinery_mean_boot_hi = 206.4; hite_split_transport = 20; hite_split_transport_uniformgain = 28.5; hite_split_all = 13.1; spread_split = 0.341; spread_north = 0.788; refinery_transport = 10.1
 
 **Birch wind / Birch receptor reruns (Q4 2025 and later; Hite)**  source: `birch_wind/birch_wind_rerun.csv` (scripts/53_birch_wind_rerun.R)
 
@@ -8215,7 +8215,7 @@ _(first 10 of 2397 rows; full table in the file)_
 | 39.8 | -105 | 4.5 | 1,903 | 9 | all | 0.0255 |
 | 39.8 | -105 | 4.52 | 3,065.1 | 9 | all | 0.041 |
 
-key_numbers.json `invert_q4_2025`: hite_downwind_frac = 0.273; hite_event_coverage = 0.105; plumecond_Hite_n_obs = 64; plumecond_Hite_n_events = 33; plumecond_Hite_median = 145.8; plumecond_Hite_mean = 274.8; plumecond_Hite_boot_lo = 148.1; plumecond_Hite_boot_hi = 454.9; plumecond_Refinery_n_obs = 30; plumecond_Refinery_n_events = 13; plumecond_Refinery_median = 19.5; plumecond_Refinery_mean = 84.7; plumecond_Refinery_boot_lo = 16.2; plumecond_Refinery_boot_hi = 206.4; hite_split_transport = 20; hite_split_transport_uniformgain = 28.5; hite_split_all = 13.1; spread_split = 0.341; spread_north = 0.788; refinery_transport = 10.1
+key_numbers.json `invert_q4_2025`: hite_downwind_frac = 0.273; hite_event_coverage = 0.105; plumecond_Hite_n_obs = 64; plumecond_Hite_n_events = 33; plumecond_Hite_median = 145.8; plumecond_Hite_mean = 274.8; plumecond_Hite_boot_lo = 56.3; plumecond_Hite_boot_hi = 226.8; plumecond_Hite_mean_boot_lo = 148.1; plumecond_Hite_mean_boot_hi = 454.9; plumecond_Refinery_n_obs = 30; plumecond_Refinery_n_events = 13; plumecond_Refinery_median = 19.5; plumecond_Refinery_mean = 84.7; plumecond_Refinery_boot_lo = 15.6; plumecond_Refinery_boot_hi = 31.7; plumecond_Refinery_mean_boot_lo = 16.2; plumecond_Refinery_mean_boot_hi = 206.4; hite_split_transport = 20; hite_split_transport_uniformgain = 28.5; hite_split_all = 13.1; spread_split = 0.341; spread_north = 0.788; refinery_transport = 10.1
 
 **Wind QA vs DEN and Birch, by site and quarter**  source: `wind_qa_vs_den.csv` (scripts/10_validate.R)
 
