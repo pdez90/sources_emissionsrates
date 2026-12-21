@@ -6,6 +6,11 @@
 # neutral/unstable (classes A-D): dh = 21.425 F^0.75/u (F < 55) or 38.71 F^0.6/u; stable (E-F): dh = 2.6 (F/(u s))^(1/3),
 # s = g/Ta x 0.02 K/m; u = the regional wind speed (floored at 1 m/s); the smaller of the two in stable hours. No downwash.
 P66_REF <- function(f) fread(file.path(REPO, "data", "reference", f), skip = 1)
+# Suncor's Method 325 temporal fit (suncor/scripts/08: two-way fixed effects, uniform fence area at 3 m, WebFIRE record June 2022 - September 2026, EIP otherwise):
+# read from SUNCOR_RESULTS if set, else from the pushed suncor-import-fixes branch. Returns the fS row (Q_suncor_tpy, Q_lo, Q_hi).
+suncor_m325_fit <- function(f = "method325_suncor_benzene_rate_H3_fence_twoway_combined_webfire2026.csv", model = "fS") {
+  p <- file.path(Sys.getenv("SUNCOR_RESULTS", "/nonexistent"), f); d <- if (file.exists(p)) fread(p) else fread(text = paste(system2("git", c("-C", REPO, "show", paste0("origin/suncor-import-fixes:suncor/results/", f)), stdout = TRUE), collapse = "\n"))
+  mm <- model; d[which(d[["model"]] == mm)] }
 pip <- function(x, y, P) { n <- nrow(P); ins <- logical(length(x)); j <- n
   for (i in seq_len(n)) { xi <- P[i, 1]; yi <- P[i, 2]; xj <- P[j, 1]; yj <- P[j, 2]
     ins <- xor(ins, ((yi > y) != (yj > y)) & (x < (xj - xi)*(y - yi)/(yj - yi) + xi)); j <- i }; ins }

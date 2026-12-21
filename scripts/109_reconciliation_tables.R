@@ -22,7 +22,8 @@ imp <- function(f, optional = FALSE) { for (p in c(file.path(Sys.getenv("SUNCOR_
 r3 <- function(x) signif(x, 3); ST <- 0.90718   # US short ton -> metric t
 ERG <- "ERG (2026) Colorado Refinery Assessment for CDPHE APCD, Table 3-2, p. 3-4 (2022 NEI)"
 # ---- benzene ----
-m8 <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined.csv"); m8w <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_webfire2026.csv", TRUE); m8c <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_to2025-12-31.csv", TRUE); m8s <- m8$d[model == "fS"]; m8j <- m8$d[model == "fS+fP+fH"]
+# m8 primary: WebFIRE record (owner, 21 Dec 2026); m8w: EIP copies of the 2026 periods (sensitivity)
+m8 <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_webfire2026.csv", TRUE); m8w <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined.csv"); m8c <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_to2025-12-31.csv", TRUE); m8s <- m8$d[model == "fS"]; m8j <- m8$d[model == "fS+fP+fH"]
 m20 <- imp("method325_suncor_benzene_rate_H20_fence_twoway_combined.csv"); m20s <- m20$d[model == "fS"]
 FF <- fread(file.path(RESULTS, "benzene_fenceline", "free_fits.csv"))[period == "2024-2025"]; IF <- fread(file.path(RESULTS, "benzene_fenceline", "inventory_forward.csv"))[period == "2024-2025"]
 ff <- function(sh) FF[shapes == sh]; inv <- function(n) IF[inventory == n]
@@ -32,13 +33,13 @@ jn <- FF[grepl("suncor_southtanks_9m", shapes) & grepl("nustar_tanks_9m", shapes
 row <- function(...) as.data.table(list(...))
 B <- rbind(
  row(quantity = "Suncor benzene, Method 325 temporal fit (primary in suncor/08)", value = r3(m8s$Q_suncor_tpy), lo = r3(m8s$Q_lo), hi = r3(m8s$Q_hi), unit = "t/yr",
-     estimator = "two-way FE (sampler + period) regression of 2-week sampler values on modelled footprint, NNLS; period-block bootstrap", data = sprintf("%d samples, %d two-week periods (fence Met 1 wind era); record: WebFIRE reports 2022 Q3-2025 Q4, EIP copies 2018-2022 and Jan-Sep 2026 (primary by the owner's decision, 18 Dec 2026)", m8s$n, m8s$periods),
+     estimator = "two-way FE (sampler + period) regression of 2-week sampler values on modelled footprint, NNLS; period-block bootstrap", data = sprintf("%d samples, %d two-week periods (fence Met 1 wind era); record: the facility's WebFIRE CEDRI reports June 2022 - September 2026, EIP copies 2018-2022 with field-blank averaging undone (owner's decision, 21 Dec 2026)", m8s$n, m8s$periods),
      geometry = "Suncor uniform over fence polygon, 3 m", wind = "Suncor fence Met 1", background = "sampler and period fixed effects", receptors = "16 Method 325 samplers", source = m8$src),
  row(quantity = "  same, with P66 and Hite as competing sources", value = r3(m8j$Q_suncor_tpy), lo = r3(m8j$Q_lo), hi = r3(m8j$Q_hi), unit = "t/yr", estimator = "as above", data = "as above",
      geometry = sprintf("as above; P66 %g, Hite %g t/yr fitted", r3(m8j$Q_p66_tpy), r3(m8j$Q_hite_tpy)), wind = "as above", background = "as above", receptors = "as above", source = m8$src),
- row(quantity = "  same, Suncor at 20 m", value = r3(m20s$Q_suncor_tpy), lo = r3(m20s$Q_lo), hi = r3(m20s$Q_hi), unit = "t/yr", estimator = "as above", data = "as above",
+ row(quantity = "  same, Suncor at 20 m (record with the EIP copies of 2026)", value = r3(m20s$Q_suncor_tpy), lo = r3(m20s$Q_lo), hi = r3(m20s$Q_hi), unit = "t/yr", estimator = "as above", data = "as above",
      geometry = "Suncor uniform over fence polygon, 20 m", wind = "as above", background = "as above", receptors = "as above", source = m20$src),
- if (!is.null(m8w)) row(quantity = "  same, WebFIRE 2026 Q1-Q3 reports in place of the EIP 2026 copies (sensitivity)", value = r3(m8w$d[model == "fS"]$Q_suncor_tpy), lo = r3(m8w$d[model == "fS"]$Q_lo), hi = r3(m8w$d[model == "fS"]$Q_hi), unit = "t/yr",
+ if (!is.null(m8w)) row(quantity = "  same, EIP copies of the 2026 periods in place of the WebFIRE reports (sensitivity)", value = r3(m8w$d[model == "fS"]$Q_suncor_tpy), lo = r3(m8w$d[model == "fS"]$Q_lo), hi = r3(m8w$d[model == "fS"]$Q_hi), unit = "t/yr",
      estimator = "as above", data = sprintf("%d samples, %d periods", m8w$d[model == "fS"]$n, m8w$d[model == "fS"]$periods), geometry = "as above", wind = "as above", background = "as above", receptors = "as above", source = m8w$src),
  if (!is.null(m8c)) row(quantity = "  same, periods to 31 Dec 2025 only (sensitivity)", value = r3(m8c$d[model == "fS"]$Q_suncor_tpy), lo = r3(m8c$d[model == "fS"]$Q_lo), hi = r3(m8c$d[model == "fS"]$Q_hi), unit = "t/yr",
      estimator = "as above", data = sprintf("%d samples, %d periods", m8c$d[model == "fS"]$n, m8c$d[model == "fS"]$periods), geometry = "as above", wind = "as above", background = "as above", receptors = "as above", source = m8c$src),
@@ -56,10 +57,10 @@ B <- rbind(
      background = "as above", receptors = "as above", source = "results/benzene_fenceline/free_fits.csv"),
  row(quantity = "  same, Suncor uniform over the fence (the suncor/08 geometry)", value = r3(sunU$Q_tpy_suncor_uniform_3m), lo = NA, hi = NA, unit = "t/yr",
      estimator = sprintf("as above; R2 %.2f", sunU$R2), data = "as above", geometry = "Suncor uniform over fence polygon, 3 m", wind = "as above", background = "as above", receptors = "as above", source = "results/benzene_fenceline/free_fits.csv"),
- row(quantity = "Forward model: hotspot excess predicted from 0.60 / 0.73 t/yr on the south tanks", value = NA, lo = r3(inv("Suncor_southtanks_0.60")$pred_hot_excess), hi = r3(inv("Suncor_southtanks_0.73")$pred_hot_excess), unit = "ug/m3",
+ row(quantity = sprintf("Forward model: hotspot excess predicted from %.2f (fit) / 0.73 (reported) t/yr on the south tanks", m8s$Q_suncor_tpy), value = NA, lo = r3(inv("Suncor_southtanks_fit")$pred_hot_excess), hi = r3(inv("Suncor_southtanks_0.73")$pred_hot_excess), unit = "ug/m3",
      estimator = "forward prediction, only b0 fitted", data = "as the spatial fit", geometry = "south tanks 9.1 m", wind = "CM8-scaled regional", background = "one constant b0",
-     receptors = sprintf("hotspot (FL6, FL7, FL8, FL10) minus low group; observed %.2f ug/m3", inv("Suncor_southtanks_0.60")$obs_hot_excess), source = "results/benzene_fenceline/inventory_forward.csv"),
- row(quantity = "Forward model: same rates spread uniformly over the fence", value = NA, lo = r3(inv("Suncor_uniform_0.60")$pred_hot_excess), hi = r3(inv("Suncor_uniform_0.73")$pred_hot_excess), unit = "ug/m3",
+     receptors = sprintf("hotspot (FL6, FL7, FL8, FL10) minus low group; observed %.2f ug/m3", inv("Suncor_southtanks_fit")$obs_hot_excess), source = "results/benzene_fenceline/inventory_forward.csv"),
+ row(quantity = "Forward model: same rates spread uniformly over the fence", value = NA, lo = r3(inv("Suncor_uniform_fit")$pred_hot_excess), hi = r3(inv("Suncor_uniform_0.73")$pred_hot_excess), unit = "ug/m3",
      estimator = "as above", data = "as above", geometry = "uniform over fence, 3 m", wind = "as above", background = "as above", receptors = "as above", source = "results/benzene_fenceline/inventory_forward.csv"))
 B[, why := c(
  "Uses period-to-period changes at each sampler as the fence wind shifts; the uniform-fence geometry spreads the source over 1.5 km, so it measures the whole facility's average, not the south hotspot.",

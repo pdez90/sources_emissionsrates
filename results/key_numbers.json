@@ -725,10 +725,11 @@
     "test_share_train": 0.993243,
     "test_ratio_train": 2.012031,
     "obs_excess": 1.495059,
-    "share_at_0.60_southtanks9": 0.188657,
     "rate_needed_southtanks9": 3.180377,
     "fe_period_only": 1.786236,
-    "fe_twoway": 0.3675
+    "fe_twoway": 0.3675,
+    "fit_tpy": 0.567129,
+    "share_at_fit_southtanks9": 0.178321
   },
   "zero_interval": {
     "nrep": 500,
@@ -850,10 +851,11 @@
     "test_share_train": 0.993243,
     "test_ratio_train": 2.016039,
     "obs_excess": 1.495059,
-    "share_at_0.60_southtanks9": 0.188657,
     "rate_needed_southtanks9": 3.180377,
     "fe_period_only": 1.786236,
-    "fe_twoway": 0.3675
+    "fe_twoway": 0.3675,
+    "fit_tpy": 0.567129,
+    "share_at_fit_southtanks9": 0.178321
   },
   "benzene_deltac_noblankfix": {
     "periods": 225,
