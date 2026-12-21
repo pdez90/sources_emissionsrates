@@ -1,0 +1,3 @@
+model,rate_tpy,n,periods
+period effects only (between- and within-sampler contrasts),1.78623609875481,496,31
+"period + sampler effects (within-sampler changes only, as script 08)",0.367500066326143,496,31

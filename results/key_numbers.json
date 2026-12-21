@@ -690,5 +690,6 @@
     "threshold_realbg": 17.0382,
     "p_real_realbg": 1,
     "naive_false_positive": 1
-  }
+  },
+  "benzene_hotspot": []
 }
