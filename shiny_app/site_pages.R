@@ -129,7 +129,7 @@ overview_ui <- page(
     " model of how air carries pollution, so treat them as approximate."),
   layout_column_wrap(width = 1/4,
     fact(paste0("~", f0(HITE_H2S), " metric tons a year"), "Hydrogen sulfide from Hite (2025)",
-      paste0("Estimated from community monitoring data. Wastewater treatment appears to be an important source. About ", round(HITE_H2S/1.93), " times the 1.9 metric tons reported for the plant's energy-generating equipment: the inventory covers a smaller set of processes, a coverage gap and not by itself evidence of under-reporting.")),
+      paste0("Estimated from community monitoring data (statistical interval 18.4 to 23.8; about 16 to 33 once uncertainty in how plumes spread is included). Wastewater treatment appears to be an important source. About ", round(HITE_H2S/1.93), " times the 1.9 metric tons reported for the plant's energy-generating equipment: the inventory covers a smaller set of processes, a coverage gap and not by itself evidence of under-reporting.")),
     fact("Cannot tell", "Hydrogen sulfide from the refinery, fuel terminals, sewers and other sources",
       "How much hydrogen sulfide does Suncor release? We cannot yet reliably answer this question. Our model produced similar estimates at locations where no major hydrogen sulfide source is known to exist. This means the existing monitoring network cannot reliably determine how much hydrogen sulfide comes from the refinery. In simulations, the refinery would have to release roughly 31 metric tons a year before this network detected it reliably, so smaller emissions cannot be ruled out. It does not mean that the refinery releases no hydrogen sulfide."),
     fact(if (is.null(CAR) || is.null(VAN)) "n/a" else sprintf("~%s and ~%s kg an hour", f0(VAN$Q_tpy / 8.76), f0(CAR$Q_median)), "Methane from Hite, two approaches",
@@ -928,7 +928,7 @@ site_server <- function(input, output, session) {
   output$permit_tab <- renderTable(data.table(
     Facility = c("Hite", "Suncor and Phillips 66 area", "Phillips 66", "Suncor", "Phillips 66", "Hite", "Suncor"),
     Pollutant = c("Hydrogen sulfide", "Hydrogen sulfide", "Hydrogen sulfide", "Benzene", "Benzene", "Methane", "Methane"),
-    `Our estimate` = c(sprintf("%s (18.4 to 23.8)", f0(HITE_H2S, 1)), "Not detected. The network would need roughly 31 metric tons a year to detect the refinery reliably", "No estimate",
+    `Our estimate` = c(sprintf("%s (statistical interval 18.4 to 23.8; about 16 to 33 once uncertainty in how plumes spread is included)", f0(HITE_H2S, 1)), "Not detected. The network would need roughly 31 metric tons a year to detect the refinery reliably", "No estimate",
       "0.60 (0.32 to 0.92), near-ground only", "No estimate", "171 and 435 kg per hour (two daytime approaches)", "No estimate"),
     Reported = c("1.93 (2024; digester-gas combustion only)", "Suncor: 2.43 (TRI 2024), 2.64 (2023), 4.10 (2022); 2.27 (TAC 2024); 2.21 (NEI 2020)", "None reported",
       "1.58 (TRI 2025); 2.17 (TRI 2024); 1.81 (TAC 2024); 2.02 (NEI 2023); 0.66 (NEI 2022); 0.245 (NEI 2020)", "0.25 (TRI 2025); 0.26 (TRI 2024); 1.25 (NEI 2020)", "Nothing reported",
@@ -1032,7 +1032,7 @@ site_server <- function(input, output, session) {
   S <- SITE
   # ---------- overview ----------
   output$h2s_fac <- renderTable(data.table(Source = c("Hite wastewater treatment facility", "Refinery, fuel terminals, sewers and other possible sources"),
-    `Estimated annual H2S emissions (2025)` = c(sprintf("Approximately %s metric tons", f0(HITE_H2S)), "Less certain (see below)"),
+    `Estimated annual H2S emissions (2025)` = c(sprintf("Approximately %s metric tons (about 16 to 33 with all uncertainty included)", f0(HITE_H2S)), "Not detected or not estimated (see below)"),
     `Reported to regulators` = c("1.9 metric tons (energy-generating equipment only)", "2.3 to 2.6 metric tons (Suncor); none reported by Phillips 66")), width = "100%")
   output$ov_frame <- renderTable(data.table(Pollutant = c("Hydrogen sulfide", "Benzene", "Methane"),
     `Main discovery` = c("The largest concentration episodes occur under conditions that make the source difficult to identify.",

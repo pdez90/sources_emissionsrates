@@ -122,7 +122,7 @@ ui <- page_navbar(
                   " 25.4 with matched crosswind controls and 20.0 with the joint background model. That is about",
                   " ", round(HITE_H2S/1.93), " times the 1.9 t/yr reported for the site's cogeneration plant. CM6 also has a T101 but is left out of",
                   " every estimate: it reported no H2S after September 2025 (66% of 2025 present)."),
-                tags$li(tags$b("Reference estimate: 21.4 t/yr (18.4-23.8)"), " (all eight sites, published 5-min data, before calibration), kept",
+                tags$li(tags$b("Reference estimate: 21.4 t/yr (18.4-23.8)"), " (all eight sites, published 5-min data, before calibration; the interval is statistical, and uncertainty in plume spread widens it to about 16 to 33 t/yr), kept",
                   " for comparison with earlier versions."),
                 tags$li(tags$b("How the result changes with the calculation."), " With the T101 sites, different estimation methods produced similar results, about 20-25",
                   " t/yr. Estimates from the original low-cost sensors varied substantially across methods, from about 1 to 58 t/yr with the background",
