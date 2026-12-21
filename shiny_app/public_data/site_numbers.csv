@@ -2,8 +2,8 @@ id,value,digits,entered,status,source
 hite_ref,21.400743,1,21.4,from results,results/key_numbers.json: invert_2024_2025.hite_2025_transport
 hite_ref_lo,18.4,1,18.4,from results,results/placebo/placebo_summary.csv: Hite 95% day-bootstrap
 hite_ref_hi,23.8,1,23.8,from results,results/placebo/placebo_summary.csv: Hite 95% day-bootstrap
-hite_wide_lo,16,0,16,hand-entered,"hand-entered: range including plume-spread uncertainty, agreed 20 Dec 2026"
-hite_wide_hi,33,0,33,hand-entered,"hand-entered: range including plume-spread uncertainty, agreed 20 Dec 2026"
+hite_wide_lo,16,0,16,hand-entered,hand-entered: 5th to 95th percentile of estimates in 500 simulated years with a true rate of 21 t/yr (steps 141 and 143); key pending
+hite_wide_hi,33,0,33,hand-entered,hand-entered: 5th to 95th percentile of estimates in 500 simulated years with a true rate of 21 t/yr (steps 141 and 143); key pending
 hite_headline,21,0,21,hand-entered,"hand-entered: headline rounding used in the paper for the preferred estimate (21.4 reference, 21.5 calibrated)"
 t101_q10_cal,21.515094,1,21.5,from results,results/key_numbers.json: instrument_gap.t101_q10_cal
 t101_cw_cal,25.398676,1,25.4,from results,results/key_numbers.json: instrument_gap.t101_cw_cal

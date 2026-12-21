@@ -122,7 +122,7 @@ ui <- page_navbar(
                   " {t101_cw_cal} with matched crosswind controls, {t101_gam_cal} with the joint background model and {t101_aermod_cal} with AERMOD. That is about",
                   " ", round(HITE_H2S/1.93), " times the 1.9 t/yr reported for the site's cogeneration plant. CM6 also has a T101 but is left out of",
                   " every estimate: it reported no H2S after September 2025 (66% of 2025 present)."),
-                tags$li(tags$b("Reference estimate: {hite_ref} t/yr ({hite_ref_lo}-{hite_ref_hi})"), " (all eight sites, published 5-min data, before calibration; the interval is statistical, and uncertainty in plume spread widens it to about {hite_wide_lo} to {hite_wide_hi} t/yr), kept",
+                tags$li(tags$b("Reference estimate: {hite_ref} t/yr ({hite_ref_lo}-{hite_ref_hi})"), " (all eight sites, published 5-min data, before calibration; the interval is statistical; in simulated years with a known rate of 21 t/yr and realistic errors in wind, plume spread and background, the same method returned {hite_wide_lo} to {hite_wide_hi} t/yr, 5th to 95th percentile), kept",
                   " for comparison with earlier versions."),
                 tags$li(tags$b("How the result changes with the calculation."), " With the T101 sites, different estimation methods produced similar results, about 20-25",
                   " t/yr. Estimates from the original low-cost sensors varied substantially across methods, from about 1 to 58 t/yr with the background",
