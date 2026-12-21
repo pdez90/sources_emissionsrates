@@ -111,7 +111,8 @@
     "highways_co_t_per_km": 25.677346,
     "hite_h2s_nnls": 10.046653,
     "refinery_benz_plume": 0.899993,
-    "refinery_benz_tac2024": 1.814368
+    "refinery_benz_tac2024": 1.814368,
+    "asphalt_h2s_tac2024": 9.298636
   },
   "plume_chemistry_2025": {
     "n_events": 1048,
@@ -689,7 +690,13 @@
     "detection_limit_80_realbg": 34.923077,
     "threshold_realbg": 17.0382,
     "p_real_realbg": 1,
-    "naive_false_positive": 1
+    "naive_false_positive": 1,
+    "hite_estimate_realbg_A_median": 21.4305,
+    "hite_estimate_realbg_A_p05": 16.12765,
+    "hite_estimate_realbg_A_p95": 33.3637,
+    "wrong_rank_H5S20_model_point": 0.892,
+    "wrong_rank_H5S20_model_fence_assumed": 0.286,
+    "wrong_rank_H5S20_real_point": 0.878
   },
   "suncor_cm2_vane": {
     "corrected_all_real": 2.262497,
