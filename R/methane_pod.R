@@ -1,7 +1,7 @@
 # Carbon Mapper detectability at Hite (step 70; ported from satellite step 06).
 # Every EMIT and Tanager scene carries Carbon Mapper's probability-of-detection summary (cm:pod): the point-source rate detected
-# with 10, 50 and 90% probability under that scene's conditions. Their model is a Burr curve POD(Q) = 1 - (1 + (Q/Q0)^k)^(-1.5),
-# so Q0 and k follow from the 50% and 90% rates; the 10% rate is an independent check of the fit.
+# with 10, 50 and 90% probability under that scene's conditions (STAC property "pod"; no published curve form found). We fit a Burr curve
+# POD(Q) = 1 - (1 + (Q/Q0)^k)^(-1.5): Q0 and k follow from the 50% and 90% rates, and the 10% rate is an independent check (it matches every scene).
 CM_CACHE <- file.path(REPO, "data", "external", "carbonmapper", "hite_scenes.json")
 
 pip <- function(x, y, m) { n <- nrow(m); j <- c(n, seq_len(n - 1)); xi <- m[, 1]; yi <- m[, 2]; xj <- m[j, 1]; yj <- m[j, 2]

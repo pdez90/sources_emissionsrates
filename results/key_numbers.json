@@ -798,5 +798,12 @@
     "joint_nnls_hite": 14.712123,
     "joint_nnls_suncor": 4.49041,
     "joint_nnls_asphalt": 22.276754
+  },
+  "monitor_grid": {
+    "candidates": 225,
+    "nrep": 100,
+    "best1": 136,
+    "best2": 148,
+    "best3": 135
   }
 }
