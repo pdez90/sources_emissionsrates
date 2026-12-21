@@ -70,7 +70,8 @@ S$suncor <- list(
 
 # ---------------- benzene against health benchmarks (paper step 131) ----------------
 HBR <- file.path(RES, "health_benchmarks")
-S$benz_health <- list(ccnd = rd(HBR, "benzene_ccnd_site_year.csv"), m325 = rd(HBR, "benzene_m325_sampler_year.csv"),
+# community-site benzene is withheld from health comparisons (unexplained baseline steps), so it is not read here
+S$benz_health <- list(m325 = rd(HBR, "benzene_m325_sampler_year.csv"),
   deltac = rd(HBR, "benzene_m325_deltac_vs_action_level.csv"))
 
 # ---------------- Phillips 66 ----------------

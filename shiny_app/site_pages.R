@@ -200,8 +200,7 @@ h2s_story_ui <- page(
 # ============================== Benzene ==============================
 # action level and health benchmarks answer different questions (used on the Benzene and Health pages); numbers from step 131
 UGM3 <- HTML("&micro;g/m&sup3;")
-bz_two_questions <- function(id) { BH <- SITE$benz_health; if (is.null(BH$ccnd) || is.null(BH$deltac)) return(NULL)
-  cc <- BH$ccnd[coverage >= 0.75]
+bz_two_questions <- function(id) { BH <- SITE$benz_health; if (is.null(BH$deltac)) return(NULL)
   card(card_header("Two different questions: the refinery action level and health benchmarks"), card_body(
     p("EPA's refinery fenceline rule compares the ", tags$em("difference"), " between the highest and lowest Method 325 samplers,",
       " averaged over a rolling year, with an action level of 9 ", UGM3, ". That difference has never come close: the highest",
@@ -1024,14 +1023,6 @@ site_server <- function(input, output, session) {
     d[, .(Facility = facility, `First listed` = format(dt), Pollutants = sub("^, ", "", cl(pollutants)))] }, width = "100%")
   output$vi_missing <- renderText({ req(CPL$status); m <- setdiff(c("Metro Water Recovery (Hite)", "Phillips 66 Denver terminal"), unique(CPL$status$facility))
     if (length(m)) paste0(" ECHO records for ", paste(m, collapse = " and "), " have not been added yet.") else "" })
-  # ---------- benzene: action level vs health (both pages) ----------
-  for (id in c("bzq", "hbq")) local({ id <- id
-    output[[paste0(id, "_tab")]] <- renderTable({ d <- SITE$benz_health$ccnd; req(d); d <- copy(d)[order(-mean_ug)]
-      d <- d[, .(Site = site, Year = as.integer(year), cov = paste0(sprintf("%.0f%%", 100 * coverage), ifelse(coverage < 0.75, " (incomplete year)", "")), m = sprintf("%.2f", mean_ug),
-        risk = sprintf("%.0f-%.0f", 1e6 * risk_low, 1e6 * risk_high), acute = as.integer(hours_gt_acute_rel))]
-      setnames(d, c("cov", "m", "risk", "acute"), c("Hours with data", "Annual mean (&micro;g/m&sup3;)", "Extra lifetime cancer risk (per million)", "Hours above acute benchmark (8.5 ppb)")); d
-    }, width = "90%", sanitize.colnames.function = identity)
-  })
   observeEvent(input$goto, nav_select("main", input$goto))
   S <- SITE
   # ---------- overview ----------
