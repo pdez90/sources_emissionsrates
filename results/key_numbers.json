@@ -778,5 +778,14 @@
     "mean_ugm3_FL14": 1.1286,
     "mean_ugm3_FL5": 1.0794,
     "mean_ugm3_FL9": 1.027333
+  },
+  "scenario_test": {
+    "nrep": 500,
+    "dl_primary_h21": 31.25,
+    "dl_primary_h21_fixed": 31.25,
+    "A_p_all": 0,
+    "D_p_all": 0,
+    "acc_AD_all": 1,
+    "llr_D_over_A_all": 8.163332
   }
 }

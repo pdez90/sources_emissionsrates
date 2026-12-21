@@ -13,8 +13,8 @@
 #   A versus D: replicates split by odd/even; linear discriminant trained on odd, accuracy on even; observed log-likelihood ratio (D_D^2 - D_A^2)/2.
 #   Held-out monitors: every decision repeated with each site's five values left out.
 #   Surface: p and D for every grid truth (for Figure 4F).
-# Env: SC_GLOB (regex of the sim files; default ^sim_[0-9]+\.csv\.gz$). Output: results/scenario_test/*.csv.
-.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); set.seed(148)
+# Env: SC_GLOB (regex of the sim files; default ^sim_[0-9]+\.csv\.gz$), SD_CORES (8; bootstrap of the detection limits, resamples drawn in the parent). Output: results/scenario_test/*.csv.
+.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files(); set.seed(148)
 OUT2 <- file.path(RESULTS, "scenario_test"); fl <- list.files(OUT2, envpath("SC_GLOB", "^sim_[0-9]+\\.csv\\.gz$"), full.names = TRUE); R <- rbindlist(lapply(fl, fread)); cat(length(fl), "files,", uniqueN(R$rep), "replicates\n")
 SUN <- sort(unique(R[variant == "grid" & geom == "point" & h == 21]$s)); NB <- 500
 # ---------------- detection ----------------
@@ -25,9 +25,13 @@ curves <- function(D, st, hh, vv, base) { Z <- D[variant == vv & geom == "point"
 STATS <- c(sun = "network median, point (primary)", j_sun = "joint fit", cm2 = "CM2 alone", hyp = "hypothetical monitor alone", net_hyp = "network median with the hypothetical monitor")
 JOBS <- rbind(CJ(h = sort(unique(R[variant == "grid"]$h)), variant = "grid", stat = names(STATS)), CJ(h = 21, variant = c("no_transport", "no_noise", "true_background", "ideal", "real"), stat = names(STATS)))
 CU <- rbindlist(lapply(seq_len(nrow(JOBS)), function(k) { j <- JOBS[k]; z <- curves(R, j$stat, j$h, j$variant, R); if (is.null(z)) NULL else cbind(j, z) }))
-reps <- unique(R$rep)
+reps <- unique(R$rep); RR <- lapply(seq_len(NB), function(b) sample(reps, replace = TRUE))   # bootstrap resamples drawn once, in the parent (same for every job)
+boot_dl <- function(j) { Z <- R[variant == j$variant & geom == "point" & h == j$h, .(rep, s, v = get(j$stat))]; B0 <- R[variant == "grid" & geom == "point" & h == 21 & s == 0, .(rep, v = get(j$stat))]
+  setkey(Z, rep); setkey(B0, rep); sapply(RR, function(rr) { Zb <- Z[J(rr), allow.cartesian = TRUE]; th_own <- quantile(Zb[s == 0]$v, .95, na.rm = TRUE); th_fix <- quantile(B0[J(rr)]$v, .95, na.rm = TRUE)
+    zb <- Zb[, .(po = mean(v > th_own, na.rm = TRUE), pf = mean(v > th_fix, na.rm = TRUE)), by = s][order(s)]; c(dl_of(zb$po, zb$s), dl_of(zb$pf, zb$s)) }) }
+BO <- parallel::mclapply(seq_len(nrow(JOBS)), function(k) boot_dl(JOBS[k]), mc.cores = as.integer(envpath("SD_CORES", "8")))
 DL <- rbindlist(lapply(seq_len(nrow(JOBS)), function(k) { j <- JOBS[k]; z <- CU[h == j$h & variant == j$variant & stat == j$stat]; if (!nrow(z)) return(NULL)
-  bo <- replicate(NB, { rr <- sample(reps, replace = TRUE); Rb <- R[data.table(rep = rr), on = "rep", allow.cartesian = TRUE]; zb <- curves(Rb, j$stat, j$h, j$variant, Rb); c(dl_of(zb$power_own, zb$s), dl_of(zb$power_fixed, zb$s)) })
+  bo <- BO[[k]]
   cbind(j, data.table(threshold_own = z$threshold_own[1], fp_at_fixed_threshold = z[s == 0]$power_fixed, dl_own = dl_of(z$power_own, z$s), dl_own_lo = quantile(bo[1, ], .025), dl_own_hi = quantile(bo[1, ], .975),
     dl_fixed = dl_of(z$power_fixed, z$s), dl_fixed_lo = quantile(bo[2, ], .025), dl_fixed_hi = quantile(bo[2, ], .975), power_at_7.7 = z[s == 7.7]$power_own)) }))
 DL[, stat_label := STATS[stat]]; CU[, stat_label := STATS[stat]]
