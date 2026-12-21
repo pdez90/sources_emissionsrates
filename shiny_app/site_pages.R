@@ -455,7 +455,7 @@ suncor_ui <- page(
       " If the emissions are spread across the refinery and not concentrated at one point, even 40 metric tons a year would often go undetected. Smaller emissions therefore cannot be ruled out, and the network does not show them either."),
     p("An earlier version of this page gave an estimate of about 7 metric tons a year from community monitor CM2. That estimate relied on CM2's wind vane, which was misaligned for most of 2025.",
       " With its direction corrected, no signal from the refinery's direction remains, and we have withdrawn the figure."),
-    p("For comparison, Suncor reported approximately 2.3 metric tons of hydrogen sulfide to Colorado for 2024 (2.6 in EPA's 2023 inventory). The available measurements cannot establish whether",
+    p("For comparison, Suncor reported approximately 2.3 metric tons of hydrogen sulfide to Colorado for 2024 (2.6 in EPA's Toxics Release Inventory for 2023). The available measurements cannot establish whether",
       " that figure is too low, too high or about right."),
     note("We also compared hydrogen sulfide at CM2 with CM8 during reported sulfur-related incidents, against other hours of the same months. We found no statistically detectable increase during",
       " reported incidents (all sulfur-related events: +0.10 ppb, interval -0.23 to 0.45; flare events only: +0.20 ppb, interval -0.17 to 0.61), and no reliable link between flare hydrogen sulfide and readings at CM2.",
@@ -931,7 +931,7 @@ site_server <- function(input, output, session) {
     `Our estimate` = c(sprintf("%s (statistical interval 18.4 to 23.8; about 16 to 33 once uncertainty in how plumes spread is included)", f0(HITE_H2S, 1)), "Not detected. The network would need roughly 31 metric tons a year to detect the refinery reliably", "No estimate",
       "0.60 (0.32 to 0.92), near-ground only", "No estimate", "171 and 435 kg per hour (two daytime approaches)", "No estimate"),
     Reported = c("1.93 (2024; digester-gas combustion only)", "Suncor: 2.43 (TRI 2024), 2.64 (2023), 4.10 (2022); 2.27 (TAC 2024); 2.21 (NEI 2020)", "None reported",
-      "1.58 (TRI 2025); 2.17 (TRI 2024); 1.81 (TAC 2024); 2.02 (NEI 2023); 0.66 (NEI 2022); 0.245 (NEI 2020)", "0.25 (TRI 2025); 0.26 (TRI 2024); 1.25 (NEI 2020)", "Nothing reported",
+      "1.58 (TRI 2025); 2.17 (TRI 2024); 1.81 (TAC 2024); 2.02 (NEI 2023); 0.66 (2022; quoted in a 2026 contractor report whose source year we could not verify); 0.245 (NEI 2020)", "0.25 (TRI 2025); 0.26 (TRI 2024); 1.25 (NEI 2020)", "Nothing reported",
       "About 220 to 250 (GHGRP 2023); 308 (NEI 2020)"),
     Permitted = c("4.8 potential to emit (combustion units only; from a state review, permit not read by us)",
       "No facility-wide limit in either Suncor permit. One unit has an annual limit: the Plant 2 sulfur recovery incinerator, 0.54 short tons (0.49 metric), lowered from 10.8 in 2026. Fuel gas burned in heaters and flares is limited to 162 ppm hydrogen sulfide over 3 hours",
@@ -1168,7 +1168,7 @@ site_server <- function(input, output, session) {
           `Process rows` = as.integer(n_processes))] }, width = "80%")
   output$su_inv <- renderTable({ b <- S$suncor$inventory; req(b)
     x <- b[source == "Suncor"]; x <- x[, .(Pollutant = full_name(sp), Inventory = inventory, `Reported (t/yr)` = sprintf("%.2f", tpy))]
-    x <- rbind(x, data.table(Pollutant = c("Benzene", "Benzene", "Hydrogen sulfide (H2S)"), Inventory = c("EPA TRI 2025", "NEI 2023", "NEI 2023"), `Reported (t/yr)` = c("1.58", "2.02", "2.64")))
+    x <- rbind(x, data.table(Pollutant = c("Benzene", "Benzene", "Hydrogen sulfide (H2S)"), Inventory = c("EPA TRI 2025", "NEI 2023", "EPA TRI 2023"), `Reported (t/yr)` = c("1.58", "2.02", "2.64")))
     tri <- S$suncor$tri_benzene   # TRI Form R air releases, pounds -> metric t
     if (!is.null(tri)) x <- rbind(x, tri[, .(Pollutant = "Benzene", Inventory = sprintf("EPA TRI %d (stack + fugitive)", reporting_year),
       `Reported (t/yr)` = sprintf("%.2f", sum(release_lb) / 2204.62)), by = reporting_year][, reporting_year := NULL])
