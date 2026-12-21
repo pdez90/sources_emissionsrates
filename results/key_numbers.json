@@ -723,5 +723,31 @@
     "dayshift_fp": 0.234,
     "dayshift_power_7p7": 0.714,
     "threshold_fp": 0.05
+  },
+  "monitor_configs": {
+    "dl_j_sun_accurate_wind_existing": 6.847368,
+    "dl_stat_accurate_wind_existing": 22.87037,
+    "dl_j_sun_accurate_wind_plus_both": 3.321429,
+    "dl_stat_accurate_wind_plus_both": 13.645833,
+    "dl_j_sun_accurate_wind_plus_mid": 3.556757,
+    "dl_stat_accurate_wind_plus_mid": 20.3,
+    "dl_j_sun_accurate_wind_plus_south": 3.873096,
+    "dl_stat_accurate_wind_plus_south": 20.3,
+    "dl_j_sun_as_now_existing": 21.632653,
+    "dl_stat_as_now_existing": 31.25,
+    "dl_j_sun_as_now_plus_both": 5.603529,
+    "dl_stat_as_now_plus_both": 21.363636,
+    "dl_j_sun_as_now_plus_mid": 7.037736,
+    "dl_stat_as_now_plus_mid": 25.875,
+    "dl_j_sun_as_now_plus_south": 7.780702,
+    "dl_stat_as_now_plus_south": 25.875,
+    "wrongD_accurate_wind_existing": 0,
+    "wrongD_accurate_wind_plus_both": 0,
+    "wrongD_accurate_wind_plus_mid": 0,
+    "wrongD_accurate_wind_plus_south": 0,
+    "wrongD_as_now_existing": 0.004,
+    "wrongD_as_now_plus_both": 0,
+    "wrongD_as_now_plus_mid": 0,
+    "wrongD_as_now_plus_south": 0.076
   }
 }
