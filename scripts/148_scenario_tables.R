@@ -65,6 +65,12 @@ FT <- rbindlist(lapply(c("point", "fence"), function(geom) rbindlist(lapply(SC$s
   observed = obs[[cn]], sim_median = median(Z[[cn]], na.rm = TRUE), sim_p05 = quantile(Z[[cn]], .05, na.rm = TRUE), sim_p95 = quantile(Z[[cn]], .95, na.rm = TRUE),
   obs_percentile = 100*mean(Z[[cn]] <= obs[[cn]], na.rm = TRUE)))) }))))
 fwrite(FT, file.path(OUT2, "scenario_feature_table.csv"))
+# ADDED AFTER THE RESULTS WERE SEEN (21 Dec 2026), so exploratory: the misfit is concentrated at CM3, CM4 and CM5 (RAMP sensors all 2025, unresolved offsets) and CM8
+#   (RAMP until 2 Apr 2025). The same test, each family, on the four sites with T101 analysers all year (CM1, CM2, CM7, CM10) and on the three RAMP sites.
+SETS <- list(T101_all_year = c("CM1", "CM2", "CM7", "CM10"), RAMP_all_year = c("CM3", "CM4", "CM5"))
+BYI <- rbindlist(lapply(names(SETS), function(nm) rbindlist(lapply(c(FAM, "all"), function(f) { cols <- if (f == "all") as.vector(outer(FAM, SETS[[nm]], paste, sep = "_")) else paste(f, SETS[[nm]], sep = "_")
+  cbind(sites = nm, family = f, decide(cols, "point")) }))))
+fwrite(BYI, file.path(OUT2, "scenario_decisions_by_instrument_POSTHOC.csv")); print(dcast(BYI, sites + family ~ scen, value.var = "p"))
 P <- prep(allc, "point"); o <- unlist(obs[, ..allc])
 SURF <- R[variant == "grid" & geom == "point", { X <- as.matrix(.SD); X <- X[complete.cases(X), , drop = FALSE]; m <- colMeans(X); d0 <- mah(matrix(o, 1), m, P$Si); list(D2_obs = d0, p = mean(mah(X, m, P$Si) >= d0)) }, by = .(h, s), .SDcols = allc]
 fwrite(SURF, file.path(OUT2, "scenario_surface.csv"))
