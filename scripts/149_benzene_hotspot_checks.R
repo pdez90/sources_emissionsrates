@@ -11,9 +11,9 @@
 #       lag-1 autocorrelation). Wind: 2024-2025 per-period excess predicted for a steady 1 t/yr south-tank source (9.1 m) with the regional wind and with
 #       the fence meteorological station; Spearman correlation with the observed excess and the per-period rate implied (observed / predicted).
 #       The 0.60 t/yr fit: suncor/scripts/08 (period and sampler fixed effects) recomputed here without and with sampler effects.
-# Env: SUNCOR_M325_CSV (method325_benzene_samples_combined.csv), SUNCOR_FENCE_RDS (fenceline_5min.rds). Output: results/benzene_hotspot/.
+# Env: SUNCOR_M325_CSV (method325_benzene_samples_combined_webfire2026.csv), SUNCOR_FENCE_RDS (fenceline_5min.rds), M325_TAG (e.g. _noblankfix: sensitivity, output folder and key section get the tag). Output: results/benzene_hotspot/.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-source(file.path(REPO, "R", "p66.R")); T0 <- Sys.time(); set.seed(149); OUT <- file.path(RESULTS, "benzene_hotspot"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+source(file.path(REPO, "R", "p66.R")); T0 <- Sys.time(); set.seed(149); M325_TAG <- envpath("M325_TAG", ""); OUT <- file.path(RESULTS, paste0("benzene_hotspot", M325_TAG)); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 M <- fread(envpath("SUNCOR_M325_CSV", ""))[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]; M[, `:=`(start = as.Date(start), end = as.Date(end))]
 FL <- P66_REF("suncor_method325_sampler_means.csv"); PUB <- c("FL6", "FL7", "FL8", "FL10"); LOW <- FL[group == "low"]$sampler; SAMP <- sort(unique(M$SamplerName)); stopifnot(length(SAMP) == 16, setequal(SAMP, FL$sampler))
 pstat <- function(D, hot) { P <- D[, .(hot = mean(benz[SamplerName %in% hot]), oth = mean(benz[!SamplerName %in% hot])), by = .(PeriodId, start)][is.finite(hot) & is.finite(oth)]
@@ -73,7 +73,7 @@ dm <- function(x, g) x - ave(x, g); q1 <- with(D, { y <- dm(benz, PeriodId); x <
 q2 <- with(D, { y <- dm(benz, PeriodId); x <- dm(f, PeriodId); for (it in 1:50) { y <- dm(dm(y, SamplerName), PeriodId); x <- dm(dm(x, SamplerName), PeriodId) }; sum(x*y)/sum(x^2) })
 FE <- data.table(model = c("period effects only (between- and within-sampler contrasts)", "period + sampler effects (within-sampler changes only, as script 08)"), rate_tpy = c(q1, q2), n = nrow(D), periods = uniqueN(D$PeriodId))
 fwrite(FE, file.path(OUT, "fixed_effects_contrast.csv"))
-do.call(record, c(list("benzene_hotspot"), list(full_periods = A$n_periods[1], full_higher = A$n_higher[1], test_share_pub = A$share_higher[3], test_ratio_pub = A$median_ratio[3], train_group = paste(HOT_TR, collapse = ","),
+do.call(record, c(list(paste0("benzene_hotspot", M325_TAG)), list(full_periods = A$n_periods[1], full_higher = A$n_higher[1], test_share_pub = A$share_higher[3], test_ratio_pub = A$median_ratio[3], train_group = paste(HOT_TR, collapse = ","),
   test_share_train = A$share_higher[4], test_ratio_train = A$median_ratio[4], obs_excess = obs_ex, share_at_0.60_southtanks9 = B[source == "suncor_southtanks_9m"]$share_of_excess_at_0.60,
   rate_needed_southtanks9 = B[source == "suncor_southtanks_9m"]$rate_to_match_excess_tpy, fe_period_only = q1, fe_twoway = q2)))
 options(width = 250); print(A); print(RK); print(B); print(I); print(WS); print(FE); cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))

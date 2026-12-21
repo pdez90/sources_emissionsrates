@@ -7,10 +7,10 @@
 #   Variant "dup_avg" (WebFIRE periods only): a regular monitor and its co-located duplicate are averaged before max - min.
 #   Not applied (not in the public record): any site-specific monitoring plan correction for near-field sources; detection-limit substitution (the
 #   WebFIRE record flags no regular-monitor result below detection, and the EIP record carries no flags).
-# Env: SUNCOR_M325_CSV (combined samples), SUNCOR_M325_WEBFIRE (WebFIRE samples incl. duplicates), SUNCOR_M325_PERIODS (facility period sheet).
+# Env: M325_TAG (sensitivity tag for output folder and keys), SUNCOR_M325_CSV (combined samples), SUNCOR_M325_WEBFIRE (WebFIRE samples incl. duplicates), SUNCOR_M325_PERIODS (facility period sheet).
 # Output: results/benzene_deltac/ (deltac_by_period.csv, deltac_summary.csv); keys benzene_deltac.*
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-library(data.table); OUT <- file.path(RESULTS, "benzene_deltac"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+library(data.table); M325_TAG <- envpath("M325_TAG", ""); OUT <- file.path(RESULTS, paste0("benzene_deltac", M325_TAG)); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 F1 <- envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined.csv")); D1 <- dirname(F1)
 F2 <- envpath("SUNCOR_M325_WEBFIRE", file.path(D1, "method325_benzene_samples_webfire2026.csv")); F3 <- envpath("SUNCOR_M325_PERIODS", file.path(D1, "method325_periods_webfire2026.csv")); stopifnot(file.exists(F1), file.exists(F2), file.exists(F3))
 S <- fread(F1)[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]
@@ -31,5 +31,5 @@ SM <- data.table(periods = nrow(DC), first = min(DC$start), last = max(DC$start)
 fwrite(SM, file.path(OUT, "deltac_summary.csv")); print(t(SM))
 print(DC[, .(year = year(start), dc, dc_rolling26)][, .(periods = .N, mean_dc = mean(dc), max_rolling = suppressWarnings(max(dc_rolling26, na.rm = TRUE))), by = year])
 print(m[abs(diff_vs_facility) >= 0.011, .(PeriodId, n, dc, dc_dup_avg, facility_dc_period)])
-do.call(record, c(list("benzene_deltac"), as.list(SM[, .(periods, rolling_windows, rolling_min, rolling_max, rolling_max_end = as.character(rolling_max_end), rolling_latest, rolling_latest_end = as.character(rolling_latest_end),
+do.call(record, c(list(paste0("benzene_deltac", M325_TAG)), as.list(SM[, .(periods, rolling_windows, rolling_min, rolling_max, rolling_max_end = as.character(rolling_max_end), rolling_latest, rolling_latest_end = as.character(rolling_latest_end),
   windows_above_9, dc_period_median, dc_period_max, share_periods_hi_in_FL6_7_8_10, facility_periods, facility_match_within_0.01, facility_annual_reported_min, facility_annual_reported_max)])))
