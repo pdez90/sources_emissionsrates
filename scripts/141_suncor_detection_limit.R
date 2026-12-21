@@ -73,8 +73,10 @@ run_rep <- function(rep) { t1 <- Sys.time(); rnd <- osse_draw(fr, rep); set.seed
   for (q in c(0, 7.7, 20)) add(est(syn(list(Hite = 21, Asphalt = 9.3, Tanks = q/3, Drains = q/3, Stack = q/3), "model"), mix = TRUE), part = "distributed", scen = sprintf("S%g", q), truth = "parts", bg = "model")
   for (n in c("zero", "Hite", "SunP", "SunF", "P66", "Diffuse", "Asphalt")) add(est(syn(setNames(list(if (n == "Hite") 21 else if (n == "zero") 0 else 10), if (n == "zero") "Hite" else n), "model")), part = "unit", scen = n, truth = n, bg = "model")
   rbindlist(o)[, `:=`(rep = rep, bias = bias, sy = sy, sz = sz, neutral = ne, shift = dsh, seconds = as.numeric(Sys.time() - t1, units = "secs"))] }
+if (!nzchar(Sys.getenv("SD_SETUP_ONLY"))) {   # SD_SETUP_ONLY=1: stop after the setup (step 147 reuses it)
 if (nzchar(Sys.getenv("SD_PROF"))) { Rprof("../p141.out"); X <- run_rep(1); Rprof(NULL); print(head(summaryRprof("../p141.out")$by.total, 45)); print(X$seconds[1]); quit() }
 R <- rbindlist(parallel::mclapply(seq(FIRST, length.out = NREP), function(r) tryCatch(run_rep(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
 real <- est(enhancement(A$real), boot = TRUE, mix = TRUE); fwrite(real, file.path(OUT, "real_statistics.csv"))
 num <- names(R)[sapply(R, is.double)]; R[, (num) := lapply(.SD, signif, 5), .SDcols = num]; fwrite(R, file.path(OUT, sprintf("sim_rows_%d.csv.gz", FIRST)))
 cat(sprintf("%d replicates, median %.0f s each on one core; runtime %.1f min\n", uniqueN(R$rep), median(R[, seconds[1], by = rep]$V1), as.numeric(Sys.time() - T0, units = "mins")))
+}
