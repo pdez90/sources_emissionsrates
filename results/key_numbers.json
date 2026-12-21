@@ -805,5 +805,23 @@
     "best1": 136,
     "best2": 148,
     "best3": 135
+  },
+  "split_sample": {
+    "primary_dl_in": 31.25,
+    "primary_dl_split_median": 30.555556,
+    "primary_dl_split_p05": 27.854911,
+    "primary_dl_split_p95": 33.57619,
+    "primary_fp_split_median": 0.052,
+    "primary_fp_split_p05": 0.024,
+    "primary_fp_split_p95": 0.088,
+    "s141_threshold": 8.190025,
+    "s141_power7.7_in": 0.306,
+    "s141_power7.7_split_median": 0.31,
+    "s141_dl_in": 31.269841,
+    "s141_dl_split_median": 30.625,
+    "joint_dl_in": 21.632653,
+    "joint_dl_split_median": 21.565336,
+    "joint_dl_split_p05": 19.459313,
+    "joint_dl_split_p95": 23.84359
   }
 }
