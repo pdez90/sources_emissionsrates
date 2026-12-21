@@ -1,6 +1,6 @@
 # SI plume table
 
-`table_S_plumes_2025.csv` (and `.xlsx`): one row per H2S plume found at the ten community sites in 2025 (1,048 plumes). Written by `scripts/136_si_plume_table_and_figures.R`.
+`table_S_plumes_2025.csv` (an `.xlsx` copy is written next to it but is not tracked in git): one row per H2S plume found at the ten community sites in 2025 (1,048 plumes). Written by `scripts/136_si_plume_table_and_figures.R`.
 
 A plume is H2S more than 3 sigma and 2 ppb above a 6-hour rolling 10th percentile for at least 15 minutes; plumes at different sites within 45 minutes are one event.
 

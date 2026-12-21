@@ -33,3 +33,9 @@ j1 <- mo <= 3; VT <- rbind(one(U, V, j1, "January-March, as recorded"), one(U, V
 fwrite(sg(VT), file.path(OUT, "cm2_vane_test.csv")); print(sg(VT))
 S3 <- rbindlist(lapply(list(`Jan-Mar recorded` = list(U, V, j1), `Apr-Dec recorded` = list(U, V, !j1), `Jan-Mar corrected` = list(UC, VC, j1), `Apr-Dec corrected` = list(UC, VC, !j1)), function(z) { k <- ok & z[[3]] & is.finite(E); data.table(sec = (round(wind_from(z[[1]][k], z[[2]][k])/20)*20) %% 360, x = E[k])[, .(mean_ppb = mean(x), steps = .N), by = sec] }), idcol = "case")[order(case, sec)]
 fwrite(sg(S3), file.path(OUT, "cm2_by_wind_sector_vane.csv")); print(dcast(sg(S3), sec ~ case, value.var = "mean_ppb"))
+vk <- function(lab, col) VT[case == lab][[col]]
+record("suncor_cm2_vane", corrected_all_real = vk("all 2025, direction corrected to CM8", "real"), corrected_all_percentile = vk("all 2025, direction corrected to CM8", "percentile"),
+  corrected_all_moved_median = vk("all 2025, direction corrected to CM8", "moved_median"), corrected_all_moved_p95 = vk("all 2025, direction corrected to CM8", "moved_p95"),
+  aprdec_recorded_real = vk("April-December, as recorded", "real"), aprdec_recorded_percentile = vk("April-December, as recorded", "percentile"),
+  aprdec_corrected_real = vk("April-December, direction corrected to CM8", "real"), aprdec_corrected_percentile = vk("April-December, direction corrected to CM8", "percentile"),
+  janmar_recorded_real = vk("January-March, as recorded", "real"), janmar_corrected_real = vk("January-March, direction corrected to CM8", "real"))

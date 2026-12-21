@@ -73,7 +73,7 @@ dm <- function(x, g) x - ave(x, g); q1 <- with(D, { y <- dm(benz, PeriodId); x <
 q2 <- with(D, { y <- dm(benz, PeriodId); x <- dm(f, PeriodId); for (it in 1:50) { y <- dm(dm(y, SamplerName), PeriodId); x <- dm(dm(x, SamplerName), PeriodId) }; sum(x*y)/sum(x^2) })
 FE <- data.table(model = c("period effects only (between- and within-sampler contrasts)", "period + sampler effects (within-sampler changes only, as script 08)"), rate_tpy = c(q1, q2), n = nrow(D), periods = uniqueN(D$PeriodId))
 fwrite(FE, file.path(OUT, "fixed_effects_contrast.csv"))
-record("benzene_hotspot", list(full_periods = A$n_periods[1], full_higher = A$n_higher[1], test_share_pub = A$share_higher[3], test_ratio_pub = A$median_ratio[3], train_group = paste(HOT_TR, collapse = ","),
+do.call(record, c(list("benzene_hotspot"), list(full_periods = A$n_periods[1], full_higher = A$n_higher[1], test_share_pub = A$share_higher[3], test_ratio_pub = A$median_ratio[3], train_group = paste(HOT_TR, collapse = ","),
   test_share_train = A$share_higher[4], test_ratio_train = A$median_ratio[4], obs_excess = obs_ex, share_at_0.60_southtanks9 = B[source == "suncor_southtanks_9m"]$share_of_excess_at_0.60,
-  rate_needed_southtanks9 = B[source == "suncor_southtanks_9m"]$rate_to_match_excess_tpy, fe_period_only = q1, fe_twoway = q2))
+  rate_needed_southtanks9 = B[source == "suncor_southtanks_9m"]$rate_to_match_excess_tpy, fe_period_only = q1, fe_twoway = q2)))
 options(width = 250); print(A); print(RK); print(B); print(I); print(WS); print(FE); cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))

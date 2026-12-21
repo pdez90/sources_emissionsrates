@@ -94,8 +94,8 @@ g <- function(i, col) C2[id == i & estimator == "ratio_transport_2025"][[col]]; 
 record("aermod_osse", real_gaussian_transport = REAL[inversion == "Gaussian" & estimator == "ratio_transport_2025"]$Q_real,
        real_aermod_transport = REAL[inversion == "AERMOD" & estimator == "ratio_transport_2025"]$Q_real,
        gg15_slope = g("GG15", "slope"), gg15_intercept = g("GG15", "intercept"), gg15_implied = g("GG15", "Q_true_implied"),
-       ag_ratio_q20 = r20("AG"), ag_slope = g("AG", "slope"), ag_intercept = g("AG", "intercept"), ag_implied = g("AG", "Q_true_implied"),
-       ag_implied_p05 = g("AG", "p05"), ag_implied_p95 = g("AG", "p95"),
+       ag_ratio_q20 = r20("AG"), ag_slope = g("AG", "slope"), ag_intercept = g("AG", "intercept"), ag_implied_5min_step63 = g("AG", "Q_true_implied"),
+       ag_implied_5min_step63_p05 = g("AG", "p05"), ag_implied_5min_step63_p95 = g("AG", "p95"),
        ga0_ratio_q20 = r20("GA0"), ga0_slope = g("GA0", "slope"), ga0_intercept = g("GA0", "intercept"), ga0_implied = g("GA0", "Q_true_implied"),
        ga15_implied = g("GA15", "Q_true_implied"), gg0_ratio_q20 = r20("GG0"), aa_ratio_q20 = r20("AA"))
 cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))

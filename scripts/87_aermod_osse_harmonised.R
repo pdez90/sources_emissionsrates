@@ -54,6 +54,6 @@ num <- function(d) { d <- copy(d); k <- names(d)[sapply(d, is.numeric)]; d[, (k)
 fwrite(num(S), file.path(OUT, "aermod_osse_harmonised_summary.csv")); fwrite(num(C2), file.path(OUT, "aermod_osse_harmonised_calibration.csv")); print(num(C2))
 g <- function(i, col) C2[id == i][[col]]
 record("aermod_osse_harmonised", real_gaussian = REAL[inv == "G"]$Q_real, real_aermod = REAL[inv == "A"]$Q_real,
-       gg15_slope = g("GG15", "slope"), gg15_implied = g("GG15", "Q_true_implied"), ag_slope = g("AG", "slope"), ag_ratio20 = g("AG", "ratio20"), ag_implied = g("AG", "Q_true_implied"),
+       gg15_slope = g("GG15", "slope"), gg15_implied = g("GG15", "Q_true_implied"), ag_slope = g("AG", "slope"), ag_ratio20 = g("AG", "ratio20"), ag_implied_hourly_step87 = g("AG", "Q_true_implied"),
        ga0_slope = g("GA0", "slope"), ga0_ratio20 = g("GA0", "ratio20"), ga0_implied = g("GA0", "Q_true_implied"), aa_slope = g("AA", "slope"), aa_implied = g("AA", "Q_true_implied"), nrep = NREP)
 cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))

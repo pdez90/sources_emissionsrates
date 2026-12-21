@@ -213,9 +213,9 @@
     "ag_ratio_q20": 0.93,
     "ag_slope": 0.679,
     "ag_intercept": 5,
-    "ag_implied": 24,
-    "ag_implied_p05": 20.8,
-    "ag_implied_p95": 27.1,
+    "ag_implied_5min_step63": 24,
+    "ag_implied_5min_step63_p05": 20.8,
+    "ag_implied_5min_step63_p95": 27.1,
     "ga0_ratio_q20": 0.81,
     "ga0_slope": 0.401,
     "ga0_intercept": 8.76,
@@ -429,7 +429,7 @@
     "gg15_implied": 22.994274,
     "ag_slope": 0.815013,
     "ag_ratio20": 1.134533,
-    "ag_implied": 25.950768,
+    "ag_implied_hourly_step87": 25.950768,
     "ga0_slope": 0.383037,
     "ga0_ratio20": 0.74365,
     "ga0_implied": 32.200318,
@@ -691,5 +691,30 @@
     "p_real_realbg": 1,
     "naive_false_positive": 1
   },
-  "benzene_hotspot": []
+  "suncor_cm2_vane": {
+    "corrected_all_real": 2.262497,
+    "corrected_all_percentile": 1.420455,
+    "corrected_all_moved_median": 3.189858,
+    "corrected_all_moved_p95": 4.008596,
+    "aprdec_recorded_real": 6.19535,
+    "aprdec_recorded_percentile": 100,
+    "aprdec_corrected_real": 2.669531,
+    "aprdec_corrected_percentile": 25.284091,
+    "janmar_recorded_real": 1.744215,
+    "janmar_corrected_real": 1.703147
+  },
+  "benzene_hotspot": {
+    "full_periods": 225,
+    "full_higher": 225,
+    "test_share_pub": 1,
+    "test_ratio_pub": 1.997834,
+    "train_group": "FL8,FL7,FL10,FL6",
+    "test_share_train": 1,
+    "test_ratio_train": 1.997834,
+    "obs_excess": 1.495059,
+    "share_at_0.60_southtanks9": 0.188657,
+    "rate_needed_southtanks9": 3.180377,
+    "fe_period_only": 1.786236,
+    "fe_twoway": 0.3675
+  }
 }

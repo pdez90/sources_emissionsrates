@@ -380,7 +380,7 @@ not in TRI.
 - The rolling-percentile background can absorb part of broad plumes.
 - P66 (no reported H2S) lies in nearly the same direction as Suncor from most sites, so any H2S it emits is counted in the Suncor estimate.
 - 2024 is heavily censored (91% of 5-min H2S values are zero) and is not pooled with 2025. It is a lower bound at best.
-- Null-source test: the ratio estimator assigns 5-14 t/yr of H2S to fictitious sources. Hite clears that floor; the
+- Null-source test (current values, step 65: fictitious sources at the same distances as Hite, rolling background): the ratio estimator assigns 4.7-17.6 t/yr of H2S to them (median 8.7, 95th percentile 17.6). Hite clears that floor; the
   refinery H2S estimate does not, so it should be presented as an upper bound. With the highway term in the dominance
   filter, 2025 Hite drops from 21 to 15 t/yr and the joint NNLS Hite from 12 to 8.2 t/yr.
 
