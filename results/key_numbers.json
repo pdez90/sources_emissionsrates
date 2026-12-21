@@ -749,5 +749,27 @@
     "wrongD_as_now_plus_both": 0,
     "wrongD_as_now_plus_mid": 0,
     "wrongD_as_now_plus_south": 0.076
+  },
+  "ms_fig5_benzene": {
+    "first_period_start": "2018-01-23",
+    "last_period_start": "2026-09-08",
+    "samples": 3596,
+    "periods": 225,
+    "mean_ugm3_FL10": 2.922567,
+    "mean_ugm3_FL7": 2.893705,
+    "mean_ugm3_FL6": 2.7506,
+    "mean_ugm3_FL8": 2.747556,
+    "mean_ugm3_FL16": 1.802311,
+    "mean_ugm3_FL1": 1.729732,
+    "mean_ugm3_FL12": 1.674665,
+    "mean_ugm3_FL11": 1.653511,
+    "mean_ugm3_FL3": 1.355933,
+    "mean_ugm3_FL2": 1.316911,
+    "mean_ugm3_FL13": 1.267089,
+    "mean_ugm3_FL15": 1.181511,
+    "mean_ugm3_FL4": 1.173133,
+    "mean_ugm3_FL14": 1.1286,
+    "mean_ugm3_FL5": 1.0794,
+    "mean_ugm3_FL9": 1.027333
   }
 }

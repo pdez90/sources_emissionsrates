@@ -59,7 +59,7 @@ segments(SP$lon1, SP$lat1, SP$lon2, SP$lat2, col = "#d35400", lwd = 2); segments
 points(M3$lon, M3$lat, pch = 21, bg = "white", cex = 0.8); for (ty in names(sty)) { d <- pts[type == ty]; points(d$lon, d$lat, pch = as.integer(sty[[ty]][1]), bg = sty[[ty]][2], cex = 1.2) }
 d <- pts[lon > bx[1] & lon < bx[2] & lat > by[1] & lat < by[2]]; text(d$lon, d$lat, d$name, pos = fifelse(d$name == "Phillips 66", 1, fifelse(d$name == "NuStar", 4, 3)), cex = 0.6, offset = 0.5)
 legend("topright", c("Suncor light paths", "Phillips 66 light paths", "Method 325 benzene sampler", "Suncor fence"), lty = c(1, 1, NA, NA), lwd = c(2, 2, NA, NA), pch = c(NA, NA, 21, 22), pt.bg = c(NA, NA, "white", "#55555522"), col = c("#d35400", "#6c3483", "black", "#555555"), cex = 0.5, bg = "white")
-par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = c(-1.15, 1.15), ylim = c(-1.15, 1.15), asp = 1, axes = FALSE, xlab = "", ylab = "", main = "c  Regional wind, 2025 (CM8 x 1/0.37)", adj = 0, font.main = 1, cex.main = 0.9)
+par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = c(-1.15, 1.15), ylim = c(-1.15, 1.15), asp = 1, axes = FALSE, xlab = "", ylab = "", main = "c  Wind at CM8, 2025 (hourly, speed scaled to Birch St)", adj = 0, font.main = 1, cex.main = 0.9)
 mx <- max(rose[, .(f = sum(freq)), by = sector]$f); rings <- pretty(c(0, mx), 3); rings <- rings[rings > 0 & rings <= mx*1.05]
 for (r in rings) { th <- seq(0, 2*pi, length.out = 200); lines(r/mx*sin(th), r/mx*cos(th), col = "grey85"); text(r/mx*sin(pi*0.62), r/mx*cos(pi*0.62), sprintf("%.0f%%", 100*r), cex = 0.5, col = "grey40") }
 cols <- c("#d6eaf8", "#85c1e9", "#2e86c1", "#1b4f72")
