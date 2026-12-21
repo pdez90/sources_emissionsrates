@@ -81,4 +81,6 @@ fwrite(BS[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 3) else x)], fi
 options(width = 230); print(NN[, .(suncor_geometry, mask, p66_geometry, p66_tpy, suncor_fixed_0, Q_hite, Q_suncor, suncor_lo, suncor_hi, cv_sse_change_pct, dloglik_cv_vs_0, cm2_sector_cv_sse_change_pct, dloglik_cm2_sector)])
 print(dcast(BS[suncor_geometry == "repo_centroid_20m" & mask == "primary" & p66_geometry == "split"], site ~ paste0(p66_tpy, ifelse(suncor_fixed_0, "_S0", "")), value.var = "pred_over_obs"))
 print(dcast(BS[suncor_geometry == "repo_centroid_20m" & mask == "primary" & p66_geometry == "split"], site ~ paste0(p66_tpy, ifelse(suncor_fixed_0, "_S0", "")), value.var = "profile_cor"))
+n0 <- NN[suncor_geometry == "repo_centroid_20m" & mask == "primary" & p66_tpy == 0 & suncor_fixed_0 == FALSE][1]   # joint NNLS Hite / Suncor / asphalt, no P66 (21 Dec 2026 key for the website)
+record("p66_h2s_sensitivity", joint_nnls_hite = n0$Q_hite, joint_nnls_suncor = n0$Q_suncor, joint_nnls_asphalt = n0$Q_asphalt)
 cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))

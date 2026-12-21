@@ -46,3 +46,10 @@ for (b in c("model", "real")) { plot(NA, xlim = c(0, 40), ylim = c(0, 1), xlab =
   for (s in names(cl)) { for (tr in c("point", "fence")) F[background == b & statistic == s & true_shape == tr, lines(x, p, col = cl[[s]], lwd = 2, lty = if (tr == "point") 1 else 2)]; F[background == b & statistic == s & true_shape == "point", points(x, p, col = cl[[s]], pch = 16, cex = 0.8)] }
   if (b == "model") legend("bottomright", c("Eight monitors, point", "CM2 only, point", "Joint fit, point", "true source: point", "true source: fence area"), col = c(cl, "grey30", "grey30"), lty = c(1, 1, 1, 1, 2), lwd = 2, bty = "n", cex = 0.8) }
 invisible(dev.off())
+# keys for the website and text (21 Dec 2026): spread of the Hite estimate when the truth is Hite 21 / Suncor 0 with the real background, Suncor modelled as a
+# point (transport, plume-spread and kernel errors drawn per simulated year; this is the 5-95% range of estimates around a known truth, not an interval inverted
+# from the observation), and the share of years with the wrong facility larger in scenario H (Hite 5, Suncor 20) for both backgrounds and assumed shapes
+s_ <- function(b, l, tr, g, k) SS[background == b & scenario == l & true_shape == tr & assumed_shape == g][[k]]
+record("suncor_detection", hite_estimate_realbg_A_median = s_("real", "A", "none", "point", "hite"), hite_estimate_realbg_A_p05 = s_("real", "A", "none", "point", "hite_p05"),
+  hite_estimate_realbg_A_p95 = s_("real", "A", "none", "point", "hite_p95"), wrong_rank_H5S20_model_point = s_("model", "H", "point", "point", "wrong_facility_larger"),
+  wrong_rank_H5S20_model_fence_assumed = s_("model", "H", "point", "fence", "wrong_facility_larger"), wrong_rank_H5S20_real_point = s_("real", "H", "point", "point", "wrong_facility_larger"))

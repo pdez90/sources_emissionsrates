@@ -40,7 +40,7 @@ SETS <- list("all clean nodes" = quote(clean), "clean, CM2 and CM8 distances mat
 qn <- function(x, p) if (length(x)) quantile(x, p, names = FALSE) else NA_real_
 SM <- rbindlist(lapply(names(SETS), function(n) rbindlist(lapply(c("point", "fence"), function(sh) { x <- R[shape == sh & eval(SETS[[n]]) & is.finite(Q_tpy) & n_sites >= 3]$Q_tpy; q0 <- REAL[shape == sh]$Q_tpy
   data.table(shape = sh, node_set = n, nodes = length(x), placebo_median = qn(x, .5), placebo_p95 = qn(x, .95), placebo_max = if (length(x)) max(x) else NA_real_, suncor_estimate = q0, suncor_percentile = if (length(x)) 100*mean(x < q0) else NA_real_) }))))
-nk <- names(SM)[sapply(SM, is.double)]; SM[, (nk) := lapply(.SD, signif, 3), .SDcols = nk]; fwrite(SM, file.path(OUT, "suncor_placebo.csv")); options(width = 220); print(SM)
+nk <- names(SM)[sapply(SM, is.double)]; fwrite(copy(SM)[, (nk) := lapply(.SD, signif, 3), .SDcols = nk], file.path(OUT, "suncor_placebo.csv"))   # table rounded to 3 digits; key_numbers keep full precision (21 Dec 2026: 6.846 was stored as 6.85 and rounded again to 6.9); options(width = 220); print(SM)
 X <- R[clean == TRUE & is.finite(Q_tpy) & n_sites >= 3]; X[, set := fifelse(m_nearest2, "two nearest sites at Suncor's distances", "other clean nodes")][, shape := factor(shape, c("point", "fence"), c("Point, 20 m", "Fence area, 3 m"))]
 RV <- copy(REAL)[, shape := factor(shape, c("point", "fence"), levels(X$shape))]
 g <- ggplot(X, aes(Q_tpy, fill = set)) + geom_histogram(bins = 30, colour = "white", linewidth = .2) + geom_vline(data = RV, aes(xintercept = Q_tpy), colour = "#b2182b", linewidth = 1) + facet_wrap(~ shape, scales = "free_x") + scale_x_log10() +

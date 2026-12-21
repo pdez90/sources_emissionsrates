@@ -77,4 +77,5 @@ record("multipollutant_2025", hite_so2 = g("so2", "Hite"), refinery_so2 = g("so2
        h2s_null_median = NL[species == "h2s"]$null_median_tpy, h2s_null_max = NL[species == "h2s"]$null_max_tpy,
        highways_co_t_per_km = R[method == "ratio" & heights == "ground" & regime == "transport" & source == "Highways" & species == "co"]$t_per_km,
        hite_h2s_nnls = CMP[species == "h2s" & source == "Hite"]$nnls_tpy, refinery_benz_plume = PR[species == "benz" & source == "Refinery"]$tpy,
-       refinery_benz_tac2024 = CMP[species == "benz" & source == "Refinery"]$`CDPHE TAC 2024`)
+       refinery_benz_tac2024 = CMP[species == "benz" & source == "Refinery"]$`CDPHE TAC 2024`,
+       asphalt_h2s_tac2024 = fread(file.path(REPO, "data", "reference", "bottomup_inventory.csv"))[sp == "h2s" & inventory == "CDPHE TAC 2024" & source %in% c("DenverRoofing", "Trumbull"), sum(tpy)])   # the two asphalt plants' reported H2S

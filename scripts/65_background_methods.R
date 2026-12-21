@@ -101,5 +101,8 @@ k <- function(m, col) SUM[method == m][[col]]
 record("background_methods", real_q10_6h = k("q10_6h", "Q_real"), real_crosswind = k("crosswind", "Q_real"), real_upwind = k("upwind", "Q_real"), real_gam = k("gam", "Q_real"),
        fp_q10_6h = k("q10_6h", "fp_osse_median"), fp_crosswind = k("crosswind", "fp_osse_median"), fp_upwind = k("upwind", "fp_osse_median"), fp_gam = k("gam", "fp_osse_median"),
        slope_q10_6h = k("q10_6h", "slope"), slope_crosswind = k("crosswind", "slope"), slope_gam = k("gam", "slope"),
-       implied_q10_6h = k("q10_6h", "Q_true_implied"), implied_crosswind = k("crosswind", "Q_true_implied"), implied_gam = k("gam", "Q_true_implied"))
+       implied_q10_6h = k("q10_6h", "Q_true_implied"), implied_crosswind = k("crosswind", "Q_true_implied"), implied_gam = k("gam", "Q_true_implied"),
+       placebo_median_q10_6h = k("q10_6h", "placebo_real_median"), placebo_p95_q10_6h = k("q10_6h", "placebo_real_p95"),
+       placebo_median_crosswind = k("crosswind", "placebo_real_median"), placebo_p95_crosswind = k("crosswind", "placebo_real_p95"),
+       placebo_median_gam = k("gam", "placebo_real_median"), placebo_p95_gam = k("gam", "placebo_real_p95"))
 cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))
