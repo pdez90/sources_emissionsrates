@@ -25,7 +25,7 @@
 #    sampler against the chronic benchmarks, with the implied lifetime cancer risk (annual mean x IRIS unit risk
 #    2.2e-6 - 7.8e-6 per ug/m3) - FENCELINE, not residential exposure; the 9 ug/m3 action level against the annual mean of the
 #    per-period delta-c (highest minus lowest sampler; no site-specific corrections, so an approximation of the rule's value).
-#    CCND benzene (community sites, hourly): hourly vs OEHHA acute REL, rolling 8-h means vs OEHHA 8-h REL, annual means vs
+#    CCND benzene (community sites, hourly; WITHHELD from the headline outputs since 21 Dec 2026, see the benzene block): hourly vs OEHHA acute REL, rolling 8-h means vs OEHHA 8-h REL, annual means vs
 #    chronic. Open-path fenceline (Suncor FTIR, P66 UV-DOAS): hourly path averages vs the acute REL (path averages understate
 #    point peaks) and period means vs chronic, labelled as fenceline.
 #  - Methane: highest mobile value (CDPHE daytime labs, night surveys) against the lower explosive limit (5% by volume) only.
@@ -173,7 +173,11 @@ if (!is.null(PG$benz)) {
   BY <- BZ[, .(hours = .N, coverage = .N/(24*365), mean_ppb = mean(x), mean_ug = mean(x)*UG, max_hourly_ppb = max(x), hours_gt_acute_rel = sum(x > 27/UG),
                max_8h_ppb = max(x8, na.rm = TRUE), periods8_gt_8h_rel = sum(x8 > 3/UG, na.rm = TRUE), share8_gt_8h_rel = mean(x8 > 3/UG, na.rm = TRUE)), by = .(site, year)]
   BY[, `:=`(risk_low = mean_ug*min(IUR), risk_high = mean_ug*max(IUR), ratio_colorado_cancer = mean_ug/0.13, ratio_oehha_chronic = mean_ug/3)]
-  fwrite(sig(BY[order(site, year)]), file.path(OUT, "benzene_ccnd_site_year.csv")); print(sig(BY[year == 2025]))
+  # WITHHELD (owner's audit, 21 Dec 2026): the community-site benzene records have unexplained step changes, so their health comparison is
+  # withdrawn from the paper. The values are kept for the record in clearly labelled files and never enter the headline table, figure or key numbers.
+  WH_CAVEAT <- "WITHHELD: CCND community benzene has unexplained step changes (data-quality finding under review); not for health comparison"
+  fwrite(sig(cbind(caveat = WH_CAVEAT, BY[order(site, year)])), file.path(OUT, "WITHHELD_benzene_ccnd_site_year.csv"))
+  ROWS_MAIN <- ROWS
   b25 <- BY[year == 2025 & coverage >= 0.75]
   add(pollutant = "benzene", data = "CCND community sites, annual means 2025", site = "all sites", period = "2025", stratum = "all", benchmark = "Colorado cancer benchmark (1e-6)",
       benchmark_ppb = 0.13/UG, averaging = "chronic (annual mean)", metric = "sites above", n = nrow(b25), count = sum(b25$mean_ug > 0.13), share = mean(b25$mean_ug > 0.13),
@@ -184,6 +188,7 @@ if (!is.null(PG$benz)) {
   add(pollutant = "benzene", data = "CCND community sites, hourly 2025", site = "all sites", period = "2025", stratum = "all", benchmark = "OEHHA acute REL", benchmark_ppb = 27/UG,
       averaging = "1 h", metric = "site-hours above", n = nrow(BZ[year == 2025]), count = sum(BZ[year == 2025]$x > 27/UG), share = mean(BZ[year == 2025]$x > 27/UG),
       value = max(BZ[year == 2025]$x), value_label = "max hourly (ppb)", flag = "")
+  fwrite(sig(cbind(caveat = WH_CAVEAT, rbindlist(ROWS[-seq_along(ROWS_MAIN)], fill = TRUE))), file.path(OUT, "WITHHELD_benzene_ccnd_vs_benchmarks.csv")); ROWS <- ROWS_MAIN
 }
 # open-path fenceline benzene
 FB <- list()
