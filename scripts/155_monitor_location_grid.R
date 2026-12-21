@@ -6,7 +6,7 @@
 #     CCND monitor. Each candidate is added ALONE to the existing network (CM1-CM10 as in step 141). It copies the instrument of the nearest existing
 #     monitor (gain, availability, mask, noise series and offset; with the real background, that monitor's shifted real record).
 #   Conditions: c1 modelled background, refinery a point (20 m); c2 modelled background, refinery the fence area (3 m); c3 real background (step 141's
-#     shifted 2025 records), refinery a point.
+#     shifted 2025 records), refinery a point. (Added later: c4 real background, refinery the fence area; env GR_CONDS.)
 #   Truths: Hite 21 with Suncor 0, 5, 7.7, 10, 15, 20; scenario D, Hite 5 / Suncor 20. Asphalt 9.3.
 #   Statistics: med = network median of the per-site Suncor ratio (point assumed); jp, jf = joint non-negative fit (Hite, Suncor, P66, asphalt, diffuse)
 #     with Suncor assumed a point (jp) or the fence area (jf).
@@ -30,7 +30,9 @@ G0[, inside := Reduce(`|`, lapply(POLY, function(P) inpoly(lon, lat, P)))]; EX <
 G0[, `:=`(near = S[apply(cbind(x, y), 1, function(p) which.min((EXY[, 1] - p[1])^2 + (EXY[, 2] - p[2])^2))], dnear = apply(cbind(x, y), 1, function(p) min(sqrt((EXY[, 1] - p[1])^2 + (EXY[, 2] - p[2])^2))))]
 CAND <- G0[inside == FALSE & dnear > 150][, id := .I]; fwrite(CAND[, .(id, lat, lon, x_m = x, y_m = y, d_segment_m = dseg, copies = near, d_copied_monitor_m = dnear)], file.path(OUT6, "candidates.csv")); cat(nrow(CAND), "candidate sites\n")
 ids <- envpath("GR_CANDIDATES", ""); ids <- if (nzchar(ids)) as.integer(strsplit(ids, ",")[[1]]) else CAND$id; TAG <- if (nzchar(envpath("GR_CANDIDATES", ""))) "confirm" else "grid"
-TRU <- rbind(data.table(h = 21, s = c(0, 5, 7.7, 10, 15, 20)), data.table(h = 5, s = 20)); CONDS <- data.table(cond = c("c1", "c2", "c3"), bg = c("model", "model", "real"), shape = c("SunP", "SunF", "SunP"))
+TRU <- rbind(data.table(h = 21, s = c(0, 5, 7.7, 10, 15, 20)), data.table(h = 5, s = 20)); CONDS <- data.table(cond = c("c1", "c2", "c3", "c4"), bg = c("model", "model", "real", "real"), shape = c("SunP", "SunF", "SunP", "SunF"))
+# c4 (real background, refinery the fence area) was added after the grid run (21 Dec 2026, owner/coordinator request); GR_CONDS picks the conditions (default c1-c3, as designed)
+CONDS <- CONDS[cond %in% strsplit(envpath("GR_CONDS", "c1,c2,c3"), ",")[[1]]]; if (!identical(CONDS$cond, c("c1", "c2", "c3"))) TAG <- paste0(TAG, "_", paste(CONDS$cond, collapse = ""))
 G5 <- c("Hite", "Asphalt", "SunP", "SunF"); FN <- c("Hite", "Suncor", "P66", "Asphalt", "Diffuse")
 nnls_fit <- function(G) { G <- G[G[, 1] >= 12, , drop = FALSE]; w <- 1/sqrt(G[, 1]); f <- nnls::nnls(G[, -(1:2), drop = FALSE]*w, G[, 2]*w); setNames(f$x*TPY_PER_GS, colnames(G)[-(1:2)]) }
 site_G <- function(x, r) { k <- is.finite(x); if (!any(k)) return(NULL); rowsum(cbind(c = 1, o = x[k], r$F[k, , drop = FALSE]), r$b[k]) }
@@ -75,10 +77,11 @@ SMc <- rbind(sm(Z, "med")[, statistic := "med"], sm(Z, "jp_sun", "jp_hite")[, st
 Z0 <- Z[id == Z$id[1]][, id := 0L]; SM0 <- rbind(sm(Z0, "med0")[, statistic := "med"], sm(Z0, "jp0_sun", "jp0_hite")[, statistic := "jp"], sm(Z0, "jf0_sun", "jf0_hite")[, statistic := "jf"])
 SM <- merge(rbind(SM0, SMc), rbind(data.table(id = 0L, lat = NA_real_, lon = NA_real_, copies = "existing network"), CAND[, .(id, lat, lon, copies = near)]), by = "id"); fwrite(SM, file.path(OUT6, sprintf("summary_%s.csv", TAG)))
 B <- SM[statistic == "jp" & id > 0, .(score = mean(pmin(detection_limit, 40))), by = id][order(score)]; cat("best three (jp, mean over conditions):", head(B$id, 3), "\n")
+if (TAG == "grid") {   # map only for the designed grid run
 png(file.path(OUT6, sprintf("map_%s.png", TAG)), width = 3300, height = 1200, res = 300); par(mfrow = c(1, 3), mar = c(3, 3, 2, 1), mgp = c(1.8, 0.5, 0))
 for (cc in c("c1", "c2", "c3")) { z <- SM[statistic == "jp" & cond == cc & id > 0]; v <- pmin(z$detection_limit, 25); pal <- colorRampPalette(c("#2166ac", "#f7f7f7", "#b2182b"))(26)
   plot(z$lon, z$lat, pch = 15, cex = 1.1, col = pal[pmax(1, round(v) + 1)], asp = 1/cos(lat0*pi/180), xlab = "lon", ylab = "lat", main = sprintf("%s: joint-fit detection limit (t/yr; existing %.1f)", cc, SM[id == 0 & statistic == "jp" & cond == cc]$detection_limit), cex.main = 0.8)
   for (P in POLY) polygon(P[, 1], P[, 2], border = "grey30"); points(EX[, 2], EX[, 1], pch = 17); text(EX[, 2], EX[, 1], S, pos = 3, cex = 0.6) }
-dev.off()
+dev.off() }
 if (TAG == "grid") do.call(record, c(list("monitor_grid"), list(candidates = nrow(CAND), nrep = NREP6, best1 = B$id[1], best2 = B$id[2], best3 = B$id[3])))
 cat(sprintf("%d candidates x %d replicates; runtime %.1f min\n", length(ids), NREP6, as.numeric(Sys.time() - T6, units = "mins")))

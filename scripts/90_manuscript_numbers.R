@@ -480,6 +480,9 @@ tab("Six scenarios at T101 and RAMP sites separately (step 148, added after the 
 tab("Why the bootstrap interval excludes zero: one mechanism at a time (step 150)", "zero_interval/mechanism_table.csv", "scripts/150_zero_interval_mechanism.R"); kn("zero_interval")
 tab("Calibrated tests of a zero refinery rate (step 150)", "zero_interval/calibrated_tests.csv", "scripts/150_zero_interval_mechanism.R")
 tab("Monitor configurations and wind accuracy (step 151; modelled background, refinery as a point)", "monitor_configs/summary.csv", "scripts/151_monitor_configurations.R"); kn("monitor_configs")
+tab("Ranking of the two facilities in both directions, single-facility estimator and joint fit (step 162; 500 years per cell)", "ranking/ranking_both_directions.csv", "scripts/162_ranking_both_directions.R"); kn("ranking")
+tab("Detection limits with thresholds calibrated and evaluated on separate halves of the simulated years (step 157)", "split_sample/split_sample_detection.csv", "scripts/157_split_sample_thresholds.R"); kn("split_sample")
+tab("Benzene delta-c and its rolling annual average (step 158)", "benzene_deltac/deltac_summary.csv", "scripts/158_benzene_deltac.R"); kn("benzene_deltac"); kn("benzene_deltac_noblankfix"); kn("benzene_hotspot_noblankfix")
 tab("Quoted numbers without a source in key_numbers or this file (step 154)", "provenance/summary.csv", "scripts/154_number_provenance_audit.R")
 kn("ms_fig5_benzene")
 # README numbers that are known to have changed

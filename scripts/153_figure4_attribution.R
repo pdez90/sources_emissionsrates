@@ -13,7 +13,7 @@ B1 <- rd("placebo", "suncor_placebo_grid.csv")[shape == "point" & clean == TRUE 
 C1 <- rd("zero_interval", "rows.csv.gz")[(is.na(test) | test == "") & h == 21 & s == 0 & enh == "q10" & est == "ratio" & how == "median", .(rep, value, lo, hi)][order(value)][, k := .I]
 th141 <- rd("scenario_test", "detection_limits.csv")[h == 21 & variant == "grid" & stat == "sun"]$threshold_own
 D1 <- rd("scenario_test", "detection_curves.csv")[variant == "grid" & stat == "sun", .(h, s, power = power_own)]
-E1 <- rd("scenario_test", "dominant_grid.csv")[, .(h, s, correct = correct_ratio, correct_joint)]
+E1 <- rd("ranking", "ranking_both_directions.csv")[estimator == "single-facility (network median ratio)" & truth == "point", .(bg, assumed, hite_tpy, suncor_tpy, years, refinery_named_larger, share = refinery_named_larger/years)][order(bg, assumed, suncor_tpy/hite_tpy)]   # step 162
 FT <- rd("scenario_test", "scenario_feature_table.csv")[geom == "point" & grepl("^mean_", feature)][, site := sub("mean_", "", feature)]
 w(cbind(A1, hite_estimate = hite_real), "a"); w(cbind(B1, suncor_estimate = sun_real), "b"); w(cbind(C1, threshold = th141), "c"); w(D1, "d"); w(E1, "e"); w(FT, "f")
 png(file.path(FIG, "ms_fig4_attribution.png"), width = 3300, height = 2200, res = 300, family = "sans"); par(mfrow = c(2, 3), mar = c(4, 4.2, 2.2, 1), mgp = c(2.3, 0.6, 0), las = 1, cex = 0.75)
@@ -27,10 +27,13 @@ legend("topleft", c("estimate and 95% bootstrap interval", sprintf("calibrated t
 HH <- sort(unique(D1$h)); pal <- colorRampPalette(c("#fdae61", "#d7191c", "#2c7bb6"))(length(HH))
 plot(NA, xlim = c(0, 60), ylim = c(0, 1), xlab = "true refinery H2S (t/yr)", ylab = "probability of detection"); abline(h = 0.8, lty = 3, col = "grey50")
 for (i in seq_along(HH)) { z <- D1[h == HH[i]][order(s)]; lines(z$s, z$power, col = pal[i], lwd = 2) }; legend("bottomright", paste("Hite", HH, "t/yr"), col = pal, lwd = 2, bty = "n", cex = 0.75); mtext("D  Detection depends on the plant's emissions", adj = 0, font = 2, cex = 0.7, line = 0.6)
-SS <- sort(unique(E1$s)); M <- matrix(NA, length(HH), length(SS)); for (r in seq_len(nrow(E1))) M[match(E1$h[r], HH), match(E1$s[r], SS)] <- E1$correct[r]
-image(seq_along(SS), seq_along(HH), t(M), col = colorRampPalette(c("#b2182b", "#f7f7f7", "#2166ac"))(21), zlim = c(0, 1), axes = FALSE, xlab = "true refinery H2S (t/yr)", ylab = "true Hite H2S (t/yr)")
-axis(1, seq_along(SS), SS, cex.axis = 0.75); axis(2, seq_along(HH), HH); box(); for (i in seq_along(HH)) for (j in seq_along(SS)) if (is.finite(M[i, j])) text(j, i, sprintf("%.0f", 100*M[i, j]), cex = 0.5)
-mtext("E  % of years with the larger source ranked first", adj = 0, font = 2, cex = 0.7, line = 0.6)
+E1[, ratio := suncor_tpy/hite_tpy]; RX <- sort(unique(E1$ratio)); xp <- seq_along(RX)
+plot(NA, xlim = c(0.7, length(RX) + 0.3), ylim = c(0, 100), xaxt = "n", xlab = "true refinery : Hite H2S (t/yr)", ylab = "% of years refinery named larger"); axis(1, xp, sprintf("%g : %g", E1[match(RX, ratio)]$suncor_tpy, E1[match(RX, ratio)]$hite_tpy), cex.axis = 0.75)
+rect(length(RX) - 0.5, -5, length(RX) + 0.5, 105, col = "grey92", border = NA); lines(xp, ifelse(RX > 1, 100, 0), col = "grey40", lty = 3, lwd = 1.5, type = "s")
+for (b in c("model", "real")) for (g in c("point", "fence")) { z <- E1[bg == b & assumed == g][order(ratio)]; lines(match(z$ratio, RX), 100*z$share, type = "b", pch = if (g == "point") 16 else 17, col = if (g == "point") "#2166ac" else "#b2182b", lty = if (b == "model") 1 else 2, lwd = 2) }
+legend("topleft", c("refinery assumed a point", "refinery assumed its fence area", "modelled background", "real background", "always correct"), col = c("#2166ac", "#b2182b", "grey20", "grey20", "grey40"), pch = c(16, 17, NA, NA, NA), lty = c(NA, NA, 1, 2, 3), lwd = 2, bty = "n", cex = 0.6)
+text(length(RX), 50, "refinery\nlarger", cex = 0.6, col = "grey35")
+mtext("E  Ranking, single-facility estimator (n = 500 years per point)", adj = 0, font = 2, cex = 0.7, line = 0.6)
 st <- unique(FT$site); SC <- c("A", "B", "C", "D", "E", "F"); x0 <- seq_along(st); off <- seq(-0.3, 0.3, length.out = 6); cl <- c("#d95f02", "#e6ab02", "#66a61e", "#1b9e77", "#7570b3", "grey50")
 plot(NA, xlim = c(0.5, length(st) + 0.5), ylim = c(0, max(FT$observed, FT$sim_p95)*1.05), xaxt = "n", xlab = "", ylab = "mean transport-hour enhancement (ppb)"); axis(1, x0, st, cex.axis = 0.8)
 for (k in seq_along(SC)) { z <- FT[scen == SC[k]][match(st, site)]; segments(x0 + off[k], z$sim_p05, x0 + off[k], z$sim_p95, col = cl[k], lwd = 2) }
