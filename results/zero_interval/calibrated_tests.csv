@@ -1,0 +1,13 @@
+h,s,test,rejection_rate,median_shift_estimate,n
+21,0,day-shift null inside each replicate (p < 0.05),0.234,4.08524436218833,500
+0,0,day-shift null inside each replicate (p < 0.05),0.18,2.51506150160808,500
+21,7.7,day-shift null inside each replicate (p < 0.05),0.714,4.94346892236627,500
+21,20,day-shift null inside each replicate (p < 0.05),0.998,6.29761361554362,500
+21,0,bootstrap interval excludes zero,1,,500
+0,0,bootstrap interval excludes zero,1,,500
+21,7.7,bootstrap interval excludes zero,1,,500
+21,20,bootstrap interval excludes zero,1,,500
+21,0,threshold from step 141 null simulations (8.19 t/yr),0.05,,500
+0,0,threshold from step 141 null simulations (8.19 t/yr),0,,500
+21,7.7,threshold from step 141 null simulations (8.19 t/yr),0.306,,500
+21,20,threshold from step 141 null simulations (8.19 t/yr),0.598,,500

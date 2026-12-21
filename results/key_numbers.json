@@ -716,5 +716,12 @@
     "rate_needed_southtanks9": 3.180377,
     "fe_period_only": 1.786236,
     "fe_twoway": 0.3675
+  },
+  "zero_interval": {
+    "nrep": 500,
+    "base_excl0": 1,
+    "dayshift_fp": 0.234,
+    "dayshift_power_7p7": 0.714,
+    "threshold_fp": 0.05
   }
 }
