@@ -274,7 +274,13 @@
     "slope_gam": 0.366,
     "implied_q10_6h": 26.536,
     "implied_crosswind": 20.543,
-    "implied_gam": 14.078
+    "implied_gam": 14.078,
+    "placebo_median_q10_6h": 8.691,
+    "placebo_p95_q10_6h": 17.614,
+    "placebo_median_crosswind": 1.063,
+    "placebo_p95_crosswind": 7.198,
+    "placebo_median_gam": 0.313,
+    "placebo_p95_gam": 3.459
   },
   "condition_weighted": {
     "pooled": 21.4,
@@ -447,7 +453,7 @@
   },
   "estimator_selection": {
     "winner": "q50_24h",
-    "ranking": "q50_24h>q10_6h>upwind>crosswind>gam",
+    "ranking": "q50_24h>q10_6h>crosswind>upwind>gam",
     "q10_Q": 21.400743,
     "q10_implied": 26.536053,
     "cw_Q": 12.336561,
@@ -787,5 +793,10 @@
     "D_p_all": 0,
     "acc_AD_all": 1,
     "llr_D_over_A_all": 8.163332
+  },
+  "p66_h2s_sensitivity": {
+    "joint_nnls_hite": 14.712123,
+    "joint_nnls_suncor": 4.49041,
+    "joint_nnls_asphalt": 22.276754
   }
 }
