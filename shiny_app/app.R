@@ -509,6 +509,7 @@ ui <- page_navbar(
       h4("About this research"),
       tags$ul(
         tags$li(tags$b("Research team and contact: "), "Dr. Priyanka deSouza, University of Colorado Denver (", tags$a(href = "mailto:priyanka.desouza@ucdenver.edu", "priyanka.desouza@ucdenver.edu"), ")."),
+        tags$li(tags$b("Funding and conflicts of interest: "), "This research received no funding. The author declares no conflicts of interest."),
         tags$li(tags$b("Status: "), "preliminary findings from an ongoing University of Colorado Denver study. Manuscripts are in preparation and have not yet been peer reviewed."),
         tags$li(tags$b("Study period: "), "community monitors August 2021 to December 2025 (emission estimates use 2025); state mobile laboratories February 2023 to June 2025;",
           " night surveys December 2025 to August 2026; fenceline data 2018 to 2026."),
