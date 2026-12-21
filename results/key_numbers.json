@@ -940,5 +940,17 @@
     "joint_real_truefence_fitfence_H21_S10": 496,
     "joint_real_truefence_fitfence_H5_S20": 500,
     "years_per_cell": 500
+  },
+  "unconstrained_joint": {
+    "real_ols_suncor": 1.730456,
+    "real_ols_lo": 1.235747,
+    "real_ols_hi": 2.17854,
+    "real_nnls_suncor": 3.675817,
+    "nrep": 500,
+    "zero_ols_median": 0.841477,
+    "zero_ols_excl0": 1,
+    "zero_ols_positive": 1,
+    "zero_ols_fp_threshold": 0.05,
+    "power7p7_ols_threshold": 0.474
   }
 }
