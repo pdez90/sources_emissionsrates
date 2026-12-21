@@ -13,6 +13,24 @@ if (!is.null(SITE$excl)) for (i in seq_len(nrow(SITE$excl))) { x <- SITE$excl[i]
   if (!is.null(H[[x$species]]) && x$site %in% colnames(H[[x$species]])) H[[x$species]][H$t > x$from & H$t <= x$to, x$site] <- NA
   if (x$species == "h2s" && x$site %in% colnames(H5$h2s)) H5$h2s[H5$t > x$from & H5$t <= x$to, x$site] <- NA }
 kv <- function(...) { x <- K; for (n in c(...)) { if (is.null(x) || is.null(x[[n]])) return(NA_real_); x <- x[[n]] }; x }
+# nm("id"): a number quoted in the text, read from the table prep_site.R builds from results/ (site_numbers.R)
+NUM <- if (is.null(SITE) || is.null(SITE$NUM)) NULL else SITE$NUM
+ord <- function(i) { n <- as.integer(nm(i, 0)); paste0(n, if (n %% 100 %in% 11:13) "th" else c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]) }
+nm <- function(i, d = NULL) { r <- if (is.null(NUM)) NULL else NUM[id == i]; if (is.null(r) || !nrow(r)) return("n/a")
+  formatC(r$value[1], format = "f", digits = if (is.null(d)) r$digits[1] else d, big.mark = ",") }
+# In page text, {id} stands for nm("id"), {id|0} for it with no decimals and {id|ord} for an ordinal (52nd).
+# fill_numbers() walks a finished page and fills them in, so a number sits inside its sentence without stray spaces.
+fill_numbers <- function(x) {
+  if (is.character(x)) { if (!any(grepl("{", x, fixed = TRUE))) return(x); at <- attributes(x)
+    for (j in seq_along(x)) { m <- gregexpr("\\{[a-z0-9_]+(\\|[a-z0-9]+)?\\}", x[j])[[1]]; if (m[1] < 0) next
+      for (k in unique(regmatches(x[j], list(m))[[1]])) { b <- strsplit(substr(k, 2, nchar(k) - 1), "|", fixed = TRUE)[[1]]
+        if (is.null(NUM) || !b[1] %in% NUM$id) next
+        v <- if (length(b) == 1) nm(b[1]) else if (b[2] == "ord") ord(b[1]) else nm(b[1], as.integer(b[2]))
+        x[j] <- gsub(k, v, x[j], fixed = TRUE) } }
+    attributes(x) <- at; return(x) }
+  if (inherits(x, "shiny.tag")) { x$children <- lapply(x$children, fill_numbers); return(x) }
+  if (is.list(x) && !inherits(x, "html_dependency") && !is.function(x)) { x[] <- lapply(x, fill_numbers); return(x) }
+  x }
 f0 <- function(x, d = 0) ifelse(is.na(x), "n/a", formatC(as.numeric(x), format = "f", digits = d, big.mark = ","))
 sm <- function(k) if (is.null(SITE)) NULL else SITE$methane[[k]]
 goto <- function(label, target) tags$a(href = "#", class = "goto", `data-target` = target, label)
@@ -129,9 +147,9 @@ overview_ui <- page(
     " model of how air carries pollution, so treat them as approximate."),
   layout_column_wrap(width = 1/4,
     fact(paste0("~", f0(HITE_H2S), " metric tons a year"), "Hydrogen sulfide from Hite (2025)",
-      paste0("Estimated from community monitoring data (statistical interval 18.4 to 23.8; about 16 to 33 once uncertainty in how plumes spread is included). Wastewater treatment appears to be an important source. About ", round(HITE_H2S/1.93), " times the 1.9 metric tons reported for the plant's energy-generating equipment: the inventory covers a smaller set of processes, a coverage gap and not by itself evidence of under-reporting.")),
+      paste0("Estimated from community monitoring data (statistical interval ", nm("hite_ref_lo"), " to ", nm("hite_ref_hi"), "; about ", nm("hite_wide_lo"), " to ", nm("hite_wide_hi"), " once uncertainty in how plumes spread is included). Wastewater treatment appears to be an important source. About ", round(HITE_H2S/1.93), " times the 1.9 metric tons reported for the plant's energy-generating equipment: the inventory covers a smaller set of processes, a coverage gap and not by itself evidence of under-reporting.")),
     fact("Cannot tell", "Hydrogen sulfide from the refinery, fuel terminals, sewers and other sources",
-      "How much hydrogen sulfide does Suncor release? We cannot yet reliably answer this question. Our model produced similar estimates at locations where no major hydrogen sulfide source is known to exist. This means the existing monitoring network cannot reliably determine how much hydrogen sulfide comes from the refinery. In simulations, the refinery would have to release roughly 31 metric tons a year before this network detected it reliably, so smaller emissions cannot be ruled out. It does not mean that the refinery releases no hydrogen sulfide."),
+      paste0("How much hydrogen sulfide does Suncor release? We cannot yet reliably answer this question. Our model produced similar estimates at locations where no major hydrogen sulfide source is known to exist. This means the existing monitoring network cannot reliably determine how much hydrogen sulfide comes from the refinery. In simulations, the refinery would have to release roughly ", nm("sun_det"), " metric tons a year before this network detected it reliably, so smaller emissions cannot be ruled out. It does not mean that the refinery releases no hydrogen sulfide.")),
     fact(if (is.null(CAR) || is.null(VAN)) "n/a" else sprintf("~%s and ~%s kg an hour", f0(VAN$Q_tpy / 8.76), f0(CAR$Q_median)), "Methane from Hite, two approaches",
       "Daytime state mobile laboratory surveys (2023-2025) give the lower figure; car-based surveys in October 2025 give the higher one. They differ by about 2.5 times because they sampled different seasons, times of day and parts of the plant, with different wind records. Neither is a year-round average. Hite has no methane inventory."),
     fact(if (is.null(BZ)) "n/a" else sprintf("~%s metric tons a year", f0(BZ$Q_suncor_tpy, 1)), "Benzene from Suncor near ground level",
@@ -179,7 +197,7 @@ h2s_story_ui <- page(
   intro("Our measurements suggest that wastewater treatment is an important source of H2S, and that its facility-wide emissions are not",
     " fully represented in existing inventories. The reported figure covers only the plant's energy-generating equipment, so the difference",
     " is a gap in what the inventory covers, not by itself evidence of under-reporting."),
-  intro(tags$b("How much hydrogen sulfide does Suncor release? "), "We cannot yet reliably answer this question. Our model produced similar estimates at locations where no major hydrogen sulfide source is known to exist. This means the existing monitoring network cannot reliably determine how much hydrogen sulfide comes from the refinery. In simulations, the refinery would have to release roughly 31 metric tons a year before this network detected it reliably, so smaller emissions cannot be ruled out.",
+  intro(tags$b("How much hydrogen sulfide does Suncor release? "), "We cannot yet reliably answer this question. Our model produced similar estimates at locations where no major hydrogen sulfide source is known to exist. This means the existing monitoring network cannot reliably determine how much hydrogen sulfide comes from the refinery. In simulations, the refinery would have to release roughly {sun_det} metric tons a year before this network detected it reliably, so smaller emissions cannot be ruled out.",
     " The network also cannot see releases from tall stacks and flares. ", tags$b("It does not mean that the refinery releases no hydrogen sulfide."),
     " Contributions from fuel terminals, sewers and other sources also remain unresolved."),
   intro("Each facility's contribution to neighborhood air quality also depends on its location, the weather and how emissions are released.",
@@ -450,7 +468,7 @@ suncor_ui <- page(
       " hydrogen sulfide source is known to exist, which means the existing monitoring network cannot reliably determine how much hydrogen sulfide comes from the refinery.",
       tags$b(" It does not mean that the refinery releases no hydrogen sulfide.")),
     p("How large would the refinery's emissions have to be before this network saw them? In simulations using the 2025 weather and monitor locations, with the wastewater plant emitting as estimated,",
-      " the refinery would have to release roughly 31 metric tons a year (28 to 34) to be detected in 80% of years. A release of 7.7 metric tons a year, the figure the network analysis returned, would be detected in only 31% of years.",
+      " the refinery would have to release roughly {sun_det} metric tons a year ({sun_det_lo} to {sun_det_hi}) to be detected in 80% of years. A release of {sun_apparent} metric tons a year, the figure the network analysis returned, would be detected in only {sun_power_pct}% of years.",
       " If the emissions are spread across the refinery and not concentrated at one point, even 40 metric tons a year would often go undetected. Smaller emissions therefore cannot be ruled out, and the network does not show them either."),
     p("An earlier version of this page gave an estimate of about 7 metric tons a year from community monitor CM2. That estimate relied on CM2's wind vane, which was misaligned for most of 2025.",
       " With its direction corrected, no signal from the refinery's direction remains, and we have withdrawn the figure."),
@@ -821,7 +839,7 @@ questions_ui <- page(
     " (methane, benzene and sulfur compounds travel with different sources) and dispersion models, and leave calm-air burden unattributed.",
     goto("Plumes", "Plumes"), " \u00b7 ", goto("Sources & emissions", "Sources")),
   Q("Can short mobile measurements give an annual emission rate?",
-    "Selecting the highest plume peaks from a few drives inflates the rate. Four peaks once implied 1,036 t/yr of H2S from Hite;",
+    "Selecting the highest plume peaks from a few drives inflates the rate. Four peaks once implied ", nm("mobile_mean"), " t/yr of H2S from Hite;",
     " simulations with a known source reproduce that gap. Keeping all passes, including those with no plume, removes most of the bias.",
     goto("H2S: mobile peaks", "H2S")),
   Q("When should we monitor?",
@@ -931,7 +949,7 @@ site_server <- function(input, output, session) {
   output$permit_tab <- renderTable(data.table(
     Facility = c("Hite", "Suncor and Phillips 66 area", "Phillips 66", "Suncor", "Phillips 66", "Hite", "Suncor"),
     Pollutant = c("Hydrogen sulfide", "Hydrogen sulfide", "Hydrogen sulfide", "Benzene", "Benzene", "Methane", "Methane"),
-    `Our estimate` = c(sprintf("%s (statistical interval 18.4 to 23.8; about 16 to 33 once uncertainty in how plumes spread is included)", f0(HITE_H2S, 1)), "Not detected. The network would need roughly 31 metric tons a year to detect the refinery reliably", "No estimate",
+    `Our estimate` = c(sprintf("%s (statistical interval %s to %s; about %s to %s once uncertainty in how plumes spread is included)", f0(HITE_H2S, 1), nm("hite_ref_lo"), nm("hite_ref_hi"), nm("hite_wide_lo"), nm("hite_wide_hi")), paste0("Not detected. The network would need roughly ", nm("sun_det"), " metric tons a year to detect the refinery reliably"), "No estimate",
       "0.60 (0.32 to 0.92), near-ground only", "No estimate", "171 and 435 kg per hour (two daytime approaches)", "No estimate"),
     Reported = c("1.93 (2024; digester-gas combustion only)", "Suncor: 2.43 (TRI 2024), 2.64 (2023), 4.10 (2022); 2.27 (TAC 2024); 2.21 (NEI 2020)", "None reported",
       "1.58 (TRI 2025); 2.17 (TRI 2024); 1.81 (TAC 2024); 2.02 (NEI 2023); 0.66 (2022; quoted in a 2026 contractor report whose source year we could not verify); 0.245 (NEI 2020)", "0.25 (TRI 2025); 0.26 (TRI 2024); 1.25 (NEI 2020)", "Nothing reported",
@@ -1027,7 +1045,7 @@ site_server <- function(input, output, session) {
   S <- SITE
   # ---------- overview ----------
   output$h2s_fac <- renderTable(data.table(Source = c("Hite wastewater treatment facility", "Refinery, fuel terminals, sewers and other possible sources"),
-    `Estimated annual H2S emissions (2025)` = c(sprintf("Approximately %s metric tons (about 16 to 33 with all uncertainty included)", f0(HITE_H2S)), "Not detected or not estimated (see below)"),
+    `Estimated annual H2S emissions (2025)` = c(sprintf("Approximately %s metric tons (about %s to %s with all uncertainty included)", f0(HITE_H2S), nm("hite_wide_lo"), nm("hite_wide_hi")), "Not detected or not estimated (see below)"),
     `Reported to regulators` = c("1.9 metric tons (energy-generating equipment only)", "2.3 to 2.6 metric tons (Suncor); none reported by Phillips 66")), width = "100%")
   output$ov_frame <- renderTable(data.table(Pollutant = c("Hydrogen sulfide", "Benzene", "Methane"),
     `Main discovery` = c("The largest concentration episodes occur under conditions that make the source difficult to identify.",
@@ -1168,7 +1186,7 @@ site_server <- function(input, output, session) {
     if (!is.null(tri)) x <- rbind(x, tri[, .(Pollutant = "Benzene", Inventory = sprintf("EPA TRI %d (stack + fugitive)", reporting_year),
       `Reported (t/yr)` = sprintf("%.2f", sum(release_lb) / 2204.62)), by = reporting_year][, reporting_year := NULL])
     est <- data.table(Pollutant = c("Hydrogen sulfide (H2S)", "Benzene"), Inventory = c("This study: community network, 2025", "This study: Method 325 samplers"),
-      `Reported (t/yr)` = c("Not detected (the network would need about 31 to detect it reliably)", f0(BZ$Q_suncor_tpy, 2)))
+      `Reported (t/yr)` = c(paste0("Not detected (the network would need about ", nm("sun_det"), " to detect it reliably)"), f0(BZ$Q_suncor_tpy, 2)))
     rbind(x, est)[order(Pollutant, grepl("^This study", Inventory), Inventory)] }, width = "80%")
   # ---------- Hite ----------
   output$hi_map <- renderPlotly({ ha <- S$geo$hite_areas; req(ha); p <- plot_ly()

@@ -1,0 +1,97 @@
+# The numbers the website quotes in its text, each tied to where the analysis writes it.
+# Sourced by prep_site.R, which resolves every entry against results/ and saves the table in site.rds (SITE$NUM)
+# and in public_data/site_numbers.csv. The pages print these with nm("id"), so a rerun of the analysis followed by
+# Rscript shiny_app/prep_site.R updates the text; nothing is typed twice.
+#
+# Each entry: id, entered (the value agreed when the entry was written, used only to report changes and as a
+# fallback), digits shown, src (a label for the csv) and get (a function returning the current value).
+# Entries with get = NULL are not yet in results/key_numbers.json or a results csv: they are hand-entered and
+# listed as such in site_numbers.csv until the analysis writes them.
+
+num_json <- function(..., scale = 1, fun = NULL) { path <- c(...)
+  list(src = paste0("results/key_numbers.json: ", paste(path, collapse = ".")),
+       get = function() { x <- K; for (n in path) x <- x[[n]]; if (!is.null(fun)) x <- fun(x); as.numeric(x) * scale }) }
+num_csv <- function(file, row, col, label = NULL)
+  list(src = paste0("results/", file, ": ", if (is.null(label)) col else label),
+       get = function() { d <- fread(file.path(RES, file), header = TRUE); as.numeric(row(d)[[col]][1]) })
+num_hand <- function(note) list(src = paste0("hand-entered: ", note), get = NULL)
+tr_row  <- function(k) function(d) d[transport == k]
+os_row  <- function(k) function(d) d[id == k]
+det_row <- function(d) d[background == "model" & true_shape == "point" & grepl("primary", statistic)]
+hite_ci <- function(i) list(src = "results/placebo/placebo_summary.csv: Hite 95% day-bootstrap",
+  get = function() { d <- fread(file.path(RES, "placebo/placebo_summary.csv"), header = TRUE)
+    as.numeric(strsplit(d[quantity == "Hite 95% day-bootstrap"]$value, "-")[[1]][i]) })
+sum_stable <- function() list(src = "results/key_numbers.json: night_stability.aermet_night_tr_stable + aermet_night_tr_slightly",
+  get = function() 100 * (K$night_stability$aermet_night_tr_stable + K$night_stability$aermet_night_tr_slightly))
+
+NUM_DEF <- list(
+  # ---- Hite, hydrogen sulfide (metric tons a year, 2025) ----
+  list("hite_ref",        21.4, 1, num_json("invert_2024_2025", "hite_2025_transport")),
+  list("hite_ref_lo",     18.4, 1, hite_ci(1)),
+  list("hite_ref_hi",     23.8, 1, hite_ci(2)),
+  list("hite_wide_lo",    16,   0, num_hand("range including plume-spread uncertainty, agreed 20 Dec 2026")),
+  list("hite_wide_hi",    33,   0, num_hand("range including plume-spread uncertainty, agreed 20 Dec 2026")),
+  list("hite_headline",   21,   0, num_hand("headline rounding used in the paper for the preferred estimate (21.4 reference, 21.5 calibrated)")),
+  list("t101_q10_cal",    21.5, 1, num_json("instrument_gap", "t101_q10_cal")),
+  list("t101_cw_cal",     25.4, 1, num_json("instrument_gap", "t101_cw_cal")),
+  list("t101_gam_cal",    20.0, 1, num_json("instrument_gap", "t101_gam_cal")),
+  list("t101_aermod_cal", 19.2, 1, num_json("instrument_gap", "t101_q10_aermod_cal")),
+  list("hite_native5",    21.8, 1, num_json("invert_native5", "hite_2025_transport")),
+  list("hite_traffic",    20.8, 1, num_json("plume_chemistry_2025", "hite_traffic")),
+  list("hite_birch",      16.4, 1, num_json("instrument_gap", "birch_q10")),
+  # ---- dispersion models, same hours and hourly method ----
+  list("aermod_h",        20.7, 1, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("AERMOD"), "Q", "AERMOD")),
+  list("aermod_h_lo",     17.2, 1, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("AERMOD"), "lo", "AERMOD lo")),
+  list("aermod_h_hi",     25.3, 1, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("AERMOD"), "hi", "AERMOD hi")),
+  list("gauss_h",         27.7, 1, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("base"), "Q", "base")),
+  list("gauss_h_lo",      25.2, 1, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("base"), "lo", "base lo")),
+  list("gauss_h_hi",      32.9, 1, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("base"), "hi", "base hi")),
+  list("neutral_night",   107,  0, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("alt"), "Q", "alt")),
+  list("aa_implied",      20.7, 1, num_json("aermod_osse_harmonised", "aa_implied")),
+  list("gg_implied",      23.0, 1, num_json("aermod_osse_harmonised", "gg15_implied")),
+  list("cross_lo",        26,   0, num_json("aermod_osse_harmonised", "ag_implied")),
+  list("cross_hi",        34,   0, num_csv("osse/aermod_osse_harmonised_calibration.csv", os_row("GA15"), "Q_true_implied", "GA15 implied")),
+  list("night_stable_pct", 86,  0, sum_stable()),
+  # ---- placebo (fictitious-source) tests for Hite ----
+  list("pl_p05",          4.7,  1, list(src = "results/placebo/placebo_grid.csv: 5th percentile of the distance-matched clean nodes",
+    get = function() { g <- fread(file.path(RES, "placebo/placebo_grid.csv"), header = TRUE)
+      quantile(g[flag == "" & n_sites >= 3 & abs(d_med_site_m / 2890 - 1) <= 0.3]$Q_tpy, 0.05, names = FALSE) })),
+  list("pl_median",       8.7,  1, num_json("placebo_map", "dm_median")),
+  list("pl_p95",          17.6, 1, num_json("placebo_map", "dm_p95")),
+  list("pl_hite_pct",     97,   0, num_json("placebo_map", "dm_hite_percentile")),
+  list("pl_cw_median",    1.1,  1, num_hand("crosswind-control placebo; to be rechecked when steps 66, 77 and 78 are rerun")),
+  list("pl_cw_p95",       7.2,  1, num_hand("crosswind-control placebo; to be rechecked when steps 66, 77 and 78 are rerun")),
+  list("pl_gam_median",   0.3,  1, num_hand("joint-background placebo; to be rechecked when steps 66, 77 and 78 are rerun")),
+  list("pl_gam_p95",      3.5,  1, num_hand("joint-background placebo; to be rechecked when steps 66, 77 and 78 are rerun")),
+  # ---- Suncor refinery, hydrogen sulfide ----
+  list("sun_apparent",    7.7,  1, num_json("suncor_placebo", "suncor_point_tpy")),
+  list("sun_pl_n",        370,  0, num_json("suncor_placebo", "point_all_n")),
+  # computed from the grid: key_numbers holds this median to three figures (6.85), which rounds the wrong way
+  list("sun_pl_med_lo",   6.8,  1, list(src = "results/placebo/suncor_placebo_grid.csv: median, point shape, clean, two nearest sites matched",
+    get = function() { g <- fread(file.path(RES, "placebo/suncor_placebo_grid.csv"), header = TRUE)
+      median(g[shape == "point" & clean == TRUE & m_nearest2 == TRUE & is.finite(Q_tpy)]$Q_tpy) })),
+  list("sun_pl_med_hi",   7.5,  1, num_json("suncor_placebo", "point_median_placebo_median")),
+  list("sun_pl_p95_lo",   10.0, 1, num_json("suncor_placebo", "point_nearest2_placebo_p95")),
+  list("sun_pl_p95_hi",   12.1, 1, num_json("suncor_placebo", "point_median_placebo_p95")),
+  list("sun_pct_lo",      52,   0, num_json("suncor_placebo", "point_median_suncor_percentile")),
+  list("sun_pct_hi",      72,   0, num_json("suncor_placebo", "point_nearest2_suncor_percentile")),
+  list("sun_det",         31,   0, num_json("suncor_detection", "detection_limit_80")),
+  list("sun_det_lo",      28,   0, num_csv("suncor_detection/detection_limit.csv", det_row, "dl_lo", "primary dl_lo")),
+  list("sun_det_hi",      34,   0, num_csv("suncor_detection/detection_limit.csv", det_row, "dl_hi", "primary dl_hi")),
+  list("sun_power_pct",   31,   0, num_json("suncor_detection", "power_7p7", scale = 100)),
+  list("sun_sim_years",   500,  0, num_json("suncor_detection", "replicates")),
+  list("sun_hite_corr",   0.97, 2, num_csv("suncor_detection/rate_correlation.csv", function(d) d[shape == "point" & source == "Hite"], "Suncor", "point, Hite vs Suncor")),
+  # ---- other ----
+  list("asphalt_est",     19,   0, num_json("invert_2024_2025", "asphalt_2025_transport")),
+  list("asphalt_joint",   22,   0, num_hand("joint fit of all sources")),
+  list("asphalt_rep",     9.3,  1, num_hand("5.4 + 3.9 t/yr reported to CDPHE (CY2024 inventory)")),
+  list("mobile_mean",     1036, 0, num_json("mobile_audit", "orig_mean")),
+  list("cm8_unattrib_pct", 77,  0, num_json("community_burden", "cm8_not_attributable", scale = 100)))
+
+resolve_numbers <- function() rbindlist(lapply(NUM_DEF, function(e) {
+  v <- if (is.null(e[[4]]$get)) NA_real_ else tryCatch(e[[4]]$get(), error = function(err) NA_real_)
+  if (length(v) != 1) v <- NA_real_
+  hand <- is.null(e[[4]]$get)
+  status <- if (hand) "hand-entered" else if (is.na(v)) "source missing, entered value used" else
+    if (round(v, e[[3]]) == round(e[[2]], e[[3]])) "from results" else "from results, changed"
+  data.table(id = e[[1]], value = if (is.na(v)) e[[2]] else v, digits = e[[3]], entered = e[[2]], status = status, source = e[[4]]$src) }))

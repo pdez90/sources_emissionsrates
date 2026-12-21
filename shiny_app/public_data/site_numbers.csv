@@ -1,0 +1,53 @@
+id,value,digits,entered,status,source
+hite_ref,21.400743,1,21.4,from results,results/key_numbers.json: invert_2024_2025.hite_2025_transport
+hite_ref_lo,18.4,1,18.4,from results,results/placebo/placebo_summary.csv: Hite 95% day-bootstrap
+hite_ref_hi,23.8,1,23.8,from results,results/placebo/placebo_summary.csv: Hite 95% day-bootstrap
+hite_wide_lo,16,0,16,hand-entered,"hand-entered: range including plume-spread uncertainty, agreed 20 Dec 2026"
+hite_wide_hi,33,0,33,hand-entered,"hand-entered: range including plume-spread uncertainty, agreed 20 Dec 2026"
+hite_headline,21,0,21,hand-entered,"hand-entered: headline rounding used in the paper for the preferred estimate (21.4 reference, 21.5 calibrated)"
+t101_q10_cal,21.515094,1,21.5,from results,results/key_numbers.json: instrument_gap.t101_q10_cal
+t101_cw_cal,25.398676,1,25.4,from results,results/key_numbers.json: instrument_gap.t101_cw_cal
+t101_gam_cal,20.009241,1,20,from results,results/key_numbers.json: instrument_gap.t101_gam_cal
+t101_aermod_cal,19.184665,1,19.2,from results,results/key_numbers.json: instrument_gap.t101_q10_aermod_cal
+hite_native5,21.833467,1,21.8,from results,results/key_numbers.json: invert_native5.hite_2025_transport
+hite_traffic,20.760493,1,20.8,from results,results/key_numbers.json: plume_chemistry_2025.hite_traffic
+hite_birch,16.41948,1,16.4,from results,results/key_numbers.json: instrument_gap.birch_q10
+aermod_h,20.7,1,20.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD
+aermod_h_lo,17.2,1,17.2,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD lo
+aermod_h_hi,25.3,1,25.3,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD hi
+gauss_h,27.7,1,27.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base
+gauss_h_lo,25.2,1,25.2,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base lo
+gauss_h_hi,32.9,1,32.9,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base hi
+neutral_night,107,0,107,from results,results/transport_plausibility/transport_harmonised_estimates.csv: alt
+aa_implied,20.707617,1,20.7,from results,results/key_numbers.json: aermod_osse_harmonised.aa_implied
+gg_implied,22.994274,1,23,from results,results/key_numbers.json: aermod_osse_harmonised.gg15_implied
+cross_lo,25.950768,0,26,from results,results/key_numbers.json: aermod_osse_harmonised.ag_implied
+cross_hi,34.14,0,34,from results,results/osse/aermod_osse_harmonised_calibration.csv: GA15 implied
+night_stable_pct,86.1678,0,86,from results,results/key_numbers.json: night_stability.aermet_night_tr_stable + aermet_night_tr_slightly
+pl_p05,4.7214,1,4.7,from results,results/placebo/placebo_grid.csv: 5th percentile of the distance-matched clean nodes
+pl_median,8.69,1,8.7,from results,results/key_numbers.json: placebo_map.dm_median
+pl_p95,17.61,1,17.6,from results,results/key_numbers.json: placebo_map.dm_p95
+pl_hite_pct,96.9,0,97,from results,results/key_numbers.json: placebo_map.dm_hite_percentile
+pl_cw_median,1.1,1,1.1,hand-entered,"hand-entered: crosswind-control placebo; to be rechecked when steps 66, 77 and 78 are rerun"
+pl_cw_p95,7.2,1,7.2,hand-entered,"hand-entered: crosswind-control placebo; to be rechecked when steps 66, 77 and 78 are rerun"
+pl_gam_median,0.3,1,0.3,hand-entered,"hand-entered: joint-background placebo; to be rechecked when steps 66, 77 and 78 are rerun"
+pl_gam_p95,3.5,1,3.5,hand-entered,"hand-entered: joint-background placebo; to be rechecked when steps 66, 77 and 78 are rerun"
+sun_apparent,7.69745,1,7.7,from results,results/key_numbers.json: suncor_placebo.suncor_point_tpy
+sun_pl_n,370,0,370,from results,results/key_numbers.json: suncor_placebo.point_all_n
+sun_pl_med_lo,6.84602,1,6.8,from results,"results/placebo/suncor_placebo_grid.csv: median, point shape, clean, two nearest sites matched"
+sun_pl_med_hi,7.49,1,7.5,from results,results/key_numbers.json: suncor_placebo.point_median_placebo_median
+sun_pl_p95_lo,10,1,10,from results,results/key_numbers.json: suncor_placebo.point_nearest2_placebo_p95
+sun_pl_p95_hi,12.1,1,12.1,from results,results/key_numbers.json: suncor_placebo.point_median_placebo_p95
+sun_pct_lo,52.2,0,52,from results,results/key_numbers.json: suncor_placebo.point_median_suncor_percentile
+sun_pct_hi,72,0,72,from results,results/key_numbers.json: suncor_placebo.point_nearest2_suncor_percentile
+sun_det,31.269841,0,31,from results,results/key_numbers.json: suncor_detection.detection_limit_80
+sun_det_lo,28.4,0,28,from results,results/suncor_detection/detection_limit.csv: primary dl_lo
+sun_det_hi,33.6,0,34,from results,results/suncor_detection/detection_limit.csv: primary dl_hi
+sun_power_pct,30.6,0,31,from results,results/key_numbers.json: suncor_detection.power_7p7
+sun_sim_years,500,0,500,from results,results/key_numbers.json: suncor_detection.replicates
+sun_hite_corr,0.966,2,0.97,from results,"results/suncor_detection/rate_correlation.csv: point, Hite vs Suncor"
+asphalt_est,19.103964,0,19,from results,results/key_numbers.json: invert_2024_2025.asphalt_2025_transport
+asphalt_joint,22,0,22,hand-entered,hand-entered: joint fit of all sources
+asphalt_rep,9.3,1,9.3,hand-entered,hand-entered: 5.4 + 3.9 t/yr reported to CDPHE (CY2024 inventory)
+mobile_mean,1036.043393,0,1036,from results,results/key_numbers.json: mobile_audit.orig_mean
+cm8_unattrib_pct,76.9508,0,77,from results,results/key_numbers.json: community_burden.cm8_not_attributable
