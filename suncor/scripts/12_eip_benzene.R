@@ -26,6 +26,8 @@ fwrite(Y, file.path(OUT, sub("\\.csv$", paste0(SFX, ".csv"), "method325_eip_samp
 # and undo the average (2x - 0.10). Combined file: WebFIRE where it exists, corrected EIP elsewhere.
 S[, pm := median(benz, na.rm = TRUE), by = start][, sm := median(benz/pm, na.rm = TRUE), by = SamplerName]
 S[, blank_avg_flag := (benz/pm)/sm < 0.65][, benz_fix := fifelse(blank_avg_flag, 2*benz - 0.10, benz)]
+# M325_NO_BLANK_FIX=1 (sensitivity): keep the EIP values as downloaded (no undoing of the blank average); outputs tagged _noblankfix.
+NBF <- Sys.getenv("M325_NO_BLANK_FIX", "0") == "1"; if (NBF) { S[, `:=`(blank_avg_flag = FALSE, benz_fix = benz)]; SFX <- paste0(SFX, "_noblankfix") }
 Wr <- W[, .(SamplerName, PeriodId = as.character(PeriodId), SamplerType, benz, skipped, start, end = as.Date(end), lat, lon, source = "WebFIRE")]
 Ex <- S[!start %in% W$start, .(SamplerName, PeriodId, SamplerType, benz = benz_fix, skipped, start, end, lat, lon, source = fifelse(blank_avg_flag, "EIP (blank-average undone)", "EIP"))]
 C <- rbind(Wr, Ex)[order(start, SamplerName)]
