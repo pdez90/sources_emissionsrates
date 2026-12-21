@@ -1,0 +1,17 @@
+regime,measure,share
+stagnation,hours,0.317
+transport,hours,0.653
+variable,hours,0.00711
+missing wind,hours,0.023
+stagnation,cumulative enhancement,0.572
+transport,cumulative enhancement,0.404
+variable,cumulative enhancement,0.00442
+missing wind,cumulative enhancement,0.0193
+stagnation,top 5% hours,0.7
+transport,top 5% hours,0.281
+variable,top 5% hours,0.00164
+missing wind,top 5% hours,0.0172
+stagnation,top 1% hours,0.814
+transport,top 1% hours,0.176
+variable,top 1% hours,0
+missing wind,top 1% hours,0.0102
