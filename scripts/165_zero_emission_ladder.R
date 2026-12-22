@@ -18,7 +18,7 @@
 #   Reported per rung: median estimate, share positive / negative, share of intervals excluding zero split by sign, median interval width, and
 #   the correlation across bins (site means removed) between the refinery footprint and the observed value (a positive correlation with no
 #   refinery source is what a positive estimate needs).
-# Env: ZL_NREP (500), SD_CORES. Output: results/zero_emission_ladder/{ladder_rows.csv.gz, ladder_summary.csv}; keys zero_emission_ladder.*
+# Env: ZL_NREP (500), SD_CORES, ZL_REUSE=1 (summarise the saved rows without simulating). Output: results/zero_emission_ladder/{ladder_rows.csv.gz, ladder_summary.csv, table_S3.csv (manuscript form)}; keys zero_emission_ladder.*
 Sys.setenv(SD_SETUP_ONLY = "1"); .f165 <- sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1]); source(file.path(dirname(.f165), "141_suncor_detection_limit.R"))
 OUT8 <- file.path(RESULTS, "zero_emission_ladder"); dir.create(OUT8, showWarnings = FALSE, recursive = TRUE); NREP8 <- as.integer(envpath("ZL_NREP", "500")); T8 <- Sys.time()
 SRC <- c("Hite", "Suncor", "Asphalt"); PN <- PRj$point
@@ -50,8 +50,8 @@ run8 <- function(rep) { t1 <- Sys.time(); rnd <- osse_draw(fr, rep); set.seed(14
     R8 = { X <- GA*plume(list(Hite = 21, Asphalt = 9.3), FT); for (j in seq_along(S)) X[, j] <- roll_mean(X[, j], 12, 9); X <- X + RS; X[!A$avail] <- NA; colnames(X) <- S; enhancement(X) })
   rbindlist(lapply(names(R), function(n) cbind(rung = n, one(R[[n]], rep))))[, `:=`(rep = rep, seconds = as.numeric(Sys.time() - t1, units = "secs"))] }
 if (nzchar(Sys.getenv("ZL_PROF"))) { print(run8(1)); quit() }
-Z <- rbindlist(parallel::mclapply(seq_len(NREP8), function(r) tryCatch(run8(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
-fwrite(Z, file.path(OUT8, "ladder_rows.csv.gz"))
+Z <- if (envpath("ZL_REUSE", "0") == "1") fread(file.path(OUT8, "ladder_rows.csv.gz")) else rbindlist(parallel::mclapply(seq_len(NREP8), function(r) tryCatch(run8(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
+if (envpath("ZL_REUSE", "0") != "1") fwrite(Z, file.path(OUT8, "ladder_rows.csv.gz"))
 LAB <- c(R0 = "constant background, independent noise, raw concentration", R1 = "+ enhancement step (6-h rolling 10th percentile)", R2 = "+ autocorrelated noise and site offsets",
   R3 = "+ reporting (floor at 0, trailing 1-h mean, availability)", R4 = "+ modelled background (diurnal, slow regional)", R5 = "+ asphalt plants 9.3 t/yr (true wind)",
   R6 = "+ transport and dispersion error (= step 160, neither facility)", R7 = "+ Hite 21 t/yr (= step 160 primary zero-refinery case)", R8 = "real background, Hite 21, asphalt, transport error")
@@ -59,6 +59,14 @@ SM <- Z[, .(n = .N, median_est = median(est), share_positive = mean(est > 0), sh
   pct_excl0 = mean(pct_lo > 0 | pct_hi < 0), pct_excl0_above = mean(pct_lo > 0), pct_excl0_below = mean(pct_hi < 0), median_pct_width = median(pct_hi - pct_lo),
   basic_excl0 = mean(basic_lo > 0 | basic_hi < 0), basic_excl0_above = mean(basic_lo > 0), basic_excl0_below = mean(basic_hi < 0),
   median_fp_obs_cor = median(fp_obs_cor), share_fp_obs_cor_positive = mean(fp_obs_cor > 0)), by = rung][, what := LAB[rung]]
-setcolorder(SM, c("rung", "what")); fwrite(SM, file.path(OUT8, "ladder_summary.csv")); options(width = 250); print(SM)
+setcolorder(SM, c("rung", "what")); fwrite(SM, file.path(OUT8, "ladder_summary.csv"))
+pc <- function(x) sprintf("%.1f", 100*x); f3 <- function(x) sub("^-(0\\.0+)$", "\\1", sprintf("%.3f", x))
+LAB3 <- c(R0 = "Constant background, independent Gaussian noise, raw concentration fitted", R1 = "+ background removal (6-h rolling 10th percentile)", R2 = "+ autocorrelated noise and site offsets",
+  R3 = "+ reporting (floor at zero, trailing 1-h mean, data gaps)", R4 = "+ background with a daily cycle peaking at 04:00 and slow regional variation", R5 = "+ asphalt plants (9.3 t/yr)",
+  R6 = "+ wind and dispersion errors", R7 = "+ wastewater plant (21 t/yr)", R8 = "Real monitor background (2025 record, shifted), wastewater plant, asphalt plants, wind and dispersion errors")
+S3 <- SM[, .(Step = rung, `Simulation conditions` = LAB3[rung], `Simulated years` = n, `Median refinery estimate (t/yr)` = f3(median_est),
+  `Estimates positive (%)` = pc(share_positive), `95% intervals excluding zero (%)` = pc(pct_excl0), `of which above zero (%)` = pc(pct_excl0_above), `of which below zero (%)` = pc(pct_excl0_below),
+  `Null-centred intervals excluding zero (%)` = pc(basic_excl0), `Median interval width (t/yr)` = f3(median_pct_width), `Footprint-observation correlation (median)` = f3(median_fp_obs_cor))]
+fwrite(S3, file.path(OUT8, "table_S3.csv")); options(width = 250); print(SM)
 L <- list(nrep = uniqueN(Z$rep)); for (i in seq_len(nrow(SM))) for (v in c("median_est", "share_positive", "pct_excl0", "pct_excl0_above", "basic_excl0", "median_pct_width", "median_fp_obs_cor")) L[[paste0(SM$rung[i], "_", v)]] <- SM[[v]][i]
 do.call(record, c(list("zero_emission_ladder"), L)); cat(sprintf("%d replicates; runtime %.1f min\n", uniqueN(Z$rep), as.numeric(Sys.time() - T8, units = "mins")))
