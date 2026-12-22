@@ -184,7 +184,7 @@ investigate_ui <- page(
             tags$li(tags$b("Sources we did not model. "), "Sewers, other industrial sites and anything not included as a source."),
             tags$li(tags$b("Releases the monitors under-sample. "), "Emissions from tall stacks and flares, and short events."),
             tags$li(tags$b("Model uncertainty. "), "The model is a simplification, and the refinery-area estimate in particular is less certain."))))),
-      quote_box(tags$b("Reducing emissions at the largest source may produce substantial improvements in some neighborhoods and relatively modest improvements in others.")),
+      quote_box(tags$b("Reducing emissions at one source may produce substantial improvements in some neighborhoods and relatively modest improvements in others.")),
       note("The improvements shown are a lower bound, not a prediction. We keep the gray part visible and do not divide it among the facilities.",
         " Suncor and Phillips 66 are grouped because the measurements cannot separate them, and the refinery-area estimate is less certain than Hite's and covers near-ground releases only.",
         " Only hydrogen sulfide is shown, because it is the only pollutant with monitor-by-monitor model results.",
