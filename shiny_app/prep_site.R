@@ -62,8 +62,8 @@ if (!is.null(ev)) {
 }
 S$suncor <- list(
   notifications = rd(U, "suncor_tier2_notifications.csv"),
-  m325_year = rd(U, "method325_combined_sampler_by_year.csv"),
-  benzene_rate = rd(U, "method325_suncor_benzene_rate_H3_fence_twoway_combined.csv"),
+  m325_year = rd(U, "method325_combined_sampler_by_year_webfire2026.csv"),
+  benzene_rate = rd(U, "method325_suncor_benzene_rate_H3_fence_twoway_combined_webfire2026.csv"),
   cm2_rates = rd(U, "cm2_suncor_rates_H3_roll.csv"), cm2_null = rd(U, "cm2_null_sources_H3_roll.csv"),
   flaring_alerts = rd(U, "fence_flaring_alerts_2026.csv"), events_vs_cm2 = rd(U, "sulfur_events_vs_cm2.csv"),
   cems_vs_cm2 = rd(U, "cems_vs_cm2_h2s.csv"), events_vs_m325 = rd(U, "events_vs_method325.csv"),
