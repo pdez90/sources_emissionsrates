@@ -20,9 +20,9 @@ AERMOD_FP  <- file.path(AERMOD_DIR, "aermod_footprints.csv.gz")
 RAW_NATIVE <- envpath("EMIS_RAW_NATIVE", file.path(PROJECT, "ccnd_native_5min"))   # Onterris native 5-min files (2024, 2025)
 RAW_MOBILE <- envpath("EMIS_RAW_MOBILE", file.path(dirname(dirname(PROJECT)), "Suncor", "mobile.RData"))   # CDPHE mobile labs (1 Hz, df_out)
 RAW_ROADS  <- envpath("EMIS_RAW_ROADS",  file.path(dirname(dirname(PROJECT)), "Suncor", "all_colorado_roads.RData"))  # TIGER roads (sf)
-INTERIM   <- file.path(REPO, "data", "interim")             # cache (not committed)
+INTERIM   <- envpath("EMIS_INTERIM", file.path(REPO, "data", "interim"))   # cache (not committed); EMIS_INTERIM: steps 163-164 run copies
 PROCESSED <- file.path(REPO, "data", "processed")           # compact inputs (committed)
-RESULTS   <- file.path(REPO, "results")
+RESULTS   <- envpath("EMIS_RESULTS", file.path(REPO, "results"))           # EMIS_RESULTS: steps 163-164 rerun other steps into a temporary copy
 for (p in c(INTERIM, PROCESSED, RESULTS)) dir.create(p, showWarnings = FALSE, recursive = TRUE)
 
 TZ_MST <- "Etc/GMT+7"        # fixed Mountain Standard Time (UTC-7), used for every timestamp in the pipeline
@@ -87,6 +87,22 @@ apply_conc_exclusions <- function(P) {             # P: panel list with $t and s
   for (x in CONC_EXCLUDE) if (!is.null(P[[x$species]]) && x$site %in% colnames(P[[x$species]])) {
     k <- P$t > as.POSIXct(x$from, tz = TZ_MST) & P$t <= as.POSIXct(x$to, tz = TZ_MST); P[[x$species]][k, x$site] <- NA }
   P }
+# Sensitivity switches used only by steps 163-164 (unset = primary analysis; both act inside load_panel() and load_native(), so every
+# step that reads the H2S panel sees them, emission estimates included):
+#  H2S_AGG_MIN = 10, 20 or 60: replace each site's H2S by clock-aligned block means of that length (5-min steps; a block needs at least
+#    half of its values; the mean is given to every 5-min step of the block). Tests the T101 held values (Onterris: the analyser
+#    alternates H2S/SO2 about every 10 min and holds the last H2S value while measuring SO2), which make 5-min values dependent.
+#  EMIS_EVENT_EXCLUDE = 1: set to missing CM3 30 Dec 2024 - 31 Jan 2025, CM8 20 Feb - 3 Mar 2025 and H2S values of exactly 7.00 ppb at
+#    sites while they had RAMP sensors (unexplained events, owner 22 Dec 2026).
+H2S_AGG_MIN <- as.integer(envpath("H2S_AGG_MIN", "5")); EVENT_EXCLUDE_ON <- envpath("EMIS_EVENT_EXCLUDE", "0") == "1"
+h2s_sensitivity <- function(H, t, agg = H2S_AGG_MIN, excl = EVENT_EXCLUDE_ON) {
+  if (excl) { for (x in CONC_EXCLUDE) if (x$species == "h2s" && x$site %in% colnames(H)) {
+      k <- t > as.POSIXct(x$from, tz = TZ_MST) & t <= as.POSIXct(x$to, tz = TZ_MST); H[k, x$site] <- NA }
+    for (s in intersect(colnames(H), SITE_LIST)) { r <- site_instrument(s, t - 1) == "RAMP" & is.finite(H[, s]) & abs(H[, s] - 7) < 5e-4; H[r, s] <- NA } }
+  if (agg > 5) { k <- agg %/% 5; blk <- floor((as.numeric(t) - 1)/(60*agg))
+    for (j in seq_len(ncol(H))) { d <- data.table::data.table(b = blk, x = H[, j])[, `:=`(n = sum(is.finite(x)), m = mean(x, na.rm = TRUE)), by = b]
+      H[, j] <- ifelse(d$n >= k/2, d$m, NA_real_) } }
+  H }
 CM8_SPEED_SCALE  <- 1/0.37   # CM8 5-min vector-mean speed -> Birch-equivalent (Q4 2025)
 BIRCH_CLOCK_CUT  <- as.POSIXct("2025-10-24 01:45:26", tz = TZ_MST)   # Birch H2S stamps before this are 6 h early
 TRANSPORT_MIN_WS <- 0.8      # m/s (regional wind); below = stagnation

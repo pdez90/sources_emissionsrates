@@ -34,6 +34,7 @@ load_native <- function() {
   N <- list(t = as.POSIXct(d$t_mst, tz = TZ_MST))
   for (k in NATIVE_SPECIES) { cols <- paste0(k, "_", SITE_LIST); M <- matrix(NA_real_, nrow(d), 10, dimnames = list(NULL, SITE_LIST))
     for (s in SITE_LIST) if (paste0(k, "_", s) %in% names(d)) M[, s] <- as.numeric(d[[paste0(k, "_", s)]]); N[[k]] <- M }
+  N$h2s <- h2s_sensitivity(N$h2s, N$t)
   N
 }
 # trailing 12-point mean of native H2S vs the published panel (should be identical)
