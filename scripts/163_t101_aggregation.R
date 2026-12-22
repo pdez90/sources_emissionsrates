@@ -26,7 +26,9 @@ HL <- rbindlist(lapply(names(RES), function(a) { r <- RES[[a]]; E <- fread(file.
     cm8_30min_gt_who = B[site == "CM8" & stratum == "all" & benchmark == "WHO odour-annoyance guideline"]$count,
     cm8_30min_gt_who_share = B[site == "CM8" & stratum == "all" & benchmark == "WHO odour-annoyance guideline"]$share,
     cm8_episodes_gt10_9of12 = EP[site == "CM8" & hourly_rule == "at least 9 of 12" & threshold == 10]$n_episodes,
-    cm8_episodes_gt10_anyvalid = EP[site == "CM8" & hourly_rule == "any valid 5-min value" & threshold == 10]$n_episodes) }))
+    cm8_episodes_gt10_anyvalid = EP[site == "CM8" & hourly_rule == "any valid 5-min value" & threshold == 10]$n_episodes,
+    cm8_episodes_gt10_9of12_night_start = EP[site == "CM8" & hourly_rule == "at least 9 of 12" & threshold == 10]$share_night_start,
+    cm8_episodes_gt10_9of12_hours_stagnation = EP[site == "CM8" & hourly_rule == "at least 9 of 12" & threshold == 10]$share_hours_stagnation) }))
 fwrite(HL, file.path(OUT, "headline_by_resolution.csv")); options(width = 250); print(HL)
 # hours above the OEHHA acute REL at each T101 site, 2025: nine-of-twelve (step 131's rule) and any valid value, from the gain-free T101 panel
 REL <- fread(file.path(REPO, "data", "reference", "health_benchmarks.csv"))[pollutant == "H2S" & benchmark_name == "OEHHA acute REL"]$value_ppb[1]

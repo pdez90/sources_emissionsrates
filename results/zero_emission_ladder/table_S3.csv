@@ -1,0 +1,10 @@
+Step,Simulation conditions,Simulated years,Median refinery estimate (t/yr),Estimates positive (%),95% intervals excluding zero (%),of which above zero (%),of which below zero (%),Null-centred intervals excluding zero (%),Median interval width (t/yr),Footprint-observation correlation (median)
+R0,"Constant background, independent Gaussian noise, raw concentration fitted",500,0.000,50.6,5.2,3.2,2.0,5.8,0.036,0.000
+R1,+ background removal (6-h rolling 10th percentile),500,0.001,53.0,5.6,2.6,3.0,5.8,0.038,0.001
+R2,+ autocorrelated noise and site offsets,500,0.000,49.2,6.0,2.6,3.4,5.8,0.081,0.001
+R3,"+ reporting (floor at zero, trailing 1-h mean, data gaps)",500,0.000,49.6,5.2,1.6,3.6,5.0,0.067,0.001
+R4,+ background with a daily cycle peaking at 04:00 and slow regional variation,500,0.090,100.0,99.6,99.6,0.0,99.6,0.070,0.047
+R5,+ asphalt plants (9.3 t/yr),500,0.089,100.0,99.0,99.0,0.0,99.2,0.071,0.062
+R6,+ wind and dispersion errors,500,0.097,100.0,99.8,99.8,0.0,99.8,0.073,0.052
+R7,+ wastewater plant (21 t/yr),500,0.841,100.0,100.0,100.0,0.0,100.0,0.524,0.118
+R8,"Real monitor background (2025 record, shifted), wastewater plant, asphalt plants, wind and dispersion errors",500,2.413,100.0,99.6,99.6,0.0,98.8,1.942,0.060
