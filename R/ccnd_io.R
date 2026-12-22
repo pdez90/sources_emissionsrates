@@ -152,7 +152,7 @@ load_panel <- function(gases = FALSE) {
   rd <- function(f) fread(file.path(PROCESSED, f), colClasses = list(character = "t_mst"))
   h <- rd("ccnd_5min_h2s.csv.gz"); P <- list(t = as.POSIXct(h$t_mst, tz = TZ_MST), quarter = h$quarter)
   getm <- function(d, k) { M <- as.matrix(d[, paste0(k, "_", SITE_LIST), with = FALSE]); colnames(M) <- SITE_LIST; storage.mode(M) <- "double"; M }
-  P$h2s <- getm(h, "h2s"); w <- rd("ccnd_5min_wind.csv.gz"); for (k in c("u", "v", "ws")) P[[k]] <- getm(w, k)
+  P$h2s <- h2s_sensitivity(getm(h, "h2s"), P$t); w <- rd("ccnd_5min_wind.csv.gz"); for (k in c("u", "v", "ws")) P[[k]] <- getm(w, k)
   if (gases) { g <- rd("ccnd_5min_gases.csv.gz"); for (k in GASES) if (paste0(k, "_CM1") %in% names(g)) P[[k]] <- getm(g, k) }
   P
 }
