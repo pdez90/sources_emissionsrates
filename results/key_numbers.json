@@ -1119,7 +1119,15 @@
     "cm8_episodes_gt10_9of12_20min": 202,
     "cm8_episodes_gt10_anyvalid_20min": 212,
     "cm8_episodes_gt10_9of12_60min": 208,
-    "cm8_episodes_gt10_anyvalid_60min": 208
+    "cm8_episodes_gt10_anyvalid_60min": 208,
+    "cm8_episodes_gt10_9of12_night_start_5min": 0.9507,
+    "cm8_episodes_gt10_9of12_hours_stagnation_5min": 0.8831,
+    "cm8_episodes_gt10_9of12_night_start_10min": 0.9507,
+    "cm8_episodes_gt10_9of12_hours_stagnation_10min": 0.8831,
+    "cm8_episodes_gt10_9of12_night_start_20min": 0.9505,
+    "cm8_episodes_gt10_9of12_hours_stagnation_20min": 0.8868,
+    "cm8_episodes_gt10_9of12_night_start_60min": 0.9519,
+    "cm8_episodes_gt10_9of12_hours_stagnation_60min": 0.8803
   },
   "t101_aggregation_sim": {
     "nrep": 500,
