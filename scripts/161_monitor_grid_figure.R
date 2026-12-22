@@ -39,7 +39,7 @@ SI[, `:=`(lat = c(sapply(name[-.N], function(s) SITES[[s]][1]), CAND[id == best]
 POLY <- c(list(Suncor = as.matrix(P66_REF("suncor_fence_polygon.csv")[, .(lon, lat)]), NuStar = as.matrix(P66_REF("nustar_tank_polygon.csv")[, .(lon, lat)])),
   lapply(split(fread(file.path(REPO, "data", "reference", "hite_process_areas_osm.csv"))[kind == "plant_boundary"][order(osm_way_id, vertex)], by = "osm_way_id"), function(d) as.matrix(d[, .(lon, lat)])))
 brk <- c(0, 2.5, 5, 7.5, 10, 15, 20, Inf); lab <- c("< 2.5", "2.5-5", "5-7.5", "7.5-10", "10-15", "15-20", "> 20 (not reached)"); pal <- c("#08306b", "#2171b5", "#6baed6", "#c6dbef", "#fdd0a2", "#fd8d3c", "#d9d9d9")
-lat0 <- mean(PA$lat); draw <- function(P, title, ex) { k <- cut(P$detection_limit, brk, right = FALSE, labels = FALSE)
+lat0 <- mean(PA$lat); draw <- function(P, title, ex) { k <- cut(pmin(P$detection_limit, 1e9), brk, right = FALSE, labels = FALSE)
   plot(P$lon, P$lat, type = "n", asp = 1/cos(lat0*pi/180), xlab = "Longitude", ylab = "Latitude", main = title, cex.main = 0.85, font.main = 1)
   sz <- 125/111320/cos(lat0*pi/180); rect(P$lon - sz, P$lat - 125/110540, P$lon + sz, P$lat + 125/110540, col = pal[k], border = "white", lwd = 0.3)
   polygon(POLY$Suncor[, 1], POLY$Suncor[, 2], border = "black", lwd = 1.4); for (n in setdiff(names(POLY), "Suncor")) polygon(POLY[[n]][, 1], POLY[[n]][, 2], border = "grey25", lty = if (n == "NuStar") 3 else 2, lwd = 1)
