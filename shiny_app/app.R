@@ -128,7 +128,7 @@ ui <- page_navbar(
                   " t/yr. Estimates from the original low-cost sensors varied substantially across methods, from about 1 to 58 t/yr with the background",
                   " method, so they are not used for the anchor."),
                 tags$li(tags$b("How atmospheric models represent pollutant movement."), " On the same hours and the same hourly method, EPA's AERMOD model gives {aermod_h} t/yr ({aermod_h_lo} to {aermod_h_hi})",
-                  " and the Gaussian model {gauss_h} ({gauss_h_lo} to {gauss_h_hi}). Each model recovers its own simulated truth (AERMOD {aa_implied}, Gaussian {gg_implied} t/yr implied), and crossing the two gives {cross_lo} to {cross_hi} t/yr.",
+                  " and the Gaussian model {gauss_h} ({gauss_h_lo} to {gauss_h_hi}). Each model recovers its own simulated truth (AERMOD {aa_implied}, Gaussian {gg_implied} t/yr implied), and crossing the two gives {cross5_lo} to {cross5_hi} t/yr with the 5-minute configuration and {cross_lo} to {cross_hi} t/yr with the harmonised hourly configuration.",
                   " A Gaussian model that makes every night neutral gives about {neutral_night} t/yr; the meteorological record puts about {night_stable_pct}% of night transport hours in stable or",
                   " slightly stable air, so that case is a less-supported sensitivity scenario, not a central estimate.")),
               h5("Why four occasions when mobile monitors passed through elevated pollution imply {mobile_mean} t/yr"),
@@ -158,11 +158,12 @@ ui <- page_navbar(
               " sensors give unstable results that depend strongly on the background method."),
             DTOutput("f_factorial"),
             note("Background: q10_6h = rolling 10th percentile over 6 h; crosswind = matched crosswind sites; gam = joint",
-                 " background model. Birch is CDPHE's Birch Street T101 (Oct-Dec 2025 only).")),
+                 " background model. Birch is CDPHE's Birch Street T101 (Oct-Dec 2025 only). The AERMOD rows with the crosswind and joint",
+                 " backgrounds vary widely and are shown for completeness; the preferred estimate uses AERMOD only with the rolling background.")),
           nav_panel("How certain are our estimates?",
             intro("Each row simulates a year of observations with one dispersion model as 'truth' and estimates emissions with",
               " another. Both models do well against their own simulations (AERMOD {aa_implied}, Gaussian {gg_implied} t/yr implied), and",
-              " crossing the assumptions gives {cross_lo} to {cross_hi} t/yr. These are sensitivity experiments, not",
+              " crossing the assumptions gives {cross_lo} to {cross_hi} t/yr with the harmonised hourly configuration shown here ({cross5_lo} to {cross5_hi} with the 5-minute configuration). These are sensitivity experiments, not",
               " measurements of the true rate. The AERMOD runs were redone in December 2026 with a complete 2025 weather record; an earlier weather file was missing more than half the year."),
             DTOutput("f_cross"),
             h5("How still is the air at night? (weather records only, no H2S data used)"),
@@ -495,7 +496,7 @@ ui <- page_navbar(
         h4("Dispersion-model uncertainty"),
         p("The Gaussian model above is simple. EPA's AERMOD, run on the same hours with AERMET meteorology and its urban",
           " option, gives {aermod_h} t/yr ({aermod_h_lo} to {aermod_h_hi}), against {gauss_h} ({gauss_h_lo} to {gauss_h_hi}) for the Gaussian model on the same hourly method. Each model recovers its own simulated truth, and when one model's",
-          " simulations are inverted with the other the implied rate ranges from {cross_lo} to {cross_hi} t/yr, so the choice of transport",
+          " simulations are inverted with the other the implied rate ranges from {cross5_lo} to {cross5_hi} t/yr with the 5-minute configuration and {cross_lo} to {cross_hi} t/yr with the harmonised hourly configuration, so the choice of transport",
           " model remains an important uncertainty: the two models point to roughly {aa_implied|0} to {gauss_h|0} t/yr on like-for-like data. Treating every night as neutral instead of stable gives about {neutral_night} t/yr;",
           " AERMET classifies about {night_stable_pct}% of night transport hours as stable or slightly stable, so that case is shown only as a",
           " less-supported sensitivity. These AERMOD runs use a complete 2025 weather record, rebuilt in December 2026."),
@@ -606,7 +607,7 @@ server <- function(input, output, session) {
     `Strategy suggested by the results` = c("Targeted mobile monitoring", "Event-triggered and nighttime monitoring",
       "Temporally diverse sampling that keeps non-plume observations", "Continuous monitoring, including stagnant periods",
       "Near-source measurements and better spatial constraints")), striped = TRUE)
-  output$f_factorial <- renderDT({ x <- fd("factorial"); x <- x[!grepl("aermod", transport, ignore.case = TRUE)]; DT_(x[, .(transport, sensors = row, background, estimate = Q, lo, hi, calibrated, cal_p05, cal_p95)], n = 25) })
+  output$f_factorial <- renderDT({ x <- fd("factorial"); DT_(x[, .(transport, sensors = row, background, estimate = Q, lo, hi, calibrated, cal_p05, cal_p95)], n = 25) })
   output$f_cross <- renderDT({ x <- fd("crossmodel"); DT_(x[, .(pairing, slope, intercept, `ratio at 20 t/yr` = ratio20, `real estimate` = real_estimate, `implied rate` = Q_true_implied, p05, p95)]) })
   output$f_stab <- renderDT(DT_(fd("stability"), n = 15))
   output$f_budget <- renderDT({ x <- FIND$budget; req(x); DT_(dcast(x, type + estimator ~ design, value.var = "budget_for_90pct_within50"), n = 10) })

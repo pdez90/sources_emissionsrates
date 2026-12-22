@@ -21,6 +21,8 @@ gauss_h_hi,32.9,1,32.9,from results,results/transport_plausibility/transport_har
 neutral_night,107,0,107,from results,results/transport_plausibility/transport_harmonised_estimates.csv: alt
 aa_implied,20.707617,1,20.7,from results,results/key_numbers.json: aermod_osse_harmonised.aa_implied
 gg_implied,22.994274,1,23,from results,results/key_numbers.json: aermod_osse_harmonised.gg15_implied
+cross5_lo,24,0,24,from results,results/key_numbers.json: aermod_osse.ag_implied_5min_step63
+cross5_hi,27,0,27,from results,results/key_numbers.json: aermod_osse.ga0_implied
 cross_lo,25.950768,0,26,from results,results/key_numbers.json: aermod_osse_harmonised.ag_implied_hourly_step87
 cross_hi,34.14,0,34,from results,results/osse/aermod_osse_harmonised_calibration.csv: GA15 implied
 night_stable_pct,86.1678,0,86,from results,results/key_numbers.json: night_stability.aermet_night_tr_stable + aermet_night_tr_slightly

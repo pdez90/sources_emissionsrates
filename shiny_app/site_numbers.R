@@ -49,6 +49,8 @@ NUM_DEF <- list(
   list("neutral_night",   107,  0, num_csv("transport_plausibility/transport_harmonised_estimates.csv", tr_row("alt"), "Q", "alt")),
   list("aa_implied",      20.7, 1, num_json("aermod_osse_harmonised", "aa_implied")),
   list("gg_implied",      23.0, 1, num_json("aermod_osse_harmonised", "gg15_implied")),
+  list("cross5_lo",       24,   0, num_json("aermod_osse", "ag_implied_5min_step63")),
+  list("cross5_hi",       27,   0, num_json("aermod_osse", "ga0_implied")),
   list("cross_lo",        26,   0, num_json("aermod_osse_harmonised", "ag_implied_hourly_step87")),
   list("cross_hi",        34,   0, num_csv("osse/aermod_osse_harmonised_calibration.csv", os_row("GA15"), "Q_true_implied", "GA15 implied")),
   list("night_stable_pct", 86,  0, sum_stable()),
