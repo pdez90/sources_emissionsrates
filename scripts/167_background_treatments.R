@@ -44,7 +44,15 @@ fit_ols <- function(DT, w_day = NULL) { G <- list(); for (s in names(DT)) { z <-
     B <- rowsum(M, z$b); B <- B[B[, "c"] >= 12, , drop = FALSE]; if (!nrow(B)) next; G[[s]] <- cbind(site = match(s, S), B) }
   G <- do.call(rbind, G); w <- 1/sqrt(G[, "c"]); sites <- sort(unique(G[, "site"])); I <- sapply(sites, function(j) (G[, "site"] == j)*G[, "c"])
   f <- lm.fit(cbind(I, G[, SRC])*w, G[, "o"]*w); setNames(f$coefficients[ncol(I) + 1:2]*TPY_PER_GS, c("Hite", "Suncor")) }
+# fast version of the same bootstrap (same resample draws, identical results; checked below): the bin sums for all resamples at once
 ols_boot <- function(E, seed, nb = 200) { DT <- daytab(E); days <- sort(unique(unlist(lapply(DT, `[[`, "d")))); p <- fit_ols(DT); set.seed(seed)
+  K <- sapply(seq_len(nb), function(i) { k <- table(sample(days, length(days), TRUE)); w <- numeric(length(days)); w[match(names(k), days)] <- as.numeric(k); w })
+  per <- lapply(names(DT), function(s) { z <- DT[[s]]; Wd <- K[match(z$d, days), , drop = FALSE]; bf <- factor(z$b); Ag <- Matrix::sparseMatrix(as.integer(bf), seq_along(bf), x = 1)
+    list(site = match(s, S), M = lapply(colnames(z$M), function(cn) as.matrix(Ag %*% (z$M[, cn]*Wd)))) })
+  cn <- colnames(DT[[1]]$M); b <- sapply(seq_len(nb), function(r) { G <- do.call(rbind, lapply(per, function(q) { B <- sapply(q$M, function(m) m[, r]); if (is.null(dim(B))) B <- t(B); colnames(B) <- cn; B <- B[B[, "c"] >= 12, , drop = FALSE]; if (!nrow(B)) NULL else cbind(site = q$site, B) }))
+    w <- 1/sqrt(G[, "c"]); sites <- sort(unique(G[, "site"])); I <- sapply(sites, function(j) (G[, "site"] == j)*G[, "c"]); f <- lm.fit(cbind(I, G[, SRC])*w, G[, "o"]*w); f$coefficients[ncol(I) + 1:2]*TPY_PER_GS })
+  list(p = p, h = quantile(b[1, ], c(.025, .975), na.rm = TRUE, names = FALSE), s = quantile(b[2, ], c(.025, .975), na.rm = TRUE, names = FALSE)) }
+ols_boot_slow <- function(E, seed, nb = 200) { DT <- daytab(E); days <- sort(unique(unlist(lapply(DT, `[[`, "d")))); p <- fit_ols(DT); set.seed(seed)
   b <- replicate(nb, { k <- table(sample(days, length(days), TRUE)); fit_ols(DT, setNames(as.numeric(k), names(k))) })
   list(p = p, h = quantile(b["Hite", ], c(.025, .975), na.rm = TRUE, names = FALSE), s = quantile(b["Suncor", ], c(.025, .975), na.rm = TRUE, names = FALSE)) }
 # ---- treatments ----
@@ -56,10 +64,11 @@ grp_sub <- function(e, key) { for (j in seq_len(ncol(e))) { m <- ave(e[, j], key
 met_sub <- function(e) { for (j in seq_len(ncol(e))) { x <- e[, j]; ok <- CLEAN[, j] & is.finite(x)
     k1 <- paste(NIGHT, SPC, MON); k2 <- paste(NIGHT, SPC); n1 <- tapply(ok, k1, sum); m1 <- tapply(x[ok], k1[ok], mean); m2 <- tapply(x[ok], k2[ok], mean)
     b <- ifelse(!is.na(n1[k1]) & n1[k1] >= 50, m1[k1], m2[k2]); b[is.na(b)] <- 0; e[, j] <- x - b }; e }
-up_sub <- function(X) { Y <- X; Y[!CLEAN] <- NA; e <- X; for (j in seq_len(ncol(X))) { o <- Y[, -j, drop = FALSE]; n <- rowSums(is.finite(o)); b <- apply(o, 1, median, na.rm = TRUE); b[n < 2] <- NA; e[, j] <- X[, j] - b }; e }
+up_sub <- function(X) { Y <- X; Y[!CLEAN] <- NA; e <- X; for (j in seq_len(ncol(X))) { o <- Y[, -j, drop = FALSE]; n <- rowSums(is.finite(o)); b <- matrixStats::rowMedians(o, na.rm = TRUE); b[n < 2] <- NA; e[, j] <- X[, j] - b }; e }
 treat <- function(X) { e6 <- enhancement(X); list(q6 = e6, q24 = enhancement(X, 288), hod = grp_sub(e6, A$hr), hodm = grp_sub(e6, A$hr*100 + MON), met = met_sub(e6), upwind = up_sub(X)) }
 # ---- real 2025 ----
-RT <- treat(A$real); RR <- rbindlist(lapply(TRT, function(tr) { o <- ols_boot(RT[[tr]], 167); data.table(treatment = tr, hite = o$p[["Hite"]], hite_lo = o$h[1], hite_hi = o$h[2], refinery = o$p[["Suncor"]], refinery_lo = o$s[1], refinery_hi = o$s[2]) }))
+RT <- treat(A$real); local({ a <- ols_boot(RT$hod, 7, 40); b <- ols_boot_slow(RT$hod, 7, 40); stopifnot(isTRUE(all.equal(a, b, tolerance = 1e-8))); cat("fast bootstrap equals the slow one\n") })
+ RR <- rbindlist(lapply(TRT, function(tr) { o <- ols_boot(RT[[tr]], 167); data.table(treatment = tr, hite = o$p[["Hite"]], hite_lo = o$h[1], hite_hi = o$h[2], refinery = o$p[["Suncor"]], refinery_lo = o$s[1], refinery_hi = o$s[2]) }))
 r160 <- fread(file.path(RESULTS, "unconstrained_joint", "real_2025.csv")); print(RR)
 stopifnot(abs(RR[treatment == "q6"]$refinery - r160$ols_suncor[1]) < 1e-6)                # baseline equals step 160
 fwrite(RR, file.path(OUTB, "real_2025.csv"))
