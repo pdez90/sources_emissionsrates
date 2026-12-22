@@ -4,7 +4,7 @@
 #  fig2_estimates     Hite H2S by method, log axis, with ranges; CDPHE TAC CY2024 reported 1.93 and permitted 4.8 t/yr
 #  fig3_coverage      fraction of Hite-downwind transport time inside a detected Hite plume, by month (2025) and Q4 2025 (Birch)
 #  fig4_simulation    OSSE recovery ratios, fixed sites (steps 50-51) and mobile routes (step 55)
-.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
+.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files(); source(file.path(REPO, "R", "basemap.R"))
 FIG <- file.path(RESULTS, "paper_figs"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 suppressPackageStartupMessages(library(sf))
 png_open <- function(f, w, h) png(file.path(FIG, f), width = w, height = h, res = 300, family = "sans")
@@ -36,7 +36,7 @@ rose <- as.data.table(table(sector = sec, speed = spc))[, freq := N/sum(N)]; ros
 fwrite(rose[, .(sector_deg_from = sector*22.5, speed_ms = speed, n = N, freq = round(freq, 5))], file.path(FIG, "fig1_windrose_2025_regional.csv"))
 png_open("fig1_site_map.png", 3300, 2000); layout(matrix(c(1, 1, 2, 3), 2), widths = c(2, 1.15), heights = c(1.15, 1)); par(mar = c(4, 4, 1.5, 1), mgp = c(2.2, 0.6, 0), cex.axis = 0.8)
 xl <- c(-105.0, -104.895); yl <- c(39.775, 39.835); asp <- 1/cos(39.81*pi/180)
-plot(NA, xlim = xl, ylim = yl, asp = asp, xlab = "Longitude", ylab = "Latitude", main = "a  Study area", adj = 0, font.main = 1, cex.main = 1)
+plot(NA, xlim = xl, ylim = yl, asp = asp, xlab = "Longitude", ylab = "Latitude", main = "a  Study area", adj = 0, font.main = 1, cex.main = 1); basemap("fig1_study_area", zoom = 15)
 if (!is.null(rd)) { rr <- rd[lon > xl[1] - 0.01 & lon < xl[2] + 0.01 & lat > yl[1] - 0.01 & lat < yl[2] + 0.01]
   hw <- if ("group" %in% names(rr)) rr[group == "Highways"] else rr
   points(hw$lon, hw$lat, pch = 16, cex = 0.12, col = "grey70") }
@@ -53,7 +53,7 @@ arrows(xl[1] + 0.004, yl[2] - 0.008, xl[1] + 0.004, yl[2] - 0.002, length = 0.06
 legend("bottomleft", c(names(sty), "Hite outline (OSM)"), pch = c(sapply(sty, function(s) as.integer(s[1])), 15), pt.bg = c(sapply(sty, `[`, 2), NA), col = c(rep("black", 6), "#c0392b"), cex = 0.55, bg = "white", pt.cex = c(rep(1, 6), 1.4))
 text(bx[2], by[1], "panel b", cex = 0.55, adj = c(1, 1.3), col = "grey30")
 # close-up of the refinery and the two fuel terminals, with the fenceline monitors
-par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = bx, ylim = by, asp = asp, axes = FALSE, xlab = "", ylab = "", main = "b  Fenceline monitors", adj = 0, font.main = 1, cex.main = 0.9); box(col = "grey60")
+par(mar = c(1, 1, 1.5, 1)); plot(NA, xlim = bx, ylim = by, asp = asp, axes = FALSE, xlab = "", ylab = "", main = "b  Fenceline monitors", adj = 0, font.main = 1, cex.main = 0.9); basemap("fig1_fenceline", zoom = 16, cex = 0.4)
 polygon(SF$lon, SF$lat, col = "#55555522", border = "#555555"); polygon(NU$lon, NU$lat, col = "#8e6bb044", border = "#8e6bb0")
 segments(SP$lon1, SP$lat1, SP$lon2, SP$lat2, col = "#d35400", lwd = 2); segments(PP$analyzer_lon, PP$analyzer_lat, PP$reflector_lon, PP$reflector_lat, col = "#6c3483", lwd = 2)
 points(M3$lon, M3$lat, pch = 21, bg = "white", cex = 0.8); for (ty in names(sty)) { d <- pts[type == ty]; points(d$lon, d$lat, pch = as.integer(sty[[ty]][1]), bg = sty[[ty]][2], cex = 1.2) }

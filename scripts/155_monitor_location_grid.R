@@ -77,11 +77,6 @@ SMc <- rbind(sm(Z, "med")[, statistic := "med"], sm(Z, "jp_sun", "jp_hite")[, st
 Z0 <- Z[id == Z$id[1]][, id := 0L]; SM0 <- rbind(sm(Z0, "med0")[, statistic := "med"], sm(Z0, "jp0_sun", "jp0_hite")[, statistic := "jp"], sm(Z0, "jf0_sun", "jf0_hite")[, statistic := "jf"])
 SM <- merge(rbind(SM0, SMc), rbind(data.table(id = 0L, lat = NA_real_, lon = NA_real_, copies = "existing network"), CAND[, .(id, lat, lon, copies = near)]), by = "id"); fwrite(SM, file.path(OUT6, sprintf("summary_%s.csv", TAG)))
 B <- SM[statistic == "jp" & id > 0, .(score = mean(pmin(detection_limit, 40))), by = id][order(score)]; cat("best three (jp, mean over conditions):", head(B$id, 3), "\n")
-if (TAG == "grid") {   # map only for the designed grid run
-png(file.path(OUT6, sprintf("map_%s.png", TAG)), width = 3300, height = 1200, res = 300); par(mfrow = c(1, 3), mar = c(3, 3, 2, 1), mgp = c(1.8, 0.5, 0))
-for (cc in c("c1", "c2", "c3")) { z <- SM[statistic == "jp" & cond == cc & id > 0]; v <- pmin(z$detection_limit, 25); pal <- colorRampPalette(c("#2166ac", "#f7f7f7", "#b2182b"))(26)
-  plot(z$lon, z$lat, pch = 15, cex = 1.1, col = pal[pmax(1, round(v) + 1)], asp = 1/cos(lat0*pi/180), xlab = "lon", ylab = "lat", main = sprintf("%s: joint-fit detection limit (t/yr; existing %.1f)", cc, SM[id == 0 & statistic == "jp" & cond == cc]$detection_limit), cex.main = 0.8)
-  for (P in POLY) polygon(P[, 1], P[, 2], border = "grey30"); points(EX[, 2], EX[, 1], pch = 17); text(EX[, 2], EX[, 1], S, pos = 3, cex = 0.6) }
-dev.off() }
+# the map of the grid (map_grid.png) is drawn by step 161, with a base map
 if (TAG == "grid") do.call(record, c(list("monitor_grid"), list(candidates = nrow(CAND), nrep = NREP6, best1 = B$id[1], best2 = B$id[2], best3 = B$id[3])))
 cat(sprintf("%d candidates x %d replicates; runtime %.1f min\n", length(ids), NREP6, as.numeric(Sys.time() - T6, units = "mins")))

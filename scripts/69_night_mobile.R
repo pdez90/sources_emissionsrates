@@ -22,7 +22,7 @@
 #     CDPHE NW hotspot (39.823, -104.974) and the ethane-free WNW stretch of the car drives (104.978 W, 39.805-39.835 N).
 #  4. Methanethiol: not in the workbook.  5. Audit factors: H2S recovery 0.63-1.03, MDL 3/5/8 ppb censoring, CH4 recovery 1.08.
 # Outputs: results/night_mobile/ (aggregates only). Env: NIGHT_NREP (30), NIGHT_CORES (8).
-.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
+.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files(); source(file.path(REPO, "R", "basemap.R"))
 source(file.path(REPO, "R", "mobile_osse.R"))
 OUT <- file.path(RESULTS, "night_mobile"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE); FIG <- file.path(RESULTS, "paper_figs")
 NIGHT_XLSX <- envpath("NIGHT_XLSX", file.path(PROJECT, "cdphe_evening_deployments", "2025_2026_CommerceCityNight.xlsx"))
@@ -294,8 +294,9 @@ png(file.path(FIG, "night_mobile_map.png"), width = 2600, height = 1200*length(S
 for (nt in SH) { J <- Jn[[nt]]
   for (v in c("dh2s", "dch4")) { z <- J[[v]]; br <- if (v == "dh2s") c(-Inf, 1, 3, 5, 10, Inf) else c(-Inf, 50, 200, 500, 2000, Inf)
     cl <- c("grey80", "#fdd49e", "#fc8d59", "#d7301f", "#7f0000")[findInterval(z, br[-c(1, length(br))]) + 1]; o <- order(z)
-    plot(J$lon[o], J$lat[o], col = cl[o], pch = 16, cex = 0.45, asp = 1/cos(39.81*pi/180), xlab = "Longitude", ylab = "Latitude", xlim = c(-105.0, -104.925), ylim = c(39.775, 39.835),
+    plot(J$lon[o], J$lat[o], type = "n", asp = 1/cos(39.81*pi/180), xlab = "Longitude", ylab = "Latitude", xlim = c(-105.0, -104.925), ylim = c(39.775, 39.835),
          main = sprintf("%s  %s excess (%s)", nt, if (v == "dh2s") "H2S" else "CH4", if (v == "dh2s") "ppb" else "ppb"), cex.main = 0.9)
+    basemap("night_mobile_map", zoom = 15); points(J$lon[o], J$lat[o], col = cl[o], pch = 16, cex = 0.45)
     for (s in c("HiteMain", "HiteNorth", "Suncor")) points(SOURCES[[s]][2], SOURCES[[s]][1], pch = 22, bg = "#1b6ca8", cex = 1.6)
     text(SOURCES$HitePoint[2], SOURCES$HitePoint[1], "Hite", pos = 2, cex = 0.8); text(SOURCES$Suncor[2], SOURCES$Suncor[1], "Suncor", pos = 4, cex = 0.8)
     points(HOT[2], HOT[1], pch = 4, lwd = 2, cex = 1.4); text(HOT[2], HOT[1], "NW hotspot", pos = 3, cex = 0.7); abline(v = WNW_LON, lty = 3, col = "grey40")

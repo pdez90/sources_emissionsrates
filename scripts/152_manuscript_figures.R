@@ -1,4 +1,4 @@
-# Step 152: draft main-text Figures 2, 3, 5 and 6 of the submission manuscript (Figure 4 is step 153). PNG at 300 dpi with the plotted values as CSV,
+# Step 152: draft main-text Figures 2, 3 and 5 of the submission manuscript (Figure 4 is step 153, Figure 6 the monitor map of step 161) and the SI methane figure. PNG at 300 dpi with the plotted values as CSV,
 # in results/paper_figs/ms_fig*. Reads results only.
 #  ms_fig2_stagnation  A: share of hours, of cumulative H2S enhancement and of each site's top 5% and top 1% hours, by wind regime (Apr-Dec 2025,
 #                      the 8 primary CCND sites pooled; step 68). B: daily cycle of observed H2S (share of the day, median over the 8 primary sites, 2025; step 68) with the
@@ -8,7 +8,7 @@
 #                      and the reported (1.93 t/yr, CDPHE TAC CY2024) and permitted (4.8 t/yr) values
 #  ms_fig5_benzene     A: Method 325 mean benzene by sampler, 2018-2026 (hotspot group highlighted). B: hotspot/low-group ratio in every two-week period,
 #                      with the 2018-2020 training years marked (step 149)
-#  ms_fig6_methane     A: Hite CH4 by approach with other plants and emission-factor predictions (step 74 table). B: chance that no satellite scene detects
+#  figS_methane (SI; main-text Figure 6 until 21 Dec 2026)  A: Hite CH4 by approach with other plants and emission-factor predictions (step 74 table). B: chance that no satellite scene detects
 #                      Hite against its total rate, one or ten equal sources, always on or on a quarter of the time (step 83)
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 FIG <- file.path(RESULTS, "paper_figs"); png_open <- function(f, w, h) png(file.path(FIG, f), width = w, height = h, res = 300, family = "sans")
@@ -49,8 +49,8 @@ plot(as.Date(PE$start), PE$ratio, pch = 16, cex = 0.6, ylim = c(0, max(PE$ratio)
 rect(as.Date("2018-01-01"), -1, as.Date("2021-01-01"), 99, col = adjustcolor("grey80", 0.4), border = NA); text(as.Date("2019-07-01"), 0.3, "group chosen\nfrom these years", cex = 0.65); points(as.Date(PE$start), PE$ratio, pch = 16, cex = 0.6); mtext("B", adj = 0, font = 2); dev.off()
 # ---- Figure 6 ----
 B6 <- rd("paper_figs", "fig6_wwtp_benchmark.csv"); SV <- rd("methane", "satellite_nondetection_surface.csv")[convention == "mean" & n_sources %in% c(1, 10) & duty %in% c(0.25, 1)]
-fwrite(B6, file.path(FIG, "ms_fig6_methane_panel_a.csv")); fwrite(SV, file.path(FIG, "ms_fig6_methane_panel_b.csv"))
-png_open("ms_fig6_methane.png", 3300, 1600); layout(matrix(1:2, 1), widths = c(1.4, 1)); par(mar = c(4, 17, 2, 1), mgp = c(2.2, 0.6, 0))
+fwrite(B6, file.path(FIG, "figS_methane_panel_a.csv")); fwrite(SV, file.path(FIG, "figS_methane_panel_b.csv"))
+png_open("figS_methane.png", 3300, 1600); layout(matrix(1:2, 1), widths = c(1.4, 1)); par(mar = c(4, 17, 2, 1), mgp = c(2.2, 0.6, 0))
 n <- nrow(B6); y <- rev(seq_len(n)); cl <- c(`other plant` = "grey50", Hite = "#d95f02", `factor prediction for Hite` = "#1b9e77")[B6$series]
 plot(NA, xlim = c(5, 3000), ylim = c(0.5, n + 0.5), log = "x", yaxt = "n", xlab = "CH4 (kg/h, log scale)", ylab = ""); segments(pmax(B6$lo, 5, na.rm = TRUE), y, B6$hi, y, col = cl, lwd = 2)
 points(ifelse(is.finite(B6$mid), B6$mid, NA), y, pch = 19, col = cl); axis(2, y, B6$label, las = 1, cex.axis = 0.5, tick = FALSE, padj = 0.3); mtext("A", adj = 0, font = 2)

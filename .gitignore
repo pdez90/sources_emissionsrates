@@ -15,3 +15,6 @@ results/mobile_grid200m_means.csv
 
 # Shiny app data: built locally by shiny_app/prep_app_data.R; contains private Onterris and CDPHE mobile data
 shiny_app/data/
+
+# base-map tiles for the map figures (R/basemap.R); fetched again if missing
+data/external/basemap/
