@@ -1,6 +1,6 @@
 # Step 161: confirmation of the selected monitor sites and the main-text map (Figure 7) (owner, 21 Dec 2026: monitor-location map in the main text;
 # confirm on simulated years not used for the selection, with alternative refinery geometries, backgrounds and realistic wind errors; give denominators).
-# Inputs: results/monitor_grid/ from step 155: summary_grid.csv and rows_grid.csv.gz (225 sites x years 1-100, conditions c1-c3), summary_grid_c4.csv
+# Inputs: results/paper_figs/fig1_hite_outlines.csv (step 56; plant outlines, so Figures 1 and 7 match) and results/monitor_grid/ from step 155: summary_grid.csv and rows_grid.csv.gz (225 sites x years 1-100, conditions c1-c3), summary_grid_c4.csv
 #   (all sites, years 1-100, condition c4), rows_confirm.csv.gz (sites 136, 148, 135, years 1-500, c1-c3) and rows_confirm_c4.csv.gz (same, c4).
 # Conditions: c1 modelled background, refinery a point (20 m); c2 modelled background, refinery the fence area (3 m); c3 real background (step 141's
 #   shifted 2025 records), point; c4 real background, fence area (added after the grid run). Wind and dispersion errors in every simulated year
@@ -41,18 +41,23 @@ POLY <- c(list(Suncor = as.matrix(P66_REF("suncor_fence_polygon.csv")[, .(lon, l
   lapply(split(fread(file.path(REPO, "data", "reference", "hite_process_areas_osm.csv"))[kind == "plant_boundary"][order(osm_way_id, vertex)], by = "osm_way_id"), function(d) as.matrix(d[, .(lon, lat)])))
 brk <- c(0, 2.5, 5, 7.5, 10, 15, 20, Inf); lab <- c("< 2.5", "2.5-5", "5-7.5", "7.5-10", "10-15", "15-20", "> 20 (not reached)"); pal <- c("#08306b", "#2171b5", "#6baed6", "#c6dbef", "#fdd0a2", "#fd8d3c", "#d9d9d9")
 palA <- c(adjustcolor(pal[1:6], 0.75), adjustcolor(pal[7], 0.25))   # semi-transparent so the base map shows; "not reached" fainter
+HO <- fread(file.path(FIG, "fig1_hite_outlines.csv"))   # wastewater plant outlines drawn in Figure 1 (step 56: AERMOD area cells from the OSM ways)
+XL <- c(-105.0, -104.895); YL <- c(39.775, 39.835)   # same limits as Figure 1A (step 56)
 lat0 <- mean(PA$lat); draw <- function(P, title, ex) { k <- cut(pmin(P$detection_limit, 1e9), brk, right = FALSE, labels = FALSE)
-  plot(P$lon, P$lat, type = "n", asp = 1/cos(lat0*pi/180), xlab = "Longitude", ylab = "Latitude", main = title, cex.main = 0.85, font.main = 1); basemap("monitor_grid", zoom = 16)
+  plot(NA, xlim = XL, ylim = YL, asp = 1/cos(39.81*pi/180), xlab = "Longitude", ylab = "Latitude", main = title, cex.main = 0.85, font.main = 2, adj = 0); basemap("fig1_study_area", zoom = 15)
   sz <- 125/111320/cos(lat0*pi/180); rect(P$lon - sz, P$lat - 125/110540, P$lon + sz, P$lat + 125/110540, col = palA[k], border = adjustcolor("grey40", 0.25), lwd = 0.3)
-  polygon(POLY$Suncor[, 1], POLY$Suncor[, 2], border = "black", lwd = 1.4); for (n in setdiff(names(POLY), "Suncor")) polygon(POLY[[n]][, 1], POLY[[n]][, 2], border = "grey25", lty = if (n == "NuStar") 3 else 2, lwd = 1)
+  polygon(POLY$Suncor[, 1], POLY$Suncor[, 2], border = "#1b9e77", lwd = 1.6); polygon(POLY$NuStar[, 1], POLY$NuStar[, 2], border = "grey25", lty = 3, lwd = 1)
+  for (g in unique(HO$group)) for (q in unique(HO[group == g, paste(part, ring)])) { d <- HO[group == g & paste(part, ring) == q]; polygon(d$lon, d$lat, col = adjustcolor("#d95f02", 0.25), border = "#d95f02", lwd = 1.4) }
   e <- SI[type == "existing monitor"]; points(e$lon, e$lat, pch = 24, bg = "white", cex = 1.1); text(e$lon, e$lat, e$name, pos = 3, cex = 0.6, offset = 0.45)
   b <- SI[type == "selected site"]; points(b$lon, b$lat, pch = 23, bg = "yellow", cex = 1.6, lwd = 1.5)
-  text(SOURCES$Suncor[2], SOURCES$Suncor[1] - 0.004, "Suncor", cex = 0.7, font = 3); text(SOURCES$HiteMain[2] - 0.004, SOURCES$HiteMain[1] + 0.006, "Hite", cex = 0.7, font = 3)
+  text(SOURCES$Suncor[2] + 0.009, SOURCES$Suncor[1] - 0.006, "refinery", cex = 0.7, font = 2, col = "#1b9e77"); text(SOURCES$HiteMain[2] - 0.0045, SOURCES$HiteMain[1], "wastewater\nplant", cex = 0.65, font = 2, col = "#d95f02", adj = 1)
+  dx <- 1/(111.32*cos(39.81*pi/180)); u <- par("usr"); segments(u[2] - 0.004 - dx, u[3] + 0.003, u[2] - 0.004, u[3] + 0.003, lwd = 2); text(u[2] - 0.004 - dx/2, u[3] + 0.0047, "1 km", cex = 0.6)
+  arrows(u[1] + 0.004, u[4] - 0.008, u[1] + 0.004, u[4] - 0.002, length = 0.05, lwd = 1.5); text(u[1] + 0.004, u[4] - 0.0095, "N", cex = 0.65)
   mtext(sprintf("existing network alone: %s", if (is.finite(ex)) sprintf("%.1f t/yr", ex) else "> 20 t/yr (not reached)"), side = 3, line = 0.1, cex = 0.6) }
 png(file.path(FIG, "ms_fig7_monitor_grid.png"), width = 3300, height = 1750, res = 300); layout(matrix(c(1, 2, 3, 3), 2, byrow = TRUE), heights = c(1, 0.13)); par(mar = c(3.2, 3.2, 2.6, 0.6), mgp = c(1.9, 0.5, 0))
 draw(PA, "A  Refinery as its fence area, real background, area fit", ex_a); draw(PB, "B  Refinery as a point, real background, point fit", ex_b)
 par(mar = c(0, 0, 0, 0)); plot.new(); legend("center", c(lab, "existing monitor", "selected site"), fill = c(palA, NA, NA), border = c(rep("white", 7), NA, NA), pch = c(rep(NA, 7), 24, 23), pt.bg = c(rep(NA, 7), "white", "yellow"),
-  horiz = TRUE, bty = "n", cex = 0.72, title = "Refinery detection limit with one added monitor at that location (t/yr; 80% power, 5% false positives; Hite 21 t/yr)", title.cex = 0.75)
+  horiz = TRUE, bty = "n", cex = 0.72, title = "Refinery detection limit with one added monitor at that location (t/yr; 80% power, 5% false positives; wastewater plant 21 t/yr)", title.cex = 0.75)
 dev.off()
 # diagnostic map of every condition (point-assumed fit), formerly drawn by step 155
 SG <- rbind(S3, S4); png(file.path(G, "map_grid.png"), width = 3300, height = 1000, res = 300); par(mfrow = c(1, 4), mar = c(3, 3, 2.2, 0.6), mgp = c(1.8, 0.5, 0))

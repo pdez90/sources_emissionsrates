@@ -27,7 +27,7 @@ par(mar = c(4, 4.2, 4, 4.2)); plot(HB$hr, HB$observed*100, type = "l", lwd = 2, 
 par(new = TRUE); plot(HB$hr, HB$hpbl_median_m, type = "n", axes = FALSE, xlab = "", ylab = "", ylim = c(0, max(HB$hpbl_q75_m)))
 polygon(c(HB$hr, rev(HB$hr)), c(HB$hpbl_q25_m, rev(HB$hpbl_q75_m)), col = adjustcolor("#2166ac", 0.15), border = NA); lines(HB$hr, HB$hpbl_median_m, lwd = 2, col = "#2166ac")
 axis(4, col.axis = "#2166ac"); mtext("boundary-layer height (m, HRRR)", 4, 2.4, col = "#2166ac", las = 0)
-legend("topright", c("observed H2S (8 primary sites)", "boundary-layer height, median and IQR"), col = c("black", "#2166ac"), lwd = 2, bty = "n", cex = 0.7, inset = c(0, -0.2), xpd = TRUE); mtext("B", adj = 0, font = 2); dev.off()
+legend("topright", c("observed H2S (8 primary sites)", "boundary-layer height (HRRR model analysis), median and IQR"), col = c("black", "#2166ac"), lwd = 2, bty = "n", cex = 0.7, inset = c(0, -0.2), xpd = TRUE); mtext("B", adj = 0, font = 2); dev.off()
 # ---- Figure 4 ---- (jitter of the fictitious-source dots is seeded so the PNG is reproducible)
 set.seed(152); K <- load_keys()
 E3 <- rd("paper_figs", "fig2_estimates.csv"); PL <- rd("background", "background_real_placebos.csv")[dm == TRUE & method == "q10_6h" & is.finite(Q)]
@@ -37,18 +37,18 @@ fwrite(E3, file.path(FIG, "ms_fig4_panel_a.csv")); fwrite(PL[, .(node, Q)], file
 fwrite(cbind(A1, hite_estimate = hite_real), file.path(FIG, "ms_fig4_panel_b.csv")); fwrite(cbind(B1, refinery_estimate = sun_real), file.path(FIG, "ms_fig4_panel_c.csv"))
 png_open("ms_fig4_estimates.png", 4400, 2300); layout(matrix(c(1, 2, 1, 3), 2, byrow = TRUE), widths = c(1.45, 1))
 par(mar = c(4, 19, 2, 1), mgp = c(2.2, 0.6, 0)); n <- nrow(E3); gi <- as.integer(factor(E3$group, unique(E3$group))); yy <- -(seq_len(n) + 0.8*(gi - 1)); ytop <- 2.5
-plot(NA, xlim = c(0.8, 3000), ylim = c(min(yy) - 0.5, ytop), log = "x", yaxt = "n", xlab = "Hite H2S (t/yr, log scale)", ylab = "")
+plot(NA, xlim = c(0.8, 3000), ylim = c(min(yy) - 0.5, ytop), log = "x", yaxt = "n", xlab = "wastewater plant H2S (t/yr, log scale)", ylab = "")
 rect(quantile(PL$Q, .05), -100, quantile(PL$Q, .95), 100, col = adjustcolor("grey70", 0.35), border = NA); abline(v = median(PL$Q), col = "grey40", lty = 2)
-abline(v = c(1.93, 4.8), col = c("#1b9e77", "#7570b3"), lwd = 1.5)
-segments(E3$lo, yy, E3$hi, yy, lwd = 2); points(E3$est, yy, pch = 19); axis(2, yy, E3$method, las = 1, cex.axis = 0.7, tick = FALSE)
+abline(v = c(1.93, 4.8), col = c("#e7298a", "#7570b3"), lwd = 1.5)
+segments(E3$lo, yy, E3$hi, yy, lwd = 2, col = "#d95f02"); points(E3$est, yy, pch = 19, col = "#d95f02"); axis(2, yy, E3$method, las = 1, cex.axis = 0.7, tick = FALSE)
 text(10^par("usr")[1], -(tapply(seq_len(n), gi, min) + 0.8*(unique(gi) - 1)) + 0.65, unique(E3$group), adj = c(0, 0.5), font = 2, cex = 0.7, xpd = TRUE)
-points(PL$Q, rep(1.6, nrow(PL)) + runif(nrow(PL), -0.3, 0.3), pch = 16, cex = 0.4, col = "grey40"); text(0.85, 1.6, "fictitious sources\nat Hite's distance", adj = c(0, 0.5), cex = 0.6)
-legend("topright", c("reported 1.93 (CY2024)", "permitted 4.8", "fictitious sources, 5-95% and median"), col = c("#1b9e77", "#7570b3", "grey50"), lwd = c(1.5, 1.5, 6), lty = c(1, 1, 1), bty = "n", cex = 0.65)
+points(PL$Q, rep(1.6, nrow(PL)) + runif(nrow(PL), -0.3, 0.3), pch = 16, cex = 0.4, col = "grey40"); text(0.85, 1.6, "fictitious sources at\nthe plant's distances", adj = c(0, 0.5), cex = 0.6)
+legend("topright", c("wastewater plant estimate and interval", "reported 1.93 (CY2024)", "permitted 4.8", "fictitious sources, 5-95% and median"), col = c("#d95f02", "#e7298a", "#7570b3", "grey50"), pch = c(19, NA, NA, NA), lwd = c(2, 1.5, 1.5, 6), lty = c(1, 1, 1, 1), bty = "n", cex = 0.65)
 mtext("A  Wastewater plant H2S by method", adj = 0, font = 2, cex = 0.8, line = 0.6)
 par(mar = c(4, 4.2, 2.2, 1), mgp = c(2.3, 0.6, 0), las = 1)
 hp <- function(x, real, lab, xl, col) { br <- pretty(c(0, max(x, real)*1.05), 20); hist(x, breaks = br, col = "grey80", border = "white", main = "", xlab = xl, ylab = "fictitious sources", cex.lab = 0.85, cex.axis = 0.8)
-  abline(v = real, col = col, lwd = 2.5); abline(v = quantile(x, c(.5, .95)), lty = c(2, 3), col = "grey30"); legend("topright", c(lab, "median", "95th percentile"), col = c(col, "grey30", "grey30"), lty = c(1, 2, 3), lwd = c(2.5, 1, 1), bty = "n", cex = 0.7) }
-hp(A1$Q, hite_real, sprintf("wastewater plant estimate %.1f", hite_real), "estimate (t/yr), 98 fictitious sources at Hite's distances", "#d95f02"); mtext("B  Wastewater plant vs fictitious sources", adj = 0, font = 2, cex = 0.7, line = 0.6)
+  abline(v = real, col = col, lwd = 2.5); abline(v = quantile(x, c(.5, .95)), lty = c(2, 3), col = "grey30"); legend("topleft", c(lab, "median", "95th percentile"), col = c(col, "grey30", "grey30"), lty = c(1, 2, 3), lwd = c(2.5, 1, 1), bty = "n", cex = 0.7) }
+hp(A1$Q, hite_real, sprintf("wastewater plant estimate %.1f", hite_real), "estimate (t/yr), 98 fictitious sources at the plant's distances", "#d95f02"); mtext("B  Wastewater plant vs fictitious sources", adj = 0, font = 2, cex = 0.7, line = 0.6)
 hp(B1$Q, sun_real, sprintf("refinery estimate %.1f", sun_real), "estimate (t/yr), 25 fictitious sources at the refinery's distances", "#1b9e77"); mtext("C  Refinery vs fictitious sources", adj = 0, font = 2, cex = 0.7, line = 0.6); dev.off()
 # ---- Figure 6 ----
 M325 <- fread(envpath("SUNCOR_M325_CSV", ""))[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]; HOT <- c("FL6", "FL7", "FL8", "FL10")
@@ -59,15 +59,17 @@ barplot(SM$mean_ugm3, names.arg = SM$SamplerName, col = ifelse(SM$hotspot, "#b21
 plot(as.Date(PE$start), PE$ratio, pch = 16, cex = 0.6, ylim = c(0, max(PE$ratio)*1.05), xlab = "", ylab = "FL6, FL7, FL8, FL10 / low group"); abline(h = 1, lty = 2)
 rect(as.Date("2018-01-01"), -1, as.Date("2021-01-01"), 99, col = adjustcolor("grey80", 0.4), border = NA); text(as.Date("2019-07-01"), 0.3, "group chosen\nfrom these years", cex = 0.65); points(as.Date(PE$start), PE$ratio, pch = 16, cex = 0.6); mtext("B", adj = 0, font = 2); dev.off()
 # ---- SI methane figure ----
-B6 <- rd("paper_figs", "fig6_wwtp_benchmark.csv"); SV <- rd("methane", "satellite_nondetection_surface.csv")[convention == "mean" & n_sources %in% c(1, 10) & duty %in% c(0.25, 1)]
+B6 <- rd("paper_figs", "fig6_wwtp_benchmark.csv")[, label := sub("^Car transects", "DMML transects", label)];   # step 74 calls the DMML car survey "car transects"
+ SV <- rd("methane", "satellite_nondetection_surface.csv")[convention == "mean" & n_sources %in% c(1, 10) & duty %in% c(0.25, 1)]
 fwrite(B6, file.path(FIG, "figS_methane_panel_a.csv")); fwrite(SV, file.path(FIG, "figS_methane_panel_b.csv"))
 png_open("figS_methane.png", 3300, 1600); layout(matrix(1:2, 1), widths = c(1.4, 1)); par(mar = c(4, 17, 2, 1), mgp = c(2.2, 0.6, 0))
-n <- nrow(B6); y <- rev(seq_len(n)); cl <- c(`other plant` = "grey50", Hite = "#d95f02", `factor prediction for Hite` = "#1b9e77")[B6$series]
-plot(NA, xlim = c(5, 3000), ylim = c(0.5, n + 0.5), log = "x", yaxt = "n", xlab = "CH4 (kg/h, log scale)", ylab = ""); segments(pmax(B6$lo, 5, na.rm = TRUE), y, B6$hi, y, col = cl, lwd = 2)
+n <- nrow(B6); y <- rev(seq_len(n)); SCOL <- c(`other plant` = "grey50", Hite = "#d95f02", `factor prediction for Hite` = "#7570b3"); cl <- SCOL[B6$series]
+plot(NA, xlim = c(5, 3000), ylim = c(0.5, n + 2.3), log = "x", yaxt = "n", xlab = "CH4 (kg/h, log scale)", ylab = ""); segments(pmax(B6$lo, 5, na.rm = TRUE), y, B6$hi, y, col = cl, lwd = 2)
 points(ifelse(is.finite(B6$mid), B6$mid, NA), y, pch = 19, col = cl); axis(2, y, B6$label, las = 1, cex.axis = 0.5, tick = FALSE, padj = 0.3); mtext("A", adj = 0, font = 2)
-par(mar = c(4, 4.2, 2, 1)); plot(NA, xlim = range(SV$total_kg_hr), ylim = c(0, 1), xlab = "Hite total CH4 (kg/h)", ylab = "P(no satellite detection in 12 scenes)", las = 1)
-k <- 0; for (nn in c(1, 10)) for (dd in c(1, 0.25)) { k <- k + 1; z <- SV[n_sources == nn & duty == dd][order(total_kg_hr)]; lines(z$total_kg_hr, z$p_no_detection, lwd = 2, lty = if (dd == 1) 1 else 2, col = if (nn == 1) "black" else "#d95f02") }
-abline(v = 435, col = "grey50", lty = 3); legend("topright", c("1 source, always on", "1 source, on 25% of scenes", "10 sources, always on", "10 sources, on 25%"), col = c("black", "black", "#d95f02", "#d95f02"), lty = c(1, 2, 1, 2), lwd = 2, bty = "n", cex = 0.6); mtext("B", adj = 0, font = 2); dev.off()
+legend("topleft", c("wastewater plant, this study (measured and bottom-up)", "wastewater plant, emission-factor predictions", "other plants (published measurements)"), col = SCOL[c("Hite", "factor prediction for Hite", "other plant")], pch = c(19, 19, NA), lwd = 2, bty = "n", cex = 0.55)
+par(mar = c(4, 4.2, 2, 1)); plot(NA, xlim = range(SV$total_kg_hr), ylim = c(0, 1), xlab = "wastewater plant total CH4 (kg/h)", ylab = "P(no satellite detection in 12 scenes)", las = 1)
+k <- 0; for (nn in c(1, 10)) for (dd in c(1, 0.25)) { k <- k + 1; z <- SV[n_sources == nn & duty == dd][order(total_kg_hr)]; lines(z$total_kg_hr, z$p_no_detection, lwd = 2, lty = if (dd == 1) 1 else 2, col = if (nn == 1) "black" else "#2166ac") }
+abline(v = 435, col = "grey50", lty = 3); legend("topright", c("1 source, always on", "1 source, on 25% of scenes", "10 sources, always on", "10 sources, on 25%"), col = c("black", "black", "#2166ac", "#2166ac"), lty = c(1, 2, 1, 2), lwd = 2, bty = "n", cex = 0.6); mtext("B", adj = 0, font = 2); mtext("simulated satellite detection", adj = 0.08, font = 3, cex = 0.8); dev.off()
 # keys: Method 325 mean benzene per sampler for the figure's record (combined EIP + WebFIRE, valid regular-monitor samples, whole record)
 do.call(record, c(list("ms_fig6_benzene"), list(first_period_start = as.character(min(as.IDate(M325$start))), last_period_start = as.character(max(as.IDate(M325$start))), samples = nrow(M325),
   periods = uniqueN(M325$PeriodId)), as.list(setNames(SM$mean_ugm3, paste0("mean_ugm3_", SM$SamplerName)))))
