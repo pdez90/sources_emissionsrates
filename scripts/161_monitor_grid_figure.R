@@ -1,4 +1,4 @@
-# Step 161: confirmation of the selected monitor sites and the main-text map (Figure 6) (owner, 21 Dec 2026: monitor-location map in the main text;
+# Step 161: confirmation of the selected monitor sites and the main-text map (Figure 7) (owner, 21 Dec 2026: monitor-location map in the main text;
 # confirm on simulated years not used for the selection, with alternative refinery geometries, backgrounds and realistic wind errors; give denominators).
 # Inputs: results/monitor_grid/ from step 155: summary_grid.csv and rows_grid.csv.gz (225 sites x years 1-100, conditions c1-c3), summary_grid_c4.csv
 #   (all sites, years 1-100, condition c4), rows_confirm.csv.gz (sites 136, 148, 135, years 1-500, c1-c3) and rows_confirm_c4.csv.gz (same, c4).
@@ -13,7 +13,7 @@
 #   Map: detection limit of jf in c4 (real background, refinery the fence area, fit assuming the fence area: the matched geometry under the real
 #   background) for every candidate; second panel jp in c3 (real background, point, fit assuming a point). Selected site = best jp mean over c1-c3.
 # Output: results/monitor_grid/confirm_summary.csv, confirm_ranking_both_directions.csv, map_grid.png (all four conditions, point-assumed fit; diagnostic);
-#   results/paper_figs/ms_fig6_monitor_grid.png and ms_fig6_panel_a.csv, _b.csv, _sites.csv. Base map: R/basemap.R (OpenStreetMap).
+#   results/paper_figs/ms_fig7_monitor_grid.png and ms_fig7_panel_a.csv, _b.csv, _sites.csv. Base map: R/basemap.R (OpenStreetMap).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files(); source(file.path(REPO, "R", "p66.R")); source(file.path(REPO, "R", "basemap.R"))
 library(data.table); G <- file.path(RESULTS, "monitor_grid"); FIG <- file.path(RESULTS, "paper_figs")
 SUNR <- c(0, 5, 7.7, 10, 15, 20); dl_of <- function(pw, s) { k <- which(pw >= 0.8); if (!length(k)) return(Inf); k <- k[1]; if (k == 1) return(s[1]); s[k - 1] + (0.8 - pw[k - 1])/(pw[k] - pw[k - 1])*(s[k] - s[k - 1]) }
@@ -34,9 +34,9 @@ CAND <- fread(file.path(G, "candidates.csv")); S3 <- fread(file.path(G, "summary
 best <- S3[statistic == "jp" & id > 0, .(score = mean(pmin(detection_limit, 40))), by = id][order(score)]$id[1]
 PA <- merge(CAND[, .(id, lat, lon)], S4[statistic == "jf" & cond == "c4" & id > 0, .(id, detection_limit, wrong_rank_D)], by = "id"); PB <- merge(CAND[, .(id, lat, lon)], S3[statistic == "jp" & cond == "c3" & id > 0, .(id, detection_limit, wrong_rank_D)], by = "id")
 ex_a <- S4[statistic == "jf" & cond == "c4" & id == 0]$detection_limit; ex_b <- S3[statistic == "jp" & cond == "c3" & id == 0]$detection_limit
-fwrite(PA, file.path(FIG, "ms_fig6_panel_a.csv")); fwrite(PB, file.path(FIG, "ms_fig6_panel_b.csv"))
+fwrite(PA, file.path(FIG, "ms_fig7_panel_a.csv")); fwrite(PB, file.path(FIG, "ms_fig7_panel_b.csv"))
 SI <- rbind(data.table(name = names(SITES)[names(SITES) %in% c("CM1", "CM2", "CM3", "CM4", "CM5", "CM7", "CM8", "CM10")], type = "existing monitor"), data.table(name = "selected", type = "selected site"))
-SI[, `:=`(lat = c(sapply(name[-.N], function(s) SITES[[s]][1]), CAND[id == best]$lat), lon = c(sapply(name[-.N], function(s) SITES[[s]][2]), CAND[id == best]$lon))]; fwrite(SI, file.path(FIG, "ms_fig6_sites.csv"))
+SI[, `:=`(lat = c(sapply(name[-.N], function(s) SITES[[s]][1]), CAND[id == best]$lat), lon = c(sapply(name[-.N], function(s) SITES[[s]][2]), CAND[id == best]$lon))]; fwrite(SI, file.path(FIG, "ms_fig7_sites.csv"))
 POLY <- c(list(Suncor = as.matrix(P66_REF("suncor_fence_polygon.csv")[, .(lon, lat)]), NuStar = as.matrix(P66_REF("nustar_tank_polygon.csv")[, .(lon, lat)])),
   lapply(split(fread(file.path(REPO, "data", "reference", "hite_process_areas_osm.csv"))[kind == "plant_boundary"][order(osm_way_id, vertex)], by = "osm_way_id"), function(d) as.matrix(d[, .(lon, lat)])))
 brk <- c(0, 2.5, 5, 7.5, 10, 15, 20, Inf); lab <- c("< 2.5", "2.5-5", "5-7.5", "7.5-10", "10-15", "15-20", "> 20 (not reached)"); pal <- c("#08306b", "#2171b5", "#6baed6", "#c6dbef", "#fdd0a2", "#fd8d3c", "#d9d9d9")
@@ -49,8 +49,8 @@ lat0 <- mean(PA$lat); draw <- function(P, title, ex) { k <- cut(pmin(P$detection
   b <- SI[type == "selected site"]; points(b$lon, b$lat, pch = 23, bg = "yellow", cex = 1.6, lwd = 1.5)
   text(SOURCES$Suncor[2], SOURCES$Suncor[1] - 0.004, "Suncor", cex = 0.7, font = 3); text(SOURCES$HiteMain[2] - 0.004, SOURCES$HiteMain[1] + 0.006, "Hite", cex = 0.7, font = 3)
   mtext(sprintf("existing network alone: %s", if (is.finite(ex)) sprintf("%.1f t/yr", ex) else "> 20 t/yr (not reached)"), side = 3, line = 0.1, cex = 0.6) }
-png(file.path(FIG, "ms_fig6_monitor_grid.png"), width = 3300, height = 1750, res = 300); layout(matrix(c(1, 2, 3, 3), 2, byrow = TRUE), heights = c(1, 0.13)); par(mar = c(3.2, 3.2, 2.6, 0.6), mgp = c(1.9, 0.5, 0))
-draw(PA, "a  Refinery as its fence area, real background, area fit", ex_a); draw(PB, "b  Refinery as a point, real background, point fit", ex_b)
+png(file.path(FIG, "ms_fig7_monitor_grid.png"), width = 3300, height = 1750, res = 300); layout(matrix(c(1, 2, 3, 3), 2, byrow = TRUE), heights = c(1, 0.13)); par(mar = c(3.2, 3.2, 2.6, 0.6), mgp = c(1.9, 0.5, 0))
+draw(PA, "A  Refinery as its fence area, real background, area fit", ex_a); draw(PB, "B  Refinery as a point, real background, point fit", ex_b)
 par(mar = c(0, 0, 0, 0)); plot.new(); legend("center", c(lab, "existing monitor", "selected site"), fill = c(palA, NA, NA), border = c(rep("white", 7), NA, NA), pch = c(rep(NA, 7), 24, 23), pt.bg = c(rep(NA, 7), "white", "yellow"),
   horiz = TRUE, bty = "n", cex = 0.72, title = "Refinery detection limit with one added monitor at that location (t/yr; 80% power, 5% false positives; Hite 21 t/yr)", title.cex = 0.75)
 dev.off()

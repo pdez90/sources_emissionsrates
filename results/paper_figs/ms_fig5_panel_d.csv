@@ -1,0 +1,33 @@
+bg,truth,scen,estimator,assumed,years,refinery_named_larger,hite_tpy,suncor_tpy,refinery_truly_larger,wrong,case,share_wrong
+model,point,C,joint fit,fence,500,176,21,5,FALSE,176,21 : 5,0.352
+model,point,D,joint fit,fence,500,416,21,7.7,FALSE,416,21 : 7.7,0.832
+model,point,E,joint fit,fence,500,487,21,10,FALSE,487,21 : 10,0.974
+model,point,H,joint fit,fence,500,500,5,20,TRUE,0,5 : 20,0
+model,point,C,joint fit,point,500,0,21,5,FALSE,0,21 : 5,0
+model,point,D,joint fit,point,500,0,21,7.7,FALSE,0,21 : 7.7,0
+model,point,E,joint fit,point,500,0,21,10,FALSE,0,21 : 10,0
+model,point,H,joint fit,point,500,498,5,20,TRUE,2,5 : 20,0.004
+real,point,C,joint fit,fence,500,444,21,5,FALSE,444,21 : 5,0.888
+real,point,D,joint fit,fence,500,486,21,7.7,FALSE,486,21 : 7.7,0.972
+real,point,E,joint fit,fence,500,498,21,10,FALSE,498,21 : 10,0.996
+real,point,H,joint fit,fence,500,500,5,20,TRUE,0,5 : 20,0
+real,point,C,joint fit,point,500,0,21,5,FALSE,0,21 : 5,0
+real,point,D,joint fit,point,500,1,21,7.7,FALSE,1,21 : 7.7,0.002
+real,point,E,joint fit,point,500,1,21,10,FALSE,1,21 : 10,0.002
+real,point,H,joint fit,point,500,363,5,20,TRUE,137,5 : 20,0.274
+model,point,C,single-facility (network median ratio),fence,500,26,21,5,FALSE,26,21 : 5,0.052
+model,point,D,single-facility (network median ratio),fence,500,49,21,7.7,FALSE,49,21 : 7.7,0.098
+model,point,E,single-facility (network median ratio),fence,500,63,21,10,FALSE,63,21 : 10,0.126
+model,point,H,single-facility (network median ratio),fence,500,357,5,20,TRUE,143,5 : 20,0.286
+model,point,C,single-facility (network median ratio),point,500,0,21,5,FALSE,0,21 : 5,0
+model,point,D,single-facility (network median ratio),point,500,0,21,7.7,FALSE,0,21 : 7.7,0
+model,point,E,single-facility (network median ratio),point,500,0,21,10,FALSE,0,21 : 10,0
+model,point,H,single-facility (network median ratio),point,500,54,5,20,TRUE,446,5 : 20,0.892
+real,point,C,single-facility (network median ratio),fence,500,325,21,5,FALSE,325,21 : 5,0.65
+real,point,D,single-facility (network median ratio),fence,500,352,21,7.7,FALSE,352,21 : 7.7,0.704
+real,point,E,single-facility (network median ratio),fence,500,368,21,10,FALSE,368,21 : 10,0.736
+real,point,H,single-facility (network median ratio),fence,500,471,5,20,TRUE,29,5 : 20,0.058
+real,point,C,single-facility (network median ratio),point,500,0,21,5,FALSE,0,21 : 5,0
+real,point,D,single-facility (network median ratio),point,500,0,21,7.7,FALSE,0,21 : 7.7,0
+real,point,E,single-facility (network median ratio),point,500,0,21,10,FALSE,0,21 : 10,0
+real,point,H,single-facility (network median ratio),point,500,61,5,20,TRUE,439,5 : 20,0.878

@@ -764,28 +764,6 @@
     "wrongD_as_now_plus_mid": 0,
     "wrongD_as_now_plus_south": 0.076
   },
-  "ms_fig5_benzene": {
-    "first_period_start": "2018-01-23",
-    "last_period_start": "2026-09-08",
-    "samples": 3596,
-    "periods": 225,
-    "mean_ugm3_FL10": 2.938371,
-    "mean_ugm3_FL7": 2.886853,
-    "mean_ugm3_FL6": 2.750733,
-    "mean_ugm3_FL8": 2.746333,
-    "mean_ugm3_FL16": 1.798133,
-    "mean_ugm3_FL1": 1.726473,
-    "mean_ugm3_FL12": 1.6825,
-    "mean_ugm3_FL11": 1.663667,
-    "mean_ugm3_FL3": 1.343667,
-    "mean_ugm3_FL2": 1.313533,
-    "mean_ugm3_FL13": 1.273711,
-    "mean_ugm3_FL15": 1.181289,
-    "mean_ugm3_FL4": 1.166133,
-    "mean_ugm3_FL14": 1.128311,
-    "mean_ugm3_FL5": 1.080444,
-    "mean_ugm3_FL9": 1.025022
-  },
   "scenario_test": {
     "nrep": 500,
     "dl_primary_h21": 31.25,
@@ -1354,5 +1332,48 @@
     "fixes_hodm": false,
     "fixes_met": false,
     "fixes_upwind": false
+  },
+  "ms_fig6_benzene": {
+    "first_period_start": "2018-01-23",
+    "last_period_start": "2026-09-08",
+    "samples": 3596,
+    "periods": 225,
+    "mean_ugm3_FL10": 2.938371,
+    "mean_ugm3_FL7": 2.886853,
+    "mean_ugm3_FL6": 2.750733,
+    "mean_ugm3_FL8": 2.746333,
+    "mean_ugm3_FL16": 1.798133,
+    "mean_ugm3_FL1": 1.726473,
+    "mean_ugm3_FL12": 1.6825,
+    "mean_ugm3_FL11": 1.663667,
+    "mean_ugm3_FL3": 1.343667,
+    "mean_ugm3_FL2": 1.313533,
+    "mean_ugm3_FL13": 1.273711,
+    "mean_ugm3_FL15": 1.181289,
+    "mean_ugm3_FL4": 1.166133,
+    "mean_ugm3_FL14": 1.128311,
+    "mean_ugm3_FL5": 1.080444,
+    "mean_ugm3_FL9": 1.025022
+  },
+  "ms_fig3_sampling": {
+    "day10_daytime_n": 488,
+    "day10_daytime_median": 0.736449,
+    "day10_daytime_p05": 0.186682,
+    "day10_daytime_p95": 8.144626,
+    "peak_inflation_hite_h2s": 26.78,
+    "peak_inflation_refinery_h2s": 67.18,
+    "peak_inflation_refinery_benzene": 172.9
+  },
+  "ms_fig5_attribution": {
+    "step160_h21s0_years": 2000,
+    "step160_h21s0_wholly_above": 2000,
+    "step160_h21s0_wholly_below": 0,
+    "ladder_R0_excl0": 0.052,
+    "ladder_R0_above": 0.032,
+    "ladder_R4_above": 0.996,
+    "cover_refinery_min": 0.002,
+    "cover_refinery_max": 0.25,
+    "cover_plant_min": 0,
+    "cover_plant_max": 0.036
   }
 }
