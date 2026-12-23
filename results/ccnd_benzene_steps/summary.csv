@@ -1,0 +1,4 @@
+rule,sites_tested,boundaries_evaluable,boundaries_flagged,sites_flagged,sites,min_abs_step,max_abs_step,supports_four_sites_1_to_4_ppb
+"primary: >= 1 ppb, holds 3 months",6,41,1,1,CM10,1.42067841666667,1.42067841666667,FALSE
+"secondary: >= 0.5 ppb, holds 3 months",6,41,1,1,CM10,1.42067841666667,1.42067841666667,FALSE
+"secondary: >= 1 ppb, holds 2 months",6,48,1,1,CM10,1.55169529166667,1.55169529166667,FALSE

@@ -1423,5 +1423,15 @@
     "dmml_transects": 4,
     "dmml_night_transects": 1,
     "evening_with_hpbl": 1
+  },
+  "ccnd_benzene_steps": {
+    "sites_tested": 6,
+    "boundaries_evaluable": 41,
+    "boundaries_flagged": 1,
+    "sites_flagged": 1,
+    "sites": "CM10",
+    "min_abs_step_ppb": 1.42,
+    "max_abs_step_ppb": 1.42,
+    "supports_four_sites_1_to_4_ppb": false
   }
 }
