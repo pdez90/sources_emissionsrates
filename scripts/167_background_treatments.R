@@ -29,9 +29,11 @@
 #     (iv)  ranking: wrong if fitted refinery >= fitted plant at (21, 5) and wrong if fitted plant >= fitted refinery at (5, 20);
 #     (v)   coverage: share of 95% intervals containing the truth, refinery at (21, 0), (0, 0), (21, 7.7) and wastewater plant at (21, 0), (21, 7.7).
 #   Real 2025 record: each treatment applied to the real panel (step 160's frame), unconstrained fit with bootstrap, plant and refinery rates.
+#   Added after the run (descriptive, not part of the verdict): slope_0_20 = (median estimate at refinery 20 - at 0)/20, the estimator's
+#   sensitivity with the bias removed, and the median wastewater-plant estimate at (21, 0).
 #   Verdict rule: a treatment "fixes" the problem if, under BOTH backgrounds, the interval false-positive rate at (21, 0) is <= 10% and
 #   recovery at 7.7 is >= 0.5 and the calibrated detection limit is at most 1.1 x the baseline (q6) limit under that background.
-# Env: BT_NREP (500), SD_CORES, BT_PROF=1 (one replicate, printed). Output: results/background_treatments/ (rows.csv.gz, summary.csv,
+# Env: BT_NREP (500), SD_CORES, BT_PROF=1 (one replicate, printed), BT_REUSE=1 (summarise the saved rows). Output: results/background_treatments/ (rows.csv.gz, summary.csv,
 #   real_2025.csv); keys background_treatments.*
 Sys.setenv(SD_SETUP_ONLY = "1"); .f167 <- sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1]); source(file.path(dirname(.f167), "141_suncor_detection_limit.R"))
 OUTB <- file.path(RESULTS, "background_treatments"); dir.create(OUTB, showWarnings = FALSE, recursive = TRUE); NREPB <- as.integer(envpath("BT_NREP", "500")); TB <- Sys.time()
@@ -87,8 +89,8 @@ runB <- function(rep) { t1 <- Sys.time(); rnd <- osse_draw(fr, rep); set.seed(14
           nnls_hite = f[["Hite"]], nnls_sun = f[["Suncor"]], single_hite = if (length(rh)) median(rh) else NA_real_, single_sun = if (length(rs)) median(rs) else NA_real_) } } }
   rbindlist(o)[, `:=`(rep = rep, seconds = as.numeric(Sys.time() - t1, units = "secs"))] }
 if (nzchar(Sys.getenv("BT_PROF"))) { options(width = 250); print(runB(1)); quit() }
-Z <- rbindlist(parallel::mclapply(seq_len(NREPB), function(r) tryCatch(runB(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
-fwrite(Z, file.path(OUTB, "rows.csv.gz"))
+Z <- if (envpath("BT_REUSE", "0") == "1") fread(file.path(OUTB, "rows.csv.gz")) else rbindlist(parallel::mclapply(seq_len(NREPB), function(r) tryCatch(runB(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
+if (envpath("BT_REUSE", "0") != "1") fwrite(Z, file.path(OUTB, "rows.csv.gz"))
 # ---- summary ----
 dl_of <- function(pw, s) { k <- which(pw >= 0.8); if (!length(k)) return(Inf); k <- k[1]; if (k == 1) return(s[1]); s[k - 1] + (0.8 - pw[k - 1])/(pw[k] - pw[k - 1])*(s[k] - s[k - 1]) }
 SG <- c(2, 5, 7.7, 10, 15, 20, 30)
@@ -97,13 +99,13 @@ SM <- rbindlist(lapply(split(Z, by = c("bg", "treatment")), function(D) rbindlis
   rec <- function(x) median(D[h == 21 & s == x][[sv]], na.rm = TRUE)/x; a5 <- D[h == 21 & s == 5]; d20 <- D[h == 5 & s == 20]
   r <- data.table(bg = D$bg[1], treatment = D$treatment[1], estimator = est, years = uniqueN(D$rep),
     median_est_h21s0 = median(z0[[sv]], na.rm = TRUE), share_pos_h21s0 = mean(z0[[sv]] > 0, na.rm = TRUE), median_est_h0s0 = median(D[h == 0 & s == 0][[sv]], na.rm = TRUE),
-    recovery_5 = rec(5), recovery_7.7 = rec(7.7), recovery_20 = rec(20), threshold = th, detection_limit = dl_of(pw, SG), power_7.7 = pw[SG == 7.7],
+    recovery_5 = rec(5), recovery_7.7 = rec(7.7), recovery_20 = rec(20), slope_0_20 = (median(D[h == 21 & s == 20][[sv]], na.rm = TRUE) - median(z0[[sv]], na.rm = TRUE))/20, median_hite_h21s0 = median(z0[[hv]], na.rm = TRUE), threshold = th, detection_limit = dl_of(pw, SG), power_7.7 = pw[SG == 7.7],
     wrong_rank_h21s5 = mean(a5[[sv]] >= a5[[hv]], na.rm = TRUE), wrong_rank_h5s20 = mean(d20[[hv]] >= d20[[sv]], na.rm = TRUE))
   if (est == "ols") { b <- function(hh, ss) D[h == hh & s == ss]; z00 <- b(0, 0); z77 <- b(21, 7.7)
     r[, `:=`(fp_interval_h21s0 = mean(z0$sun_lo > 0, na.rm = TRUE), fp_interval_h0s0 = mean(z00$sun_lo > 0, na.rm = TRUE), excl0_below_h21s0 = mean(z0$sun_hi < 0, na.rm = TRUE),
       cover_sun_h21s0 = mean(z0$sun_lo <= 0 & z0$sun_hi >= 0, na.rm = TRUE), cover_sun_h0s0 = mean(z00$sun_lo <= 0 & z00$sun_hi >= 0, na.rm = TRUE), cover_sun_h21s7.7 = mean(z77$sun_lo <= 7.7 & z77$sun_hi >= 7.7, na.rm = TRUE),
       cover_hite_h21s0 = mean(z0$hite_lo <= 21 & z0$hite_hi >= 21, na.rm = TRUE), cover_hite_h21s7.7 = mean(z77$hite_lo <= 21 & z77$hite_hi >= 21, na.rm = TRUE), median_width_h21s0 = median(z0$sun_hi - z0$sun_lo, na.rm = TRUE))] }
-  r }))), fill = TRUE)
+  r }), fill = TRUE)), fill = TRUE)
 SM[, treatment := factor(treatment, TRT)]; setorder(SM, estimator, bg, treatment)
 base <- SM[estimator == "ols" & treatment == "q6", .(bg, dl0 = detection_limit)]; V <- merge(SM[estimator == "ols"], base, by = "bg")[, ok := fp_interval_h21s0 <= 0.10 & recovery_7.7 >= 0.5 & detection_limit <= 1.1*dl0]
 VD <- V[, .(fixes = all(ok)), by = treatment]; SM <- merge(SM, VD, by = "treatment", all.x = TRUE); setorder(SM, estimator, bg, treatment)
