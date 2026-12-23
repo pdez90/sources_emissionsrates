@@ -25,7 +25,7 @@
 source(file.path(REPO, "R", "mobile_osse.R"))
 OUT <- file.path(RESULTS, "methane_boundary_layer"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 SUN <- dirname(RAW_MOBILE); set.seed(171); NB <- 2000; MW_CH4 <- 16.04; MWH <- 34.08
-r4 <- function(D) D[, lapply(.SD, function(x) if (is.double(x)) signif(x, 4) else x)]
+r4 <- function(D) D[, lapply(.SD, function(x) if (is.double(x) && !inherits(x, "POSIXt")) signif(x, 4) else x)]
 MINDAYS <- 5
 
 # ---------------- (1) rebuild step 60's bins (same code path as scripts/60_mobile_methane_signature.R, CH4 only) ----------------
@@ -78,9 +78,9 @@ cell_est <- function(a, c0, label, group) { ia <- which(J$axis & a); ic <- which
 cutH <- quantile(J$hpbl[J$axis], c(1/3, 2/3), na.rm = TRUE, names = FALSE); cutW <- quantile(J$ws[J$axis], c(1/3, 2/3), na.rm = TRUE, names = FALSE)
 J[, tH := cut(hpbl, c(-Inf, cutH, Inf), labels = c("T1 low", "T2 mid", "T3 high"))][, tW := cut(ws, c(-Inf, cutW, Inf), labels = c("T1 low", "T2 mid", "T3 high"))]
 D1 <- rbind(cell_est(rep(TRUE, nrow(J)), rep(TRUE, nrow(J)), "all", "all"),
-  rbindlist(lapply(levels(J$tH), function(k) cell_est(!is.na(J$tH) & J$tH == k, !is.na(J$tH) & J$tH == k, "HPBL tercile", k))),
-  rbindlist(lapply(levels(J$tW), function(k) cell_est(!is.na(J$tW) & J$tW == k, !is.na(J$tW) & J$tW == k, "HRRR wind-speed tercile", k))),
-  rbindlist(lapply(c(FALSE, TRUE), function(k) cell_est(J$night == k, J$night == k, "day/night", if (k) "night" else "day"))), fill = TRUE)
+  rbindlist(lapply(levels(J$tH), function(k) cell_est(!is.na(J$tH) & J$tH == k, !is.na(J$tH) & J$tH == k, "HPBL tercile", k)), fill = TRUE),
+  rbindlist(lapply(levels(J$tW), function(k) cell_est(!is.na(J$tW) & J$tW == k, !is.na(J$tW) & J$tW == k, "HRRR wind-speed tercile", k)), fill = TRUE),
+  rbindlist(lapply(c(FALSE, TRUE), function(k) cell_est(J$night == k, J$night == k, "day/night", if (k) "night" else "day")), fill = TRUE), fill = TRUE)
 D1[, tercile_bounds := fcase(grouping == "HPBL tercile", sprintf("%.0f / %.0f m", cutH[1], cutH[2]), grouping == "HRRR wind-speed tercile", sprintf("%.2f / %.2f m/s", cutW[1], cutW[2]), default = "")]
 D1[, conclusion := fifelse(pmin(axis_days, ctl_days) < MINDAYS, "too few days to conclude", "")]
 fwrite(r4(D1), file.path(OUT, "daytime_by_tercile.csv"))
@@ -93,8 +93,8 @@ hp_at <- function(t) approx(PH$tt, PH$hpbl_m, xout = as.numeric(t), rule = 1)$y
 cat(sprintf("Hite HPBL cell %.2f km from HitePoint\n", PH$d[1]))
 
 # ---------------- (2) evening surveys ----------------
-INV <- fread(file.path(RESULTS, "night_mobile", "night_inventory.csv"))
-SEC <- fread(file.path(RESULTS, "night_mobile", "night_sector_excess.csv"))[tracer == "dch4"]
+INV <- fread(file.path(RESULTS, "night_mobile", "night_inventory.csv"), colClasses = list(character = c("night", "start_mst", "end_mst")))
+SEC <- fread(file.path(RESULTS, "night_mobile", "night_sector_excess.csv"), colClasses = list(character = "night"))[tracer == "dch4"]
 E2 <- rbindlist(lapply(INV$night, function(nn) { iv <- INV[night == nn]; t0 <- as.POSIXct(iv$start_mst, tz = TZ_MST); t1 <- as.POSIXct(iv$end_mst, tz = TZ_MST)
   hh <- seq(ceiling(as.numeric(t0)/3600)*3600, floor(as.numeric(t1)/3600)*3600, 3600); hv <- if (length(hh)) hp_at(hh) else NA_real_
   s <- SEC[night == nn]; hite <- s[sector == "Hite only"]; ct <- s[sector == "control"]
@@ -105,7 +105,7 @@ E2[, hite_minus_control_ppb := hite_only_excess_ppb - control_excess_ppb][, emis
 fwrite(r4(E2), file.path(OUT, "evening_surveys.csv"))
 
 # ---------------- (3) DMML transects ----------------
-CT <- fread(file.path(RESULTS, "methane", "methane_car_flux_transects.csv"))[variant == "split, Birch else CM8, min 0.8"]
+CT <- fread(file.path(RESULTS, "methane", "methane_car_flux_transects.csv"), colClasses = list(character = "time_mst"))[variant == "split, Birch else CM8, min 0.8"]
 CT[, tt := as.POSIXct(time_mst, tz = TZ_MST)][, hr := as.integer(format(tt, "%H"))][, night := hr >= 19 | hr <= 6][, hpbl_m := hp_at(tt)]
 CT[, hpbl_tercile := as.character(cut(hpbl_m, c(-Inf, cutH, Inf), labels = c("T1 low", "T2 mid", "T3 high")))]
 E3 <- CT[, .(drive, time_mst, night, U_ms = U, wind_from_deg, stability, hpbl_m, hpbl_tercile, background_ppb, peak_dch4_ppb, CY_ppb_m, Q_kg_hr, ethane_free)]

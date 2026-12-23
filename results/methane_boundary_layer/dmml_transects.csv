@@ -1,0 +1,5 @@
+drive,time_mst,night,U_ms,wind_from_deg,stability,hpbl_m,hpbl_tercile,background_ppb,peak_dch4_ppb,CY_ppb_m,Q_kg_hr,ethane_free
+Sun_Oct26_morning,2025-10-26 09:41,FALSE,0.99,42,A-B,272.5,T1 low,2398,533,735691,860,TRUE
+Thu_Oct23_evening,2025-10-23 19:25,TRUE,2.68,343,E-F,115.3,T1 low,2415,525,1006788,435,TRUE
+Tue_Oct21_evening,2025-10-21 18:42,FALSE,2.19,26,E-F,103.8,T1 low,2353,693,917577,247,TRUE
+Wed_Oct29_morning,2025-10-29 14:36,FALSE,2.42,329,A-B,765,T1 low,2073,23,4392,33,FALSE

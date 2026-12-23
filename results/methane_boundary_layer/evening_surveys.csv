@@ -1,0 +1,5 @@
+night,asset,start_mst,end_mst,hite_only_bins,hite_only_blocks,hite_only_excess_ppb,control_excess_ppb,median_hpbl_m,hpbl_source,hite_minus_control_ppb,emission_estimate
+2025.12.08,EMU,2025-12-08 17:43:01,2025-12-09 00:03:49,178,9,198.1,39.55,275.3,"step-110 HRRR cell nearest Hite, 7 hourly analyses",158.6,not computed (step 69 estimates H2S only)
+2026.03.09,CAT,2026-03-09 18:55:01,2026-03-09 22:15:05,190,10,250.3,133.8,,none on this machine (step-110 fetch covers 2025 only),116.5,not computed (step 69 estimates H2S only)
+2026.06.08,EMU,2026-06-08 18:28:58,2026-06-08 22:58:15,371,10,120.2,77.44,,none on this machine (step-110 fetch covers 2025 only),42.76,not computed (step 69 estimates H2S only)
+2026.08.24,EMU,2026-08-24 18:10:15,2026-08-24 22:59:57,0,,,,,none on this machine (step-110 fetch covers 2025 only),,not computed (step 69 estimates H2S only)

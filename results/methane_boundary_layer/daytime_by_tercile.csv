@@ -1,0 +1,10 @@
+grouping,cell,n_axis_bins,axis_days,n_ctl_bins,ctl_days,median_hpbl_m,median_ws_ms,excess_minus_ctl_ppb,ex_lo,ex_hi,Q_tpy,Q_lo,Q_hi,tercile_bounds,conclusion
+all,all,1135,40,49629,171,2343,4.294,51.74,22.1,96.87,1496,618.6,2621,"",""
+HPBL tercile,T1 low,379,22,37318,140,717.3,3.332,64.04,-0.1739,194.9,2336,-7.409,5440,1867 / 2790 m,""
+HPBL tercile,T2 mid,384,16,8325,55,2343,3.947,58.59,16.89,124.2,1094,305.2,2457,1867 / 2790 m,""
+HPBL tercile,T3 high,372,6,3986,30,3225,4.668,44.33,9.442,109.8,1987,591.2,3806,1867 / 2790 m,""
+HRRR wind-speed tercile,T1 low,388,23,36747,139,1091,1.968,49.09,-1.761,146,1003,-36.6,3223,3.53 / 4.95 m/s,""
+HRRR wind-speed tercile,T2 mid,381,11,6771,54,2343,4.318,17.32,-1.99,70.22,822.6,-110.2,2273,3.53 / 4.95 m/s,""
+HRRR wind-speed tercile,T3 high,366,14,6111,41,2715,5.334,104.6,51.2,181.3,3129,1805,5181,3.53 / 4.95 m/s,""
+day/night,day,1135,40,49629,171,2343,4.294,51.74,21.55,96.38,1496,631.5,2696,"",""
+day/night,night,0,0,0,0,,,,,,,,,"",too few days to conclude
