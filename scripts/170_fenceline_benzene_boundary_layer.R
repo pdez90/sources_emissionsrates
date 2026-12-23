@@ -1,0 +1,108 @@
+# Step 170: open-path fenceline benzene and boundary-layer height (owner's review, 23 Dec 2026), modelled on step 110.
+# Rules below were fixed and committed before any result of this step was seen.
+# Data
+#  - Suncor open-path FTIR (HB21-1189 portal; SUNCOR_FENCE_RDS, 5-min, paths A1-E2, t_mst = 5-min stamp, MST). The file carries no
+#    detection-limit field or non-detect flag: values are as reported, in 10 ppb steps, negative values included (instrument noise).
+#  - Phillips 66 open-path UV-DOAS (P66_FENCE_CSV, 5-min, paths 1-6, local clock with DST converted to an instant as in step 129).
+#    Values below the method detection limit are blank (NA) in the file, with the 5-min MDL given beside them (mdl_ppb).
+#  - HRRR analysis HPBL (step 110 fetch, data/processed/hrrr_hpbl_2025_sites.csv.gz). No new download: each path is given the
+#    already-fetched HRRR cell nearest its midpoint (the CM2/CM8 cell or the CM1/CM5/CM7 cell; distances are written out). Those
+#    cells cover 2025 only, so this step uses calendar 2025 (MST) only. As in step 110, the hour [h, h+1) gets the mean of the
+#    analyses at h and h+1.
+#  - Wind speed: the CM8-scaled regional wind of the step-106 hourly frame (row of site CM8), the wind used in step 110.
+# Hourly values: hour-beginning label (MST); a path-hour is kept when >= 9 of its 12 5-min values are valid (as steps 129 and 131).
+# Completeness per path = valid 5-min values / 5-min slots in 2025, and kept path-hours / hours in 2025.
+# Detection (5-min):
+#  - P66: detected = a reported value (>= the MDL); not detected = blank. Hourly mean with non-detects at 0 (lower bound) and at
+#    their MDL (upper bound).
+#  - Suncor: no MDL in the file, so a noise-based limit per path: sigma_path = root mean square of that path's negative 5-min values
+#    in 2025 (the negative half of zero-centred noise); detected = value > 3 x sigma_path. Hourly mean as reported (negatives kept).
+# Tables per facility and path: (1) completeness and limits; (2) by HPBL bin (step-110 bins <100, 100-200, 200-500, 500-1000,
+#   1000-2000, >=2000 m): hours, detection frequency (share of valid 5-min values detected), mean and 95th percentile of the hourly
+#   means; (3) night (19:00-06:59 MST) vs day, same statistics plus median HPBL; (4) by MST hour of day.
+# Models (per facility, hourly, path fixed effects, standard errors clustered by MST calendar day, fixest), as step 110 M0-M3:
+#   M0 night; M1 night + log(ws); M2 night + log(HPBL); M3 night + log(ws) + log(HPBL).
+#   Outcome D (linear probability): the hour's share of valid 5-min values detected (0-1); coefficient in probability units.
+#   Outcome C (detects only): log of the mean of the detected 5-min values, in path-hours with >= 1 detection.
+#   Share of the night excess accounted for by mixing = 1 - beta_night(M3) / beta_night(M0) (also for M2).
+# Outputs: results/fenceline_boundary_layer/ (paths_hpbl_cell.csv, completeness.csv, by_hpbl.csv, by_night.csv, by_hour.csv,
+#   models.csv); key_numbers section "fenceline_boundary_layer".
+.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
+suppressMessages(library(fixest))
+OUT <- file.path(RESULTS, "fenceline_boundary_layer"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+SUNCOR_FENCE <- envpath("SUNCOR_FENCE_RDS", file.path(REPO, "suncor", "processed", "fenceline_5min.rds"))
+P66_FENCE <- envpath("P66_FENCE_CSV", file.path(REPO, "p66", "data", "p66_fenceline_5min_valid_2024Q3_2026Q3.csv.gz"))
+stopifnot(file.exists(SUNCOR_FENCE), file.exists(P66_FENCE))
+r4 <- function(D) D[, lapply(.SD, function(x) if (is.double(x)) signif(x, 4) else x)]
+Y0 <- as.numeric(as.POSIXct("2025-01-01 00:00", tz = TZ_MST)); Y1 <- as.numeric(as.POSIXct("2026-01-01 00:00", tz = TZ_MST))
+NSLOT <- (Y1 - Y0)/300; NHOUR <- (Y1 - Y0)/3600
+
+# ---------------- 5-min records, 2025 MST ----------------
+S <- as.data.table(readRDS(SUNCOR_FENCE))[, .(t = as.numeric(t_mst), path, x = benz)]
+S <- S[t > Y0 & t <= Y1][, facility := "Suncor FTIR"]
+sig <- S[is.finite(x) & x < 0, .(sigma_ppb = sqrt(mean(x^2)), n_neg = .N), by = path]
+S <- merge(S, sig, by = "path", all.x = TRUE)[, `:=`(valid = is.finite(x), det = is.finite(x) & x > 3*sigma_ppb, lo = x, hi = x)]
+G <- fread(P66_FENCE)[compound == "Benzene"][, t := as.numeric(as.POSIXct(datetime_local, tz = "America/Denver"))][t > Y0 & t <= Y1]
+G <- G[, .(t, path = as.character(path), facility = "Phillips 66 UV-DOAS", x = conc_ppb_or_NA_if_below_MDL, mdl = mdl_ppb)]
+G[, `:=`(valid = TRUE, det = is.finite(x), lo = fifelse(is.finite(x), x, 0), hi = fifelse(is.finite(x), x, mdl))]
+F5 <- rbind(S[, .(facility, path, t, valid, det, lo, hi, x)], G[, .(facility, path, t, valid, det, lo, hi, x)])
+F5[, hb := floor((t - 1)/3600)*3600]                                             # 5-min stamp ends its interval -> hour-beginning
+
+# ---------------- hourly ----------------
+FH <- F5[valid == TRUE, .(n = .N, det_frac = mean(det), mean_lo = mean(lo), mean_hi = mean(hi), mean_det = if (any(det)) mean(x[det]) else NA_real_), by = .(facility, path, hb)][n >= 9]
+FH[, h := hb/3600][, hr := as.integer(format(as.POSIXct(hb, origin = "1970-01-01", tz = TZ_MST), "%H"))][, night := hr >= 19 | hr <= 6]
+FH[, dayid := as.Date(as.POSIXct(hb, origin = "1970-01-01", tz = TZ_MST))]
+
+# ---------------- HPBL cell per path, wind ----------------
+P <- fread(file.path(PROCESSED, "hrrr_hpbl_2025_sites.csv.gz"))[is.finite(hpbl_m)][, hh := floor(as.numeric(as.POSIXct(hour_utc, tz = "UTC"))/3600)]
+CELLS <- unique(P[, .(grid_lat, grid_lon)]); CELLS[, cell := sprintf("%.4f,%.4f", grid_lat, grid_lon)]
+P[, cell := sprintf("%.4f,%.4f", grid_lat, grid_lon)]; P <- unique(P[, .(cell, hh, hpbl_m)], by = c("cell", "hh"))
+sp <- fread(file.path(REPO, "data", "reference", "suncor_fenceline_paths.csv"))[, .(facility = "Suncor FTIR", path, lat = (lat1 + lat2)/2, lon = (lon1 + lon2)/2)]
+pp <- fread(file.path(REPO, "data", "reference", "p66_fenceline_paths.csv"))[, .(facility = "Phillips 66 UV-DOAS", path = as.character(path), lat = (analyzer_lat + reflector_lat)/2, lon = (analyzer_lon + reflector_lon)/2)]
+PC <- rbind(sp, pp)
+PC[, c("cell", "cell_dist_km") := { d <- sapply(seq_len(nrow(CELLS)), function(j) sqrt(((lat - CELLS$grid_lat[j])*110.54)^2 + ((lon - CELLS$grid_lon[j])*111.32*cos(lat*pi/180))^2))
+  d <- matrix(d, nrow = .N); list(CELLS$cell[apply(d, 1, which.min)], apply(d, 1, min)) }]
+fwrite(r4(PC), file.path(OUT, "paths_hpbl_cell.csv"))
+FH <- merge(FH, PC[, .(facility, path, cell)], by = c("facility", "path"))
+k0 <- paste(P$cell, P$hh); FH[, hpbl := rowMeans(cbind(P$hpbl_m[match(paste(cell, h), k0)], P$hpbl_m[match(paste(cell, h + 1), k0)]), na.rm = TRUE)][!is.finite(hpbl), hpbl := NA_real_]
+W <- readRDS(file.path(INTERIM, "s106_hourly_frame.rds"))[site == "CM8" & period == "2025", .(h, ws)]
+FH[, ws := W$ws[match(h, W$h)]]
+BR <- c(0, 100, 200, 500, 1000, 2000, Inf); FH[, bin := cut(hpbl, BR, right = FALSE, labels = c("<100", "100-200", "200-500", "500-1000", "1000-2000", ">=2000"))]
+
+# ---------------- (1) completeness ----------------
+CP <- F5[, .(valid_5min = sum(valid), detected_5min = sum(det)), by = .(facility, path)][, completeness_5min := valid_5min/NSLOT]
+CP <- merge(CP, FH[, .(hours_kept = .N, hours_with_hpbl = sum(is.finite(hpbl))), by = .(facility, path)], by = c("facility", "path"))[, completeness_hours := hours_kept/NHOUR]
+CP <- merge(CP, sig, by = "path", all.x = TRUE); CP[facility != "Suncor FTIR", c("sigma_ppb", "n_neg") := NA]
+CP <- merge(CP, G[, .(mdl_median_ppb = median(mdl), mdl_p95_ppb = quantile(mdl, .95, names = FALSE)), by = path], by = "path", all.x = TRUE)
+CP[, detection_rule := fifelse(facility == "Suncor FTIR", sprintf("5-min value > 3 x %.1f ppb", sigma_ppb), "reported value (>= 5-min MDL)")]
+setorder(CP, facility, path); fwrite(r4(CP), file.path(OUT, "completeness.csv"))
+
+# ---------------- (2)-(4) tables ----------------
+stat <- function(D) D[, .(hours = .N, det_freq = sum(det_frac*n)/sum(n), mean_ppb = mean(mean_lo), p95_ppb = quantile(mean_lo, .95, names = FALSE),
+  mean_ppb_nd_at_mdl = mean(mean_hi), median_hpbl_m = median(hpbl, na.rm = TRUE))]
+FB <- FH[is.finite(hpbl)]
+T2 <- rbind(FB[, stat(.SD), by = .(facility, path, bin)], FB[, stat(.SD), by = .(facility, bin)][, path := "all"])[order(facility, path, bin)]
+T3 <- rbind(FB[, stat(.SD), by = .(facility, path, night)], FB[, stat(.SD), by = .(facility, night)][, path := "all"])[order(facility, path, night)]
+T4 <- rbind(FB[, stat(.SD), by = .(facility, path, hour_mst = hr)], FB[, stat(.SD), by = .(facility, hour_mst = hr)][, path := "all"])[order(facility, path, hour_mst)]
+T2[facility == "Suncor FTIR", mean_ppb_nd_at_mdl := NA]; T3[facility == "Suncor FTIR", mean_ppb_nd_at_mdl := NA]; T4[facility == "Suncor FTIR", mean_ppb_nd_at_mdl := NA]
+fwrite(r4(T2), file.path(OUT, "by_hpbl.csv")); fwrite(r4(T3), file.path(OUT, "by_night.csv")); fwrite(r4(T4), file.path(OUT, "by_hour.csv"))
+
+# ---------------- (5) models ----------------
+M <- FB[is.finite(ws) & ws > 0][, `:=`(lws = log(pmax(ws, 0.1)), lh = log(hpbl))]
+fm <- list(M0 = ~ night | path, M1 = ~ night + lws | path, M2 = ~ night + lh | path, M3 = ~ night + lws + lh | path)
+fit1 <- function(D, yv, lab) rbindlist(lapply(names(fm), function(k) { f <- feols(as.formula(paste(yv, paste(as.character(fm[[k]]), collapse = ""))), D, cluster = ~dayid); ct <- coeftable(f)
+  data.table(outcome = lab, model = k, term = rownames(ct), estimate = ct[, 1], se_day_cluster = ct[, 2], n = nobs(f), days = uniqueN(D$dayid), r2_within = fitstat(f, "wr2")[[1]]) }))
+MD <- rbindlist(lapply(unique(M$facility), function(fa) { D <- M[facility == fa]; Dc <- D[is.finite(mean_det) & mean_det > 0][, lc := log(mean_det)]
+  rbind(fit1(D, "det_frac", "D: share of 5-min values detected (LPM)"), if (nrow(Dc) >= 50 && uniqueN(Dc$path) >= 1) fit1(Dc, "lc", "C: log mean of detected values")[, facility := fa], fill = TRUE)[, facility := fa] }))
+MD[, b0 := estimate[model == "M0" & term == "nightTRUE"], by = .(facility, outcome)]
+MD[term == "nightTRUE", share_of_M0_night := estimate/b0][term == "nightTRUE", share_accounted_by_mixing := 1 - estimate/b0][, b0 := NULL]
+setcolorder(MD, "facility"); fwrite(r4(MD), file.path(OUT, "models.csv"))
+options(width = 220); print(CP); print(T3[path == "all"]); print(T2[path == "all"]); print(MD[term == "nightTRUE"])
+
+g <- function(fa, oc, mo) MD[facility == fa & grepl(oc, outcome) & model == mo & term == "nightTRUE"]
+rec <- list()
+for (fa in unique(MD$facility)) { a <- if (grepl("Suncor", fa)) "suncor" else "p66"; N <- T3[facility == fa & path == "all"]
+  rec[[paste0(a, "_hours")]] <- nrow(FB[facility == fa]); rec[[paste0(a, "_det_freq_night")]] <- round(N[night == TRUE, det_freq], 4); rec[[paste0(a, "_det_freq_day")]] <- round(N[night == FALSE, det_freq], 4)
+  for (oc in c("D", "C")) if (nrow(g(fa, oc, "M0"))) { rec[[paste0(a, "_", oc, "_night_M0")]] <- signif(g(fa, oc, "M0")$estimate, 4); rec[[paste0(a, "_", oc, "_night_M3")]] <- signif(g(fa, oc, "M3")$estimate, 4)
+    rec[[paste0(a, "_", oc, "_share_mixing_M3")]] <- round(g(fa, oc, "M3")$share_accounted_by_mixing, 3) } }
+do.call(record, c(list("fenceline_boundary_layer"), rec))
