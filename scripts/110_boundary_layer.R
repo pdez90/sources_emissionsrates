@@ -17,7 +17,9 @@
 #     to the steady-plume Hite footprint by HPBL bin (the plume model has no mixing-height term, so a ratio falling with HPBL
 #     means the model misses the depth effect).
 # Outputs: results/boundary_layer/ (hpbl_by_hour.csv, enh_by_hpbl.csv, enh_by_hpbl_regime.csv, night_models.csv,
-# hite_ratio_by_hpbl.csv).
+# hite_ratio_by_hpbl.csv). Key numbers also hold the sentence-ready summary: night excess (M0, M2, M3, % = exp(b) - 1), share of the
+# M0 night coefficient accounted for (1 - b/b0), median HPBL at night and at midday (11:00-14:59 MST), and the share of the top-1% hours
+# with HPBL < 100 m and at night.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 suppressMessages(library(fixest))
 OUT <- file.path(RESULTS, "boundary_layer"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
@@ -53,4 +55,9 @@ fwrite(r3(NM), file.path(OUT, "night_models.csv"))
 R <- H[regime == "transport" & hite > 0 & is.finite(hite)][, .(hours = .N, ratio_of_means = sum(pmax(enh, 0))/sum(hite), mean_enh = mean(enh), mean_hite_fp = mean(hite)), by = bin][order(bin)]
 fwrite(r3(R), file.path(OUT, "hite_ratio_by_hpbl.csv"))
 options(width = 200); print(A); print(B); print(BR2); print(NM); print(R)
-record("boundary_layer", hours = nrow(H), night_coef_M0 = round(n0, 3), night_coef_M3 = round(NM[model == "M3" & term == "nightTRUE", estimate], 3))
+nc <- function(m) NM[model == m & term == "nightTRUE", estimate]
+record("boundary_layer", hours = nrow(H), night_coef_M0 = round(n0, 3), night_coef_M3 = round(nc("M3"), 3), night_coef_M1 = round(nc("M1"), 3), night_coef_M2 = round(nc("M2"), 3),
+  night_excess_pct_M0 = round(100*(exp(n0) - 1), 1), night_excess_pct_M2 = round(100*(exp(nc("M2")) - 1), 1), night_excess_pct_M3 = round(100*(exp(nc("M3")) - 1), 1),
+  share_accounted_M2 = round(1 - nc("M2")/n0, 3), share_accounted_M3 = round(1 - nc("M3")/n0, 3), model_hours = nobs(feols(fm$M0, M)),
+  hpbl_median_night_m = round(median(H[night == TRUE]$hpbl)), hpbl_median_midday_11_14_m = round(median(H[hr >= 11 & hr <= 14]$hpbl)),
+  top1_share_hpbl_lt100 = round(sum(H$top1s & H$hpbl < 100)/sum(H$top1s), 4), top1_share_night = round(sum(H$top1s & H$night)/sum(H$top1s), 4))
