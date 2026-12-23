@@ -1,0 +1,7 @@
+pollutant,estimator,inflation_median,p05,p95,share_reps_with_value,kept_median,label
+"H2S (Hite, step 55 M3)",peak,26.78,13.58,63.37,1,4,"wastewater plant
+H2S"
+H2S,peak,67.18,29.52,157.2,0.95,2.5,"refinery
+H2S"
+benzene,peak,172.9,85.86,291.1,1,22.5,"refinery
+benzene"

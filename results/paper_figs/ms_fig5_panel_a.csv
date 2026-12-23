@@ -1,0 +1,10 @@
+rung,what,n,pct_excl0_above,pct_excl0
+R0,"constant background, independent noise, raw concentration",500,0.032,0.052
+R1,+ enhancement step (6-h rolling 10th percentile),500,0.026,0.056
+R2,+ autocorrelated noise and site offsets,500,0.026,0.06
+R3,"+ reporting (floor at 0, trailing 1-h mean, availability)",500,0.016,0.052
+R4,"+ modelled background (diurnal, slow regional)",500,0.996,0.996
+R5,+ asphalt plants 9.3 t/yr (true wind),500,0.99,0.99
+R6,"+ transport and dispersion error (= step 160, neither facility)",500,0.998,0.998
+R7,+ Hite 21 t/yr (= step 160 primary zero-refinery case),500,1,1
+R8,"real background, Hite 21, asphalt, transport error",500,0.996,0.996

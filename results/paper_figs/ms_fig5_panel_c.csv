@@ -1,0 +1,13 @@
+bg,treatment,cover_refinery,cover_plant
+model,q6,0.01,0
+model,q24,0.032,0.008
+model,hod,0.002,0
+model,hodm,0.002,0
+model,met,0.002,0
+model,upwind,0.004,0.018
+real,q6,0.05,0.008
+real,q24,0.25,0.014
+real,hod,0.004,0
+real,hodm,0.004,0
+real,met,0.002,0
+real,upwind,0.088,0.036

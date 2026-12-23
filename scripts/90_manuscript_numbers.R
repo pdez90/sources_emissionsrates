@@ -484,7 +484,12 @@ tab("Ranking of the two facilities in both directions, single-facility estimator
 tab("Detection limits with thresholds calibrated and evaluated on separate halves of the simulated years (step 157)", "split_sample/split_sample_detection.csv", "scripts/157_split_sample_thresholds.R"); kn("split_sample")
 tab("Benzene delta-c and its rolling annual average (step 158)", "benzene_deltac/deltac_summary.csv", "scripts/158_benzene_deltac.R"); kn("benzene_deltac"); kn("benzene_deltac_noblankfix"); kn("benzene_hotspot_noblankfix")
 tab("Quoted numbers without a source in key_numbers or this file (step 154)", "provenance/summary.csv", "scripts/154_number_provenance_audit.R")
-kn("ms_fig5_benzene")
+tab("T101 sites: headline numbers by averaging time (step 163)", "t101_aggregation/headline_by_resolution.csv", "scripts/163_t101_aggregation.R"); kn("t101_aggregation")
+tab("T101 averaging time: detection in simulated years (step 166)", "t101_aggregation/sim_detection_by_resolution.csv", "scripts/166_aggregation_detection.R"); kn("t101_aggregation_sim")
+tab("Excluding unexplained events (step 164)", "event_exclusion/event_exclusion.csv", "scripts/164_event_exclusion.R"); kn("event_exclusion")
+tab("Zero-emission ladder (step 165; Table S3)", "zero_emission_ladder/table_S3.csv", "scripts/165_zero_emission_ladder.R"); kn("zero_emission_ladder")
+tab("Background treatments (step 167)", "background_treatments/summary.csv", "scripts/167_background_treatments.R"); kn("background_treatments")
+kn("ms_fig3_sampling"); kn("ms_fig5_attribution"); kn("ms_fig6_benzene")
 # README numbers that are known to have changed
 for (s in c("747-2,403", "747–2,403", "85-274", "1.1-17.0", "0.01-110 g/m3 (Moore")) if (grepl(s, rd_md, fixed = TRUE)) ck <- rbind(ck, data.table(item = paste("stale string in README:", s), file_value = NA, other_value = NA, where = "README.md", status = if (grepl(paste0("was ", s), rd_md, fixed = TRUE)) "ok (cited as old value)" else "STALE"))
 md(ck)
