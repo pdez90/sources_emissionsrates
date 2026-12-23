@@ -497,7 +497,19 @@
   "boundary_layer": {
     "hours": 76004,
     "night_coef_M0": 0.472,
-    "night_coef_M3": 0.025
+    "night_coef_M3": 0.025,
+    "night_coef_M1": 0.361,
+    "night_coef_M2": 0.006,
+    "night_excess_pct_M0": 60.3,
+    "night_excess_pct_M2": 0.6,
+    "night_excess_pct_M3": 2.5,
+    "share_accounted_M2": 0.988,
+    "share_accounted_M3": 0.947,
+    "model_hours": 65227,
+    "hpbl_median_night_m": 141,
+    "hpbl_median_midday_11_14_m": 1439,
+    "top1_share_hpbl_lt100": 0.5124,
+    "top1_share_night": 0.719
   },
   "cm9_hite_geometry": {
     "nrep": 20,
@@ -1375,5 +1387,41 @@
     "cover_refinery_max": 0.25,
     "cover_plant_min": 0,
     "cover_plant_max": 0.036
+  },
+  "fenceline_boundary_layer": {
+    "p66_hours": 47890,
+    "p66_det_freq_night": 0.0607,
+    "p66_det_freq_day": 0.0574,
+    "p66_D_night_M0": 0.01391,
+    "p66_D_night_M3": -0.008834,
+    "p66_D_share_mixing_M3": 1.635,
+    "p66_C_night_M0": 0.0004,
+    "p66_C_night_M3": 0.09139,
+    "p66_C_share_mixing_M3": -227.597,
+    "suncor_hours": 86017,
+    "suncor_det_freq_night": 0.0018,
+    "suncor_det_freq_day": 0.002,
+    "suncor_D_night_M0": -0.000941,
+    "suncor_D_night_M3": -0.00131,
+    "suncor_D_share_mixing_M3": -0.393,
+    "suncor_C_night_M0": 0.007143,
+    "suncor_C_night_M3": 0.0181,
+    "suncor_C_share_mixing_M3": -1.534
+  },
+  "methane_boundary_layer": {
+    "rebuilt_Q_tpy": 1496.1,
+    "hpbl_tercile_cut1_m": 1867,
+    "hpbl_tercile_cut2_m": 2790,
+    "Q_T1": 2336,
+    "Q_T2": 1094,
+    "Q_T3": 1987,
+    "days_T1": 22,
+    "days_T2": 16,
+    "days_T3": 6,
+    "daytime_night_axis_bins": 0,
+    "daytime_night_axis_days": 0,
+    "dmml_transects": 4,
+    "dmml_night_transects": 1,
+    "evening_with_hpbl": 1
   }
 }

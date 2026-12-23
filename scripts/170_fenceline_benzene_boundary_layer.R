@@ -1,15 +1,18 @@
 # Step 170: open-path fenceline benzene and boundary-layer height (owner's review, 23 Dec 2026), modelled on step 110.
 # Rules below were fixed and committed before any result of this step was seen.
 # Data
-#  - Suncor open-path FTIR (HB21-1189 portal; SUNCOR_FENCE_RDS, 5-min, paths A1-E2, t_mst = 5-min stamp, MST). The file carries no
-#    detection-limit field or non-detect flag: values are as reported, in 10 ppb steps, negative values included (instrument noise).
+#  - Suncor open-path FTIR (HB21-1189 portal; SUNCOR_FENCE_RDS, 5-min, paths A1-E2, t_mst = 5-min stamp, MST). The raw portal files
+#    flag below-detection values MD; the panel build (suncor/scripts/02_build_panel.R) keeps them as reported, signed, and sets any
+#    other flag to NA, and the processed panel drops the flag column and gives no detection limit. Values are in 10 ppb steps,
+#    negative values included (instrument noise).
 #  - Phillips 66 open-path UV-DOAS (P66_FENCE_CSV, 5-min, paths 1-6, local clock with DST converted to an instant as in step 129).
 #    Values below the method detection limit are blank (NA) in the file, with the 5-min MDL given beside them (mdl_ppb).
 #  - HRRR analysis HPBL (step 110 fetch, data/processed/hrrr_hpbl_2025_sites.csv.gz). No new download: each path is given the
 #    already-fetched HRRR cell nearest its midpoint (the CM2/CM8 cell or the CM1/CM5/CM7 cell; distances are written out). Those
 #    cells cover 2025 only, so this step uses calendar 2025 (MST) only. As in step 110, the hour [h, h+1) gets the mean of the
 #    analyses at h and h+1.
-#  - Wind speed: the CM8-scaled regional wind of the step-106 hourly frame (row of site CM8), the wind used in step 110.
+#  - Wind speed: the CM8-scaled regional wind of the step-106 hourly frame, the wind used in step 110 (one value per hour, the same
+#    in every site row; first run took it from CM8 rows only, which exist in 4,994 hours, so it is now taken from any row).
 # Hourly values: hour-beginning label (MST); a path-hour is kept when >= 9 of its 12 5-min values are valid (as steps 129 and 131).
 # Completeness per path = valid 5-min values / 5-min slots in 2025, and kept path-hours / hours in 2025.
 # Detection (5-min):
@@ -62,10 +65,10 @@ pp <- fread(file.path(REPO, "data", "reference", "p66_fenceline_paths.csv"))[, .
 PC <- rbind(sp, pp)
 PC[, c("cell", "cell_dist_km") := { d <- sapply(seq_len(nrow(CELLS)), function(j) sqrt(((lat - CELLS$grid_lat[j])*110.54)^2 + ((lon - CELLS$grid_lon[j])*111.32*cos(lat*pi/180))^2))
   d <- matrix(d, nrow = .N); list(CELLS$cell[apply(d, 1, which.min)], apply(d, 1, min)) }]
-fwrite(r4(PC), file.path(OUT, "paths_hpbl_cell.csv"))
+fwrite(PC[, `:=`(lat = round(lat, 5), lon = round(lon, 5), cell_dist_km = round(cell_dist_km, 2))], file.path(OUT, "paths_hpbl_cell.csv"))
 FH <- merge(FH, PC[, .(facility, path, cell)], by = c("facility", "path"))
 k0 <- paste(P$cell, P$hh); FH[, hpbl := rowMeans(cbind(P$hpbl_m[match(paste(cell, h), k0)], P$hpbl_m[match(paste(cell, h + 1), k0)]), na.rm = TRUE)][!is.finite(hpbl), hpbl := NA_real_]
-W <- readRDS(file.path(INTERIM, "s106_hourly_frame.rds"))[site == "CM8" & period == "2025", .(h, ws)]
+W <- unique(readRDS(file.path(INTERIM, "s106_hourly_frame.rds"))[period == "2025" & is.finite(ws), .(h, ws)]); stopifnot(!anyDuplicated(W$h))
 FH[, ws := W$ws[match(h, W$h)]]
 BR <- c(0, 100, 200, 500, 1000, 2000, Inf); FH[, bin := cut(hpbl, BR, right = FALSE, labels = c("<100", "100-200", "200-500", "500-1000", "1000-2000", ">=2000"))]
 
@@ -73,13 +76,13 @@ BR <- c(0, 100, 200, 500, 1000, 2000, Inf); FH[, bin := cut(hpbl, BR, right = FA
 CP <- F5[, .(valid_5min = sum(valid), detected_5min = sum(det)), by = .(facility, path)][, completeness_5min := valid_5min/NSLOT]
 CP <- merge(CP, FH[, .(hours_kept = .N, hours_with_hpbl = sum(is.finite(hpbl))), by = .(facility, path)], by = c("facility", "path"))[, completeness_hours := hours_kept/NHOUR]
 CP <- merge(CP, sig, by = "path", all.x = TRUE); CP[facility != "Suncor FTIR", c("sigma_ppb", "n_neg") := NA]
-CP <- merge(CP, G[, .(mdl_median_ppb = median(mdl), mdl_p95_ppb = quantile(mdl, .95, names = FALSE)), by = path], by = "path", all.x = TRUE)
+CP <- merge(CP, G[, .(mdl_median_ppb = median(mdl, na.rm = TRUE), mdl_p95_ppb = quantile(mdl, .95, na.rm = TRUE, names = FALSE), mdl_missing = sum(!is.finite(mdl))), by = path], by = "path", all.x = TRUE)
 CP[, detection_rule := fifelse(facility == "Suncor FTIR", sprintf("5-min value > 3 x %.1f ppb", sigma_ppb), "reported value (>= 5-min MDL)")]
 setorder(CP, facility, path); fwrite(r4(CP), file.path(OUT, "completeness.csv"))
 
 # ---------------- (2)-(4) tables ----------------
 stat <- function(D) D[, .(hours = .N, det_freq = sum(det_frac*n)/sum(n), mean_ppb = mean(mean_lo), p95_ppb = quantile(mean_lo, .95, names = FALSE),
-  mean_ppb_nd_at_mdl = mean(mean_hi), median_hpbl_m = median(hpbl, na.rm = TRUE))]
+  mean_ppb_nd_at_mdl = mean(mean_hi, na.rm = TRUE), median_hpbl_m = median(hpbl, na.rm = TRUE))]
 FB <- FH[is.finite(hpbl)]
 T2 <- rbind(FB[, stat(.SD), by = .(facility, path, bin)], FB[, stat(.SD), by = .(facility, bin)][, path := "all"])[order(facility, path, bin)]
 T3 <- rbind(FB[, stat(.SD), by = .(facility, path, night)], FB[, stat(.SD), by = .(facility, night)][, path := "all"])[order(facility, path, night)]

@@ -1,7 +1,8 @@
 # Step 96: every mobile Hite result under the two delay sets, side by side.
 #   primary  H2S 21/17 s (CAT/EMU), aromatics 4/5, HCN 6/3, CH4 21/17: delays supplied by CDPHE for the whole period
 #            (pers. comm. to P. deSouza), as in the Toxics build
-#   readme   the quarterly read-me delays (scripts/91_mobile_extend.R README_DELAYS; CH4 24/25 s in Q2 2026), sensitivity
+#   readme   the quarterly read-me delays (scripts/91_mobile_extend.R README_DELAYS; CH4 24/25 s, listed in the
+#            Q2 2026 read-me, applied by step 92 to all six 2026 CDPHE methane files, Jan-Jun), sensitivity
 # Inputs: results/mobile_extend/s92_*_<4-variant tag>.csv (steps 54, 60, peak chain; variants ext = primary on 288 days,
 #   ext_readme = read-me on 288 days, orig_readme = read-me on the 203 original days); results/mobile_osse and
 #   results/mobile_audit (steps 55 and 82, primary, as published) against results/mobile_extend/readme_delays (the same scripts
