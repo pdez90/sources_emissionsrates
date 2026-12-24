@@ -1434,5 +1434,14 @@
     "median_ratio_Q": 0.997,
     "min_ratio_Q": 0.928,
     "max_ratio_Q": 1.073
+  },
+  "si_wind_sites": {
+    "hours_birch": 2051,
+    "hours_den": 8277,
+    "cm2_monthly_diff_min": 96,
+    "cm2_monthly_diff_max": 100.9,
+    "speed_ratio_min": 0.241,
+    "speed_ratio_max": 0.476,
+    "cm8_speed_ratio": 0.366
   }
 }
