@@ -1,4 +1,4 @@
-# Step 2: harmonize the extracted quarters -> data/processed/ccnd_5min_{h2s,wind,gases}.csv.gz (MST, 5-min).
+# Step 2: harmonize the extracted quarters through Q4 2025 (the study period; later quarters are left to step 61 so that a rebuild cannot change the panel) -> data/processed/ccnd_5min_{h2s,wind,gases}.csv.gz (MST, 5-min).
 # The panel holds the study period only: quarter files through Q4 2025 (the grid ends 1 Jan 2026 00:00, the interval ending at
 # midnight). Later quarters are still extracted here, for step 61 (Q1 2026), but are not merged into the panel: the Q1 2026 file
 # also carries a value stamped 1 Jan 2026 00:00, and merging it changed the panel's last row (found by the 24 Dec 2026
