@@ -9,7 +9,7 @@
 # Env: HR_SHARD / HR_NSHARD (hours split across processes; reticulate must not be forked), HPBL_EXT_DIR (shard files, outside git;
 #   default ~/Downloads/Suncor/hrrr_hpbl_ext). Resumable: hours already in a shard file are skipped.
 # HR_COMBINE=1: combine the shards into data/processed/hrrr_hpbl_ext_sites.csv.gz (columns as the 2025 file) and report coverage.
-.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R"))
+.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 suppressPackageStartupMessages(library(data.table))
 DIR <- path.expand(envpath("HPBL_EXT_DIR", "~/Downloads/Suncor/hrrr_hpbl_ext")); dir.create(DIR, showWarnings = FALSE, recursive = TRUE)
 fmt <- function(x) format(x, "%Y-%m-%d %H:%M", tz = "UTC")

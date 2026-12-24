@@ -1412,7 +1412,7 @@
     "daytime_night_axis_days": 0,
     "dmml_transects": 4,
     "dmml_night_transects": 1,
-    "evening_with_hpbl": 1
+    "evening_with_hpbl": 4
   },
   "ccnd_benzene_steps": {
     "sites_tested": 6,
@@ -1443,5 +1443,41 @@
     "speed_ratio_min": 0.241,
     "speed_ratio_max": 0.476,
     "cm8_speed_ratio": 0.366
+  },
+  "hrrr_hpbl_ext": {
+    "hours_requested": 10968,
+    "hours_with_hpbl": 10968,
+    "first_hour_utc": "2024-07-01 07:00",
+    "last_hour_utc": "2026-10-01 06:00"
+  },
+  "fenceline_boundary_layer_full": {
+    "p66_hours": 111026,
+    "p66_det_freq_night": 0.058,
+    "p66_det_freq_day": 0.054,
+    "p66_D_night_M0": 0.007414,
+    "p66_D_night_M3": 0.005231,
+    "p66_D_share_mixing_M3": 0.294,
+    "p66_C_night_M0": 0.02869,
+    "p66_C_night_M3": 0.03645,
+    "p66_C_share_mixing_M3": -0.271,
+    "suncor_hours": 166221,
+    "suncor_det_freq_night": 0.0034,
+    "suncor_det_freq_day": 0.004,
+    "suncor_D_night_M0": -0.00077,
+    "suncor_D_night_M3": -0.004547,
+    "suncor_D_share_mixing_M3": -4.905,
+    "suncor_C_night_M0": -0.002482,
+    "suncor_C_night_M3": -0.00675,
+    "suncor_C_share_mixing_M3": -1.72,
+    "first_hour": "2024-07-01 00:00",
+    "last_hour": "2026-09-30 23:00",
+    "p66_D_night_M0_allhours": 0.004195,
+    "p66_D_share_mixing_M2_allhours": 0.194,
+    "p66_C_night_M0_allhours": 0.04422,
+    "p66_C_share_mixing_M2_allhours": 0.021,
+    "suncor_D_night_M0_allhours": -0.000532,
+    "suncor_D_share_mixing_M2_allhours": -5.81,
+    "suncor_C_night_M0_allhours": 0.006414,
+    "suncor_C_share_mixing_M2_allhours": -0.128
   }
 }

@@ -1,0 +1,17 @@
+path,facility,valid_5min,detected_5min,completeness_5min,hours_kept,hours_with_hpbl,completeness_hours,sigma_ppb,n_neg,mdl_median_ppb,mdl_p95_ppb,mdl_missing,detection_rule
+1,Phillips 66 UV-DOAS,223686,6513,0.9449,18766,18766,0.9512,,,0.6647,3.046,0,reported value (>= 5-min MDL)
+2,Phillips 66 UV-DOAS,222632,1463,0.9404,18704,18704,0.9481,,,0.3411,2.326,385,reported value (>= 5-min MDL)
+3,Phillips 66 UV-DOAS,228059,9037,0.9633,19160,19160,0.9712,,,1.107,7.075,0,reported value (>= 5-min MDL)
+4,Phillips 66 UV-DOAS,228228,11424,0.9641,19167,19167,0.9716,,,0.7286,23.56,0,reported value (>= 5-min MDL)
+5,Phillips 66 UV-DOAS,209020,17245,0.8829,17591,17591,0.8917,,,0.4009,1.562,0,reported value (>= 5-min MDL)
+6,Phillips 66 UV-DOAS,207801,28178,0.8778,17638,17638,0.8941,,,0.59,2.986,0,reported value (>= 5-min MDL)
+A1,Suncor FTIR,204831,674,0.8652,17032,17032,0.8633,16.9,56824,,,,5-min value > 3 x 16.9 ppb
+A2,Suncor FTIR,202423,1100,0.8551,16819,16819,0.8525,31.97,80190,,,,5-min value > 3 x 32.0 ppb
+B1,Suncor FTIR,197292,207,0.8334,16392,16392,0.8309,15.15,61472,,,,5-min value > 3 x 15.1 ppb
+B2,Suncor FTIR,197064,707,0.8324,16377,16377,0.8301,22.07,71185,,,,5-min value > 3 x 22.1 ppb
+C1,Suncor FTIR,202465,965,0.8552,16829,16829,0.8531,22.26,73772,,,,5-min value > 3 x 22.3 ppb
+C2,Suncor FTIR,203186,587,0.8583,16898,16898,0.8565,22.22,77012,,,,5-min value > 3 x 22.2 ppb
+D1,Suncor FTIR,193159,729,0.8159,16078,16078,0.815,25.08,72575,,,,5-min value > 3 x 25.1 ppb
+D2,Suncor FTIR,192228,344,0.812,15987,15987,0.8104,14.63,53603,,,,5-min value > 3 x 14.6 ppb
+E1,Suncor FTIR,203280,1155,0.8587,16909,16909,0.8571,22.71,55945,,,,5-min value > 3 x 22.7 ppb
+E2,Suncor FTIR,203333,1182,0.8589,16900,16900,0.8567,18.75,59672,,,,5-min value > 3 x 18.8 ppb

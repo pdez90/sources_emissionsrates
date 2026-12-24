@@ -5,9 +5,9 @@ CDPHE daytime labs 2023-2025,HPBL tercile,T3 high,6,axis days,3225,44.33,1987 (5
 CDPHE daytime labs 2023-2025,day/night,day,40,axis days,2343,51.74,1496 (632 to 2696) t/yr,""
 CDPHE daytime labs 2023-2025,day/night,night,0,axis days,,,NA (NA to NA) t/yr,too few days to conclude
 CDPHE evening surveys,night,2025.12.08,9,Hite-only 15-min blocks,275.3,158.6,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
-CDPHE evening surveys,night,2026.03.09,10,Hite-only 15-min blocks,,116.5,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
-CDPHE evening surveys,night,2026.06.08,10,Hite-only 15-min blocks,,42.76,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
-CDPHE evening surveys,night,2026.08.24,,Hite-only 15-min blocks,,,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
+CDPHE evening surveys,night,2026.03.09,10,Hite-only 15-min blocks,305.4,116.5,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
+CDPHE evening surveys,night,2026.06.08,10,Hite-only 15-min blocks,79.15,42.76,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
+CDPHE evening surveys,night,2026.08.24,,Hite-only 15-min blocks,147.2,,not computed (step 69 estimates H2S only),one night per survey; too few to conclude
 DMML car Oct 2025,transect,Sun_Oct26_morning day,1,transect,272.5,533,860 kg/h,HPBL tercile T1 low; 4 transects in all: too few to conclude
 DMML car Oct 2025,transect,Thu_Oct23_evening night,1,transect,115.3,525,435 kg/h,HPBL tercile T1 low; 4 transects in all: too few to conclude
 DMML car Oct 2025,transect,Tue_Oct21_evening day,1,transect,103.8,693,247 kg/h,HPBL tercile T1 low; 4 transects in all: too few to conclude
