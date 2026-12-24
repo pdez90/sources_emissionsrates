@@ -1,7 +1,0 @@
-estimator,intercept,slope,Q_true_implied_median,p05,p95,real_estimate
-ratio_transport_2025,6.59,0.58,24.9,20.81,31.49,20.68
-ratio_allhours_2025,4.35,0.43,22.69,20.82,25.1,14.01
-nnls_transport_2025,1.41,0.37,28.09,21.42,32.61,11.93
-ratio_transport_q4_birch,5.61,0.6,20.59,15.58,26.84,18.7
-plume_conditioned_q4,1.68,0.81,171.44,108.44,264.39,139.57
-peak_based_q4,4.38,1.82,123.05,83.59,188.77,230.15
