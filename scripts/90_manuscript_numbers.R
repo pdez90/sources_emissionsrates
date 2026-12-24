@@ -500,6 +500,8 @@ tab("Mobile methane: evening surveys (step 171)", "methane_boundary_layer/evenin
 tab("Mobile methane: DMML transects (step 171)", "methane_boundary_layer/dmml_transects.csv", "scripts/171_mobile_methane_boundary_layer.R"); kn("methane_boundary_layer")
 tab("CCND benzene monthly medians, 2025 (step 173)", "ccnd_benzene_steps/monthly.csv", "scripts/173_ccnd_benzene_steps.R")
 tab("CCND benzene step-change test, fixed rule and secondary rules (step 173)", "ccnd_benzene_steps/summary.csv", "scripts/173_ccnd_benzene_steps.R"); kn("ccnd_benzene_steps")
+tab("DMML methane: LI-COR vs Aeris agreement at 1 Hz (step 174)", "methane/dmml_aeris_vs_licor_agreement.csv", "scripts/174_dmml_aeris_methane.R")
+tab("DMML transects: emission rate with LI-COR vs Aeris CH4 (step 174)", "methane/dmml_aeris_vs_licor_transects.csv", "scripts/174_dmml_aeris_methane.R"); kn("dmml_aeris")
 # README numbers that are known to have changed
 for (s in c("747-2,403", "747–2,403", "85-274", "1.1-17.0", "0.01-110 g/m3 (Moore")) if (grepl(s, rd_md, fixed = TRUE)) ck <- rbind(ck, data.table(item = paste("stale string in README:", s), file_value = NA, other_value = NA, where = "README.md", status = if (grepl(paste0("was ", s), rd_md, fixed = TRUE)) "ok (cited as old value)" else "STALE"))
 md(ck)
