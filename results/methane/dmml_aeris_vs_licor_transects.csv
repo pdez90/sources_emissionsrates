@@ -1,0 +1,5 @@
+pass,Q_kg_hr_licor,CY_ppb_m_licor,background_ppb_licor,peak_dch4_ppb_licor,status_licor,time_mst_licor,ethane_free_licor,Q_kg_hr_aeris,CY_ppb_m_aeris,background_ppb_aeris,peak_dch4_ppb_aeris,status_aeris,time_mst_aeris,ethane_free_aeris,ratio_Q_aeris_over_licor
+Sun_Oct26_morning_p1,860,735691,2398,533,downwind transect,2025-10-26 09:41,TRUE,798,682778,2495,513,downwind transect,2025-10-26 09:41,TRUE,0.928
+Thu_Oct23_evening_p1,435,1006788,2415,525,downwind transect,2025-10-23 19:25,TRUE,459,1063733,2510,512,downwind transect,2025-10-23 19:25,TRUE,1.055
+Tue_Oct21_evening_p1,247,917577,2353,693,downwind transect,2025-10-21 18:42,TRUE,265,986680,2474,697,downwind transect,2025-10-21 18:42,TRUE,1.073
+Wed_Oct29_morning_p1,33,4392,2073,23,downwind transect,2025-10-29 14:36,FALSE,31,4242,2149,20,downwind transect,2025-10-29 14:36,FALSE,0.939

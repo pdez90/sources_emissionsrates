@@ -1423,5 +1423,16 @@
     "min_abs_step_ppb": 1.42,
     "max_abs_step_ppb": 1.42,
     "supports_four_sites_1_to_4_ppb": false
+  },
+  "dmml_aeris": {
+    "seconds_both": 236132,
+    "slope_all": 1.0551,
+    "r_all": 0.9956,
+    "median_diff_ppb_all": 86.5,
+    "transects_licor": 4,
+    "transects_aeris": 4,
+    "median_ratio_Q": 0.997,
+    "min_ratio_Q": 0.928,
+    "max_ratio_Q": 1.073
   }
 }

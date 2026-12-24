@@ -162,6 +162,7 @@ Data sources and their provenance: [DATA.md](DATA.md). AERMOD inputs, version an
 | 171 | `171_mobile_methane_boundary_layer.R` | mobile methane near Hite and boundary-layer height (owner's review, 23 Dec 2026). Rules fixed and committed before any | CDPHE mobile-lab 1 Hz record (`mobile.RData`; extended `mobile_ext.RData` via MOBILE_RDATA) and pass/grid files derived from it [private: request from CDPHE (shared for this project); only aggregates committed] | caTools, data.table | not run in the last full rerun | 3: Mobile methane by HPBL tercile, daytime vans (step 171); Mobile methane: evening surveys (step 171); Mobile methane: DMML transects (step 171) |
 | 172 | `172_framework_figure.R` | conceptual framework figure for the manuscript (results/paper_figs/ms_fig_framework.png, 300 dpi, base graphics and | committed files only | data.table | not run in the last full rerun |  |
 | 173 | `173_ccnd_benzene_steps.R` | abrupt monthly shifts in CCND community benzene (the step changes behind the withheld benzene comparison in step 131). | committed files only | data.table | not run in the last full rerun | 2: CCND benzene monthly medians, 2025 (step 173); CCND benzene step-change test, fixed rule and secondary rules (step 173) |
+| 174 | `174_dmml_aeris_methane.R` | DMML (car) methane, LI-COR vs Aeris (owner's review, 24 Dec 2026: which analyser supplies CH4 for the emission | AMMBEC car methane survey, Oct 2025 (`merged_1hz.csv`, CAR_1HZ_FILE), rebuilt by `car_methane/` from Methane_Raw_Data.zip [private: raw car data (Methane_Raw_Data.zip, P. deSouza)] | data.table | not run in the last full rerun | 2: DMML methane: LI-COR vs Aeris agreement at 1 Hz (step 174); DMML transects: emission rate with LI-COR vs Aeris CH4 (step 174) |
 
 ## Steps that cannot yet be reproduced from the repo alone
 
@@ -223,6 +224,7 @@ These need private files that are not in the repo. Everything else runs from com
 | `141_suncor_detection_limit.R` | needs CCND native 5-min data 2024-2025 (`../ccnd_native_5min`, `data/processed/ccnd_native_5min.csv.gz`) (private: request from Onterris (Antonios Tasoglou); Onterris asked that it stay out of the public repo) |
 | `163_t101_aggregation.R` | needs CCND native 5-min data 2024-2025 (`../ccnd_native_5min`, `data/processed/ccnd_native_5min.csv.gz`) (private: request from Onterris (Antonios Tasoglou); Onterris asked that it stay out of the public repo) |
 | `171_mobile_methane_boundary_layer.R` | needs CDPHE mobile-lab 1 Hz record (`mobile.RData`; extended `mobile_ext.RData` via MOBILE_RDATA) and pass/grid files derived from it (private: request from CDPHE (shared for this project); only aggregates committed) |
+| `174_dmml_aeris_methane.R` | needs AMMBEC car methane survey, Oct 2025 (`merged_1hz.csv`, CAR_1HZ_FILE), rebuilt by `car_methane/` from Methane_Raw_Data.zip (private: raw car data (Methane_Raw_Data.zip, P. deSouza)) |
 
 Steps that were not part of the last full rerun, and why:
 
