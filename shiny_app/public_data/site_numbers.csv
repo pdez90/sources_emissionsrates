@@ -52,6 +52,24 @@ mon_dl_hi,6.604348,0,7,from results,results/key_numbers.json: monitor_grid_confi
 sun_power_pct,30.6,0,31,from results,results/key_numbers.json: suncor_detection.power_7p7
 sun_sim_years,500,0,500,from results,results/key_numbers.json: suncor_detection.replicates
 sun_hite_corr,0.966,2,0.97,from results,"results/suncor_detection/rate_correlation.csv: point, Hite vs Suncor"
+fl_days,62,0,62,hand-entered,"hand-entered: manuscript 2 draft, section 4.5: strong-flaring days, May 2025 to Dec 2026"
+fl_nomatch,28,0,28,hand-entered,"hand-entered: manuscript 2 draft, section 4.5: of those, days with no entry within one day in the compiled public records"
+so2_ev_a,1.73,2,1.73,hand-entered,"hand-entered: manuscript 2 draft, section 4.5: downwind minus other EPA monitors, event mean, ppb"
+so2_ev_b,0.58,2,0.58,hand-entered,"hand-entered: manuscript 2 draft, section 4.5"
+so2_ev_c,0.5,2,0.5,hand-entered,"hand-entered: manuscript 2 draft, section 4.5"
+h25_measured,27.7,1,27.7,hand-entered,"hand-entered: manuscript 2 draft: H-25 SO2 measured at the stack, t/yr"
+h25_est_lo,17,0,17,hand-entered,"hand-entered: manuscript 2 draft, section 3.1: monitor-based H-25 estimate, most negative, sign dropped"
+h25_est_hi,1,0,1,hand-entered,"hand-entered: manuscript 2 draft, section 3.1: monitor-based H-25 estimate, least negative, sign dropped"
+so2_rank_lo,0.08,2,0.08,hand-entered,"hand-entered: manuscript 2 draft, section 3.1: rank correlation on reserved events, lowest model"
+so2_rank_hi,0.18,2,0.18,hand-entered,"hand-entered: manuscript 2 draft, section 3.1: rank correlation on reserved events, highest model"
+so2_tot_sharp,51,0,51,hand-entered,"hand-entered: manuscript 2 draft, section 3.3: facility total low by, percent, Gaussian plume"
+so2_tot_avg,5,0,5,hand-entered,"hand-entered: manuscript 2 draft, section 3.3: facility total low by, percent, wind-averaged plume"
+so2_flare_over,31,0,31,hand-entered,"hand-entered: manuscript 2 draft, section 3.3: flares combined too high, t/yr"
+so2_stack_under,39,0,39,hand-entered,"hand-entered: manuscript 2 draft, section 3.3: stacks combined too low, t/yr"
+sat_seen_pct,8,0,8,hand-entered,"hand-entered: manuscript 2 draft, section 3.4: share of active flare hours at a clear night overpass"
+sat_low_pct,93,0,93,hand-entered,"hand-entered: manuscript 2 draft, section 3.4: flare bias when unobserved hours are assumed inactive"
+zero_flare_lo,15,0,15,hand-entered,"hand-entered: manuscript 2 draft, section 3.4: estimate for a flare with zero true emissions, t/yr"
+zero_flare_hi,31,0,31,hand-entered,"hand-entered: manuscript 2 draft, section 3.4"
 asphalt_est,19.103964,0,19,from results,results/key_numbers.json: invert_2024_2025.asphalt_2025_transport
 asphalt_joint,22.276754,0,22,from results,results/key_numbers.json: p66_h2s_sensitivity.joint_nnls_asphalt
 asphalt_rep,9.298636,1,9.3,from results,results/key_numbers.json: multipollutant_2025.asphalt_h2s_tac2024

@@ -222,6 +222,7 @@ investigate_ui <- page(
         div(plotlyOutput("sat_plot", height = "440px"),
           p(class = "small text-muted", "The orange square is one measurement (one pixel), drawn to scale and centered on the refinery as an example. Real pixels fall in a different place on every pass."))),
       uiOutput("sat_take"),
+      p(goto("What satellite images of flaring showed at Suncor, and why satellites alone cannot size a flare", "Suncor")),
       card(card_header(tags$b("Everything we checked")), card_body(
         stat_table(c("Satellite", "Looks for", "One pixel covers", "What we found"), lapply(seq_len(nrow(SAT)), function(i)
           c(sub(":.*", "", SAT$name[i]), sub(".*: ", "", SAT$name[i]), SAT$pixel[i], SAT$verdict[i]))),
