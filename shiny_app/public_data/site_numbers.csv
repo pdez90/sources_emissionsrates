@@ -49,6 +49,10 @@ sun_det_h0,8.52142857142857,1,8.5,from results,"results/scenario_test/detection_
 sun_det_h30,46.3414634146342,0,46,from results,"results/scenario_test/detection_limits.csv: Hite 30, network median"
 mon_dl_lo,3.947368,0,4,from results,results/key_numbers.json: monitor_grid_confirm.fresh_dl_* (minimum)
 mon_dl_hi,6.604348,0,7,from results,results/key_numbers.json: monitor_grid_confirm.fresh_dl_* (maximum)
+zero_fp_ideal,5.2,0,5,from results,results/key_numbers.json: zero_emission_ladder.R0_pct_excl0
+zero_fp_night,99.6,1,99.6,from results,results/key_numbers.json: zero_emission_ladder.R4_pct_excl0
+cm2_diff_lo,96,0,96,from results,results/key_numbers.json: si_wind_sites.cm2_monthly_diff_min
+cm2_diff_hi,100.9,0,101,from results,results/key_numbers.json: si_wind_sites.cm2_monthly_diff_max
 sun_power_pct,30.6,0,31,from results,results/key_numbers.json: suncor_detection.power_7p7
 sun_sim_years,500,0,500,from results,results/key_numbers.json: suncor_detection.replicates
 sun_hite_corr,0.966,2,0.97,from results,"results/suncor_detection/rate_correlation.csv: point, Hite vs Suncor"
