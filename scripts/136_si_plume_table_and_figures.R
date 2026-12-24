@@ -192,7 +192,7 @@ ggsave(file.path(OUT, "figS_plume_rates_by_approach.png"), pr, width = 11, heigh
 
 # ---------------- README ----------------
 fm <- function(x) format(signif(x, 3), trim = TRUE); RSv <- RS[n_valid > 0]
-writeLines(c("# SI plume table", "", sprintf("`table_S_plumes_2025.csv` (and `.xlsx`): one row per H2S plume found at the ten community sites in 2025 (%s plumes). Written by `scripts/136_si_plume_table_and_figures.R`.", format(nrow(T), big.mark = ",")), "",
+writeLines(c("# SI plume table", "", sprintf("`table_S_plumes_2025.csv` (an `.xlsx` copy is written next to it but is not tracked in git): one row per H2S plume found at the ten community sites in 2025 (%s plumes). Written by `scripts/136_si_plume_table_and_figures.R`.", format(nrow(T), big.mark = ",")), "",
   "A plume is H2S more than 3 sigma and 2 ppb above a 6-hour rolling 10th percentile for at least 15 minutes; plumes at different sites within 45 minutes are one event.", "",
   "## Read this before using the rates", "",
   "- **Every rate here is the rate while a plume was seen, not an annual average.** Detection and attribution pick the hours with high concentrations, so all five columns are biased high.",
