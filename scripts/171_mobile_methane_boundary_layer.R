@@ -10,15 +10,16 @@
 #     separately), percentile 95% interval. Same for terciles of HRRR wind speed, and for day vs night (night = 19:00-06:59 MST).
 #     n = axis bins, axis days, control bins, control days per cell.
 # (2) CDPHE evening surveys (8 Dec 2025, 9 Mar 2026, 8 Jun 2026, 24 Aug 2026; step 69): CH4 Hite-only excess minus control per night
-#     (night_sector_excess.csv). Step 69 computes no CH4 emission rate (H2S only), so none is given here. HPBL: the step-110 site
-#     fetch (2025 only) at the cell nearest Hite covers 8 Dec 2025; the 2026 nights have no HPBL on this machine (reported as such).
+#     (night_sector_excess.csv). Step 69 computes no CH4 emission rate (H2S only), so none is given here. HPBL: the HRRR cell nearest Hite
+#     from the step-110 fetch (2025) and the step-179 fetch (Jul-Dec 2024, Jan-Sep 2026), so every night has HPBL; a night outside
+#     both is reported as having none.
 # (3) DMML car transects, October 2025 (step 71 primary variant: split Hite geometry, Birch else CM8 wind, minimum 0.8 m/s): per
 #     downwind transect peak excess, crosswind integral, Q (kg/h), wind speed U; HPBL from the step-110 cell nearest Hite,
 #     interpolated linearly in time between the hourly analyses; night by the same 19:00-06:59 MST rule; tercile by the cut points
 #     of (1).
 # The report states plainly whether night sampling is too thin: a cell with fewer than 5 independent days (or transects) is
 # flagged "too few to conclude".
-# Inputs: RAW_MOBILE folder (mobile_methane.csv, mobile_hrrr.RData; private), results of steps 60, 69, 71, step-110 HPBL file.
+# Inputs: RAW_MOBILE folder (mobile_methane.csv, mobile_hrrr.RData; private), results of steps 60, 69, 71, step-110 and step-179 HPBL files.
 # Outputs: results/methane_boundary_layer/ (daytime_by_tercile.csv, evening_surveys.csv, dmml_transects.csv, summary.csv);
 #   key_numbers section "methane_boundary_layer".
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
@@ -85,8 +86,8 @@ D1[, tercile_bounds := fcase(grouping == "HPBL tercile", sprintf("%.0f / %.0f m"
 D1[, conclusion := fifelse(pmin(axis_days, ctl_days) < MINDAYS, "too few days to conclude", "")]
 fwrite(r4(D1), file.path(OUT, "daytime_by_tercile.csv"))
 
-# ---------------- HPBL at the cell nearest Hite (step-110 fetch) ----------------
-P <- fread(file.path(PROCESSED, "hrrr_hpbl_2025_sites.csv.gz"))[is.finite(hpbl_m)]
+# ---------------- HPBL at the cell nearest Hite (step-110 and step-179 fetches) ----------------
+P <- rbindlist(lapply(c("hrrr_hpbl_2025_sites.csv.gz", "hrrr_hpbl_ext_sites.csv.gz"), function(f) if (file.exists(file.path(PROCESSED, f))) fread(file.path(PROCESSED, f), colClasses = list(character = "hour_utc"))))[is.finite(hpbl_m)]
 P[, d := sqrt(((grid_lat - SOURCES$HitePoint[1])*110.54)^2 + ((grid_lon - SOURCES$HitePoint[2])*111.32*cos(SOURCES$HitePoint[1]*pi/180))^2)]
 PH <- unique(P[d == min(d), .(tt = as.numeric(as.POSIXct(hour_utc, tz = "UTC")), hpbl_m, d)], by = "tt")[order(tt)]
 hp_at <- function(t) approx(PH$tt, PH$hpbl_m, xout = as.numeric(t), rule = 1)$y
@@ -100,7 +101,7 @@ E2 <- rbindlist(lapply(INV$night, function(nn) { iv <- INV[night == nn]; t0 <- a
   s <- SEC[night == nn]; hite <- s[sector == "Hite only"]; ct <- s[sector == "control"]
   data.table(night = nn, asset = iv$asset, start_mst = iv$start_mst, end_mst = iv$end_mst, hite_only_bins = if (nrow(hite)) hite$n_5s else 0L, hite_only_blocks = if (nrow(hite)) hite$blocks else 0L,
     hite_only_excess_ppb = if (nrow(hite)) hite$excess else NA_real_, control_excess_ppb = if (nrow(ct)) ct$excess else NA_real_,
-    median_hpbl_m = if (all(is.na(hv))) NA_real_ else median(hv, na.rm = TRUE), hpbl_source = if (all(is.na(hv))) "none on this machine (step-110 fetch covers 2025 only)" else sprintf("step-110 HRRR cell nearest Hite, %d hourly analyses", sum(is.finite(hv)))) }))
+    median_hpbl_m = if (all(is.na(hv))) NA_real_ else median(hv, na.rm = TRUE), hpbl_source = if (all(is.na(hv))) "none (outside the step-110 and step-179 fetches)" else sprintf("HRRR cell nearest Hite (steps 110/179), %d hourly analyses", sum(is.finite(hv)))) }))
 E2[, hite_minus_control_ppb := hite_only_excess_ppb - control_excess_ppb][, emission_estimate := "not computed (step 69 estimates H2S only)"]
 fwrite(r4(E2), file.path(OUT, "evening_surveys.csv"))
 
