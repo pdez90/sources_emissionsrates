@@ -7,6 +7,9 @@
 #     with Birch speed >= 2 m/s and site speed >= 0.1 m/s; a month needs >= 100 such hours.
 #  C  CCND / Birch speed ratio by site: median of the hourly ratio over the same hours (all of 2025), with the 25th-75th percentiles.
 # FIXED BEFORE THE RESULTS WERE SEEN: the hour rule, the 2 m/s / 0.1 m/s gates, the 100-hour month minimum and the median statistics above.
+#  D  (added after the first run showed that the Birch St wind record starts in October 2025, so B and C cover Oct-Dec 2025 only):
+#     the same monthly statistic as B against DEN for all of 2025, hours with DEN speed >= 3 m/s (the reference gate of wind_qa() in R/wind.R)
+#     and site speed >= 0.1 m/s, >= 100 hours per month. DEN is 20 km NE of the sites, so D shows vane changes over the year, not local turning alone.
 # Descriptive; no decision attached. Key numbers: section si_wind_sites.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "si"); dir.create(OUT, showWarnings = FALSE)
@@ -26,13 +29,18 @@ NH <- W[, .(hours = .N), by = site]; fwrite(R, file.path(OUT, "figS_wind_roses.c
 # B, C: against Birch
 J <- merge(W[site %in% SITE_LIST], W[site == "Birch St", .(h, wd_b = wd, ws_b = ws)], by = "h")[ws_b >= 2 & ws >= 0.1]
 J[, dd := ((wd - wd_b + 180) %% 360) - 180][, month := as.integer(format(h - 1, "%m", tz = TZ_MST))]
+JD <- merge(W[site %in% SITE_LIST], W[site == "DEN", .(h, wd_b = wd, ws_b = ws)], by = "h")[ws_b >= 3 & ws >= 0.1]
+JD[, dd := ((wd - wd_b + 180) %% 360) - 180][, month := as.integer(format(h - 1, "%m", tz = TZ_MST))]
+MDD <- JD[, .(hours = .N, median_diff_deg = median(dd)), by = .(site, month)][hours >= 100][order(site, month)]
+fwrite(MDD[, .(site, month, hours, median_diff_deg = round(median_diff_deg, 1))], file.path(OUT, "figS_wind_monthly_direction_vs_den.csv")); print(dcast(MDD, site ~ month, value.var = "median_diff_deg"))
+BM <- range(J$month)
 MD <- J[, .(hours = .N, median_diff_deg = median(dd)), by = .(site, month)][hours >= 100][order(site, month)]
 SR <- J[, .(hours = .N, ratio_median = median(ws/ws_b), ratio_q25 = quantile(ws/ws_b, .25), ratio_q75 = quantile(ws/ws_b, .75), median_diff_deg = median(dd)), by = site][order(site)]
 fwrite(MD[, median_diff_deg := round(median_diff_deg, 1)], file.path(OUT, "figS_wind_monthly_direction_vs_birch.csv")); fwrite(SR[, lapply(.SD, function(x) if (is.numeric(x)) round(x, 3) else x)], file.path(OUT, "figS_wind_speed_ratio_vs_birch.csv"))
 options(width = 200); print(NH); print(SR); print(dcast(MD, site ~ month, value.var = "median_diff_deg"))
 SCOL <- setNames(c("#e41a1c", "#377eb8", "#4daf4a", "#984ea3", "#ff7f00", "#a65628", "#f781bf", "#999999", "#66c2a5", "#000000")[seq_along(SITE_LIST)], SITE_LIST)
-png(file.path(OUT, "figS_wind_sites.png"), width = 3300, height = 3300, res = 300, family = "sans")
-layout(rbind(matrix(1:12, 3, byrow = TRUE), c(13, 13, 14, 14)), heights = c(1, 1, 1, 1.5))
+png(file.path(OUT, "figS_wind_sites.png"), width = 3300, height = 4300, res = 300, family = "sans")
+layout(rbind(matrix(1:12, 3, byrow = TRUE), c(13, 13, 14, 14), c(15, 15, 15, 15)), heights = c(1, 1, 1, 1.5, 1.4))
 RC <- c("#d6eaf8", "#85c1e9", "#2e86c1", "#1b4f72"); mx <- max(R[, .(f = sum(freq)), by = .(site, sector)]$f)
 for (s in LV) { par(mar = c(0.5, 0.5, 1.6, 0.5)); plot(NA, xlim = c(-1.1, 1.1), ylim = c(-1.1, 1.1), asp = 1, axes = FALSE, xlab = "", ylab = "")
   for (r in c(0.05, 0.1, 0.15)) if (r <= mx*1.05) { th <- seq(0, 2*pi, length.out = 100); lines(r/mx*sin(th), r/mx*cos(th), col = "grey85") }
@@ -41,9 +49,9 @@ for (s in LV) { par(mar = c(0.5, 0.5, 1.6, 0.5)); plot(NA, xlim = c(-1.1, 1.1), 
     a <- (k*22.5 + c(-10, 10))*pi/180; r0 <- cum/mx; r1 <- (cum + f)/mx; th <- seq(a[1], a[2], length.out = 8)
     polygon(c(r0*sin(th), rev(r1*sin(th))), c(r0*cos(th), rev(r1*cos(th))), col = RC[j], border = "white", lwd = 0.3); cum <- cum + f } }
   text(0, 1.05, "N", cex = 0.6, col = "grey40"); mtext(sprintf("%s%s  (%s h)", if (s == LV[1]) "A  " else "", s, format(NH[site == s]$hours, big.mark = ",")), adj = 0, cex = 0.6, font = 2, line = 0.2) }
-legend("bottomright", SL, fill = RC, border = NA, cex = 0.55, bty = "n", title = "speed")
+legend("bottomright", c(SL, "rings: 5, 10, 15% of hours"), fill = c(RC, NA), border = NA, cex = 0.7, bty = "n", title = "speed")
 par(mar = c(4, 4.2, 2.5, 1), mgp = c(2.3, 0.6, 0), las = 1)
-plot(NA, xlim = c(1, 12), ylim = range(c(-120, 120, MD$median_diff_deg)), xaxt = "n", xlab = "month of 2025", ylab = "site - Birch St wind direction (deg, median)"); axis(1, 1:12, month.abb, cex.axis = 0.8)
+plot(NA, xlim = BM + c(-0.3, 0.3), ylim = range(c(-120, 120, MD$median_diff_deg)), xaxt = "n", xlab = "month of 2025 (Birch St record starts in October)", ylab = "site - Birch St wind direction (deg, median)"); axis(1, 1:12, month.abb, cex.axis = 0.8)
 abline(h = 0, lwd = 1.5); abline(h = c(-30, 30), lty = 3, col = "grey50")
 for (s in SITE_LIST) { z <- MD[site == s]; if (nrow(z)) lines(z$month, z$median_diff_deg, type = "b", pch = 16, cex = 0.8, col = SCOL[s], lwd = 1.6) }
 legend("topleft", SITE_LIST, col = SCOL, lwd = 1.6, pch = 16, ncol = 5, cex = 0.6, bty = "n"); mtext("B  Direction difference from Birch St, by month", adj = 0, font = 2, cex = 0.7, line = 0.6)
@@ -51,7 +59,12 @@ mtext("hours with Birch >= 2 m/s; dotted: +/-30 deg", adj = 1, font = 3, cex = 0
 xp <- seq_len(nrow(SR)); plot(NA, xlim = c(0.5, nrow(SR) + 0.5), ylim = c(0, max(1.1, SR$ratio_q75)*1.05), xaxt = "n", xlab = "", ylab = "site / Birch St wind speed (median, IQR)")
 axis(1, xp, as.character(SR$site), cex.axis = 0.8); abline(h = 1, lwd = 1.5); segments(xp, SR$ratio_q25, xp, SR$ratio_q75, lwd = 3, col = adjustcolor(SCOL[as.character(SR$site)], 0.6))
 points(xp, SR$ratio_median, pch = 19, col = SCOL[as.character(SR$site)], cex = 1.3); text(xp, SR$ratio_q75, sprintf("%.2f", SR$ratio_median), pos = 3, cex = 0.6)
-mtext("C  Wind speed relative to Birch St, 2025", adj = 0, font = 2, cex = 0.7, line = 0.6); dev.off()
+mtext(sprintf("C  Wind speed relative to Birch St, %s-%s 2025", month.abb[BM[1]], month.abb[BM[2]]), adj = 0, font = 2, cex = 0.7, line = 0.6)
+plot(NA, xlim = c(1, 12), ylim = range(c(-120, 120, MDD$median_diff_deg)), xaxt = "n", xlab = "month of 2025", ylab = "site - DEN wind direction (deg, median)"); axis(1, 1:12, month.abb, cex.axis = 0.8)
+abline(h = 0, lwd = 1.5); abline(h = c(-30, 30), lty = 3, col = "grey50")
+for (s in SITE_LIST) { z <- MDD[site == s]; if (nrow(z)) lines(z$month, z$median_diff_deg, type = "b", pch = 16, cex = 0.8, col = SCOL[s], lwd = 1.6) }
+legend("topleft", SITE_LIST, col = SCOL, lwd = 1.6, pch = 16, ncol = 10, cex = 0.6, bty = "n"); mtext("D  Direction difference from Denver airport (DEN), by month, 2025", adj = 0, font = 2, cex = 0.7, line = 0.6)
+mtext("hours with DEN >= 3 m/s; dotted: +/-30 deg", adj = 1, font = 3, cex = 0.55, line = 0.6); dev.off()
 record("si_wind_sites", hours_birch = NH[site == "Birch St"]$hours, hours_den = NH[site == "DEN"]$hours,
   cm2_monthly_diff_min = if (nrow(MD[site == "CM2"])) min(MD[site == "CM2"]$median_diff_deg) else NA, cm2_monthly_diff_max = if (nrow(MD[site == "CM2"])) max(MD[site == "CM2"]$median_diff_deg) else NA,
   speed_ratio_min = round(min(SR$ratio_median), 3), speed_ratio_max = round(max(SR$ratio_median), 3), cm8_speed_ratio = round(SR[site == "CM8"]$ratio_median, 3))
