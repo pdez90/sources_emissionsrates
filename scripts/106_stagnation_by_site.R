@@ -9,25 +9,17 @@
 # enhancement, and of the site's top 5% and top 1% hours (ranked by hourly concentration within the site and period, as
 # step 68) in each regime. Network: pooled over the 8 primary sites (CM6, CM9 flagged: excluded from every estimate).
 # Output: results/community_burden/stagnation_by_site.csv, stagnation_network.csv.
+# Hourly values (code audit, 27 Dec 2026; step 180): R/hourly.R hourly_frame(): true clock-hour means of the native 5-min H2S, the
+# regional wind as the vector mean of the clock hour's twelve 5-min values, and footprints of that hourly wind. Before, the published
+# 5-min values (already trailing 1-h means) and the trailing 1-h wind were averaged again over the clock hour (a two-hour smoothing).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "community_burden")
 K <- jsonlite::fromJSON(file.path(RESULTS, "key_numbers.json"))$invert_2024_2025
 QH <- K$hite_2025_transport; QS <- K$suncor_2025_transport; QA <- K$asphalt_2025_transport
 P <- apply_conc_exclusions(load_panel()); b1 <- birch_load_1min(); b5 <- birch_five_min(b1)
-# ---- step 68 frame (copied unchanged from scripts/68_community_burden.R) ----
-circsd <- function(wf) { ok <- is.finite(wf); if (sum(ok) < 3) return(NA_real_); r <- sqrt(mean(sin(wf[ok]*pi/180))^2 + mean(cos(wf[ok]*pi/180))^2); sqrt(-2*log(max(r, 1e-9)))*180/pi }
-frame <- function(tt, sites, birch) {
-  W <- regional_wind(P, tt, birch5 = if (birch) b5 else NULL); hr <- mst_hour(tt); FP <- footprints(sites, W$U, W$V, hr, t = tt)
-  M <- if (birch) matrix(series_at(b5$t, b5$h2s, tt), ncol = 1, dimnames = list(NULL, "BIRCH")) else P$h2s[match(as.numeric(tt), as.numeric(P$t)), sites, drop = FALSE]
-  E <- enhancement(M)
-  rbindlist(lapply(sites, function(s) { g <- site_gain(s, tt); h <- floor((as.numeric(tt) - 1)/3600)
-    d <- data.table(h, obs = M[, s]/g, enh = E[, s]/g, u = W$U, v = W$V, wf = wind_from(W$U, W$V), hite = QH*FP[[s]]$Hite/TPY_PER_GS, suncor = QS*FP[[s]]$Suncor/TPY_PER_GS, asphalt = QA*FP[[s]]$Asphalt/TPY_PER_GS)
-    if (s == "CM8" && !birch) d[tt < as.POSIXct("2025-04-01", tz = TZ_MST), obs := NA]
-    d <- d[, .(obs = mean(obs, na.rm = TRUE), enh = mean(enh, na.rm = TRUE), u = mean(u, na.rm = TRUE), v = mean(v, na.rm = TRUE), wsd = circsd(wf),
-              hite = mean(hite, na.rm = TRUE), suncor = mean(suncor, na.rm = TRUE), asphalt = mean(asphalt, na.rm = TRUE)), by = h][is.finite(obs)]
-    d[, `:=`(site = s, t = as.POSIXct(h*3600 + 3600, origin = "1970-01-01", tz = TZ_MST), ws = sqrt(u^2 + v^2))]
-    d[, regime := fifelse(!is.finite(ws), "missing wind", fifelse(ws < TRANSPORT_MIN_WS, "stagnation", fifelse(is.finite(wsd) & wsd > 45, "variable", "transport")))]
-    d[regime != "transport", c("hite", "suncor", "asphalt") := 0]; d })) }
+# ---- hourly frame: R/hourly.R hourly_frame() (true clock-hour means; code audit 27 Dec 2026, step 180) ----
+N <- load_native(); N$h2s <- apply_conc_exclusions(list(t = N$t, h2s = N$h2s))$h2s
+frame <- function(tt, sites, birch) hourly_frame(P, N, b5, tt, sites, birch, QH, QS, QA, TRANSPORT_MIN_WS)
 tA <- seq(as.POSIXct("2025-01-01 00:05:00", tz = TZ_MST), as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST), by = 300)
 tB <- seq(as.POSIXct("2025-10-01 00:05:00", tz = TZ_MST), as.POSIXct("2026-07-01 00:00:00", tz = TZ_MST), by = 300)
 H <- rbind(frame(tA, SITE_LIST, FALSE)[, period := "2025"], frame(tB, "BIRCH", TRUE)[, period := "Oct 2025 - Jun 2026"])

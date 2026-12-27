@@ -107,5 +107,5 @@ CM8_SPEED_SCALE  <- 1/0.37   # CM8 5-min vector-mean speed -> Birch-equivalent (
 BIRCH_CLOCK_CUT  <- as.POSIXct("2025-10-24 01:45:26", tz = TZ_MST)   # Birch H2S stamps before this are 6 h early
 TRANSPORT_MIN_WS <- 0.8      # m/s (regional wind); below = stagnation
 
-src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","ccnd_native","birch_io","wind","validate","detect","invert","multipollutant")) {
+src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","ccnd_native","birch_io","wind","validate","detect","invert","multipollutant","hourly")) {
   p <- file.path(REPO, "R", paste0(f, ".R")); if (file.exists(p)) source(p) }

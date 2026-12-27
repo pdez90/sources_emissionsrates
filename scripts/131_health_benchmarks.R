@@ -56,13 +56,15 @@ HBC <- c("EPA IRIS RfC" = bm("H2S", "EPA IRIS RfC"), "Colorado chronic health-pr
 stopifnot(all(is.finite(c(HB1, HB30, HB24, HBI, HBC))))
 
 # ---- one hourly definition for every H2S comparison ----
-# Hour = mean of the 5-min panel values in the hour, kept if >= 9 of 12 are valid (75%); RAMP values divided by the gain
+# Hour = mean of the native 5-min values in the clock hour (R/hourly.R hourly_native(): the published 5-min values are already
+# trailing 1-h means, so averaging them again was a two-hour smoothing; code audit 27 Dec 2026, step 180), kept if >= 9 of 12 are valid (75%); RAMP values divided by the gain
 # (0.70), T101 by 1. The instrument of each site-hour comes from data/reference/ccnd_site_history.csv (T101 at CM1, CM2,
 # CM6, CM7, CM10 from 1 Jan 2025 and at CM8 from 2 Apr 2025; RAMP at CM3, CM4, CM5, CM9 and at CM8 before 2 Apr 2025).
 # Birch St: hourly means of its 5-min values (>= 9 of 12), Oct 2025 - Jun 2026. Regimes (stagnation / transport / variable)
 # come from the step-106 hourly frame; day = 08-18 MST.
-P <- apply_conc_exclusions(load_panel()); hb <- floor((as.numeric(P$t) - 1)/3600)*3600
-A <- rbindlist(lapply(SITE_LIST, function(s) { d <- data.table(hb, x = P$h2s[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE)), by = hb][n >= 9]
+P <- apply_conc_exclusions(load_panel()); N <- load_native(); N$h2s <- apply_conc_exclusions(list(t = N$t, h2s = N$h2s))$h2s
+HN <- hourly_native(N, SITE_LIST, min(N$t) - 1, max(N$t))
+A <- rbindlist(lapply(SITE_LIST, function(s) { d <- HN[site == s & n >= 9, .(hb, n, x)]
   d[, `:=`(site = s, instrument = site_at(s, .POSIXct(hb + 1, tz = TZ_MST))$instrument, year = as.integer(format(.POSIXct(hb, tz = TZ_MST), "%Y")))]
   d[, g := fifelse(instrument == "RAMP", CCND_GAIN, 1)][] }))
 b5 <- birch_five_min(birch_load_1min())
