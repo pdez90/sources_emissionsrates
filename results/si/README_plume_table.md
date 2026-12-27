@@ -24,8 +24,8 @@ A plume is H2S more than 3 sigma and 2 ppb above a 6-hour rolling 10th percentil
 | refinery (Suncor) | peak_5min | 15 of 15 | 3.23 | 1.820-5.61 | 0.665-30.1 |
 | Hite | zeros_retained | 64 of 75 | 6.03 | 1.510-11.90 | 0.730-37.2 |
 | refinery (Suncor) | zeros_retained | 15 of 15 | 2.42 | 0.984-3.66 | 0.286-22.1 |
-| Hite | aermod | 61 of 75 | 5.77 | 1.890-13.00 | 0.566-33.2 |
-| refinery (Suncor) | aermod | 15 of 15 | 4.79 | 3.070-8.24 | 2.260-52.7 |
+| Hite | aermod | 61 of 75 | 5.37 | 1.830-10.70 | 0.738-34.1 |
+| refinery (Suncor) | aermod | 15 of 15 | 4.61 | 2.770-7.01 | 1.780-30.0 |
 | Hite | joint_fit | 71 of 75 | 5.67 | 1.670-11.00 | 0.646-31.1 |
 | refinery (Suncor) | joint_fit | 15 of 15 | 1.04 | 0.702-2.76 | 0.315-19.2 |
 

@@ -1,4 +1,4 @@
-runtime_min=4.59
+runtime_min=4.37
 replicates_realistic=100
 replicates_base=40
 cores=12

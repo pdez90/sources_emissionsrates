@@ -3,79 +3,79 @@ receptors,wind_dir_sd,truth,share_correct_dominant,true_dominant,shape,Q_true,es
 16 fence samplers,15,inventory_mix,0.5,Suncor_south,Suncor_uniform,0,0.0204,0,0.0852,
 16 fence samplers,15,inventory_mix,0.5,Suncor_south,P66,0.254,0,0,1.28,0
 16 fence samplers,15,inventory_mix,0.5,Suncor_south,NuStar,0.49,0.529,0.223,0.765,1.08
-6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,Suncor_south,0.6,0,0,0.222,0
-6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,Suncor_uniform,0,2.14,1.74,2.26,
-6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,P66,0.254,2.71,2.29,3.18,10.7
-6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,NuStar,0.49,0.332,0.129,0.494,0.678
+6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,Suncor_south,0.6,0.0955,0,0.193,0.159
+6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,Suncor_uniform,0,1.95,1.67,2.14,
+6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,P66,0.254,1.84,1.59,2.2,7.25
+6 CCND BTEX sites,15,inventory_mix,0,Suncor_south,NuStar,0.49,0.446,0.336,0.594,0.91
 16 fence samplers,15,P66_NEI_only,0.8,P66,Suncor_south,0,0.0275,0,0.105,
 16 fence samplers,15,P66_NEI_only,0.8,P66,Suncor_uniform,0,0.036,0,0.075,
 16 fence samplers,15,P66_NEI_only,0.8,P66,P66,1.25,0.707,0,1.85,0.566
 16 fence samplers,15,P66_NEI_only,0.8,P66,NuStar,0,0.0886,0,0.311,
 6 CCND BTEX sites,15,P66_NEI_only,1,P66,Suncor_south,0,0,0,0,
-6 CCND BTEX sites,15,P66_NEI_only,1,P66,Suncor_uniform,0,1.48,1.38,1.62,
-6 CCND BTEX sites,15,P66_NEI_only,1,P66,P66,1.25,3.1,2.63,3.42,2.49
-6 CCND BTEX sites,15,P66_NEI_only,1,P66,NuStar,0,0.177,0.0585,0.301,
+6 CCND BTEX sites,15,P66_NEI_only,1,P66,Suncor_uniform,0,1.38,1.28,1.51,
+6 CCND BTEX sites,15,P66_NEI_only,1,P66,P66,1.25,2.1,1.9,2.44,1.68
+6 CCND BTEX sites,15,P66_NEI_only,1,P66,NuStar,0,0.371,0.184,0.513,
 16 fence samplers,15,NuStar_only,0.8,NuStar,Suncor_south,0,0.014,0,0.0782,
 16 fence samplers,15,NuStar_only,0.8,NuStar,Suncor_uniform,0,0,0,0.0426,
 16 fence samplers,15,NuStar_only,0.8,NuStar,P66,0,0,0,1.8,
 16 fence samplers,15,NuStar_only,0.8,NuStar,NuStar,0.49,0.444,0.164,0.602,0.907
 6 CCND BTEX sites,15,NuStar_only,0,NuStar,Suncor_south,0,0,0,0,
-6 CCND BTEX sites,15,NuStar_only,0,NuStar,Suncor_uniform,0,1.51,1.4,1.65,
-6 CCND BTEX sites,15,NuStar_only,0,NuStar,P66,0,2.69,2.28,3.02,
-6 CCND BTEX sites,15,NuStar_only,0,NuStar,NuStar,0.49,0.25,0.0974,0.385,0.51
+6 CCND BTEX sites,15,NuStar_only,0,NuStar,Suncor_uniform,0,1.41,1.3,1.52,
+6 CCND BTEX sites,15,NuStar_only,0,NuStar,P66,0,1.78,1.54,2.12,
+6 CCND BTEX sites,15,NuStar_only,0,NuStar,NuStar,0.49,0.392,0.256,0.534,0.802
 16 fence samplers,15,Suncor_south_only,1,Suncor_south,Suncor_south,1.5,1.48,1.33,1.71,0.989
 16 fence samplers,15,Suncor_south_only,1,Suncor_south,Suncor_uniform,0,0,0,0.0396,
 16 fence samplers,15,Suncor_south_only,1,Suncor_south,P66,0,0,0,0.74,
 16 fence samplers,15,Suncor_south_only,1,Suncor_south,NuStar,0,0,0,0.137,
-6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,Suncor_south,1.5,0.471,0.285,0.732,0.314
-6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,Suncor_uniform,0,2.26,1.79,2.62,
-6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,P66,0,2.37,1.91,2.91,
-6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,NuStar,0,0.309,0.0372,0.566,
+6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,Suncor_south,1.5,0.483,0.304,0.658,0.322
+6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,Suncor_uniform,0,2.14,1.83,2.5,
+6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,P66,0,1.63,1.3,1.93,
+6 CCND BTEX sites,15,Suncor_south_only,0,Suncor_south,NuStar,0,0.45,0.235,0.583,
 16 fence samplers,15,Suncor_uniform_mix,0.7,Suncor_uniform,Suncor_south,0,0.037,0,0.123,
 16 fence samplers,15,Suncor_uniform_mix,0.7,Suncor_uniform,Suncor_uniform,0.73,0.799,0.571,1.01,1.09
 16 fence samplers,15,Suncor_uniform_mix,0.7,Suncor_uniform,P66,0.254,0.457,0,2.04,1.8
 16 fence samplers,15,Suncor_uniform_mix,0.7,Suncor_uniform,NuStar,0.49,0.413,0,0.58,0.844
-6 CCND BTEX sites,15,Suncor_uniform_mix,0,Suncor_uniform,Suncor_south,0,0,0,0,
-6 CCND BTEX sites,15,Suncor_uniform_mix,0,Suncor_uniform,Suncor_uniform,0.73,2.14,2.01,2.24,2.93
-6 CCND BTEX sites,15,Suncor_uniform_mix,0,Suncor_uniform,P66,0.254,2.9,2.49,3.29,11.4
-6 CCND BTEX sites,15,Suncor_uniform_mix,0,Suncor_uniform,NuStar,0.49,0.282,0.117,0.436,0.577
+6 CCND BTEX sites,15,Suncor_uniform_mix,0.55,Suncor_uniform,Suncor_south,0,0,0,0.000112,
+6 CCND BTEX sites,15,Suncor_uniform_mix,0.55,Suncor_uniform,Suncor_uniform,0.73,2.01,1.91,2.14,2.75
+6 CCND BTEX sites,15,Suncor_uniform_mix,0.55,Suncor_uniform,P66,0.254,1.97,1.7,2.31,7.76
+6 CCND BTEX sites,15,Suncor_uniform_mix,0.55,Suncor_uniform,NuStar,0.49,0.415,0.314,0.584,0.849
 16 fence samplers,30,inventory_mix,0.4,Suncor_south,Suncor_south,0.6,0.635,0.529,0.734,1.06
 16 fence samplers,30,inventory_mix,0.4,Suncor_south,Suncor_uniform,0,0.00236,0,0.0818,
 16 fence samplers,30,inventory_mix,0.4,Suncor_south,P66,0.254,0.039,0,2.65,0.154
 16 fence samplers,30,inventory_mix,0.4,Suncor_south,NuStar,0.49,0.584,0.327,0.719,1.19
-6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,Suncor_south,0.6,0,0,0.0626,0
-6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,Suncor_uniform,0,1.96,1.77,2.05,
-6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,P66,0.254,2.77,2.36,3.19,10.9
-6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,NuStar,0.49,0.185,0.000384,0.343,0.378
+6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,Suncor_south,0.6,0,0,0.0395,0
+6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,Suncor_uniform,0,1.87,1.69,1.95,
+6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,P66,0.254,1.86,1.63,2.22,7.32
+6 CCND BTEX sites,30,inventory_mix,0,Suncor_south,NuStar,0.49,0.336,0.226,0.473,0.687
 16 fence samplers,30,P66_NEI_only,0.8,P66,Suncor_south,0,0.00814,0,0.101,
 16 fence samplers,30,P66_NEI_only,0.8,P66,Suncor_uniform,0,0.00349,0,0.0481,
 16 fence samplers,30,P66_NEI_only,0.8,P66,P66,1.25,0.822,0,1.73,0.658
 16 fence samplers,30,P66_NEI_only,0.8,P66,NuStar,0,0.00951,0,0.243,
-6 CCND BTEX sites,30,P66_NEI_only,1,P66,Suncor_south,0,0,0,0,
-6 CCND BTEX sites,30,P66_NEI_only,1,P66,Suncor_uniform,0,1.52,1.43,1.67,
-6 CCND BTEX sites,30,P66_NEI_only,1,P66,P66,1.25,2.81,2.33,3.16,2.26
-6 CCND BTEX sites,30,P66_NEI_only,1,P66,NuStar,0,0.144,0.00736,0.25,
+6 CCND BTEX sites,30,P66_NEI_only,0.95,P66,Suncor_south,0,0,0,0,
+6 CCND BTEX sites,30,P66_NEI_only,0.95,P66,Suncor_uniform,0,1.42,1.31,1.52,
+6 CCND BTEX sites,30,P66_NEI_only,0.95,P66,P66,1.25,1.86,1.68,2.14,1.49
+6 CCND BTEX sites,30,P66_NEI_only,0.95,P66,NuStar,0,0.322,0.136,0.446,
 16 fence samplers,30,NuStar_only,0.85,NuStar,Suncor_south,0,0.0372,0,0.105,
 16 fence samplers,30,NuStar_only,0.85,NuStar,Suncor_uniform,0,0,0,0.0648,
 16 fence samplers,30,NuStar_only,0.85,NuStar,P66,0,0,0,0.747,
 16 fence samplers,30,NuStar_only,0.85,NuStar,NuStar,0.49,0.504,0.374,0.629,1.03
 6 CCND BTEX sites,30,NuStar_only,0,NuStar,Suncor_south,0,0,0,0,
-6 CCND BTEX sites,30,NuStar_only,0,NuStar,Suncor_uniform,0,1.53,1.42,1.65,
-6 CCND BTEX sites,30,NuStar_only,0,NuStar,P66,0,2.67,2.26,2.95,
-6 CCND BTEX sites,30,NuStar_only,0,NuStar,NuStar,0.49,0.145,0,0.267,0.296
+6 CCND BTEX sites,30,NuStar_only,0,NuStar,Suncor_uniform,0,1.42,1.32,1.53,
+6 CCND BTEX sites,30,NuStar_only,0,NuStar,P66,0,1.7,1.52,2.06,
+6 CCND BTEX sites,30,NuStar_only,0,NuStar,NuStar,0.49,0.317,0.182,0.443,0.647
 16 fence samplers,30,Suncor_south_only,0.95,Suncor_south,Suncor_south,1.5,1.61,1.32,1.77,1.08
 16 fence samplers,30,Suncor_south_only,0.95,Suncor_south,Suncor_uniform,0,0.0155,0,0.0526,
 16 fence samplers,30,Suncor_south_only,0.95,Suncor_south,P66,0,0,0,1.51,
 16 fence samplers,30,Suncor_south_only,0.95,Suncor_south,NuStar,0,0.0598,0,0.233,
-6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,Suncor_south,1.5,0.0926,0,0.329,0.0617
-6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,Suncor_uniform,0,2.3,1.86,2.48,
-6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,P66,0,2.65,2.19,3.26,
-6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,NuStar,0,0.217,0,0.449,
+6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,Suncor_south,1.5,0.106,0,0.251,0.0705
+6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,Suncor_uniform,0,2.16,1.84,2.39,
+6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,P66,0,1.86,1.62,2.26,
+6 CCND BTEX sites,30,Suncor_south_only,0,Suncor_south,NuStar,0,0.331,0.182,0.478,
 16 fence samplers,30,Suncor_uniform_mix,0.35,Suncor_uniform,Suncor_south,0,0.0211,0,0.0678,
 16 fence samplers,30,Suncor_uniform_mix,0.35,Suncor_uniform,Suncor_uniform,0.73,0.671,0.507,0.772,0.92
 16 fence samplers,30,Suncor_uniform_mix,0.35,Suncor_uniform,P66,0.254,0.0609,0,2.07,0.24
 16 fence samplers,30,Suncor_uniform_mix,0.35,Suncor_uniform,NuStar,0.49,0.553,0.192,0.751,1.13
-6 CCND BTEX sites,30,Suncor_uniform_mix,0,Suncor_uniform,Suncor_south,0,0,0,0,
-6 CCND BTEX sites,30,Suncor_uniform_mix,0,Suncor_uniform,Suncor_uniform,0.73,1.98,1.87,2.09,2.71
-6 CCND BTEX sites,30,Suncor_uniform_mix,0,Suncor_uniform,P66,0.254,2.87,2.49,3.23,11.3
-6 CCND BTEX sites,30,Suncor_uniform_mix,0,Suncor_uniform,NuStar,0.49,0.157,0,0.316,0.322
+6 CCND BTEX sites,30,Suncor_uniform_mix,0.5,Suncor_uniform,Suncor_south,0,0,0,0.000682,
+6 CCND BTEX sites,30,Suncor_uniform_mix,0.5,Suncor_uniform,Suncor_uniform,0.73,1.86,1.76,1.96,2.54
+6 CCND BTEX sites,30,Suncor_uniform_mix,0.5,Suncor_uniform,P66,0.254,1.87,1.67,2.23,7.37
+6 CCND BTEX sites,30,Suncor_uniform_mix,0.5,Suncor_uniform,NuStar,0.49,0.335,0.225,0.484,0.684

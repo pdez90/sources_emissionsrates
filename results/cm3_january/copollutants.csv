@@ -1,15 +1,15 @@
 w,variable,hours,mean,spearman_with_cm3
-Jan (30 Dec-31 Jan),tvoc,774,0.0195,0.0402
-Feb-Mar,tvoc,1408,0.0258,-0.571
-Jan (30 Dec-31 Jan),so2,774,1.36,0.147
-Feb-Mar,so2,1408,1.16,-0.0891
-Jan (30 Dec-31 Jan),no2,774,18.1,0.081
-Feb-Mar,no2,1408,13.3,0.123
-Jan (30 Dec-31 Jan),co,774,0.231,-0.173
-Feb-Mar,co,1408,0.299,0.0503
-Jan (30 Dec-31 Jan),cm4,726,3.16,-0.0116
-Feb-Mar,cm4,1393,2.76,0.61
-Jan (30 Dec-31 Jan),cm5,770,5.35,0.00651
-Feb-Mar,cm5,1383,3.75,0.65
-Jan (30 Dec-31 Jan),refmed,774,1.39,-0.149
-Feb-Mar,refmed,1408,1.27,0.578
+Jan (30 Dec-31 Jan),tvoc,746,0.0196,0.0243
+Feb-Mar,tvoc,1405,0.0257,-0.558
+Jan (30 Dec-31 Jan),so2,770,1.37,0.101
+Feb-Mar,so2,1405,1.15,-0.0403
+Jan (30 Dec-31 Jan),no2,770,18.1,0.0619
+Feb-Mar,no2,1405,13.2,0.12
+Jan (30 Dec-31 Jan),co,770,0.231,-0.191
+Feb-Mar,co,1405,0.298,0.0579
+Jan (30 Dec-31 Jan),cm4,721,3.14,-0.0122
+Feb-Mar,cm4,1386,2.76,0.596
+Jan (30 Dec-31 Jan),cm5,765,5.37,0.00595
+Feb-Mar,cm5,1378,3.75,0.637
+Jan (30 Dec-31 Jan),refmed,770,1.4,-0.128
+Feb-Mar,refmed,1405,1.28,0.561

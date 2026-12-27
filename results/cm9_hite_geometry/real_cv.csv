@@ -1,45 +1,45 @@
 site,model,heldout_mse,skill_vs_baseline
-CM9,0 baseline,9.877,0
-CM9,a pair,9.427,0.04553
-CM9,a area,9.159,0.07272
-CM9,a units,9.258,0.06272
-CM9,a shift200,9.336,0.05477
-CM9,a shift400,9.041,0.08464
-CM9,c pair+Struct,8.449,0.1445
-CM9,c area+Struct,8.509,0.1385
-CM9,c units+Struct,8.53,0.1364
-CM9,c shift200+Struct,8.424,0.1472
-CM9,c shift400+Struct,8.417,0.1478
-CM2,0 baseline,7.238,0
-CM2,a pair,6.512,0.1003
-CM2,a area,6.107,0.1563
-CM2,a units,6.265,0.1344
-CM2,a shift200,6.409,0.1144
-CM2,a shift400,6.755,0.06668
-CM2,c pair+Struct,5.769,0.2029
-CM2,c area+Struct,5.734,0.2077
-CM2,c units+Struct,5.846,0.1923
-CM2,c shift200+Struct,6.032,0.1665
-CM2,c shift400+Struct,6.035,0.1661
-CM8,0 baseline,5.777,0
-CM8,a pair,5.374,0.06974
-CM8,a area,4.778,0.173
-CM8,a units,4.878,0.1556
-CM8,a shift200,5.353,0.07339
-CM8,a shift400,5.457,0.05536
-CM8,c pair+Struct,5.074,0.1217
-CM8,c area+Struct,4.9,0.1518
-CM8,c units+Struct,4.911,0.1499
-CM8,c shift200+Struct,5.111,0.1153
-CM8,c shift400+Struct,5.106,0.1161
-other (pooled),0 baseline,3.084,0
-other (pooled),a pair,2.922,0.05259
-other (pooled),a area,2.819,0.086
-other (pooled),a units,2.863,0.07168
-other (pooled),a shift200,2.917,0.05413
-other (pooled),a shift400,2.982,0.03307
-other (pooled),c pair+Struct,2.812,0.08808
-other (pooled),c area+Struct,2.794,0.09403
-other (pooled),c units+Struct,2.815,0.08716
-other (pooled),c shift200+Struct,2.853,0.07498
-other (pooled),c shift400+Struct,2.853,0.07496
+CM9,0 baseline,13.62,0
+CM9,a pair,13.04,0.04245
+CM9,a area,12.69,0.06842
+CM9,a units,12.76,0.06328
+CM9,a shift200,12.78,0.06168
+CM9,a shift400,12.79,0.06081
+CM9,c pair+Struct,12.01,0.1183
+CM9,c area+Struct,12.03,0.1163
+CM9,c units+Struct,12.06,0.1146
+CM9,c shift200+Struct,12.1,0.1111
+CM9,c shift400+Struct,12.08,0.1132
+CM2,0 baseline,12.35,0
+CM2,a pair,11.81,0.0431
+CM2,a area,11.13,0.09849
+CM2,a units,11.37,0.07891
+CM2,a shift200,11.19,0.09371
+CM2,a shift400,10.99,0.1094
+CM2,c pair+Struct,10.28,0.167
+CM2,c area+Struct,10.21,0.1727
+CM2,c units+Struct,10.34,0.1624
+CM2,c shift200+Struct,10.47,0.1521
+CM2,c shift400+Struct,10.42,0.1556
+CM8,0 baseline,7.408,0
+CM8,a pair,6.864,0.07337
+CM8,a area,6.39,0.1374
+CM8,a units,6.557,0.1148
+CM8,a shift200,6.547,0.1162
+CM8,a shift400,6.813,0.0803
+CM8,c pair+Struct,6.499,0.1226
+CM8,c area+Struct,6.45,0.1292
+CM8,c units+Struct,6.496,0.123
+CM8,c shift200+Struct,6.521,0.1197
+CM8,c shift400+Struct,6.562,0.1142
+other (pooled),0 baseline,4.121,0
+other (pooled),a pair,3.963,0.03818
+other (pooled),a area,3.836,0.06915
+other (pooled),a units,3.897,0.05432
+other (pooled),a shift200,3.868,0.06118
+other (pooled),a shift400,3.881,0.05815
+other (pooled),c pair+Struct,3.755,0.08882
+other (pooled),c area+Struct,3.743,0.09153
+other (pooled),c units+Struct,3.766,0.08606
+other (pooled),c shift200+Struct,3.781,0.0823
+other (pooled),c shift400+Struct,3.782,0.08225

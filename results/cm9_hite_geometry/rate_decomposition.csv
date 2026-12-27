@@ -1,5 +1,5 @@
 fit,t_per_yr
-"step 122 model (a): site intercepts, y = max(enh, 0)",9.94
-"no site intercepts, y = max(enh, 0)",12.37
-"site intercepts, y = enh (negatives kept)",9.94
-"no site intercepts, without CM9",11.29
+"step 122 model (a): site intercepts, y = max(enh, 0)",9.748
+"no site intercepts, y = max(enh, 0)",12.09
+"site intercepts, y = enh (negatives kept)",9.739
+"no site intercepts, without CM9",10.58

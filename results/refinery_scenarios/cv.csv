@@ -1,9 +1,9 @@
 scenario,cv_R2,cv_cor,cv_pred_over_obs,cv_rmse_ppb
-A_Suncor_only,0.1198,0.3515,0.9082,1.704
-B_P66_tanks_only,-0.1349,-0.0497,0.08075,1.935
-C_P66_rack_fugitives_only,-0.1319,-0.02955,0.09771,1.933
-D_Suncor_P66,0.1198,0.3514,0.9086,1.704
-E_Hite_Suncor_P66,0.1823,0.4318,0.9946,1.643
-A_Suncor_only_suncor_centroid20m,-0.007085,0.2314,0.4173,1.823
-D_Suncor_P66_suncor_centroid20m,-0.002338,0.2215,0.4865,1.819
-E_Hite_Suncor_P66_suncor_centroid20m,0.1001,0.3568,0.6361,1.723
+A_Suncor_only,0.0936,0.312,0.8622,2.287
+B_P66_tanks_only,-0.1002,-0.04761,0.03797,2.519
+C_P66_rack_fugitives_only,-0.09961,-0.03536,0.0414,2.519
+D_Suncor_P66,0.0936,0.312,0.8622,2.287
+E_Hite_Suncor_P66,0.1021,0.3229,0.9073,2.276
+A_Suncor_only_suncor_centroid20m,-0.07153,0.07806,0.1807,2.486
+D_Suncor_P66_suncor_centroid20m,-0.06954,0.0648,0.2248,2.484
+E_Hite_Suncor_P66_suncor_centroid20m,-0.05655,0.08581,0.2583,2.469
