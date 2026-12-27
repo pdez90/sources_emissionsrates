@@ -36,7 +36,7 @@ ctl_enh <- function(M, ctl) {
 }
 gam_q <- function(M, FP, target = "Hite", gain = CCND_GAIN) {
   q <- c()
-  for (j in seq_along(S)) { s <- S[j]; m <- base & is.finite(M[, j]); if (!is.null(A$site_mask[[s]])) m <- m & A$site_mask[[s]]
+  for (j in seq_along(S)) { s <- S[j]; m <- base & hour_end(A$t) & is.finite(M[, j]); if (!is.null(A$site_mask[[s]])) m <- m & A$site_mask[[s]]   # hour-end rows (R/hourly.R)
     g <- site_gain(s, A$t, "instrument")
     F <- FP[[s]]; d <- data.table(h = hrly[m], o = M[m, j]/g[m]); for (k in names(F)) d[[k]] <- F[[k]][m]
     d <- d[, lapply(.SD, mean, na.rm = TRUE), by = h]; d <- d[complete.cases(d)]

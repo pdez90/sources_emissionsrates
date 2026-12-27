@@ -38,3 +38,17 @@ hourly_frame <- function(P, N, b5, tt, sites, birch, QH, QS, QA, min_ws = 0.8) {
 # clock-hour means of the native CCND H2S (true 1-h means), hour-beginning label hb (seconds), n = valid native values; for step 131
 hourly_native <- function(N, sites, t0, t1) { k <- N$t > t0 & N$t <= t1; hb <- floor((as.numeric(N$t[k]) - 1)/3600)*3600
   rbindlist(lapply(sites, function(s) data.table(hb, x = N$h2s[k, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE)), by = hb][, site := s])) }
+# published CCND species (H2S or a gas) as hourly values: the value stamped at the end of each clock hour, which is the mean of the native
+# values in that hour (R/ccnd_native.R; for benzene and the other VOCs, which have no native file, the published series is as smooth as the
+# native-checked gases, so it is taken to be the same trailing 1-h mean). hb = hour beginning (seconds); kept if the stamp has a value.
+hourly_published <- function(t, M, sites = colnames(M)) { k <- which(as.numeric(t) %% 3600 == 0); hb <- as.numeric(t[k]) - 3600
+  rbindlist(lapply(sites, function(s) data.table(hb, x = M[k, s], site = s)[is.finite(x)])) }
+# H2S hourly values for any period: native clock-hour means where the native file has the hour (n = valid native values), else the
+# published hour-end value (n = NA: completeness not known); the steps apply their own n rule to native hours only
+hourly_h2s <- function(P, N, sites, t0, t1) {
+  a <- hourly_native(N, sites, t0, t1)[, src := "native"]
+  k <- P$t > t0 & P$t <= t1; b <- hourly_published(P$t[k], P$h2s[k, , drop = FALSE], sites)[, `:=`(n = NA_integer_, src = "published hour-end")]
+  rbind(a, b[!paste(site, hb) %in% paste(a$site, a$hb)], fill = TRUE)[, .(hb, site, n, x, src)] }
+# TRUE at the stamps that end a clock hour: there a published CCND value (and regional_wind(smooth = 12), and footprints computed from it) is
+# the mean over that clock hour. Hourly model fits pair the hour-end observation with the hour-end footprint instead of averaging 12 stamps.
+hour_end <- function(t) as.numeric(t) %% 3600 == 0

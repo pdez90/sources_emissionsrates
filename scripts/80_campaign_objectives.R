@@ -56,7 +56,8 @@ attr_top <- function(idx) { ctl <- isctl[idx, , drop = FALSE] & base[idx]; e <- 
   if (all(is.na(x))) NA_character_ else names(which.max(x)) }
 TOP_FULL <- attr_top(seq_len(n)); cat("full-record attribution:", TOP_FULL, "\n")
 # hourly site concentrations (obs/gain), downwind flag, top-5%, episodes
-Hh <- sapply(S, function(s) { x <- M[, s]/G[, s]; v <- tapply(x, hrow, mean, na.rm = TRUE); v[!is.finite(v)] <- NA; as.numeric(v) })
+# hourly value = the published value at the hour-end stamp, already the clock-hour mean (R/hourly.R; averaging the 5-min values again was a two-hour smoothing)
+ke <- match((hu + 1)*3600, as.numeric(A$t)); Hh <- sapply(S, function(s) as.numeric((M[, s]/G[, s])[ke]))
 Hdw <- sapply(S, function(s) as.numeric(tapply(XQ$V[, s], hrow, any)))
 q_full <- quantile(Hh, c(.5, .9, .99), na.rm = TRUE); top5 <- !is.na(Hh) & Hh >= quantile(Hh, .95, na.rm = TRUE)
 ep_dur <- function(hrs) { d <- c(); for (j in seq_along(S)) { x <- Hh[hrs, j]; a <- !is.na(x) & x > 5; con <- c(FALSE, diff(hrs) == 1); r <- cumsum(a & !(con & c(FALSE, head(a, -1))))

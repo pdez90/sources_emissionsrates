@@ -30,9 +30,10 @@ HL <- rbindlist(lapply(names(RES), function(a) { r <- RES[[a]]; E <- fread(file.
     cm8_episodes_gt10_9of12_night_start = EP[site == "CM8" & hourly_rule == "at least 9 of 12" & threshold == 10]$share_night_start,
     cm8_episodes_gt10_9of12_hours_stagnation = EP[site == "CM8" & hourly_rule == "at least 9 of 12" & threshold == 10]$share_hours_stagnation) }))
 fwrite(HL, file.path(OUT, "headline_by_resolution.csv")); options(width = 250); print(HL)
-# hours above the OEHHA acute REL at each T101 site, 2025: nine-of-twelve (step 131's rule) and any valid value, from the gain-free T101 panel
+# hours above the OEHHA acute REL at each T101 site, 2025: nine-of-twelve (step 131's rule) and any valid value, from clock-hour means of the native
+# 5-min series (R/hourly.R; the published panel values are already trailing 1-h means, code audit 27 Dec 2026)
 REL <- fread(file.path(REPO, "data", "reference", "health_benchmarks.csv"))[pollutant == "H2S" & benchmark_name == "OEHHA acute REL"]$value_ppb[1]
-P0 <- apply_conc_exclusions(load_panel()); y25 <- P0$t > as.POSIXct("2025-01-01", tz = TZ_MST) & P0$t <= as.POSIXct("2026-01-01", tz = TZ_MST)
+P0 <- apply_conc_exclusions(load_native()); y25 <- P0$t > as.POSIXct("2025-01-01", tz = TZ_MST) & P0$t <= as.POSIXct("2026-01-01", tz = TZ_MST)
 HR <- rbindlist(lapply(c(5L, 10L, 20L, 60L), function(a) { H <- h2s_sensitivity(P0$h2s, P0$t, agg = a, excl = FALSE); hb <- floor((as.numeric(P0$t) - 1)/3600)
   rbindlist(lapply(T101_2025, function(s) { k <- y25 & site_instrument(s, P0$t - 1) == "T101"; d <- data.table(hb = hb[k], x = H[k, s])[, .(n = sum(is.finite(x)), m = mean(x, na.rm = TRUE)), by = hb]
     data.table(resolution_min = a, site = s, rel_ppb = REL, hours_9of12 = d[n >= 9, sum(m > REL)], hours_anyvalid = d[n >= 1, sum(m > REL)], valid_hours_9of12 = d[n >= 9, .N], valid_hours_anyvalid = d[n >= 1, .N]) })) }))

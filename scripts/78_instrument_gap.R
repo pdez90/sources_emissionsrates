@@ -51,7 +51,8 @@ ratio_q <- function(F, E, sites, b = F$base, gain = NULL, FP = F$FP) { r <- rati
   list(Q = if (length(r$q)) median(r$q) else NA_real_, q = r$q, daily = r$daily) }
 gam_q <- function(F, M, sites, FP = F$FP, days = NULL) {
   q <- c()
-  for (s in sites) { m <- F$base & is.finite(M[, s]); if (!is.null(F$site_mask[[s]])) m <- m & F$site_mask[[s]]
+  for (s in sites) { m <- F$base & hour_end(F$t) & is.finite(M[, s]);   # hour-end rows (R/hourly.R)
+    if (!is.null(F$site_mask[[s]])) m <- m & F$site_mask[[s]]
     g <- site_gain(s, F$t, "instrument"); Fp <- FP[[s]]; dd <- data.table(h = F$hrly[m], dy = F$day[m], o = M[m, s]/g[m]); for (k in names(Fp)) dd[[k]] <- Fp[[k]][m]
     dd <- dd[, lapply(.SD, mean, na.rm = TRUE), by = .(h, dy)]; dd <- dd[complete.cases(dd)]
     if (!is.null(days)) { w <- table(days)[as.character(dd$dy)]; w[is.na(w)] <- 0; dd[, wt := as.numeric(w)]; dd <- dd[wt > 0] } else dd[, wt := 1]

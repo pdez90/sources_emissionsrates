@@ -29,7 +29,10 @@ REF <- c("CM1", "CM2", "CM4", "CM5", "CM7")
 B <- data.table(h = hb, cm3 = P$h2s[k, "CM3"], cm4 = P$h2s[k, "CM4"], cm5 = P$h2s[k, "CM5"], refmed = apply(P$h2s[k, REF], 1, median, na.rm = TRUE),
   u3 = P$u[k, "CM3"], v3 = P$v[k, "CM3"], tvoc = P$tvoc[k, "CM3"], so2 = P$so2[k, "CM3"], no2 = P$no2[k, "CM3"], co = P$co[k, "CM3"])
 WR <- regional_wind(P, tt, smooth = 1); B[, `:=`(ur = WR$U, vr = WR$V)]
-H <- B[, lapply(.SD, mean, na.rm = TRUE), by = h]; for (j in names(H)) set(H, which(is.nan(H[[j]])), j, NA)
+# CCND gases: the hour-end published value (a clock-hour mean; R/hourly.R, code audit 27 Dec 2026); winds: means of their 5-min values
+GC <- c("cm3", "cm4", "cm5", "refmed", "tvoc", "so2", "no2", "co")
+H <- B[, lapply(.SD, mean, na.rm = TRUE), by = h]; H <- merge(H[, !GC, with = FALSE], B[hour_end(tt), c("h", GC), with = FALSE], by = "h", all.x = TRUE)
+for (j in names(H)) set(H, which(is.nan(H[[j]])), j, NA)
 H[, t := as.POSIXct(h, tz = TZ_MST)][, w := win(t)][, hr := as.integer(format(t - 1800, "%H", tz = TZ_MST))][, excess := cm3 - refmed]
 H <- H[!is.na(w) & is.finite(cm3)]
 # (1) wind

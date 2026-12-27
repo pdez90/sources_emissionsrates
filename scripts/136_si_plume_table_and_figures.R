@@ -148,7 +148,8 @@ cat("Spearman correlation between approaches (Hite plumes):\n"); print(round(cor
 # ---------------- figures ----------------
 COL <- c(Hite = "#b2182b", "refinery (Suncor)" = "#2166ac", ambiguous = "#8c6bb1", other = "#f1a340", stagnation = "#969696", "no wind data" = "#d9d9d9"); T[, attribution := factor(attribution, names(COL))]
 hb <- floor((as.numeric(tt) - 1)/3600)*3600; PX <- apply_conc_exclusions(P)$h2s[ip, SITE_LIST]/G
-H <- rbindlist(lapply(SITE_LIST, function(s) data.table(site = s, hb, x = PX[, s], U = W$U, V = W$V)[, .(n = sum(is.finite(x)), h2s = mean(x, na.rm = TRUE), U = mean(U, na.rm = TRUE), V = mean(V, na.rm = TRUE)), by = .(site, hb)]))
+# hourly values: the hour-end published value and regional wind (clock-hour means; R/hourly.R, code audit 27 Dec 2026)
+H <- rbindlist(lapply(SITE_LIST, function(s) data.table(site = s, hb, x = PX[, s], U = W$U, V = W$V)[hour_end(tt), .(site, hb, n = 12L, h2s = x, U, V)]))
 H[n < 9, h2s := NA][, `:=`(date = .POSIXct(hb - 7*3600, tz = "GMT"), ws = sqrt(U^2 + V^2), wd = wind_from(U, V), site = factor(site, SITE_LIST))]; H[!is.finite(h2s), h2s := NA]
 g0 <- function(x) .POSIXct(as.numeric(x) - 7*3600, tz = "GMT")
 SG <- merge(SR[, .(ev, site)], T[, .(ev, t0, t1, attribution)], by = "ev")[, site := factor(site, SITE_LIST)][order(-as.integer(attribution))]   # attributed plumes drawn on top

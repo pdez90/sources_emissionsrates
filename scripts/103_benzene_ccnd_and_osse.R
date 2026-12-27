@@ -42,9 +42,11 @@ fps <- function(recs, U, V) setNames(lapply(recs, function(r) setNames(lapply(SN
 cat("model-wind footprints ...\n")
 FPM <- parallel::mclapply(unique(c(BZS, H2SS, FL$sampler)), function(r) fps(r, U, V)[[1]], mc.cores = CORES); names(FPM) <- unique(c(BZS, H2SS, FL$sampler))
 cat(sprintf("footprints done %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))
+# hourly rows = hour-end stamps (R/hourly.R hour_end(): the published value and the footprint of the trailing-hour wind there are clock-hour
+# means; averaging the 12 stamps again was a two-hour smoothing; code audit 27 Dec 2026)
 GS <- 1/TPY_PER_GS; hid <- as.integer(floor((as.numeric(tt) - 1)/3600))
-hourly <- function(s, obs, FP) { m <- TR & is.finite(obs) & is.finite(FP[[1]]); d <- data.table(h = hid[m], day = day[m], o = obs[m], U = U[m], V = V[m]); for (k in SN) d[[k]] <- FP[[k]][m]*PPB_BZ
-  d <- d[, c(list(n = .N, day = day[1]), lapply(.SD, mean)), by = h, .SDcols = c("o", "U", "V", SN)][n >= 6]; d[, wf := wind_from(U, V)]
+hourly <- function(s, obs, FP) { m <- TR & hour_end(tt) & is.finite(obs) & is.finite(FP[[1]]); d <- data.table(h = hid[m], day = day[m], o = obs[m], U = U[m], V = V[m]); for (k in SN) d[[k]] <- FP[[k]][m]*PPB_BZ
+  d <- d[, c(list(n = .N, day = day[1]), lapply(.SD, mean)), by = h, .SDcols = c("o", "U", "V", SN)][n >= 1]; d[, wf := wind_from(U, V)]
   sec <- Reduce(`|`, lapply(CEN, function(cc) abs(angdiff(d$wf, bearing(ALL_SITES[[s]], cc)[["bearing"]])) <= 30)); d[, `:=`(site = s, sector = sec)][] }
 # ---- Part 1: real CCND benzene ----
 HR <- rbindlist(lapply(BZS, function(s) hourly(s, ENH[, s], FPM[[s]])))

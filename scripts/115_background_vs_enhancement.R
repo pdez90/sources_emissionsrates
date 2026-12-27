@@ -26,11 +26,15 @@ P0 <- load_panel(); P <- apply_conc_exclusions(P0); k <- P$t > as.POSIXct("2025-
 tt <- P$t[k]; M <- P$h2s[k, SITE_LIST, drop = FALSE]; M <- cbind(M, CM3_with_Jan = P0$h2s[k, "CM3"])   # sensitivity: CM3 January included
 M[tt < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA   # CM8 Q1 2025 masked, as in every estimate and step 68
 b5 <- birch_five_min(birch_load_1min()); M <- cbind(M, BIRCH = series_at(b5$t, b5$h2s, tt))
-E <- pmax(enhancement(M), 0)
+# hourly values (code audit, 27 Dec 2026; R/hourly.R): CCND = mean of the native 5-min values in the clock hour (the published 5-min values
+# are already trailing 1-h means), enhancement = that minus the clock-hour mean of the 5-min background, floored at 0; Birch St = its 5-min means
+N0 <- load_native(); N <- apply_conc_exclusions(N0); iN <- match(as.numeric(tt), as.numeric(N$t))
+X <- cbind(N$h2s[iN, SITE_LIST, drop = FALSE], CM3_with_Jan = N0$h2s[iN, "CM3"]); X[tt < as.POSIXct("2025-04-01", tz = TZ_MST), "CM8"] <- NA; X <- cbind(X, BIRCH = M[, "BIRCH"])
+B <- M - enhancement(M)
 hb <- bin_end(tt, 3600); rows <- list()
 for (s in colnames(M)) {
   g <- if (s %in% c(ORIG, "CM3_with_Jan")) CCND_GAIN else 1
-  d <- data.table(h = hb, x = M[, s], e = E[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE), e = mean(e, na.rm = TRUE)), by = h][n >= 9]
+  d <- data.table(h = hb, x = X[, s], b = B[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE), b = mean(b, na.rm = TRUE)), by = h][n >= 9][, e := pmax(x - b, 0)]
   for (v in c("raw", "gain", "deming", "deming_illustrative")) {
     dm <- (v == "deming" && s == "CM4") || (v == "deming_illustrative" && s %in% c(ORIG, "CM3_with_Jan"))
     lev <- switch(v, raw = d$x, gain = d$x/g, if (dm) (d$x - DI)/DS else d$x/g)

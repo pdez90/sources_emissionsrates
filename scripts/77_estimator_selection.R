@@ -56,7 +56,7 @@ MAIN <- c("q10_6h", "q50_24h", "crosswind", "upwind", "gam")
 enh_list <- function(M) { E <- list(q10_6h = roll_enh(M, 0.10, 6), q50_24h = roll_enh(M, 0.50, 24)); for (k in names(CTL)) E[[k]] <- ctl_enh(M, CTL[[k]]); E }
 gam_fit <- function(M, FP, target = "Hite", days = NULL) {
   q <- c()
-  for (j in seq_along(S)) { s <- S[j]; m <- base & is.finite(M[, j]); if (!is.null(A$site_mask[[s]])) m <- m & A$site_mask[[s]]
+  for (j in seq_along(S)) { s <- S[j]; m <- base & hour_end(A$t) & is.finite(M[, j]); if (!is.null(A$site_mask[[s]])) m <- m & A$site_mask[[s]]   # hour-end rows (R/hourly.R)
     g <- site_gain(s, A$t, "instrument"); F <- FP[[s]]; d <- data.table(h = hrly[m], dd = A$day[m], o = M[m, j]/g[m]); for (k in names(F)) d[[k]] <- F[[k]][m]
     d <- d[, lapply(.SD, mean, na.rm = TRUE), by = .(h, dd)]; d <- d[complete.cases(d)]
     if (!is.null(days)) { w <- table(days)[as.character(d$dd)]; w[is.na(w)] <- 0; d[, wt := as.numeric(w)]; d <- d[wt > 0] } else d[, wt := 1]

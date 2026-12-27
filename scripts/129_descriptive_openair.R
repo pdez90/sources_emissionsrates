@@ -43,8 +43,9 @@ P <- apply_conc_exclusions(load_panel()); W <- regional_wind(P, P$t)
 hb <- floor((as.numeric(P$t) - 1)/3600)*3600                       # hour beginning (5-min stamps are interval ends)
 H <- rbindlist(lapply(SITE_LIST, function(s) {
   d <- data.table(hb, x = P$h2s[, s], u = P$u[, s], v = P$v[, s], U = W$U, V = W$V)
-  d <- d[, .(n = sum(is.finite(x)), h2s = mean(x, na.rm = TRUE), su = mean(u, na.rm = TRUE), sv = mean(v, na.rm = TRUE), nw = sum(is.finite(u)),
-             U = mean(U, na.rm = TRUE), V = mean(V, na.rm = TRUE)), by = hb]
+  # H2S and regional wind: the hour-end value (clock-hour mean; R/hourly.R, code audit 27 Dec 2026); site wind: mean of its 5-min values
+  d <- d[, .(n = if (is.finite(x[.N])) 12L else 0L, h2s = x[.N], su = mean(u, na.rm = TRUE), sv = mean(v, na.rm = TRUE), nw = sum(is.finite(u)),
+             U = U[.N], V = V[.N]), by = hb]
   d[n < 9, h2s := NA][nw < 9, `:=`(su = NA, sv = NA)]
   for (k in c("h2s", "su", "sv", "U", "V")) set(d, which(is.nan(d[[k]])), k, NA)
   h <- site_hist(s); j <- findInterval(d$hb + 1, as.numeric(h$from_t)); j[j == 0] <- NA

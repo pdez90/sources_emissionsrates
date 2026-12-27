@@ -57,7 +57,9 @@ LAD <- rbindlist(LAD); print(LAD[, .(step, transport, asphalt_in_screen, samplin
 
 # ---- harmonised hourly data ---------------------------------------------------------------------------------------
 hk <- he; H <- sort(unique(hk)); ih <- match(hk, H); nH <- length(H)
-hmean <- function(x) { s <- rowsum(ifelse(is.finite(x), x, 0), ih, reorder = TRUE); n <- rowsum(as.numeric(is.finite(x)), ih, reorder = TRUE); o <- s/n; o[n < 6] <- NA; as.numeric(o) }
+# hourly values = hour-end stamps (R/hourly.R hour_end(): the published value and the footprint of the trailing-hour wind there are clock-hour
+# means; averaging the 12 stamps again was a two-hour smoothing; code audit 27 Dec 2026)
+hmean <- function(x) { o <- rep(NA_real_, nH); o[ih[at_end]] <- x[at_end]; o }
 Eh <- sapply(sA, function(s) hmean(enhancement(A$real[, s, drop = FALSE])[, 1]))                                  # hourly means of the 5-min q10_6h enhancement
 Uh <- hmean(A$U); Vh <- hmean(A$V); th <- as.POSIXct(H, origin = "1970-01-01", tz = TZ_MST); hrh <- mst_hour(th); dh <- day_of(th - 1)
 sph <- sqrt(Uh^2 + Vh^2); trh <- !is.na(sph) & sph >= TRANSPORT_MIN_WS; mh <- list(CM8 = th > as.POSIXct("2025-04-01 00:30:00", tz = TZ_MST))

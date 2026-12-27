@@ -80,9 +80,10 @@ ep_analyse <- function(F, x) {
   ok <- is.finite(e); thr_n <- if (is.null(F$thr_n)) max(0.5, quantile(e[F$up & ok], 0.95, names = FALSE)) else F$thr_n
   Dn <- F$D & ok; Sn <- F$S & ok
   sn <- stats_of(e, F$pt, Sn, Dn, thr_n, F$day, seq_along(e), 2*F$per_hour)    # day-level: days with >= 2 h downwind
-  # hourly: means of native enhancement and footprints over clock hours with >= 75% valid values
+  # hourly: means of native enhancement over clock hours with >= 75% valid values; footprints and wind at the hour-end stamp, where the
+  # trailing-hour wind is the clock-hour mean (R/hourly.R; averaging them again was a two-hour smoothing; code audit 27 Dec 2026)
   h <- data.table(hid = F$hid, e = e, pt = F$pt, oth = F$oth, sp = F$sp, up = F$up, day = F$day, hr = F$hr, u = F$u, v = F$v)
-  H <- h[, .(nv = sum(is.finite(e)), e = mean(e, na.rm = TRUE), pt = mean(pt), oth = mean(oth), sp = mean(sp), u = mean(u), v = mean(v),
+  H <- h[, .(nv = sum(is.finite(e)), e = mean(e, na.rm = TRUE), pt = pt[.N], oth = oth[.N], sp = sp[.N], u = u[.N], v = v[.N],
              up = mean(up) >= 0.75, day = day[.N], hr = hr[.N]), by = hid]
   H <- H[nv >= 0.75*F$per_hour]
   Dh <- is.finite(H$sp) & H$sp >= TRANSPORT_MIN_WS & is.finite(H$pt) & H$pt > 0.05 & is.finite(H$oth) & H$oth < 0.3*H$pt

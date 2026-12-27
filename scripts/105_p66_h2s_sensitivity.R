@@ -25,10 +25,12 @@ CEN <- list(Suncor = c(mean(SUN$lat), mean(SUN$lon)), P66 = c(weighted.mean(PT$l
 FPS <- parallel::mclapply(S, function(s) { f <- footprint(s, U, V, hr, HITE_SPLIT); a <- footprint(s, U, V, hr, ASPHALT_SPLIT)
   list(Hite = f, Asphalt = a, Suncor = fp_table(SITES[[s]], U, V, hr, SUN), Suncor_c20 = fp_table(SITES[[s]], U, V, hr, SUNC20),
        P66_tanks = fp_table(SITES[[s]], U, V, hr, PT), P66_rack = fp_table(SITES[[s]], U, V, hr, PR)) }, mc.cores = 8); names(FPS) <- S
+# hourly rows = hour-end stamps (R/hourly.R hour_end(): the published value and the footprint of the trailing-hour wind there are clock-hour
+# means; averaging the 12 stamps again was a two-hour smoothing; code audit 27 Dec 2026)
 hid <- as.integer(floor((as.numeric(t2) - 1)/3600))
-H <- rbindlist(lapply(S, function(s) { o <- enh[, s]/site_gain(s, t2); m <- mask & is.finite(o) & is.finite(FPS[[s]]$Hite); if (s == "CM8") m <- m & cm8
+H <- rbindlist(lapply(S, function(s) { o <- enh[, s]/site_gain(s, t2); m <- mask & hour_end(t2) & is.finite(o) & is.finite(FPS[[s]]$Hite); if (s == "CM8") m <- m & cm8
   d <- data.table(site = s, h = hid[m], day = day[m], o = o[m], U = U[m], V = V[m]); for (k in names(FPS[[s]])) d[[k]] <- FPS[[s]][[k]][m]
-  d[, c(list(n = .N, day = day[1]), lapply(.SD, mean)), by = .(site, h), .SDcols = c("o", "U", "V", names(FPS[[s]]))][n >= 6] }))
+  d[, c(list(n = .N, day = day[1]), lapply(.SD, mean)), by = .(site, h), .SDcols = c("o", "U", "V", names(FPS[[s]]))][n >= 1] }))
 H[, wf := wind_from(U, V)]
 BR <- rbindlist(lapply(S, function(s) data.table(site = s, b_suncor = bearing(SITES[[s]], CEN$Suncor)[["bearing"]], b_p66 = bearing(SITES[[s]], CEN$P66)[["bearing"]],
   d_suncor_m = bearing(SITES[[s]], CEN$Suncor)[["dist"]], d_p66_m = bearing(SITES[[s]], CEN$P66)[["dist"]], b_hite = bearing(SITES[[s]], SOURCES$HiteMain[1:2])[["bearing"]])))
