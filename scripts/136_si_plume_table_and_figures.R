@@ -94,7 +94,8 @@ rate1 <- function(e, a, b, f) {
   for (s in SITE_LIST) { F <- FP[[s]]; pr <- F[[tg]][i]; oth <- Reduce(`+`, F[setdiff(names(F), tg)])[i]; o <- Eg[i, s]; ok <- is.finite(o) & is.finite(pr) & ws[i] >= TRANSPORT_MIN_WS
     if (any(ok)) X[[s]] <- cbind(o = o[ok], Hite = F$Hite[i][ok], Suncor = F$Suncor[i][ok], Asphalt = F$Asphalt[i][ok])
     if (s %in% ESTS) { if (any(ok & pr > 0.05)) dw <- TRUE; m <- ok & pr > 0.05 & oth < 0.3*pr; so <- so + sum(o[m]); sp <- sp + sum(pr[m]); n <- n + sum(m)
-      z <- data.table(h = htt[i], o = o)[is.finite(o), .(o = mean(o)), by = h]; j <- match(paste(s, z$h), ka); p <- AW[[tg]][j]; p2 <- AW[[setdiff(c("Hite", "Suncor"), tg)]][j]
+      hz <- unique(htt[i]); z <- data.table(h = hz, o = Eg[match(hz*3600, as.numeric(tt)), s])[is.finite(o)];   # hour-end value of each hour the event touches = clock-hour mean (R/hourly.R)
+      j <- match(paste(s, z$h), ka); p <- AW[[tg]][j]; p2 <- AW[[setdiff(c("Hite", "Suncor"), tg)]][j]
       if (any(is.finite(p))) fpany <- TRUE; ma <- is.finite(p) & p > 0.05 & p2 < 0.3*p; ha <- ha + sum(z$o[ma]); pa <- pa + sum(p[ma]); na <- na + sum(ma) } }
   w0 <- if (!any(is.finite(ws[i]))) "no_wind" else if (!any(ws[i] >= TRANSPORT_MIN_WS, na.rm = TRUE)) "wind_below_0.8" else NULL
   out$zeros_retained <- if (n >= 3) so/sp*kgh else NA_real_; out$zeros_retained_status <- if (n >= 3) "ok" else if (!is.null(w0)) w0 else if (!dw) "no_site_downwind" else "other_source_overlaps"
