@@ -22,7 +22,11 @@ cat(sprintf("AERMOD on the 5-min grid: %.1f%% of Hite steps finite\n", 100*mean(
 
 # ---- hourly harmonisation (as step 86) --------------------------------------------------------------------------------
 H <- sort(unique(he)); ih <- match(he, H)
-hmean <- function(x) { s <- rowsum(ifelse(is.finite(x), x, 0), ih, reorder = TRUE); n <- rowsum(as.numeric(is.finite(x)), ih, reorder = TRUE); o <- s/n; o[n < 6] <- NA; as.numeric(o) }
+# hourly values = hour-end stamps, as step 86 (R/hourly.R hour_end()): the published value and the synthetic published value are
+# trailing-hour means, so the hour-end stamp is the clock-hour mean; averaging the 12 stamps again was a two-hour smoothing
+# (code audit 27-28 Dec 2026; rule committed before the rerun)
+nH <- length(H); at_end <- (as.numeric(A$t) %% 3600) == 0
+hmean <- function(x) { o <- rep(NA_real_, nH); o[ih[at_end]] <- x[at_end]; o }
 Uh <- hmean(A$U); Vh <- hmean(A$V); th <- as.POSIXct(H, origin = "1970-01-01", tz = TZ_MST); dh <- day_of(th - 1)
 sph <- sqrt(Uh^2 + Vh^2); trh <- !is.na(sph) & sph >= TRANSPORT_MIN_WS; mh <- list(CM8 = th > as.POSIXct("2025-04-01 00:30:00", tz = TZ_MST))
 fp_h <- function(FP) lapply(FP, function(f) lapply(f, hmean))
