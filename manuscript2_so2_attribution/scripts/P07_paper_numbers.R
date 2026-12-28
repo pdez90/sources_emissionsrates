@@ -90,7 +90,8 @@ add("3.2","per-source RMSE across nine configurations (t/yr)",ni(NI_trim,"rmse")
 add("3.2","posterior coverage across nine configurations",ni(NI_trim,"cov95",pu,0),ni(NI_mad1,"cov95",pu,0),"results/P/P08/P08_nine_configs_<rule>.csv")
 cv <- function(m,e) P3d[case==fifelse(grepl("low-rank",m),"low-rank","block 1 d")&method==m&el==e]$cov95[1]
 add("3.2","total covered by Gaussian posterior",pu(cv("Gaussian posterior (transport variance)","TOTAL")),NA,"results/P/P03/P03d_coverage_v2.csv")
-add("3.2","total covered by ensemble","not rerun",NA,"results/N/N04c_coverage.csv (old)","74% is the N04c structural-ensemble equal-weight mixture (old engine, old positions), not rerun; the low-rank ensemble covers the total in 2.9% (P03d)")
+S9 <- fread("results/P/P09/P09_structural_coverage_1000.csv"); s9 <- S9[grepl("equal-weight",method)&el=="TOTAL"]
+add("3.2","total covered by structural ensemble (equal-weight mixture)",pu(s9$cov95),NA,"results/P/P09/P09_structural_coverage_1000.csv",sprintf("total bias %s, 95%% interval width %.0f t/yr; the low-rank ensemble covers the total in 2.9%% (P03d)",pc(s9$rel_bias),s9$width95))
 add("3.2","total covered by 1-day bootstrap",pu(cv("(a) block bootstrap 1 d","TOTAL")),NA,"results/P/P03/P03d_coverage_v2.csv")
 add("3.2","SRU3 covered by bootstrap",pu(cv("(a) block bootstrap 1 d","SRU3")),NA,"results/P/P03/P03d_coverage_v2.csv")
 P6 <- list(trim=rf("results/P/P06/P06_trim_2.286.csv"),mad1=rf("results/P/P06/P06_mad1_2.286.csv"))

@@ -49,7 +49,7 @@ row,section,quantity,value_trimmed_sd,value_single_mad,source_file,note
 48,3.2,per-source RMSE across nine configurations (t/yr),1.1 to 87.3,1.6 to 85.3,results/P/P08/P08_nine_configs_<rule>.csv,""
 49,3.2,posterior coverage across nine configurations,0% to 34%,0% to 14%,results/P/P08/P08_nine_configs_<rule>.csv,""
 50,3.2,total covered by Gaussian posterior,11%,,results/P/P03/P03d_coverage_v2.csv,""
-51,3.2,total covered by ensemble,not rerun,,results/N/N04c_coverage.csv (old),"74% is the N04c structural-ensemble equal-weight mixture (old engine, old positions), not rerun; the low-rank ensemble covers the total in 2.9% (P03d)"
+51,3.2,total covered by structural ensemble (equal-weight mixture),76%,,results/P/P09/P09_structural_coverage_1000.csv,"total bias -51%, 95% interval width 154 t/yr; the low-rank ensemble covers the total in 2.9% (P03d)"
 52,3.2,total covered by 1-day bootstrap,72%,,results/P/P03/P03d_coverage_v2.csv,""
 53,3.2,SRU3 covered by bootstrap,28%,,results/P/P03/P03d_coverage_v2.csv,""
 54,3.2,"SRU3 omitted: C005 (Plant 2 flare) bias, wind-averaged W (t/yr; truth 4)",+72,+69,results/P/P06/P06_<rule>_2.286.csv,reference S1: -5 t/yr
