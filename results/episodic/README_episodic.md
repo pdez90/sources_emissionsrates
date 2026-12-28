@@ -58,7 +58,7 @@
 | Birch 1-min, CV of q | **1.56** | 0.58 (0.51–0.65) | 0.97 (0.76–1.62) | 0.93 (0.82–1.08) | 1.55 (1.31–1.82) |
 | Birch 1-min, p99/mean | **7.9** | 2.7 (2.3–3.1) | 4.8 (3.6–8.1) | 4.0 (3.3–4.9) | 7.2 (5.5–10.1) |
 
-The full table, including both families, is in episodic_stats_vs_null.csv. The figure is ../paper_figs/episodic_test.png and its data ../paper_figs/episodic_test.csv.
+The full table, including both families, is in episodic_stats_vs_null.csv. The plotted values are in ../paper_figs/episodic_test.csv.
 
 **Combined test** (p-value; the smallest possible with 200 replicates is 0.005)
 

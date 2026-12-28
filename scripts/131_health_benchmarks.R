@@ -33,7 +33,7 @@
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 OUT <- file.path(RESULTS, "health_benchmarks"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
-SUNCOR_M325 <- envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined.csv"))
+SUNCOR_M325 <- envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined_webfire2026.csv"))
 SUNCOR_FENCE <- envpath("SUNCOR_FENCE_RDS", file.path(REPO, "suncor", "processed", "fenceline_5min.rds"))
 P66_FENCE <- envpath("P66_FENCE_CSV", file.path(REPO, "p66", "data", "p66_fenceline_5min_valid_2024Q3_2026Q3.csv.gz"))
 NIGHT_XLSX <- envpath("NIGHT_XLSX", file.path(PROJECT, "cdphe_evening_deployments", "2025_2026_CommerceCityNight.xlsx"))

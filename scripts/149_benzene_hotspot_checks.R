@@ -14,7 +14,7 @@
 # Env: SUNCOR_M325_CSV (method325_benzene_samples_combined_webfire2026.csv), SUNCOR_FENCE_RDS (fenceline_5min.rds), M325_TAG (e.g. _noblankfix: sensitivity, output folder and key section get the tag). Output: results/benzene_hotspot/.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "p66.R")); T0 <- Sys.time(); set.seed(149); M325_TAG <- envpath("M325_TAG", ""); OUT <- file.path(RESULTS, paste0("benzene_hotspot", M325_TAG)); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
-M <- fread(envpath("SUNCOR_M325_CSV", ""))[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]; M[, `:=`(start = as.Date(start), end = as.Date(end))]
+M <- fread(envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined_webfire2026.csv")))[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]; M[, `:=`(start = as.Date(start), end = as.Date(end))]
 FL <- P66_REF("suncor_method325_sampler_means.csv"); PUB <- c("FL6", "FL7", "FL8", "FL10"); LOW <- FL[group == "low"]$sampler; SAMP <- sort(unique(M$SamplerName)); stopifnot(length(SAMP) == 16, setequal(SAMP, FL$sampler))
 pstat <- function(D, hot) { P <- D[, .(hot = mean(benz[SamplerName %in% hot]), oth = mean(benz[!SamplerName %in% hot])), by = .(PeriodId, start)][is.finite(hot) & is.finite(oth)]
   P[, `:=`(higher = hot > oth, ratio = hot/oth)]; b <- replicate(2000, median(sample(P$ratio, replace = TRUE))); ci <- binom.test(sum(P$higher), nrow(P))$conf.int
@@ -52,7 +52,7 @@ fwrite(I, file.path(OUT, "intermittency.csv")); fwrite(P, file.path(OUT, "period
 for (s in FL$sampler) ALL_SITES[[s]] <- c(FL[sampler == s]$lat, FL[sampler == s]$lon)
 tt <- seq(as.POSIXct("2024-01-01 00:05:00", tz = TZ_MST), as.POSIXct("2026-01-01 00:00:00", tz = TZ_MST), by = 300)
 PN <- load_panel(); WR <- regional_wind(PN, tt); rm(PN); gc()
-FW <- readRDS(envpath("SUNCOR_FENCE_RDS", ""))[is.finite(ws_mph) & is.finite(wd), .(t_unix, ws = ws_mph*0.44704, wd)][, .(U = mean(-ws*sin(wd*pi/180)), V = mean(-ws*cos(wd*pi/180))), by = t_unix]
+FW <- readRDS(envpath("SUNCOR_FENCE_RDS", file.path(REPO, "suncor", "processed", "fenceline_5min.rds")))[is.finite(ws_mph) & is.finite(wd), .(t_unix, ws = ws_mph*0.44704, wd)][, .(U = mean(-ws*sin(wd*pi/180)), V = mean(-ws*cos(wd*pi/180))), by = t_unix]
 iw <- match(as.numeric(tt), FW$t_unix); WF <- list(U = FW$U[iw], V = FW$V[iw]); cat(sprintf("fence station wind: %.0f%% of 2024-2025 steps\n", 100*mean(is.finite(WF$U))))
 SRC <- cluster_points("a", 9.1); hr <- mst_hour(tt)
 pfp <- function(W) sapply(FL$sampler, function(s) fp_table(ALL_SITES[[s]], W$U, W$V, hr, SRC)/PPB_PER_UGM3*GS)   # ug/m3 per t/yr, time x sampler

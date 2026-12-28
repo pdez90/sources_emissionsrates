@@ -590,7 +590,7 @@ key_numbers.json `mobile_averaging`: intervals = 1,5,10,30,60; nsim = 100; chain
 | benzene | 28 | 756.7 | 484.6 | 51.2 | 20 |
 
 **Mean-excess mobile estimate (step 60)**  source: `methane/methane_hite_emission.csv` (scripts/60_mobile_methane_signature.R)
-Intervals after the 2026-12-17 bootstrap fix (1db7ae7).
+Intervals after the 2026-12-17 bootstrap fix.
 
 | variant | tracer | Q_tpy | lo | hi | n_axis | days | Q_recovery_corrected_lo | Q_recovery_corrected_hi |
 |---|---|---|---|---|---|---|---|---|
@@ -9047,46 +9047,6 @@ key_numbers.json `suncor_peak`: h2s_peak_real = 260.2; h2s_zeros_real = 103; bz_
 | period + sampler effects (within-sampler changes only, as script 08) | 0.368 | 496 | 31 |
 
 key_numbers.json `benzene_hotspot`: full_periods = 225; full_higher = 224; test_share_pub = 0.993; test_ratio_pub = 2.01; train_group = FL8,FL7,FL10,FL6; test_share_train = 0.993; test_ratio_train = 2.01; obs_excess = 1.5; rate_needed_southtanks9 = 3.18; fe_period_only = 1.79; fe_twoway = 0.368; fit_tpy = 0.567; share_at_fit_southtanks9 = 0.178
-
-**AERMOD numbers before and after the weather rebuild (step 146)**  source: `aermod_rerun_old_vs_new.csv` (scripts/146_aermod_old_vs_new.R)
-
-| quantity | step | key | paper | old | new | note | changed |
-|---|---|---|---|---|---|---|---|
-| Hite, AERMOD hourly (harmonised), t/yr | 86 | transport_plausibility/transport_harmonised_estimates.csv: AERMOD | 16.0 (14.2-22.8) | 16.0 (14.2-22.8) | 23.6 (21.2-28.7) |  | TRUE |
-| Hite, AERMOD on the 5-min grid, t/yr | 63 | key_numbers aermod_osse.real_aermod_transport | 16.6 | 16.6 | 20.0 |  | TRUE |
-| Hite, Gaussian hourly (harmonised), t/yr | 86 | transport_plausibility/transport_harmonised_estimates.csv: base |  | 29.0 (24.0-35.5) | 20.1 (17.5-24.7) |  | TRUE |
-| Harmonised calibration: self-calibrated, Gaussian (implied true) t/yr | 87 | osse/aermod_osse_harmonised_calibration.csv: GG15 | 23.0 (20.4-32.7) | 23.0 (20.4-32.7) | 22.2 (16.5-26.2) |  | TRUE |
-| Harmonised calibration: self-calibrated, AERMOD (implied true) t/yr | 87 | osse/aermod_osse_harmonised_calibration.csv: AA | 17.1 (13.6-21.0) | 17.1 (13.7-20.9) | 19.1 (16.5-22.0) |  | TRUE |
-| Harmonised calibration: AERMOD truth, Gaussian estimate (implied true) t/yr | 87 | osse/aermod_osse_harmonised_calibration.csv: AG | 56.1 (44.1-70.4) | 56.1 (44.1-70.4) | 19.1 (17.1-21.8) |  | TRUE |
-| Harmonised calibration: Gaussian truth, AERMOD estimate, no wind error (implied true) t/yr | 87 | osse/aermod_osse_harmonised_calibration.csv: GA0 | 32.3 | 32.3 (28.3-39.8) | 27.8 (23.4-30.8) |  | TRUE |
-| Harmonised calibration: Gaussian truth, AERMOD estimate, 15 deg wind error (implied true) t/yr | 87 | osse/aermod_osse_harmonised_calibration.csv: GA15 | 33.7 | 33.7 (21.1-48.4) | 28.1 (23.2-34.5) |  | TRUE |
-| Harmonised calibration slope, AG | 87 | osse/aermod_osse_harmonised_calibration.csv: AG slope | 0.37 | 0.37 | 0.81 |  | TRUE |
-| Harmonised calibration recovery at 20 t/yr, AG | 87 | osse/aermod_osse_harmonised_calibration.csv: AG ratio20 | 0.73 | 0.72 | 1.04 |  | TRUE |
-| Harmonised calibration slope, GA0 | 87 | osse/aermod_osse_harmonised_calibration.csv: GA0 slope | 0.31 | 0.31 | 0.51 |  | TRUE |
-| Harmonised calibration recovery at 20 t/yr, GA0 | 87 | osse/aermod_osse_harmonised_calibration.csv: GA0 ratio20 | about 0.6 | 0.57 | 0.99 |  | TRUE |
-| Harmonised calibration slope, GA15 | 87 | osse/aermod_osse_harmonised_calibration.csv: GA15 slope | 0.30 | 0.30 | 0.46 |  | TRUE |
-| Harmonised calibration recovery at 20 t/yr, GA15 | 87 | osse/aermod_osse_harmonised_calibration.csv: GA15 ratio20 | about 0.6 | 0.60 | 1.02 |  | TRUE |
-| Transport structure: range of the harmonised AERMOD estimate and implied true rates, t/yr | 87 | osse/aermod_osse_harmonised_calibration.csv: min(real AERMOD), max(implied) | 16-56 | 16.0-56.1 | 23.6-28.1 |  | TRUE |
-| AERMOD truth, Gaussian 5-min estimate: calibration line and implied true rate | 63 | osse/aermod_osse_calibration.csv: AG ratio_transport_2025 | 5.3 + 0.31 x true; 52 (42-64) | 5.2 + 0.33 x true; from 21.4 -> 50.5 (40.3-60.6) | 5.0 + 0.68 x true; from 21.4 -> 24.0 (20.8-27.1) |  | TRUE |
-| AERMOD truth, Gaussian 5-min estimate: recovery at 20 t/yr | 63 | key_numbers aermod_osse.ag_ratio_q20 | 0.56 | 0.57 | 0.93 |  | TRUE |
-| Gaussian truth, AERMOD 5-min estimate: calibration line and implied true rate | 63 | osse/aermod_osse_calibration.csv: GA0 ratio_transport_2025 | 7.7 + 0.29 x true; from 16.2 -> 31 (26-39) | 7.7 + 0.29 x true; from 16.6 -> 32.2 (27.2-39.0) | 8.8 + 0.40 x true; from 19.9 -> 27.0 (23.0-30.8) |  | TRUE |
-| AERMOD single-value variant (step 52 configuration), t/yr | 86 | key_numbers transport_plausibility.aermod_step52_config | 23.4 | 23.4 | 24.2 |  | TRUE |
-| Factorial, AERMOD, T101 sites, q10_6h background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD T101 q10_6h | calibrated 19.5 (15.8-21.6) | 15.4 (11.1-18.5); 19.5 (15.8-21.6) | 17.0 (13.7-19.9); 19.2 (16.8-21.6) |  | TRUE |
-| Factorial, AERMOD, T101 sites, crosswind background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD T101 crosswind |  | 31.4 (6.5-66.2); 35.5 (26.0-42.3) | 44.1 (18.5-64.7); 48.9 (37.5-67.2) |  | TRUE |
-| Factorial, AERMOD, T101 sites, gam background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD T101 gam |  | 4.8 (2.4-8.5); 7.7 (5.8-9.5) | 6.6 (3.7-9.8); 6.9 (5.8-8.1) | gam intervals not repeatable before the 20 Dec fix; new value from the 21 Dec rerun of step 78 | TRUE |
-| Factorial, AERMOD, original sites, q10_6h background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD original q10_6h |  | 31.8 (26.6-48.2); 40.8 (31.8-51.2) | 45.9 (36.0-54.4); 57.8 (50.0-72.4) |  | TRUE |
-| Factorial, AERMOD, original sites, crosswind background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD original crosswind |  | 125.6 (-12.1-291.9); 211.4 (-182.0-312.3) | -87.5 (-137.8-90.0); -124.5 (-204.6--78.0) |  | TRUE |
-| Factorial, AERMOD, original sites, gam background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD original gam |  | -2.0 (-6.9-2.4); -3.4 (-5.8--2.0) | -7.4 (-12.3--2.4); -7.0 (-10.4--5.1) | gam intervals not repeatable before the 20 Dec fix; new value from the 21 Dec rerun of step 78 | TRUE |
-| Factorial, AERMOD, all sites, q10_6h background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD all q10_6h |  | 16.6 (14.3-24.9); 16.8 (14.0-20.8) | 19.9 (18.1-24.5); 19.1 (16.3-24.0) |  | TRUE |
-| Factorial, AERMOD, all sites, crosswind background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD all crosswind |  | 31.4 (1.6-67.8); 36.1 (28.4-48.5) | 24.0 (11.2-55.1); 24.8 (18.9-43.7) |  | TRUE |
-| Factorial, AERMOD, all sites, gam background: estimate; simulation-calibrated | 78 | instrument_gap/instrument_background_factorial.csv: AERMOD all gam |  | 4.5 (1.3-8.7); 7.5 (6.2-9.2) | 3.4 (1.5-5.1); 3.7 (3.1-4.7) | gam intervals not repeatable before the 20 Dec fix; new value from the 21 Dec rerun of step 78 | TRUE |
-| Consistency: log-ratio RMSE over all strata (base / alt / AERMOD) | 86 | transport_plausibility/transport_scores.csv: rmse_log_all_strata | 0.42-0.50 | 0.71 / 0.78 / 0.46 | 0.49 / 0.27 / 0.44 |  | TRUE |
-| Consistency: distance slope (base / alt / AERMOD) | 86 | transport_plausibility/transport_scores.csv: dist_slope | 0.77-0.92 | 0.96 / 0.76 / 0.73 | 0.21 / 0.38 / 0.34 | slope of log site estimate on log distance; 0 = no drift with distance | TRUE |
-| AERMET night transport hours: stable / slightly stable / near-neutral (share; hours) | 88 | transport_plausibility/night_stability_evidence.csv: AERMET, night, transport hours | 35% / 49% / 15% of 2,007 | 35% / 49% / 15% of 2,007 | 36% / 50% / 13% of 2,993 |  | TRUE |
-| Every night neutral ('alt' kernel), t/yr | 86 | transport_plausibility/transport_harmonised_estimates.csv: alt | about 100 | 92.1 (75.6-123.0) | 102.0 (83.8-124.0) | Gaussian classes; does not use AERMET. Changes only through the set of hours with AERMOD weather | TRUE |
-| SI plume table, AERMOD column, Hite: plumes with a rate; median (IQR) kg/h | 136 | si/plume_rate_summary.csv: aermod |  | 19 of 75; 3.34 (1.12-7.57) | 61 of 75; 5.37 (1.83-10.70) |  | TRUE |
-| SI plume table, AERMOD column, refinery (Suncor): plumes with a rate; median (IQR) kg/h | 136 | si/plume_rate_summary.csv: aermod |  | 6 of 15; 4.18 (3.53-5.86) | 15 of 15; 4.61 (2.77-7.01) |  | TRUE |
-| SI plume table, AERMOD column: plumes whose AERMOD rate changed | 136 | si/table_S_plumes_2025.csv: aermod_kg_h |  |  | 75 of 1048 events (newly computed 51, no longer computed 0) |  | TRUE |
 
 **Refinery detection limits by Hite rate, statistic and error switched off (steps 147-148)**  source: `scenario_test/detection_limits.csv` (scripts/148_scenario_tables.R)
 

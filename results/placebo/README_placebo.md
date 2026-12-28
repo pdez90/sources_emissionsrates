@@ -28,4 +28,4 @@ Reading:
 - Implication: Hite's 20.7 t/yr is about 12 t/yr above the floor for its geometry; with the OSSE slope (0.3-0.6) that is
   consistent with a true rate of a few tens of t/yr, and it is not distinguishable from zero by magnitude alone without the
   geometry matching.
-Figure: `results/paper_figs/placebo_map.png` (and .csv). Grid: `placebo_grid.csv`; summary: `placebo_summary.csv`.
+Figure data: `results/paper_figs/placebo_map.csv` (the script draws the map). Grid: `placebo_grid.csv`; summary: `placebo_summary.csv`.

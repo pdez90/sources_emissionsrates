@@ -1,0 +1,31 @@
+path,source,bearing_deg,dist_m
+1,P66 tanks,268,425
+1,P66 rack/VCU,350,126
+1,NuStar,309,463
+1,Suncor (model pt),320,986
+1,Colorado Asphalt,304,274
+2,P66 tanks,318,103
+2,P66 rack/VCU,57,396
+2,NuStar,360,384
+2,Suncor (model pt),342,890
+2,Colorado Asphalt,28,274
+3,P66 tanks,92,203
+3,P66 rack/VCU,78,619
+3,NuStar,42,403
+3,Suncor (model pt),360,761
+3,Colorado Asphalt,68,430
+4,P66 tanks,143,73
+4,P66 rack/VCU,80,453
+4,NuStar,24,272
+4,Suncor (model pt),347,730
+4,Colorado Asphalt,66,263
+5,P66 tanks,245,298
+5,P66 rack/VCU,86,133
+5,NuStar,312,271
+5,Suncor (model pt),323,800
+5,Colorado Asphalt,298,82
+6,P66 tanks,251,462
+6,P66 rack/VCU,254,37
+6,NuStar,293,404
+6,Suncor (model pt),314,897
+6,Colorado Asphalt,274,241

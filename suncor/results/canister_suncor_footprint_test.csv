@@ -1,0 +1,9 @@
+compound,dates,spearman_fS,within_date_spearman,rel_downwind,rel_other,n_downwind,perm_p
+butane,17,0.24,0.18,1.18,0.99,46,0.011
+isobutane,13,0.27,0.22,1.13,0.99,34,0.01
+isopentane,13,0.29,0.22,1.26,0.97,34,0.013
+n-pentane,17,0.24,0.23,1.15,0.98,46,0.0035
+propane,17,0.24,0.16,1.12,1,46,0.0265
+ethane,16,0.1,0.08,1.01,1,43,0.1675
+benzene,17,0.25,0.24,1.07,0.99,46,0.003
+toluene,16,0.29,0.25,1.15,0.98,43,0.001

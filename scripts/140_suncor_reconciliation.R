@@ -1,5 +1,5 @@
 # Step 140: why did the CM2 fictitious-source test of the Suncor H2S estimate pass and the network placebo test (step 137) not?
-# (owner's request, 20 Dec 2026). Original test: suncor/scripts/05_cm2_reference_pair.R on suncor-import-fixes (H = 3 m, "roll").
+# (owner's request, 20 Dec 2026). Original test: suncor/scripts/05_cm2_reference_pair.R (H = 3 m, "roll").
 #   Original: CM2 only; CM2's own wind, >= 0.5 m/s; enhancement over CM2's centred 6-h 10th percentile; Suncor = fence polygon, 3 m;
 #     steps where Suncor carries >= 80% of Suncor + Hite + P66 and > 0.001 ppb per g/s; no gain. Placebos: single points at 3 m at the
 #     Suncor distance from CM2, on 10-degree bearings > 30 degrees from a known source and outside 0-95 degrees.

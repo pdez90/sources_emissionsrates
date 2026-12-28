@@ -1,8 +1,7 @@
 # Step 109: reconciliation tables for the Suncor benzene and H2S numbers quoted in the paper (owner's review, 18 Dec 2026).
 # Every value is read from an existing output; nothing is re-estimated. For each row: estimator, data and hours used,
 # source geometry and height, wind, background, receptors, and the output it comes from, so the reasons the numbers differ
-# are explicit. Rows from the Suncor import (suncor/ scripts 05 and 08) are read from suncor/results/ when the branch is
-# merged, otherwise from the pushed branch origin/suncor-import via git (the check of 18 Dec 2026 reproduced both).
+# are explicit. Rows from the Suncor import (suncor/ scripts 05 and 08) are read from suncor/results/.
 # Reported values: ERG, "Colorado Refinery Assessment", prepared for CDPHE APCD, 10 April 2026, Table 3-2 (Suncor Refinery
 # Year 2022 Facility-Wide Emissions Comparisons), p. 3-4 (2022 NEI / EPA 2022v2 platform): benzene 0.73 tpy, H2S 4.5 tpy
 # (fn. 4: the 2022 NEI H2S is CDPHE's submittal augmented with two TRI records); nearby sources within 3.5 miles, excluding
@@ -12,18 +11,15 @@
 # Output: results/reconciliation/benzene.csv, h2s.csv.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R"))
 OUT <- file.path(RESULTS, "reconciliation"); dir.create(OUT, FALSE)
-# SUNCOR_RESULTS (optional): a local checkout's suncor/results, e.g. the suncor-import-fixes worktree, read first.
-imp <- function(f, optional = FALSE) { for (p in c(file.path(Sys.getenv("SUNCOR_RESULTS", "/nonexistent"), f), file.path(.repo, "suncor", "results", f)))
+# SUNCOR_RESULTS (optional): another suncor/results folder, read first.
+imp <- function(f) { for (p in c(file.path(Sys.getenv("SUNCOR_RESULTS", "/nonexistent"), f), file.path(.repo, "suncor", "results", f)))
     if (file.exists(p)) return(list(d = fread(p), src = file.path("suncor/results", f)))
-  if (optional) { txt <- suppressWarnings(tryCatch(system2("git", c("-C", .repo, "show", paste0("origin/suncor-import-fixes:suncor/results/", f)), stdout = TRUE, stderr = FALSE), error = function(e) character()))
-    if (length(txt) < 2) return(NULL); return(list(d = fread(text = paste(txt, collapse = "\n")), src = paste0("origin/suncor-import-fixes:suncor/results/", f))) }
-  txt <- system2("git", c("-C", .repo, "show", paste0("origin/suncor-import:suncor/results/", f)), stdout = TRUE); stopifnot(length(txt) > 1)
-  list(d = fread(text = paste(txt, collapse = "\n")), src = paste0("origin/suncor-import:suncor/results/", f)) }
+  stop("missing suncor/results/", f) }
 r3 <- function(x) signif(x, 3); ST <- SHORT_TON_T   # US short ton -> metric t (R/config.R)
 ERG <- "ERG (2026) Colorado Refinery Assessment for CDPHE APCD, Table 3-2, p. 3-4 (2022 NEI)"
 # ---- benzene ----
 # m8 primary: WebFIRE record (owner, 21 Dec 2026); m8w: EIP copies of the 2026 periods (sensitivity)
-m8 <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_webfire2026.csv", TRUE); m8w <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined.csv"); m8c <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_to2025-12-31.csv", TRUE); m8s <- m8$d[model == "fS"]; m8j <- m8$d[model == "fS+fP+fH"]
+m8 <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_webfire2026.csv"); m8w <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined.csv"); m8c <- imp("method325_suncor_benzene_rate_H3_fence_twoway_combined_to2025-12-31.csv"); m8s <- m8$d[model == "fS"]; m8j <- m8$d[model == "fS+fP+fH"]
 m20 <- imp("method325_suncor_benzene_rate_H20_fence_twoway_combined.csv"); m20s <- m20$d[model == "fS"]
 FF <- fread(file.path(RESULTS, "benzene_fenceline", "free_fits.csv"))[period == "2024-2025"]; IF <- fread(file.path(RESULTS, "benzene_fenceline", "inventory_forward.csv"))[period == "2024-2025"]
 ff <- function(sh) FF[shapes == sh]; inv <- function(n) IF[inventory == n]

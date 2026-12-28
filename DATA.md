@@ -86,7 +86,7 @@
 
 - `data/reference/suncor_method325_samples.csv`: two-week passive benzene samples, 2018-2026 (3,597 rows), from the facility's
   public Method 325 reports: EPA WebFIRE for 2022 Q3-2025 Q4, the Environmental Integrity Project's copies for the other periods
-  (`source` column). Built by `suncor/scripts/07` and `12` on branch `suncor-import-fixes`.
+  (`source` column). Built by `suncor/scripts/07` and `12`.
 - `data/reference/suncor_osm_tanks.json`, `suncor_tank_clusters_osm.csv`: OpenStreetMap storage tanks (ODbL) and the hulls of the
   tank clusters near the south fence. No source gives coordinates for individual named tanks. T70/T75 and T777/T778 are placed
   approximately, from the wording of Suncor's 2021 stormwater management plan; the findings are from the 2 July 2024 EPA/CDPHE

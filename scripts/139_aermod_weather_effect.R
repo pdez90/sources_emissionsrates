@@ -1,5 +1,5 @@
 # Step 139: how much do the rebuilt weather files change the AERMOD-based Hite estimate? (extends step 138; 20 Dec 2026)
-# Cases, all with CM8 wind, 2025:  A first files (ISD surface, North Platte soundings; git history of data/aermod/met, run folder A)
+# Cases, all with CM8 wind, 2025:  A first files (ISD surface, North Platte soundings; not in the repo, run folder A)
 #   B only the sounding station changed (Dodge City)    C both files changed (used)    D as C with Riverton soundings
 # Estimator as step 52/86: zeros-retained ratio on hourly means, 2025 transport hours, median over the sites, AERMOD footprints for Hite,
 #   Gaussian footprints for the other sources. "zeros" = the missing hours of case A read as zero concentration cannot affect this ratio
@@ -7,7 +7,7 @@
 # Compared on: every hour the case has; January-August hours valid in all cases; the same split by day and night.
 # Input: AERMOD_WORK with run folders A_CM8_2025, B_CM8_2025, CM8_2025, D_CM8_2025. Output: results/aermod_weather/estimate_by_case.csv
 # The run folders are AERMOD runs of data/aermod/aermod_CM8_2025.inp with the .sfc/.pfl of each case (step 138, AERMET_WORK; case A: the
-# .sfc/.pfl of commit 153e69f).
+# first .sfc/.pfl files, AERMET_FIRST_FILES in step 138).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "osse.R")); OUT <- file.path(RESULTS, "aermod_weather"); W <- envpath("AERMOD_WORK", ""); NB <- 500
 CS <- c(A = "A_CM8_2025", B = "B_CM8_2025", C = "CM8_2025", D = "D_CM8_2025"); LAB <- c(A = "A first files (ISD, North Platte)", B = "B sounding station only (ISD, Dodge City)", C = "C both changed (GHCNh, Dodge City), used", D = "D other station (GHCNh, Riverton)")

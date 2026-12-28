@@ -1,0 +1,36 @@
+wind: CM2  steps: 340761  area points: 75  H: 3 
+sampler-periods: 1343  periods: 84 
+      model H_sun_m   wind     n periods Q_suncor_tpy  Q_lo   Q_hi Q_p66_tpy
+     <char>   <num> <char> <num>   <num>        <num> <num>  <num>     <num>
+1:       fS       3    CM2  1340      84            0     0 0.0222        NA
+2:    fS+fP       3    CM2  1340      84            0     0 0.0109         0
+3: fS+fP+fH       3    CM2  1340      84            0     0 0.0365         0
+   Q_hite_tpy shuffled_median shuffled_p95     fe r_within
+        <num>           <num>        <num> <char>    <num>
+1:         NA         0.00000       0.0923 twoway  -0.0472
+2:         NA         0.00000       0.0990 twoway  -0.0472
+3:      0.309         0.00928       0.0995 twoway  -0.0472
+    year periods Q_suncor_tpy  Q_lo    Q_hi
+   <num>   <num>        <num> <num>   <num>
+1:  2022       8       0.1062     0 0.84550
+2:  2023      24       0.0000     0 0.03620
+3:  2024      27       0.2176     0 0.63470
+4:  2025      25       0.0000     0 0.05482
+    SamplerName  benz    fS    fP
+         <char> <num> <num> <num>
+ 1:        FL10  2.94 32.70  3.32
+ 2:         FL6  2.90 15.50 11.30
+ 3:         FL7  2.90 18.80  7.90
+ 4:         FL8  2.64 24.20  8.20
+ 5:        FL11  1.71 30.00  2.32
+ 6:        FL12  1.71 30.40  1.90
+ 7:        FL16  1.70 17.10  1.54
+ 8:         FL1  1.64 10.60  1.66
+ 9:         FL3  1.44 14.30  4.36
+10:         FL2  1.40  9.94  2.70
+11:        FL13  1.34 23.80  1.56
+12:         FL5  1.23 20.70  3.25
+13:         FL4  1.22 25.10  5.02
+14:        FL15  1.20 12.30  1.37
+15:        FL14  1.17 15.10  1.36
+16:         FL9  1.09 27.20  4.90

@@ -52,14 +52,17 @@ run_met <- function(case, met, yr, st, sfc) { d <- file.path(WORK, paste(case, m
 JB <- list(list("A0", "CM8", 2025, NPL, "ISHD"), list("B", "CM8", 2025, CHO, "ISHD"), list("D", "CM8", 2025, NXT, "GHCN"), list("C", "CM8", 2024, CHO, "GHCN"), list("C", "CM8", 2025, CHO, "GHCN"), list("C", "CM10", 2024, CHO, "GHCN"), list("C", "CM10", 2025, CHO, "GHCN"))
 RUNS <- rbindlist(parallel::mclapply(JB, function(j) do.call(run_met, j), mc.cores = 4, mc.preschedule = FALSE))
 rs <- function(f) { x <- fread(f, skip = 1, header = FALSE, fill = TRUE); x[, .(month = V2, hour = V5, H = V6, ustar = V7, wstar = V8, zic = V10, zim = V11, L = V12, ws = V16, wd = V17, valid = !(V16 == 0 | V16 > 90 | V7 < 0 | (V6 > 0 & (V8 < 0 | V10 < 0))))] }
-old <- function(met, yr) file.path(REPO, "data", "aermod", "met", sprintf("hite_%s_%d.sfc", met, yr)); FIRST_COMMIT <- "153e69f"   # the first weather files (case A) are read from git history: data/aermod/met now holds case C
-if (!dir.exists(file.path(WORK, "first_files"))) { dir.create(file.path(WORK, "first_files")); for (f in system2("git", c("-C", REPO, "ls-tree", "--name-only", FIRST_COMMIT, "data/aermod/met/"), stdout = TRUE))
-  system2("git", c("-C", REPO, "show", paste0(FIRST_COMMIT, ":", f)), stdout = file.path(WORK, "first_files", basename(f))) }
-FST <- file.path(WORK, "first_files"); a <- rs(RUNS[case == "A0"]$sfc); b <- rs(file.path(FST, "hite_CM8_2025.sfc")); cat("first files reproduced by this AERMET:", isTRUE(all.equal(a, b)), "\n")
+old <- function(met, yr) file.path(REPO, "data", "aermod", "met", sprintf("hite_%s_%d.sfc", met, yr))
+# The first weather files (case A) are not in the repo. Set AERMET_FIRST_FILES to a folder that holds them (hite_<MET>_<YEAR>.sfc)
+# to rebuild the comparison tables of results/aermod_weather; without it only the files used (case C) are built and installed.
+FST <- envpath("AERMET_FIRST_FILES", "")
+install_c <- function() if (envpath("AERMET_INSTALL", "0") == "1") for (i in which(RUNS$case == "C")) for (e in c("sfc", "pfl")) stopifnot(file.copy(sub("sfc$", e, RUNS$sfc[i]), file.path(REPO, "data", "aermod", "met", sprintf("hite_%s_%d.%s", RUNS$met[i], RUNS$year[i], e)), overwrite = TRUE))
+if (!file.exists(file.path(FST, "hite_CM8_2025.sfc"))) { install_c(); cat("AERMET_FIRST_FILES not set: comparison with the first files skipped\n"); quit(status = 0) }
+a <- rs(RUNS[case == "A0"]$sfc); b <- rs(file.path(FST, "hite_CM8_2025.sfc")); cat("first files reproduced by this AERMET:", isTRUE(all.equal(a, b)), "\n")
 VH <- rbind(rbindlist(lapply(c("CM8", "CM10"), function(m) rbindlist(lapply(2024:2025, function(y) rs(file.path(FST, sprintf("hite_%s_%d.sfc", m, y)))[, .(case = "A first files", met = m, year = y, hours = .N, valid = sum(valid), day_valid = sum(valid & hour %in% 9:17)), by = month])))),
   rbindlist(lapply(which(RUNS$case != "A0"), function(i) rs(RUNS$sfc[i])[, .(case = paste(RUNS$case[i], RUNS$station[i], RUNS$surface[i]), met = RUNS$met[i], year = RUNS$year[i], hours = .N, valid = sum(valid), day_valid = sum(valid & hour %in% 9:17)), by = month])))
 fwrite(VH, file.path(OUT, "valid_hours_by_month.csv")); print(dcast(VH, case + met + year ~ month, value.var = "valid")); print(dcast(VH, case + met + year ~ month, value.var = "day_valid")); fwrite(RUNS[, !c("dir", "sfc")], file.path(OUT, "aermet_runs.csv"))
-if (envpath("AERMET_INSTALL", "0") == "1") for (i in which(RUNS$case == "C")) for (e in c("sfc", "pfl")) stopifnot(file.copy(sub("sfc$", e, RUNS$sfc[i]), file.path(REPO, "data", "aermod", "met", sprintf("hite_%s_%d.%s", RUNS$met[i], RUNS$year[i], e)), overwrite = TRUE))
+install_c()
 x <- merge(cbind(k = 1:8760, rs(file.path(FST, "hite_CM8_2025.sfc"))), cbind(k = 1:8760, rs(RUNS[case == "B"]$sfc)), by = "k", suffixes = c("_A", "_B")); y <- cbind(k = 1:8760, rs(RUNS[case == "C" & met == "CM8" & year == 2025]$sfc)); setnames(y, names(y)[-1], paste0(names(y)[-1], "_C")); x <- merge(x, y, by = "k")
 CMP <- function(p, q) { d <- x[month_A <= 8 & get(paste0("valid_", p)) & get(paste0("valid_", q))]; rbindlist(lapply(c("ws", "ustar", "H", "zic", "zim", "L"), function(v) { a <- d[[paste0(v, "_", p)]]; b <- d[[paste0(v, "_", q)]]; k <- a > -900 & b > -900 & (v != "zic" | (a > 0 & b > 0)); data.table(pair = paste(p, "to", q), variable = v, hours = sum(k), median_first = median(a[k]), median_second = median(b[k]), share_changed = mean(abs(a[k] - b[k]) > 1e-6), correlation = cor(a[k], b[k], method = "spearman")) })) }
 CM <- rbind(CMP("A", "B"), CMP("B", "C")); fwrite(CM, file.path(OUT, "met_change_2025_jan_aug.csv")); print(CM)

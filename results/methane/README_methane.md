@@ -33,7 +33,7 @@ Bins are classed by wind, 0.3–3 km from each source:
 | methane_hite_emission.csv | Zeros-retained mean excess on the Hite axis minus the off-axis (control) mean, divided by the repo Gaussian kernel (area split); converted with CH4 molar mass. A recovery-corrected range uses the mobile simulation's 0.62–0.82. |
 | methane_ch4_h2s_ratio.csv | Emission ratios |
 | methane_reference_values.csv | Cited comparison values |
-| ../paper_figs/fig5_methane_signature.png and .csv | Figure 5 |
+| ../paper_figs/fig5_methane_signature.csv | Figure 5 |
 
 ## Results
 

@@ -2,9 +2,9 @@
 # Excess = CM2 - CM8, hourly. Suncor sector = wind from 25-75 deg by (a) CM2's corrected wind, (b) CM8's wind. Statistic: Spearman correlation with each CEMS signal, plain and after
 # taking out the hour-of-day x month means of the ranks. Null: the CEMS record moved by 7 ... 7-from-the-end whole days (wrapped), which keeps the daily cycle and the persistence of both records.
 # p_family: share of moves in which ANY signal has |rho| at least this large (10 signals tested). Control: the same in all other directions.
-# Output: results/suncor_detection/flare_signal_test.csv. Needs the work folder of step 144 (RECHECK_WORK) and the CEMS files of the Suncor branch.
+# Output: results/suncor_detection/flare_signal_test.csv. Needs the work folder of step 144 (RECHECK_WORK) and the CEMS files in suncor/raw/cems.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-WK <- envpath("RECHECK_WORK", "../cm2recheck"); BR <- envpath("SUNCOR_BRANCH_DIR", "../suncor_wt/suncor"); OUT <- file.path(RESULTS, "suncor_detection")
+WK <- envpath("RECHECK_WORK", "../cm2recheck"); BR <- envpath("SUNCOR_BRANCH_DIR", file.path(REPO, "suncor")); OUT <- file.path(RESULTS, "suncor_detection")
 C <- rbindlist(lapply(list.files(file.path(BR, "raw/cems"), full.names = TRUE), fread, encoding = "UTF-8"), fill = TRUE); setnames(C, 1, "PVName"); r3 <- "3 Hour Rolling Average"
 keep <- list(F1 = c("F1_CEMS_H2SVDF", r3), F2 = c("F2_CEMS_H2SVDF", r3), P1FG = c("P1FG_CEMS_H2SVDF", r3), P2FG = c("P2FG_CEMS_H2SVDF", r3), C005 = c("C005_CEMS_H2SVDF", r3), FCC1op = c("1FCC_COMS_OPVDF", r3), FCC2op = c("2FCC_COMS_OPVDF", r3), SRUso2 = c("3SRU_CEMS_SO2VDF0", "12 Hour Roll Avg - 1 Hr"))
 H <- rbindlist(lapply(names(keep), function(k) C[PVName == keep[[k]][1] & AggName == keep[[k]][2] & Quality == "Good", .(var = k, tl = as.POSIXct(substr(Timestamp, 1, 16), tz = "America/Denver"), Value)]))

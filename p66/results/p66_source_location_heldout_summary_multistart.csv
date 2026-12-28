@@ -1,0 +1,9 @@
+wind,model,best_lat,best_lon,best_dLL,best_ci95,best_dist_to_rack_m,n_cells,n_beat_background,n_indistinguishable,indist_dist_to_rack_m,rack_cell_indistinguishable,n_days
+CM8,censored lognormal,39.7975,-104.9381,1550.3,1087.2 to 2036.9,30,176,14,1,30-30,True,539
+CM8,Tobit,39.798,-104.9388,730.8,328.7 to 1034.6,52,176,8,5,30-80,True,539
+CM10,censored lognormal,39.7975,-104.9381,2418.1,1903.5 to 2951.9,30,176,20,1,30-30,True,545
+CM10,Tobit,39.7975,-104.9388,1220.4,790.1 to 1624.5,38,176,13,2,38-80,False,545
+CM6,censored lognormal,39.7975,-104.9388,865.0,625.7 to 1099.9,38,176,10,1,38-38,False,544
+CM6,Tobit,39.7965,-104.9395,505.8,229.0 to 935.3,159,176,21,4,38-249,False,544
+CM6+15,censored lognormal,39.7975,-104.9388,485.0,316.7 to 654.2,38,176,9,2,30-38,True,544
+CM6+15,Tobit,39.7965,-104.9409,575.7,212.1 to 1194.7,249,176,15,3,119-249,False,544

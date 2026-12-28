@@ -18,3 +18,23 @@ shiny_app/data/
 
 # base-map tiles for the map figures (R/basemap.R); fetched again if missing
 data/external/basemap/
+
+# Working figures drawn by the scripts but not used in the manuscript or on the website (their data CSVs are committed)
+results/paper_figs/campaign_objectives.png
+results/paper_figs/diurnal_hite.png
+results/paper_figs/episodic_test.png
+results/paper_figs/fig2_estimates.png
+results/paper_figs/fig3_coverage.png
+results/paper_figs/fig4_simulation.png
+results/paper_figs/fig5_methane_signature.png
+results/paper_figs/fig5_night_episodes.png
+results/paper_figs/fig6_wwtp_benchmark.png
+results/paper_figs/figS_mobile_averaging_interval.png
+results/paper_figs/figS_satellite_nondetection.png
+results/paper_figs/fig_methane.png
+results/paper_figs/ms_fig2_stagnation.png
+results/paper_figs/ms_fig3_sampling.png
+results/paper_figs/night_mobile_map.png
+results/paper_figs/peak_bias_waterfall.png
+results/paper_figs/placebo_map.png
+results/paper_figs/virtual_campaigns.png

@@ -58,7 +58,7 @@ score <- function(pr, y) { b0 <- max(0, mean(y - pr)); p <- pr + b0
        pred_hot_low_ratio = mean(p[hot])/mean(p[low]), obs_hot_low_ratio = mean(y[hot])/mean(y[low])) }
 P66_TRI <- c(p66_tanks_9m = 0.1036, p66_rack_fug = 0.00527, p66_vcu = 0.14515); P66_NEI <- c(p66_tanks_NEIweights_9m = 0.1174, p66_vcu = 1.1304)
 NUS <- c(nustar_tanks_9m = 0.4895); NUS_SPLIT <- c(nustar_tanks_9m = 0.2098, nustar_vcu = 0.2797)
-QFE <- suncor_m325_fit()$Q_suncor_tpy   # Suncor fixed-effects fit (WebFIRE-based record), read from the Suncor branch output
+QFE <- suncor_m325_fit()$Q_suncor_tpy   # Suncor fixed-effects fit (WebFIRE-based record), read from suncor/results
 SUN <- list(uniform_fit = c(suncor_uniform_3m = QFE), uniform_0.73 = c(suncor_uniform_3m = SUNCOR_BZ_REPORTED_TPY), southtanks_fit = c(suncor_southtanks_9m = QFE), southtanks_0.73 = c(suncor_southtanks_9m = SUNCOR_BZ_REPORTED_TPY))
 ALLC <- unlist(lapply(names(SUN), function(sn) list(c(SUN[[sn]], P66_TRI, NUS), c(SUN[[sn]], P66_NEI, NUS))), recursive = FALSE)
 names(ALLC) <- unlist(lapply(names(SUN), function(sn) paste0("all_Suncor_", sn, c("_P66TRI_NuStar", "_P66NEI_NuStar"))))

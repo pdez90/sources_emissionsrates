@@ -1,6 +1,6 @@
 # Step 124: Suncor tanks, Method 325 samplers and the CDPHE vans: is benzene higher where the flagged tanks are?
 # Port to main (20 Dec 2026) of suncor/scripts/20_tank_sampler_van_map.R (map and nearest-sampler table), 10_van_tankfarm.R (van near the
-# high and the low samplers, paired by day) and the sampler contrast of 07/12 (branch suncor-import-fixes). Part 4 (van near each tank
+# high and the low samplers, paired by day) and the sampler contrast of 07/12. Part 4 (van near each tank
 # group) is new: no earlier script for it was found. The four-panel win-frequency map belongs to Phillips 66 (p66/scripts/07 and 07b).
 # Inputs: data/reference/suncor_method325_samples.csv (two-week samples 2018-2026: WebFIRE 2022 Q3-2025 Q4, EIP copies otherwise),
 #   suncor_osm_tanks.json (OpenStreetMap, ODbL), suncor_tank_clusters_osm.csv, suncor_fence_polygon.csv;

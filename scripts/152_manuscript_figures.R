@@ -51,7 +51,7 @@ hp <- function(x, real, lab, xl, col) { br <- pretty(c(0, max(x, real)*1.05), 20
 hp(A1$Q, hite_real, sprintf("wastewater plant estimate %.1f", hite_real), "estimate (t/yr), 98 fictitious sources at the plant's distances", "#d95f02"); mtext("B  Wastewater plant vs fictitious sources", adj = 0, font = 2, cex = 0.7, line = 0.6)
 hp(B1$Q, sun_real, sprintf("refinery estimate %.1f", sun_real), "estimate (t/yr), 25 fictitious sources at the refinery's distances", "#1b9e77"); mtext("C  Refinery vs fictitious sources", adj = 0, font = 2, cex = 0.7, line = 0.6); dev.off()
 # ---- Figure 6 ----
-M325 <- fread(envpath("SUNCOR_M325_CSV", ""))[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]; HOT <- c("FL6", "FL7", "FL8", "FL10")
+M325 <- fread(envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined_webfire2026.csv")))[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]; HOT <- c("FL6", "FL7", "FL8", "FL10")
 SM <- M325[, .(mean_ugm3 = mean(benz), periods = .N), by = SamplerName][order(-mean_ugm3)][, hotspot := SamplerName %in% HOT]; PE <- rd("benzene_hotspot", "period_excess.csv")[, ratio := hot/low]
 fwrite(SM, file.path(FIG, "ms_fig6_benzene_panel_a.csv")); fwrite(PE, file.path(FIG, "ms_fig6_benzene_panel_b.csv"))
 png_open("ms_fig6_benzene.png", 3300, 1400); par(mfrow = c(1, 2), mar = c(4, 4.2, 2, 1), mgp = c(2.4, 0.6, 0), las = 1)

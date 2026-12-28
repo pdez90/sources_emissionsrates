@@ -1,6 +1,6 @@
 # Step 158: the regulatory benzene quantity at the Suncor fence (owner's pre-submission review, 21 Dec 2026). EPA's refinery action level (9 ug/m3,
 # 40 CFR 63.658) applies to the annual average of delta-c, the highest minus the lowest fenceline sample in each two-week period, not to any one sampler's
-# annual mean. Computed here from the sampler record (Suncor branch, step 07/combined: EIP 2018-2022, WebFIRE CEDRI reports from June 2022) and compared
+# annual mean. Computed here from the sampler record (suncor/ step 07/combined: EIP 2018-2022, WebFIRE CEDRI reports from June 2022) and compared
 # with the delta-c the facility itself reported in its CEDRI period sheets (PeriodAvg, AnnualAvg; June 2022 - September 2026).
 # FIXED BEFORE THE RESULT WAS SEEN
 #   dc = max - min over regular monitors with a valid result; rolling annual average = mean of the 26 most recent periods (only windows with 26 periods).
@@ -11,7 +11,7 @@
 # Output: results/benzene_deltac/ (deltac_by_period.csv, deltac_summary.csv); keys benzene_deltac.*
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 library(data.table); M325_TAG <- envpath("M325_TAG", ""); OUT <- file.path(RESULTS, paste0("benzene_deltac", M325_TAG)); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
-F1 <- envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined.csv")); D1 <- dirname(F1)
+F1 <- envpath("SUNCOR_M325_CSV", file.path(REPO, "suncor", "results", "method325_benzene_samples_combined_webfire2026.csv")); D1 <- dirname(F1)
 F2 <- envpath("SUNCOR_M325_WEBFIRE", file.path(D1, "method325_benzene_samples_webfire2026.csv")); F3 <- envpath("SUNCOR_M325_PERIODS", file.path(D1, "method325_periods_webfire2026.csv")); stopifnot(file.exists(F1), file.exists(F2), file.exists(F3))
 S <- fread(F1)[SamplerType == "Regular Monitor" & skipped == "no" & is.finite(benz)]
 DC <- S[, .(n = .N, dc = max(benz) - min(benz), hi = SamplerName[which.max(benz)], lo = SamplerName[which.min(benz)]), by = .(PeriodId, start = as.IDate(start))][order(start)]

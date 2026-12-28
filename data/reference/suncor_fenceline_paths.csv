@@ -1,4 +1,4 @@
-# Suncor Commerce City open-path fenceline paths (end points), from the public fenceline portal's map; copied from suncor/results/path_geometry.csv on branch suncor-import-fixes (suncor/scripts/03_suncor_methane.R). A2 is assumed to run along A1.
+# Suncor Commerce City open-path fenceline paths (end points), from the public fenceline portal's map; copied from suncor/results/path_geometry.csv (suncor/scripts/03_suncor_methane.R). A2 is assumed to run along A1.
 path,lat1,lon1,lat2,lon2,length_m
 A1,39.809166,-104.950062,39.805691,-104.942811,731
 A2,39.809166,-104.950062,39.805691,-104.942811,731

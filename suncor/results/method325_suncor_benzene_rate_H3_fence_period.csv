@@ -1,0 +1,4 @@
+model,H_sun_m,wind,n,periods,Q_suncor_tpy,Q_lo,Q_hi,Q_p66_tpy,Q_hite_tpy,shuffled_median,shuffled_p95,fe,r_within
+fS,3,fence,512,32,0,0,0,,,0,0,period,-0.0794757190680065
+fS+fP,3,fence,512,32,0,0,0,0,,0,0,period,-0.0794757190680065
+fS+fP+fH,3,fence,512,32,0,0,0,0,0,0,0,period,-0.0794757190680065

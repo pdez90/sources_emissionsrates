@@ -114,4 +114,4 @@ Mar 9 stays at about 6 t/yr.
 - night_ch4_peaks(_by_location).csv
 - night_audit_sensitivity.csv
 - night_ch4_recovery.csv
-- Figure: results/paper_figs/night_mobile_map.png
+- Figure: night_mobile_map.png in results/paper_figs (not committed; the script draws it)

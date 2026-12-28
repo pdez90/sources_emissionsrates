@@ -1,15 +1,15 @@
-# Step 144: which Suncor-branch results change when CM2's 2025 wind direction is corrected? (follow-up to step 142)
+# Step 144: which suncor/ results change when CM2's 2025 wind direction is corrected? (follow-up to step 142)
 # CM2's direction from 4 Feb 2025 (the anemometer move in ccnd_site_history.csv) is turned back by its monthly median offset from CM8 (step 142); speed unchanged. The scripts of the
-# branch suncor-import-fixes that use CM2's own wind are then run twice with the main branch's site positions: wind as recorded, wind corrected. Nothing in either branch is changed; the
+# suncor/ folder that use CM2's own wind are then run twice with this repository's site positions: wind as recorded, wind corrected. Nothing in suncor/ is changed; the
 # runs happen in a work folder. Step 08 (benzene rate) is not rerun: its quoted rate uses the fenceline wind.
-# Needs: SUNCOR_BRANCH_DIR (folder `suncor` of a checkout of that branch, with its local raw files), RECHECK_WORK (work folder). RECHECK_REUSE=1 only rebuilds the table.
+# Needs: the suncor/ folder (SUNCOR_BRANCH_DIR overrides) and the CCND workbooks (EMIS_RAW_CCND), RECHECK_WORK (work folder). RECHECK_REUSE=1 only rebuilds the table.
 # Output: results/suncor_detection/cm2_wind_recheck.csv
 # Run checks (review, 28 Dec 2026): the copied suncor/results folder is emptied before the jobs run, so every file the table reads
 # must be written by this run; any nonzero child exit status stops the step; each expected output must exist, be newer than the
 # run start and carry the expected columns. RECHECK_REUSE=1 is the only path that reads existing work folders (checks of the files
 # and columns still apply, the run-start check does not).
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
-BR <- normalizePath(envpath("SUNCOR_BRANCH_DIR", "../suncor_wt/suncor"), mustWork = TRUE); WK <- envpath("RECHECK_WORK", file.path(tempdir(), "cm2_recheck")); OUT <- file.path(RESULTS, "suncor_detection")
+BR <- normalizePath(envpath("SUNCOR_BRANCH_DIR", file.path(REPO, "suncor")), mustWork = TRUE); WK <- envpath("RECHECK_WORK", file.path(tempdir(), "cm2_recheck")); OUT <- file.path(RESULTS, "suncor_detection")
 T0 <- Sys.time()
 EXPECT <- list(`05` = list(f = "cm2_suncor_rates_H3_roll.csv", cols = c("species", "period", "Q_tpy", "Q_lo", "Q_hi", "null_p90", "clears_null")),
   `11` = list(f = "cm2_suncor_pm25.csv", cols = c("period", "hours", "Q_tpy", "Q_lo", "Q_hi", "null_p90", "clears_null")),
