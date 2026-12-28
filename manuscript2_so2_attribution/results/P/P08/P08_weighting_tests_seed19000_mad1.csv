@@ -1,0 +1,7 @@
+config,total_rmse,total_bias,cov95_total,width95_total,interval,back_fraction,sigma_rule,ug_per_ppb
+baseline,30.5560240466825,-5.32994763910515,0.835,84.43468908738,(a) block bootstrap 1 d,1,mad1,2.286
+all,28.5578950645899,-2.84561023330039,0.21,16.4656386147196,(a) block bootstrap 1 d,0,mad1,2.286
+"H2a all, added obs error x2",24.7787747415504,-1.78955738070648,0.26,18.2773233055488,(a) block bootstrap 1 d,-1.89132951721757,mad1,2.286
+"H2b all, correlated transport cov",25.9415660703947,-4.34269746522419,0.405,27.0013997790282,(a) block bootstrap 1 d,-1.30938944264511,mad1,2.286
+"H2c all, chi-square inflation",28.5541231985731,-2.85163554942265,0.165,16.3713918721148,(a) block bootstrap 1 d,-0.00188769896767998,mad1,2.286
+"H3 all, independent transport error at added monitors",28.5256978495645,-2.45050804557414,0.21,16.466851411869,(a) block bootstrap 1 d,-0.0161136820065025,mad1,2.286

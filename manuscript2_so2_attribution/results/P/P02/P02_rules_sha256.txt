@@ -1,0 +1,4 @@
+e0773c82019187d2b8539f69ab61a36bd418d2dda771a38a8249060bd72b3b50  results/P/P02/P02_rules_frozen.txt
+1f6ed054e4abe0e0205f1aa153d4d7e1fa2e1d532daecac9118a02c6ebe9878e  results/P/P02/P02_rules_addendum1.txt
+af5f04f47e7e18b3d166270b1a01f529188485755b7bc6d600843f0be89d5abb  results/P/P02/P02_rules_addendum1.txt
+cffd825f0b72491e1b4524b0bc9bdc161cf50cf4159fa34d1cdfe636c153bdc2  results/P/P02/P02_rules_addendum3.txt

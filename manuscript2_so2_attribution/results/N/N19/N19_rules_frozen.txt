@@ -1,0 +1,28 @@
+N19 WHY DOES "ALL" MAKE THE TOTAL WORSE? RULES FROZEN 2026-12-24, before any N19 run. Exploratory, synthetic only.
+Setup as N12 (scripts/N12b_investments_timing.R): NEI 2023 geometry, truth REF except where the met tower sets the truth wind error to
+5 deg / speed 10%, wind-averaged Jacobian of the configuration's own wind error, transport variance from 20 members, group E, AR(1) tau and L
+from M3, N4-chosen interval method (1-day block bootstrap) for coverage. 200 replicates per configuration, seed 19000 (same seed for every
+configuration, so differences are paired). Satellite timing = N11 T3 assimilation.
+
+Already established from existing outputs (results/N/N19_coverage_table.csv, from N12_investments_full.csv): individual 95% coverage per
+source, joint coverage, 0.95^5 = 0.77, and the product of the individual coverages, for every row of the investment table.
+
+Configurations: baseline; single additions: met tower (M), satellite timing (T), between monitor (B), perimeter (P); all (M+T+B+P).
+Decomposition for each: refinery total error per replicate e = est - truth: bias = mean(e), variance = var(e), RMSE^2 = bias^2 + var
+(reported with relative values); the same for FLARES and STACKS sums, and cov(flare error, stack error), corr, and the share of RMSE^2(total)
+coming from 2*cov (cancellation term: var(total) = var(F) + var(S) + 2 cov(F,S)).
+Hypotheses and tests (each a rerun of "all" with one change; verdict rule fixed below):
+ H1 loss of flare-stack cancellation: "all" has less negative cov(F,S) relative to var(F)+var(S) than baseline. Test = the decomposition above.
+ H2 excessive weight on new observations:
+   H2a observation error of the 7 added monitors x2 (sd);
+   H2b correlated transport error: low-rank transport covariance from 20 ensemble members' anomalies across ALL monitors (N4(b) method),
+       replacing the diagonal transport variance;
+   H2c variance inflation: after a first inversion, all observation sds are multiplied by sqrt(reduced chi-square) of its residuals
+       (sum of squared standardised residuals / (n - p), AR(1) correlation ignored in the count), and the inversion is repeated.
+ H3 shared systematic transport error: idealised contrast where the 7 added monitors' truth concentrations are generated with an
+   independent realisation of the truth wind error (same emissions, same release draws, different wind perturbation).
+ H4 incremental order: cumulative additions in three orders: M,T,B,P ; P,B,T,M ; T,M,P,B (intermediate steps only; ends are baseline/all).
+Verdicts (fixed now): a hypothesis is "supported" if its change moves the total RMSE of "all" at least half-way back towards baseline
+(RMSE_all - RMSE_change >= 0.5 x (RMSE_all - RMSE_baseline)) or, for H1, if 2cov(F,S)/(var F + var S) differs between "all" and baseline by
+more than 0.2 in the direction of less cancellation; "partly" if a quarter to half; otherwise "not supported". Coverage changes are reported
+alongside. For H4 the step that degrades the total RMSE most (largest increase) in each order is reported.

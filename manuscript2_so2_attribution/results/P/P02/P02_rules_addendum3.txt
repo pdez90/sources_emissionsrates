@@ -1,0 +1,15 @@
+P02 rules, addendum 3 (2026-12-28, before the timing and investment reruns P05 and the headline rerun P06).
+TIMING (P05a): N11B rerun with M_engine_v2 (all fixes), same seeds (11000), 200 replicates, 4 cells x 2 plume setups x 6 timing models;
+speed-dependent wind error from P02_speed_sigma_single_mad.csv; intervals = corrected 1-day block bootstrap (100 draws), as N11.
+HMM parameters unchanged (still estimated from the generating process - a stated limitation, not fixed here).
+Variant "no detection kept inactive": when a replicate has no satellite detection for a flare (group), its weights are all 0 (flare taken
+as off) instead of the v1 fallback to constant weights. Run for T2a zero-fill, T2b carry-forward and T2c day-fill, all 4 cells, both plumes.
+Mass share in zero-weight hours (hourly zero-fill): P01_08_zero_fill_mass_share.csv (weights do not depend on the engine).
+INVESTMENTS (P05b): the full N12 investment table (N7 non-timing configurations + N12 timing configurations), seed 16000, 200 replicates,
+N_interval method (1-day block bootstrap, corrected). Renamed: "all (assimilated timing)" -> "met tower + timing + 7 added monitors, no
+plume-height wind (assimilated timing)"; same for the hourly upper bound. New: "everything incl. plume-height wind": wind direction error
+5 deg and wind speed known at plume height (ws error 0), plume height error 10% (i.e. the met tower and vertically resolved wind
+improvements together: wd_sd 5, ws_sd 0, h_rng 0.10), + between-groups monitor + 6 perimeter monitors + assimilated timing (and the
+perfect-hourly upper bound). Joint coverage = share of replicates with all five unit intervals covering the truth.
+HEADLINE (P06): N24 S1 and W (true wd 20, seed 24000, 200 reps), with sigma = double / mad1 / trim x ppb factor 2.62 / 2.286, other fixes on.
+SRU3 OMITTED (P06): N21_5 group D (SRU3 dropped from the state) under S1 and W, seed 24000, 200 reps, sigma = trim, 2.286.

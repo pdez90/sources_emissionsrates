@@ -1,0 +1,49 @@
+case,interval,el,rel_bias_v1,rel_bias_v2,cov95_v1,cov95_v2,width95_v1,width95_v2
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,C005,-7.35270693964477e-06,-6.94640159379154e-05,0.935,0.925,0.050538017053926,0.0725342920531871
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,F1,0.000192643930286661,0.000238098137864886,0.95,0.95,0.0445616214541174,0.0792327025611022
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,FLARES,0.000397711289602265,0.000460211057488412,0.94,0.955,0.112780010584958,0.171593451579074
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,GBR,0.001623457245226,0.00197048683109965,0.915,0.92,0.0841274620078122,0.12617993875664
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,H-25,5.85321515106521e-05,7.87907089168669e-05,0.965,0.975,0.151643230694177,0.182673876665071
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,SRU3,-3.04205430470522e-05,-5.34181032209647e-05,0.955,0.945,0.293768395282541,0.445400226347857
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,STACKS,-1.11148821063293e-05,-2.472444179565e-05,0.945,0.965,0.291585138235064,0.445803090623741
+"M01c: white noise, exact flare timing, diagonal R",Gaussian posterior,TOTAL,1.85635147550054e-05,1.047904857718e-05,0.97,0.965,0.304337758706254,0.46372338925093
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,C005,-7.35270693964477e-06,-6.94640159379154e-05,0.915,0.84,0.0461472365474647,0.0866308431074758
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,F1,0.000192643930286661,0.000238098137864886,0.945,0.915,0.0414669616954533,0.082317681769279
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,FLARES,0.000397711289602265,0.000460211057488412,0.915,0.93,0.10728275296692,0.204669754392985
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,GBR,0.001623457245226,0.00197048683109965,0.895,0.86,0.0810779067492824,0.14203393239446
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,H-25,5.85321515106521e-05,7.87907089168669e-05,0.955,0.925,0.144094044367572,0.262919943989322
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,SRU3,-3.04205430470522e-05,-5.34181032209647e-05,0.915,0.94,0.282344777883971,0.439135046839994
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,STACKS,-1.11148821063293e-05,-2.472444179565e-05,0.925,0.96,0.27739726457866,0.448675994868665
+"M01c: white noise, exact flare timing, diagonal R",block bootstrap 1 d,TOTAL,1.85635147550054e-05,1.047904857718e-05,0.955,0.945,0.289658985862047,0.481960889180115
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,C005,0.0182258544461629,0.0133087390198201,0.035,0.095,0.431840130257616,0.643739397945054
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,F1,-0.0562911196365673,0.00974009001635461,0.02,0.125,0.264504811162199,0.584899003708824
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,FLARES,0.0156707227218886,-0.0305396841062861,0.05,0.1,0.667150938917601,1.14159265534323
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,GBR,0.155197836740316,-0.199574335915352,0.075,0.115,0.777190486484598,1.46486815200412
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,H-25,-0.00190944471770327,-0.00107385965145466,0.035,0.11,0.3216105594746,0.500750910372572
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,SRU3,0.000804466818465936,0.000859871137001654,0.04,0.105,0.249344739284993,0.396617470358962
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,STACKS,0.000215458737250363,0.000440187943162612,0.05,0.135,0.316236128443691,0.496651454327562
+"paper configuration: persistent background, flare timing unknown, tau and L",Gaussian posterior,TOTAL,0.00133742080786805,-0.00180877017405998,0.035,0.075,0.469358843470388,0.813878741588042
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,C005,0.0182258544461629,0.0133087390198201,0.465,0.855,4.54877685304906,11.5450987122682
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,F1,-0.0562911196365673,0.00974009001635461,0.485,0.93,4.2843824865004,8.37147163850862
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,FLARES,0.0156707227218886,-0.0305396841062861,0.535,0.905,8.55044296146833,16.3545943892311
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,GBR,0.155197836740316,-0.199574335915352,0.545,0.94,11.383133529412,20.1285185831689
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,H-25,-0.00190944471770327,-0.00107385965145466,0.445,0.845,3.34020058502939,7.34123406255979
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,SRU3,0.000804466818465936,0.000859871137001654,0.555,0.895,2.97579003894766,6.37762714254948
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,STACKS,0.000215458737250363,0.000440187943162612,0.53,0.915,3.52416266643925,7.84931260247097
+"paper configuration: persistent background, flare timing unknown, tau and L",block bootstrap 1 d,TOTAL,0.00133742080786805,-0.00180877017405998,0.485,0.88,6.05538957093003,13.2874199264902
+"persistent background, exact flare timing, tau and L",Gaussian posterior,C005,-0.000563367594476106,-0.000327706195232927,0.435,0.685,0.0222617893584731,0.0322431147915081
+"persistent background, exact flare timing, tau and L",Gaussian posterior,F1,9.44830063857026e-05,-0.000655137754940917,0.325,0.625,0.0214256756176616,0.0390845854018986
+"persistent background, exact flare timing, tau and L",Gaussian posterior,FLARES,0.000422845178249778,4.62642584221412e-05,0.265,0.57,0.0551708444141532,0.0869254439013769
+"persistent background, exact flare timing, tau and L",Gaussian posterior,GBR,0.00306359930398595,0.00220730222711735,0.35,0.705,0.0415232014808512,0.0611816537343473
+"persistent background, exact flare timing, tau and L",Gaussian posterior,H-25,0.00292494023279798,-0.00064359094241224,0.215,0.49,0.252046659166211,0.36768763125594
+"persistent background, exact flare timing, tau and L",Gaussian posterior,SRU3,7.36145258729995e-05,2.12224117995648e-05,0.315,0.54,0.174616885127065,0.244230947400752
+"persistent background, exact flare timing, tau and L",Gaussian posterior,STACKS,0.000692446002571435,-0.000123063956017536,0.18,0.475,0.176262130600321,0.279637238055429
+"persistent background, exact flare timing, tau and L",Gaussian posterior,TOTAL,0.000672874554332403,-0.000110771714728377,0.195,0.47,0.182851794525646,0.288205850932769
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,C005,-0.000563367594476106,-0.000327706195232927,0.85,0.895,0.105749102073541,0.0904017543091096
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,F1,9.44830063857026e-05,-0.000655137754940917,0.88,0.885,0.139668082203599,0.0885765110317449
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,FLARES,0.000422845178249778,4.62642584221412e-05,0.885,0.91,0.324842092054251,0.262938605733795
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,GBR,0.00306359930398595,0.00220730222711735,0.89,0.885,0.202398059713642,0.148761124604051
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,H-25,0.00292494023279798,-0.00064359094241224,0.99,0.895,1.98348827127114,0.986592554911793
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,SRU3,7.36145258729995e-05,2.12224117995648e-05,0.92,0.95,1.28760932571599,0.681705885895831
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,STACKS,0.000692446002571435,-0.000123063956017536,0.955,0.89,1.49741630621925,0.705248404585888
+"persistent background, exact flare timing, tau and L",block bootstrap 1 d,TOTAL,0.000672874554332403,-0.000110771714728377,0.965,0.89,1.53079484443431,0.751634157580909

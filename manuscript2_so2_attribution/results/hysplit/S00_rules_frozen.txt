@@ -1,0 +1,31 @@
+WORKSTREAM S (HRRR + HYSPLIT forward runs for H-25): RULES FROZEN 2026-12-21, before any HYSPLIT output is compared with ambient SO2.
+Exploratory. Same metrics and ranking rule as N6 (results/N/N00_rules_frozen.txt, N6 section and addendum B).
+
+1. MET. NOAA ARL HRRR 3 km archive (https://www.ready.noaa.gov/data/archives/hrrr/), 6-h files, each cropped right after download
+   to lat 39.3-40.3, lon -105.6 to -104.3, all levels (xtrct_grid from the official STILT repo, commit f1eecb99); raw file then deleted.
+   File list: plan/S00_files.csv (every model hour h needs met from h-3 to h). Download order: evaluation, held-out, reserved.
+2. MODEL. HYSPLIT v5.1.0 (hycs_std, STILT repo bin/macos_x64), forward concentration mode, no changes to its defaults except below.
+   SETUP.CFG: numpar = 2500 x emission hours, maxpar = 200000, kmixd = 0, kmix0 = 150, isot = 0, initd = 0 (3-D particle), efile = EMITIMES.
+3. SOURCE. H-25 only, NEI 2023 release point 001-0003-S100 (39.804306, -104.945188). Hourly mass from CEMS (data/K/cems_hourly.rds,
+   same series EH as the M engine, g/s x 3600). Release as a vertical line from H_lo to H_hi, where, for each hour, the effective
+   heights of the 50 members of results/N/aermod_handover/stack_parameter_ensemble_50.csv (seed 2026) are computed with the M engine
+   Briggs rise at the Welby surface wind and Turner class, and H_lo/H_hi are their 10th/90th percentiles. Other sources are not modelled.
+4. WINDOWS. Consecutive target hours (plan/S00_model_hours.csv) are grouped into windows; each run starts 3 h before the first
+   target hour of its window and ends at the end of the last; emissions from the run start.
+5. OUTPUT AND RECEPTORS. Hourly-mean concentration, 0.005 deg grid, 0.25 deg span centred 39.80, -104.95, one layer 0-10 m AGL.
+   Monitor value = grid cell containing the monitor (results/N/aermod_handover/receptors.csv); ppb = ug/m3 / 2.62.
+6. SCORING. Exactly the N6 metrics (Spearman, Pearson, monitor-hours > 2 ppb, obs/pred totals, top-monitor hit) and the N6 ranking rule
+   (90% event-block bootstrap, 1,000 resamples, "beats" only if the interval excludes 0), against the four N6 models. The HYSPLIT
+   setup above is not changed after any comparison with ambient SO2. Nothing is tuned against the reserved set. NOTE: the reserved
+   set's ambient SO2 has already been read once (N6, for the other four models); the HYSPLIT result on it is still blind with respect
+   to the HYSPLIT setup, but the reserved set is no longer blind overall.
+7. BLIND VALIDATION SET FOR ALL MODELS (declared now): CEMS months from November 2026 onward (H-25 hours >= 10 lb/h, same event
+   definition as N0). No model, setting or rule may be chosen using ambient SO2 from those months. If public ambient data for them
+   become available, every model (sharp, wind-averaged 10/20, puff, HYSPLIT, AERMOD if run) is scored once with these frozen rules.
+8. LIMITS. satellite_facility_stilt/ stays under 100 GB at all times, temporary files included (in practice one raw file, 3.4 GB,
+   at a time). Downloads only from NOAA ARL; software only from the official STILT repository.
+
+ADDENDUM S-A (2026-12-21, before any HYSPLIT output exists or any comparison): the vertical line release in rule 3 is discretised as
+5 equally spaced release heights from H_lo to H_hi, each with 1/5 of the hourly mass (5 source locations in CONTROL, 5 records per
+EMITIMES cycle). Hourly concentrations are labelled by the start of the averaging hour, matching the hour-beginning monitor stamps.
+The monitor value is taken from the 0.005 deg cell whose centre is within 0.0025 deg of the monitor in both lat and lon.

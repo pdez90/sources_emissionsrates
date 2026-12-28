@@ -1,0 +1,1 @@
+3be3d4f4c6db6d9e88b06c081aa84758d55ee1de08153e42e8ca4183246c9983  N17_rules_frozen.txt

@@ -1,0 +1,6 @@
+case,el,share_negative,sigma_rule,ug_per_ppb
+reference,F1,0,mad1,2.286
+reference,GBR,0.715,mad1,2.286
+reference,C005,0.05,mad1,2.286
+reference,H-25,0.135,mad1,2.286
+reference,SRU3,0.015,mad1,2.286

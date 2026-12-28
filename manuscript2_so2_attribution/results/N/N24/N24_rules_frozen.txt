@@ -1,0 +1,25 @@
+N24 rules (frozen 2026-12-24, before any N24 run): reconcile the sharp-plume (Gaussian) refinery-total bias.
+
+Known setups (all NEI 2023 positions, truth REF = 20 deg wind-direction SD, ws 25%, h 25%, flare heat x4; tau/L from M3_corr_scales; INV0 otherwise):
+  M9A/N21 item 2-3, Fig 3 (N21 item 1), Fig 4: sharp G0, R = meas + tvar(TRUTH) (20-member ensemble of the true wind-error size).
+  N2 grid "assumed 0 (sharp)" and N23 sharp:   sharp G0, R = meas + tvar(wd_sd 0) (ensemble of the ASSUMED sharp plume: only speed/height/heat spread).
+  N12c:                                         sharp G0, R = meas only (no transport term).
+  (N2 itself ran on the old positions; its NEI analogue is S1 below.)
+
+Runs (seed 24000, 200 replicates each, same truth draws across setups):
+  S0 sharp, R = meas only
+  S1 sharp, R = meas + tvar(assumed 0 deg)
+  S2 sharp, R = meas + tvar(truth 20 deg)
+  S3 = S1 + reduced chi-square inflation of R (vif, data-driven, truth-free)
+  S4 = S0 + vif
+  W  wind-averaged 20 deg (G = Gbar_ref20_nei), R = meas + tvar(20 deg)
+Mechanism diagnostics on replicates 1-20 of each sharp setup (diagonal-weight approximation): share of stack information sum(x^2/s^2) and
+the ratio sum(x*y/s^2)/sum(x^2/s^2) by decile of sharp-predicted stack concentration; tvar/meas variance ratios.
+
+Reference-setup criteria (fixed now): (i) defined without knowledge of the truth (no tvar computed from the true wind-error size);
+(ii) internally consistent: plume model and its transport-error term come from the same stated assumption; (iii) the same definition as
+every other assumed-error case in the paper (N2 grid, N23). By these criteria the reference sharp setup is S1; S2 is excluded as a
+reference because it uses the truth; S0, S3, S4 and S2 form the stated sensitivity range. This choice is not revisited after seeing results.
+
+Consistency follow-up: if S1 is the reference, Fig 3 is regenerated as a fixed S1 inversion against true wind-direction errors
+0,5,10,20,30,45 deg (200 reps each, seed 24000), and Fig 4 is regenerated from S1 and W reps.

@@ -1,0 +1,22 @@
+N17 AERMOD SCORING RULES, frozen 2026-12-23 before the AERMOD return file is on this Mac and before any AERMOD prediction is compared with ambient SO2.
+Same metrics and ranking rule as N6 / S04 (results/N/N00_rules_frozen.txt section N6; ../satellite_facility_stilt/S00_rules_frozen.txt rule 6).
+
+1. INPUT. aermod_return_welby_setup.csv and aermod.out from the other Mac (run "welby_setup"), sha256 checked against the values reported by
+   the AERMOD thread (csv a9ca9f08...231a2c, out cdefbb6e...41cf68). Rows with met_status == "ok" only; "missing" rows are blank, never zero.
+   Prediction = so2_ppb_predicted. Hours are UTC hour-beginning (t_utc_hour_beginning) and are matched to the monitor hours exactly.
+2. MEMBERS. Primary: member 0 (nominal H-25 stack). Secondary: the mean over all members present for that monitor-hour (members 0-10),
+   reported but not used for the headline. No member is chosen by skill.
+3. COMMON SAMPLE. For each set (evaluation, held_out, reserved), the N6 monitor-hours (results/N/N06_predictions.rds, observation present)
+   minus every monitor-hour whose hour has no "ok" AERMOD value (for any receptor). All six models (sharp plume, wind-averaged 10 and 20 deg,
+   puff with Welby winds, HYSPLIT HRRR 3 km [S03 for evaluation/held-out, S03c full windows for reserved], AERMOD) are scored on that same
+   sample. Monitor-hours remaining per set are reported, with the full-sample five-model numbers for reference.
+4. METRICS. Spearman (primary), Pearson, monitor-hours > 2 ppb, obs when predicted > 0.5 ppb, n predicted > 0.5, obs when predicted < 0.05,
+   correct top monitor per event and observed/predicted integral. Because the hours dropped in rule 3 break the N6 per-event integrals (all
+   window hours x 9 monitors), the two identification metrics are computed on the common sample for all six models; the N6-definition values
+   for the other five are given for reference.
+5. RANKING. Per set, 90% event-block bootstrap of the Spearman difference, 1,000 resamples of events, seed 505; X beats Y only if the
+   interval excludes 0, otherwise "cannot rank". AERMOD member 0 vs each of the other five; all pairs reported.
+6. CAVEATS RECORDED NOW. Evaluation and held-out hours were examined in M5 for the earlier models; the reserved set's ambient SO2 was read in
+   N6 and S04. AERMOD's setup was fixed on the other Mac without access to ambient SO2; nothing about AERMOD is changed after this comparison.
+   Differences to record from aermod.out: urban/rural option, POLLUTID (OTHER: no SO2 decay), flagpole receptor heights, anemometer height
+   (assumed 10 m), met (Welby wind series N16; temperature/cloud Denver airport; upper air North Platte). The Nov 2026+ blind set is untouched.

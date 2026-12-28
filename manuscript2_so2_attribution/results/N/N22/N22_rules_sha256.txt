@@ -1,0 +1,1 @@
+097532427e8e46bb21fc54ccfea97d7701d4b7f48862d6dd72fb721c60d07c4e  results/N/N22/N22_rules_frozen.txt

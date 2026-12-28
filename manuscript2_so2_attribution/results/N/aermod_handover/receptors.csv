@@ -1,0 +1,10 @@
+site,network,lat,lon,inlet_height_m,model_receptor_height_m,note
+0013001,EPA AQS,39.838119,-104.94984,,3,inlet height not in our files; AQS site metadata (probe height) should be used if available
+0310002,EPA AQS,39.751184,-104.987625,,3,inlet height not in our files; AQS site metadata (probe height) should be used if available
+0310026,EPA AQS,39.77949,-105.00518,,3,inlet height not in our files; AQS site metadata (probe height) should be used if available
+CM8,CCND (Suncor-funded),39.8156,-104.94503,,3,inlet height not published in the files we have; 3 m assumed
+CM1,CCND (Suncor-funded),39.80164,-104.90882,,3,inlet height not published in the files we have; 3 m assumed
+CM10,CCND (Suncor-funded),39.82027,-104.93662,,3,inlet height not published in the files we have; 3 m assumed
+CM2,CCND (Suncor-funded),39.7963,-104.95727,,3,inlet height not published in the files we have; 3 m assumed
+CM6,CCND (Suncor-funded),39.78436,-104.95663,,3,inlet height not published in the files we have; 3 m assumed
+CM7,CCND (Suncor-funded),39.80888,-104.91545,,3,inlet height not published in the files we have; 3 m assumed

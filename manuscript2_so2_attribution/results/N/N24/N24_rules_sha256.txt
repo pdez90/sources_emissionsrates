@@ -1,0 +1,1 @@
+27c9b1adb878ee55d5b3883cfe3912067ea527a86717853d64b2ba0aea911a6d  results/N/N24/N24_rules_frozen.txt

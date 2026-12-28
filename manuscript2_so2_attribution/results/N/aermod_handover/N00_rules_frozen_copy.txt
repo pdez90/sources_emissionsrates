@@ -1,0 +1,135 @@
+N00 RULES (frozen 2026-12-21 before any N run; written after the M results and the M9 follow-up were seen, so everything in
+workstreams L and M, and the M9 follow-up, is EXPLORATORY until these checks are complete)
+
+0. CODE. R. scripts/N*.R; shared engine scripts/M_engine.R + scripts/M_run.R + scripts/L_plume.R (with the M fixes: linear 7-day
+   running-mean pre-processing, plume-rise fix, bootstrap fix of Deviation 3). Outputs results/N, figures/N, logs/N*.log. No git.
+
+1. METRICS (same set as M0, reported separately for each reporting group below)
+   bias (t/yr and relative), RMSE, median 95% interval width, empirical coverage of 50/80/95% intervals, P(mis-rank of the five),
+   pairwise mis-order, P(false detection: lower 95% bound > 0 when truth = 0), and concentration-prediction skill (odd-day fit,
+   even-day prediction vs true noise-free enhancement) reported SEPARATELY from emission recovery.
+   REPORTING GROUPS (always separately): (i) aggregate recovery: refinery TOTAL; (ii) per-unit attribution: individual stacks
+   (H-25, SRU3), individual flares (F1, GBR, C005); (iii) combined flares (F1+GBR+C005) and combined stacks (H-25+SRU3), computed from
+   the joint posterior (with covariance); (iv) "all five together": share of replicates in which ALL five unit intervals cover.
+   Intervals are never tuned to reach nominal coverage.
+
+2. COMMON TRUTH. As M0 (reference uncertainty REF: wind-direction AR(1) sd 20 deg r 0.8, speed 25%, stability shifts p 0.3,
+   height x U(0.75,1.25), flare heat 50 x 4^U(-1,1), H-25/SRU3 release ensemble, persistent real background), unless a run varies it.
+   "Wind-averaged plume" = mean of 50 transport-ensemble footprints drawn under the ASSUMED uncertainty (independent seeds).
+   Transport variance in R = 20-member ensemble variance under the assumed uncertainty. Empirical tau 7.4 h, L 1.53 km.
+
+3. RUNS
+ N1 Empirical wind-direction uncertainty.
+   Records: Welby (AQS 08-001-3001) as reference vs AQS 0026 (La Casa), 0027, 0028, Birch Street if it reports wind (checked; if not,
+   stated), each CCND sensor that passes QC (excluded CM2, CM6; >=500 overlapping hours with wind >= 2 m/s; clock lag as in L05),
+   the CCND network mean, Suncor/Phillips 66 fenceline met if publicly downloadable (checked; if not, stated), and HRRR analysis
+   wind at 10 m, 80 m and plume height (stack + 100 m, interpolated on HRRR pressure-level heights).
+   HRRR hours: the 126 already fetched plus ONE stratified extra sample of 144 hours (4 seasons x day/night x 3 Welby speed terciles
+   x 6 hours, seed 11, study period, Welby wind available); about 2.7 GB transferred by byte range, only point values kept.
+   Statistic: circular difference; robust sd (1.4826 MAD), median |diff|, share > 30 deg, n; by wind speed (<2, 2-4, 4-6, >=6 m/s at
+   Welby), day/night, season, Turner stability (A-C, D, E-F). Differences between records measure spatial variability plus
+   instrument/representativeness differences, NOT the true error of the transport wind at plume height; the per-record value
+   (robust sd / sqrt 2, if equal and independent) is reported only as an indicative scale.
+   Out-of-sample check of the assumed error size on H-25 hours: the M5 pre-selected hours (evaluation/held-out as fixed in M5) with
+   the wind-averaged plume at assumed 0,5,10,20,30,45 deg and the speed-dependent assumption below; primary metric Spearman
+   correlation, secondary Pearson r. The N6 reserved set is NOT used in N1.
+   Speed-dependent error: sigma(ws) = N1 per-record indicative sd by Welby speed bin (Welby vs CCND network mean; if CCND bins
+   have < 100 hours, Welby vs La Casa), applied to the AR(1) perturbation as sigma(ws_t) x standard AR(1).
+ N2 Mis-specified wind error. True sd {5,10,20,30,45} x assumed {0 (sharp plume),5,10,20,30,45} = 30 configurations, 200
+   replicates each, all other uncertainty at REF, group E. Plus: true = speed-dependent, assumed = speed-dependent / constant 20 /
+   sharp. Total and per-unit reported separately. Gaussian intervals; per-replicate tables saved (used by N3).
+ N3 Cancellation check (no new assumptions): from N2 (true 20, assumed 20) and from groupings B, C, E with the wind-averaged plume
+   (true = assumed = 20; 500 replicates each): distribution of per-replicate total error (median |error|, 5/25/50/75/95% quantiles of
+   relative error, share within +-10% and +-25%); within-replicate cancellation: correlation of incinerator-sum error with flare-sum
+   error, share of replicates with incinerators low AND flares high, ratio |sum of unit errors| / sum of |unit errors|.
+ N4 Honest intervals, truth 20, assumed 20, wind-averaged plume, group E, 1000 replicates per method:
+   (a) block bootstrap, 100 resamples, blocks of 1, 3 and 7 days (7-day blocks = meteorological episodes);
+   (b) correlated transport-error covariance: R = measurement/background (diagonal sd, tau, L) + low-rank transport covariance from
+       20 independent ensemble members' concentration anomalies at nominal emissions (exact, via augmented zero-mean nuisance states);
+   (c) ensemble inversion across structural assumptions: 12 members = assumed wind sd {10,20,30} x inversion wind {Welby, La Casa
+       with Welby fill} x dispersion sigma multiplier {0.7,1.4}; each member a wind-averaged inversion; combined as an equal-weight
+       mixture (primary) and by the single member with the best odd/even-day concentration skill (secondary).
+   Coverage reported for every group in section 1. Chosen method for N7 (fixed now): the one whose total coverage is closest to
+   nominal averaged over 50/80/95% (mean |cov - nominal|); ties -> narrower median width.
+ N5 Flare magnitudes. First verify the "F1 about 50 t SO2 in the 2022 inventory" claim from the files: exact inventory name and
+   version, release point / unit / process / SCC, year, flare alone or not; compare other inventory years available publicly
+   (2017, 2020 NEI facility/unit level), GHGRP (no SO2; flare CO2 only), TRI (SO2 not listed; H2S is), CEMS 12-month totals on disk,
+   and H2S exceedance hours in the NOV / notifications on disk. Then scenarios: LOW (M truth: F1 4, GBR 2, C005 4 t/yr), TYPICAL
+   (inventory-scale flares from the verified figures), UPSET (LOW plus one large single event modelled on a documented upset,
+   magnitude from the records on disk). For each: sharp vs wind-averaged plume, no timing vs VIIRS-like activity timing (M7 model),
+   intervals by the N4-chosen method; 200 replicates.
+ N6 Forward-model comparison on H-25 (no inversion). Models: sharp plume, wind-averaged plume (assumed 10 and 20 deg), puff with
+   Welby winds. Sets: (1) the M5 pre-selected hours (already examined; reported for continuity, not for ranking); (2) RESERVED set,
+   fixed now from CEMS and wind only: results/N/N00_reserved_hours.csv (H-25 10-25 lb/h, wind available, outside +-3 h of M5 windows;
+   128 hours in 35 events, sha256 7e83509275a2f67014adaacb6d169bf27b79fc5c50c47a35fcbddf014d64fe65). Windows = reserved hours + 3 h.
+   Ambient SO2 for the reserved set is not read before this file is frozen. HRRR puff is not run on the reserved set (would need a
+   further ~5 GB transfer).
+   Primary metric Spearman correlation of predicted vs observed monitor-hours; secondary Pearson r, enhancement when predicted hit vs
+   predicted zero, top-monitor identification, observed/predicted integral. Ranking rule: model X beats Y only if the 90% event-block
+   bootstrap interval (1000 resamples of events) of the Spearman difference excludes 0; otherwise "cannot rank". The number of
+   monitor-hours > 2 ppb is reported; with few elevated hours ranking is expected to be impossible.
+   Caveat recorded now: every hour of ambient SO2 has already been used in aggregate in whole-record inversions (L, M, M9B); the
+   reserved set is new only at event level. Truly untouched validation = CEMS months after 2026-10-31 (end of CEMS on disk): when
+   they arrive, the same models, windows, metrics and ranking rule are applied unchanged, H-25 >= 10 lb/h, before any refit.
+ N7 Investments, wind-averaged plume, N4-chosen intervals, truth REF, 200 replicates each: baseline; met tower (surface wind sd 5 deg,
+   speed 10%); vertically resolved wind (direction sd 10 deg, plume height +-10%, speed at height known); one SO2 monitor between source
+   groups (midpoint of the Plant 1 flare cluster and the H-25/SRU3 stacks); expanded perimeter network (+6 monitors, 1.5 km ring,
+   60 deg spacing); satellite flare timing (M7 VIIRS activity model); met tower + timing; met tower + between monitor; met tower +
+   perimeter; all. Total recovery and unit attribution reported separately.
+
+4. NOT RUNNABLE HERE (documented only): AERMOD with the paper's AERMET/AERSURFACE setup; HRRR-STILT.
+
+5. MULTIPLE TESTING: simulations and descriptive checks; all configurations reported.
+
+ADDENDUM A (2026-12-21, before running N8-N10; N1 fenceline wind and N2 grid were already running/run). Order: N8, N9, N10, then N1-N7.
+ NOTE N1: after the freeze I found public hourly wind in the Suncor fenceline-monitoring data packets (one met station, values repeated
+   on every path; local clock time America/Denver with DST; quarters Q1 2025 - Q3 2026). Added to N1 as an extra record
+   ("fenceline_met"); the N1 speed-dependent sigma rule is unchanged (CCND network mean).
+ RESERVED SET PROTECTION: all real-data analyses in N8-N10 exclude hours inside the N6 reserved windows (reserved hours -3 h .. +3 h).
+ N8 Why does H-25 fail on real data (inversion -6 to -15 t/yr vs CEMS 27.7)? Checks, each reported as the change in (i) the real-data
+   five-source inversion's H-25 estimate (wind-averaged 20 deg and sharp plume) and (ii) the H-25-only forward skill (Spearman and r of
+   predicted vs observed, monitor-hours with H-25 >= 10 lb/h, all monitors, pre-processed observations):
+   T1 time alignment first: CEMS clock (local with DST vs standard vs UTC; hour-beginning vs hour-ending), checked within CEMS
+      (hourly lb/h vs 12-h rolling concentration tag) and end-to-end by shifting H-25 emissions -3..+3 h relative to monitors, for EPA
+      and CCND networks separately; monitor clocks (AQS GMT; AirNow; CCND conversion used in I09) checked by wind/pollutant lag tests.
+   T2 stack position: grid 100 m over the refinery (+-1 km of the centre); per position the H-25 scale fitted with the other four
+      sources (exploratory; positions scanned, so the best one is optimistic).
+   T3 stack parameters: height x0.5,0.75,1.25,1.5; diameter x0.5,2; temperature 600/1000 K; exit velocity x0.5,2; hourly flow proxy
+      from CEMS (lb/h divided by concentration).
+   T4 plume rise: none, x0.5, x2.
+   T5 wind: Welby, fenceline met, CCND mean, La Casa, HRRR plume-height (fetched hours only) for the forward skill.
+   T6 background: 7-day running mean (current), 24-h running 10th percentile, network-minimum, none.
+   T7 other units: H-25 only; + SRU3 12-h series; + flare activity from F1/C005 H2S CEMS; fitted jointly by least squares.
+   Event plots: the 6 largest M5 evaluation events (already examined) with observed and predicted series at each monitor and wind
+   arrows. Reserved events are not plotted.
+ N9 Partially blinded inversions, simulation (REF truth, wind-averaged 20 deg, 200 reps) and real record:
+   A all five unknown; B H-25 fixed at measured hourly CEMS (prior sd 0.1%); C B + flare hourly timing (real: activity from F1/C005 H2S
+   CEMS 3-h averages above their median; GBR constant); D C + improved meteorology (simulation: truth wind error 5 deg, speed 10%;
+   real: fenceline on-site wind replaces Welby); E D + all measured operational information (simulation: timing+relative volume;
+   real: same as D plus SRU3 12-h shape, already used). Reported: errors of the remaining unknowns (simulation), and on the real record
+   the estimates, held-out (odd/even day) concentration skill and residual by wind sector.
+ N10 Recognising a failed inversion. Simulation design: 1000 replicates, true wind sd drawn from {5,10,20,30,45}, assumed from
+   {0,10,20,30}, otherwise REF. Diagnostics per replicate: D1 number/size of negative unconstrained estimates; D2 held-out concentration
+   skill (odd/even days, observed data); D3 change in total when assumed wind sd +10 deg; D4 disagreement across dispersion sigma x0.7
+   and x1.4; D5 change in total when SRU3 is omitted; D6 residual structure by 8 wind sectors (between-sector variance of mean
+   residuals / within); D7 H-25 estimate vs measured CEMS (|est/measured - 1|). Targets: primary "accurate total" = |total error| <= 25%;
+   secondary "accurate stacks" = H-25 and SRU3 both within 50%. Thresholds and a logistic combination fitted on odd replicates, tested
+   on even replicates: sensitivity, specificity, ROC AUC. Then the same diagnostics on the real inversion.
+ AERMOD HANDOVER: results/N/aermod_handover/: M5 pre-selected and N6 reserved H-25 hours (no ambient SO2 for reserved), hourly H-25
+   emissions, source-parameter ensemble with provenance, receptors with coordinates and inlet heights, frozen N6 metrics/rules, README.
+ Wording: a strong-flare day with no matching notice or report does not establish a reporting violation.
+
+ADDENDUM B (2026-12-21, after N1, N2, N8-N10 were run; before N3 groupings, N4(b,c), N5 scenarios, N6, N7).
+ Geometry correction: the public-records search found NEI 2023 release-point coordinates for H-25 (unit 001-0003-100, TGU
+   incinerator, 39.804306 -104.945188) and the No. 3 SRU incinerator (unit -220, 39.802331 -104.944633), matching the EPA 2014 RTR
+   modelling file within ~3 m. Model nominal positions were ~420 m (H-25) and ~170 m (SRU3) off. CDPHE construction permit 10AD1768
+   (Issuance 2, 17 June 2025, supplied by Priyanka) identifies AIRS point 073 as the Plant 1 Main Plant Flare (F1) and 139 as the GBR
+   flare F3. Flare positions in the model already agree within ~40 m.
+ From here on (N4(b), N4(c), N5 scenarios, N6, N7, STILT) the NEI 2023 positions are the nominal (option M.nei2023pos=TRUE); the
+   200 m position ensemble is kept around the new nominal. N4(a) was already running with the old geometry and is kept as run.
+ Results that depend on real geometry are re-run with the corrected positions: M5 forward check (inside N6), the real-data
+   inversions (N8 rerun done: H-25 -5.6 sharp, -3.4 wind-averaged), L1 footprint similarity table and M6/L4 siting (inside N7).
+ Purely synthetic recovery results (M3, N2, N3, N9 simulation, N10): spot check only = N2 cells true 20 x assumed {0,20} and the
+   N9 A-E simulation rerun with corrected geometry, 200 replicates; conclusions stated as holding if signs and the ordering of
+   cells are unchanged.
+ Not changed: everything else in the frozen rules, including the reserved set and the N6 ranking rule.

@@ -1,0 +1,4 @@
+src,active_share,em_share_weight0,em_share_obsday_weight0,em_share_unobsday,hours_weight0,active_hours_at_overpass
+F1,0.026,0.43,0.43,0.244,0.739,0.075
+GBR,0.013,0.456,0.456,0.238,0.739,0.077
+C005,0.013,0.447,0.447,0.233,0.75,0.079

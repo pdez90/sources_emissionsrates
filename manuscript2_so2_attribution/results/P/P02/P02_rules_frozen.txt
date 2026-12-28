@@ -1,0 +1,37 @@
+P02 rules (frozen 2026-12-28, before any corrected rerun). Corrected engine scripts/M_engine_v2.R; v1 engine and all v1 results untouched.
+Reruns are written under results/P/Pnn/ with the original seeds and replicate counts, so old and new are paired; one CSV per analysis with old and new side by side.
+
+FIXES (each can be switched off for attribution):
+ F1 Omission diagnostic D5 (N10 diagnose): SRU3 removed from the state AND from the sum. Primary definition:
+    D5 = | sum over retained sources of (estimate with SRU3 omitted - estimate with all five) | / max(|full total|, 1 t/yr).
+    Secondary (reviewer's variant, reported only): | sum of retained sources with SRU3 omitted - full five-source total | / max(|full total|,1).
+ F2 Truncated-normal Gibbs sampler: exact draws from the upper tail via qnorm(log u + log P(X>0), lower.tail=FALSE, log.p=TRUE).
+    Detection, two criteria reported side by side, neither chosen: (i) unconstrained posterior one-sided 95% lower bound > 0
+    (mean - 1.645 sd > 0); (ii) constrained posterior P(emission > 1 t/yr) >= 0.95. The v1 rule (equal-tailed 95% interval excludes 0)
+    is also reported for reference only.
+ F3 Residual block bootstrap: a resampled residual that is missing stays missing; each bootstrap fit is whitened and solved on the hours
+    it actually has (no zero residuals inserted).
+ F4 Measurement-error SD, one definition for all nine monitors: SD of the pre-processed real series between its 1st and 99th percentiles
+    ("trim"). Reason: 1.4826 x MAD is 0 or < 0.05 ppb for CM2, CM6 and CM8 (quantised readings), so a MAD rule cannot be applied to all nine.
+    Sensitivity for the headline case: "mad1" (mad() once, trimmed-SD fallback below 0.05 ppb, i.e. the L00 rule as written) and
+    "double" (v1).
+    Speed-dependent wind-direction error: N01d per_record_indicative recomputed with mad() once (v1 used 1.4826*mad()):
+    results/P/P02/P02_speed_sigma_single_mad.csv = v1 sigma / 1.4826.
+ F5 ppb conversion: 2.286 ug/m3 per ppb SO2 = 64.066 g/mol x 84.0 kPa / (8.3145 x 283.15 K); 84.0 kPa = US standard atmosphere at
+    1,565 m (Commerce City / Welby), 283.15 K = Denver annual mean ~10 C. v1 used 2.62 (25 C, 101.3 kPa). All footprints are scaled by
+    2.62/2.286 = 1.146 (cached Jacobians: footprints x1.146, ensemble variances x1.146^2). Forward-model ranks (Spearman) are unchanged;
+    obs/pred ratios and real-data emission estimates are rescaled.
+ F6 run_config: crashed or failed replicates are rerun once serially; the run stops if any are still missing (no silent drops).
+
+ANALYSES AND ORDER: unit tests (P02); intervals and non-negativity (P03: N22b/M1i, N22d/N04a with ensemble N04b/N04c, perfect-transport
+check in the paper's configuration); failure diagnostics (P04: N10 development with the frozen N10 procedure refitted on the
+development half only, thresholds frozen before scoring; N18 13 conditions in the original mixed geometry AND all 13 under NEI 2023
+positions; real-data values); timing and investments (P05: N11B with the bootstrap fix, mass share in zero-weight hours, and a
+no-detection-kept-inactive variant; N12b/N19 seed 16000 with corrected bootstrap and an "everything including plume-height wind"
+configuration; the old "all" renamed "met tower + timing + 7 monitors (no plume-height wind)"); headline (P06: N24 S1 and W, seed 24000,
+under double / mad1 / trim and both ppb factors); SRU3-omitted (group D) under S1 and W.
+Default for all reruns: all fixes on (sigma = trim, 2.286, bootfix, tmvnfix). Speed-dependent cases use the single-MAD speed sigma.
+
+"SENTENCE STILL HOLDS": a number holds if the new value rounds to the value printed in the draft at the draft's precision; a claim holds
+if its direction and its comparison (e.g. A > B, coverage below nominal) are unchanged. Otherwise reported as changed with the new value.
+No ambient SO2 from 20 Dec 2026 onward is read (the engine period ends 31 Oct 2026).

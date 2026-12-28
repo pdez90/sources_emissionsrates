@@ -1,0 +1,314 @@
+CO STARTING
+CO TITLEONE  Suncor H-25 forward comparison (N6), member 0
+CO MODELOPT  CONC FLAT
+CO AVERTIME  1
+CO POLLUTID  OTHER
+CO FLAGPOLE  3.0
+CO RUNORNOT  RUN
+CO URBANOPT  2900000
+CO FINISHED
+
+SO STARTING
+SO LOCATION  H25 POINT 504692.06 4406038.90 0.0
+SO SRCPARAM  H25 1.0 45.70 850.0 16.80 1.220
+SO URBANSRC  H25
+SO HOUREMIS  h25_houremis.txt H25
+SO SRCGROUP  ALL
+SO FINISHED
+
+RE STARTING
+RE DISCCART  504291.74 4409791.47 0.0 0.0 3.0
+RE DISCCART  501060.15 4400141.74 0.0 0.0 3.0
+RE DISCCART  499556.42 4403283.25 0.0 0.0 3.0
+RE DISCCART  504704.82 4407292.39 0.0 0.0 3.0
+RE DISCCART  507805.57 4405745.55 0.0 0.0 3.0
+RE DISCCART  505424.26 4407811.18 0.0 0.0 3.0
+RE DISCCART  503658.23 4405149.78 0.0 0.0 3.0
+RE DISCCART  503713.67 4403824.63 0.0 0.0 3.0
+RE DISCCART  507237.24 4406548.54 0.0 0.0 3.0
+RE FINISHED
+
+ME STARTING
+ME SURFFILE  met_welby/welby_2025_2026.sfc
+ME PROFFILE  met_welby/welby_2025_2026.pfl
+ME SURFDATA  03017 2025
+ME UAIRDATA  72562 2025
+ME SITEDATA  99999 2025
+ME PROFBASE  1559.0 METERS
+ME STARTEND  25 04 21 11  26 09 26 22
+ME FINISHED
+
+OU STARTING
+OU POSTFILE  1 ALL PLOT h25_hourly.plt
+OU FINISHED
+
+
+  *** Message Summary For AERMOD Model Setup ***
+
+  --------- Summary of Total Messages --------
+  
+ A Total of            0 Fatal Error Message(s)
+ A Total of           10 Warning Message(s)
+ A Total of            0 Informational Message(s)
+  
+  
+    ******** FATAL ERROR MESSAGES ******** 
+               ***  NONE  ***         
+  
+  
+    ********   WARNING MESSAGES   ******** 
+ RE W229      20       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      21       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      22       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      23       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      24       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      25       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      26       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      27       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      28       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ OU W540      43        OUTQA: No RECTABLE/MAXTABLE/DAYTABLE for Average Period         001-HR
+
+ ***********************************
+ *** SETUP Finishes Successfully ***
+ ***********************************
+
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   1
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+                                            ***     MODEL SETUP OPTIONS SUMMARY       ***
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+ ** Model Options Selected:
+      * Model Allows User-Specified Options
+      * Model Is Setup For Calculation of Average CONCentration Values.
+      * NO GAS DEPOSITION Data Provided.
+      * NO PARTICLE DEPOSITION Data Provided.
+      * Model Uses NO DRY DEPLETION. DDPLETE  =  F
+      * Model Uses NO WET DEPLETION. WETDPLT  =  F
+      * Stack-tip Downwash.
+      * Model Assumes Receptors on FLAT Terrain.
+      * Use Calms Processing Routine.
+      * Use Missing Data Processing Routine.
+      * No Exponential Decay.
+      * Model Uses URBAN Dispersion Algorithm for the SBL for     1 Source(s),
+        for Total of    1 Urban Area(s):
+   Urban Population =   2900000.0 ;  Urban Roughness Length =  1.000 m
+      * Urban Roughness Length of 1.0 Meter Used.
+      * CCVR_Sub - Meteorological data includes CCVR substitutions
+      * TEMP_Sub - Meteorological data includes TEMP substitutions
+      * Model Accepts FLAGPOLE Receptor . Heights. 
+      * The User Specified a Pollutant Type of: OTHER   
+  
+ **Model Calculates  1 Short Term Average(s) of:   1-HR
+  
+ **This Run Includes:      1 Source(s);       1 Source Group(s); and       9 Receptor(s)
+
+                with:      1 POINT(s), including
+                           0 POINTCAP(s) and      0 POINTHOR(s)
+                 and:      0 VOLUME source(s)
+                 and:      0 AREA type source(s)
+                 and:      0 LINE source(s)
+                 and:      0 RLINE/RLINEXT source(s)
+                 and:      0 OPENPIT source(s)
+                 and:      0 BUOYANT LINE source(s) with a total of     0 line(s)
+                 and:      0 SWPOINT source(s)
+
+  
+ **Model Set To Continue RUNning After the Setup Testing.
+
+ **The AERMET Input Meteorological Data Version Date:  26135
+  
+ **Output Options Selected:
+          Model Outputs External File(s) of Concurrent Values for Postprocessing (POSTFILE Keyword)
+  
+ **NOTE:  The Following Flags May Appear Following CONC Values:  c for Calm Hours
+                                                                 m for Missing Hours
+                                                                 b for Both Calm and Missing Hours
+  
+ **Misc. Inputs:  Base Elev. for Pot. Temp. Profile (m MSL) =  1559.00 ;  Decay Coef. =    0.000     ;  Rot. Angle =     0.0
+                  Emission Units = GRAMS/SEC                                ;  Emission Rate Unit Factor =   0.10000E+07
+                  Output Units   = MICROGRAMS/M**3                         
+  
+ **Approximate Storage Requirements of Model =      3.5 MB of RAM.
+  
+ **Input Runstream File:          aermod.inp                                                                                      
+ **Output Print File:             aermod.out                                                                                      
+
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   2
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+
+                                                  *** POINT SOURCE DATA ***
+
+               NUMBER EMISSION RATE                    BASE     STACK   STACK    STACK     STACK    BLDG   URBAN  CAP/  EMIS RATE
+   SOURCE       PART.  (GRAMS/SEC)     X        Y      ELEV.    HEIGHT  TEMP.   EXIT VEL. DIAMETER  EXISTS SOURCE HOR   SCALAR
+     ID         CATS.               (METERS) (METERS) (METERS) (METERS) (DEG.K)  (M/SEC)  (METERS)                      VARY BY
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+ H25              0   0.10000E+01  504692.1 4406038.9  1559.0    45.70   850.00    16.80     1.22    NO      YES   NO  HOURLY 
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   3
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+
+                                           *** SOURCE IDs DEFINING SOURCE GROUPS ***
+
+ SRCGROUP ID                                              SOURCE IDs
+ -----------                                              ----------
+
+
+  ALL        H25         ,
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   4
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+
+                                          *** SOURCE IDs DEFINED AS URBAN SOURCES ***
+
+  URBAN ID   URBAN POP                                    SOURCE IDs
+  --------   ---------                                    ----------
+
+
+              2900000.   H25         ,
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   5
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+                                             *** DISCRETE CARTESIAN RECEPTORS ***
+                                           (X-COORD, Y-COORD, ZELEV, ZHILL, ZFLAG)
+                                                           (METERS)
+
+     ( 504291.7, 4409791.5,    1559.0,    1559.0,       3.0);         ( 501060.1, 4400141.7,    1559.0,    1559.0,       3.0);      
+     ( 499556.4, 4403283.2,    1559.0,    1559.0,       3.0);         ( 504704.8, 4407292.4,    1559.0,    1559.0,       3.0);      
+     ( 507805.6, 4405745.5,    1559.0,    1559.0,       3.0);         ( 505424.3, 4407811.2,    1559.0,    1559.0,       3.0);      
+     ( 503658.2, 4405149.8,    1559.0,    1559.0,       3.0);         ( 503713.7, 4403824.6,    1559.0,    1559.0,       3.0);      
+     ( 507237.2, 4406548.5,    1559.0,    1559.0,       3.0);                                                                       
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   6
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+                                            *** METEOROLOGICAL DAYS SELECTED FOR PROCESSING ***
+                                                               (1=YES; 0=NO)
+
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1   1 1 1 1 1 1 1 1 1 1
+            1 1 1 1 1 1 1 1 1 1   1 1 1 1 1
+
+                       METEOROLOGICAL DATA PROCESSED BETWEEN START DATE: 2025   4 21 11
+                                                           AND END DATE: 2026   9 26 22
+
+                NOTE:  METEOROLOGICAL DATA ACTUALLY PROCESSED WILL ALSO DEPEND ON WHAT IS INCLUDED IN THE DATA FILE.
+
+
+
+                                  *** UPPER BOUND OF FIRST THROUGH FIFTH WIND SPEED CATEGORIES ***
+                                                            (METERS/SEC)
+
+                                                 1.54,   3.09,   5.14,   8.23,  10.80,
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   7
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+                                    *** UP TO THE FIRST 24 HOURS OF METEOROLOGICAL DATA ***
+
+   Surface file:   met_welby/welby_2025   Met Version:  26135
+   Profile file:   met_welby/welby_2025
+   Surface format: FREE                                                                                                     
+   Profile format: FREE                                                                                                     
+   Surface station no.:     3017                  Upper air station no.:    72562
+                  Name: UNKNOWN                                    Name: UNKNOWN                                 
+                  Year:   2025                                     Year:   2025
+
+ First 24 hours of scalar data
+ YR MO DY JDY HR     H0     U*     W*  DT/DZ ZICNV ZIMCH  M-O LEN    Z0  BOWEN ALBEDO  REF WS   WD     HT  REF TA     HT
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ ** 04 20 110 01   -0.7  0.031 -9.000 -9.000 -999.   13.      3.4  0.40   1.00   1.00    0.50  211.   10.0  273.8    2.0
+ 25 04 20 110 02   -0.7  0.031 -9.000 -9.000 -999.   13.      3.4  0.40   1.00   1.00    0.50  233.   10.0  273.8    2.0
+ 25 04 20 110 03   -0.7  0.031 -9.000 -9.000 -999.   13.      3.4  0.40   1.00   1.00    0.50  270.   10.0  272.5    2.0
+ 25 04 20 110 04   -0.7  0.032 -9.000 -9.000 -999.   14.      3.5  0.40   1.00   1.00    0.51  226.   10.0  272.0    2.0
+ 25 04 20 110 05   -2.5  0.061 -9.000 -9.000 -999.   36.      6.8  0.40   1.00   1.00    0.98  193.   10.0  270.3    2.0
+ 25 04 20 110 06  -26.0  0.296 -9.000 -9.000 -999.  386.     73.6  0.40   1.00   0.67    2.88  212.   10.0  273.8    2.0
+ 25 04 20 110 07   20.7  0.271  0.390  0.006   85.  339.    -71.4  0.40   1.00   0.34    1.95  216.   10.0  276.4    2.0
+ 25 04 20 110 08   87.0  0.466  0.867  0.005  223.  762.    -86.2  0.40   1.00   0.23    3.40  206.   10.0  281.4    2.0
+ 25 04 20 110 09  146.0  0.459  1.341  0.005  491.  746.    -49.0  0.40   1.00   0.20    3.19  190.   10.0  283.8    2.0
+ 25 04 20 110 10  192.8  0.313  1.696  0.005  751.  436.    -11.8  0.40   1.00   0.19    1.80  197.   10.0  285.9    2.0
+ 25 04 20 110 11  214.8  0.317  1.932  0.005 1000.  428.    -11.0  0.40   1.00   0.18    1.80  235.   10.0  287.5    2.0
+ 25 04 20 110 12  229.6  0.337  2.178  0.005 1337.  469.    -12.3  0.40   1.00   0.18    1.95  312.   10.0  287.5    2.0
+ 25 04 20 110 13  116.2  0.342  1.800  0.005 1488.  480.    -25.5  0.40   1.00   0.18    2.21  301.   10.0  288.8    2.0
+ 25 04 20 110 14  150.0  0.379  2.003  0.005 1594.  560.    -27.0  0.40   1.00   0.18    2.47  309.   10.0  288.8    2.0
+ 25 04 20 110 15   93.0  0.206  1.722  0.005 1629.  249.     -7.0  0.40   1.00   0.19    1.08  308.   10.0  289.2    2.0
+ 25 04 20 110 16   70.7  0.322  1.580  0.005 1654.  438.    -34.9  0.40   1.00   0.20    2.16  305.   10.0  289.8    2.0
+ 25 04 20 110 17   59.4  0.720  1.495  0.005 1672. 1466.   -466.2  0.40   1.00   0.23    5.66  286.   10.0  288.8    2.0
+ 25 04 20 110 18   10.7  0.725  0.848  0.005 1678. 1482.  -2630.1  0.40   1.00   0.35    5.81  275.   10.0  289.8    2.0
+ 25 04 20 110 19  -31.7  0.595 -9.000 -9.000 -999. 1123.    492.4  0.40   1.00   0.69    4.94  279.   10.0  285.9    2.0
+ 25 04 20 110 20  -33.5  0.412 -9.000 -9.000 -999.  670.    156.0  0.40   1.00   1.00    3.65  271.   10.0  283.1    2.0
+ 25 04 20 110 21   -8.6  0.115 -9.000 -9.000 -999.  261.     13.1  0.40   1.00   1.00    1.85  244.   10.0  282.5    2.0
+ 25 04 20 110 22  -13.7  0.154 -9.000 -9.000 -999.  147.     19.9  0.40   1.00   1.00    2.21  247.   10.0  282.0    2.0
+ 25 04 20 110 23  -21.3  0.227 -9.000 -9.000 -999.  260.     40.9  0.40   1.00   1.00    2.52  246.   10.0  280.3    2.0
+ 25 04 20 110 24  -14.4  0.155 -9.000 -9.000 -999.  147.     19.0  0.40   1.00   1.00    2.26  238.   10.0  280.9    2.0
+
+
+ First hour of profile data
+ YR MO DY HR HEIGHT F  WDIR    WSPD AMB_TMP sigmaA  sigmaW  sigmaV
+ ** 04 20 01   10.0 1  211.    0.50  -999.0   99.0  -99.00  -99.00
+
+ F indicates top of profile (=1) or below (=0)
+ *** AERMOD - VERSION 26135  ***   ***  Suncor H-25 forward comparison (N6), member 0                       ***        12/23/26
+ *** AERMET - VERSION  26135 ***   ***                                                                      ***        16:19:33
+                                                                                                                       PAGE   8
+ *** MODELOPTs:    NonDFAULT  CONC  FLAT  FLGPOL  URBAN
+
+ *** Message Summary : AERMOD Model Execution ***
+
+  --------- Summary of Total Messages --------
+  
+ A Total of            0 Fatal Error Message(s)
+ A Total of           10 Warning Message(s)
+ A Total of         2501 Informational Message(s)
+
+ A Total of        12564 Hours Were Processed
+
+ A Total of            1 Calm Hours Identified
+
+ A Total of         2500 Missing Hours Identified ( 19.90 Percent)
+
+ CAUTION!:  Number of Missing Hours Exceeds 10 Percent of Total!
+            Data May Not Be Acceptable for Regulatory Applications.
+            See Section 5.3.2 of "Meteorological Monitoring Guidance
+            for Regulatory Modeling Applications" (EPA-454/R-99-005).
+  
+  
+    ******** FATAL ERROR MESSAGES ******** 
+               ***  NONE  ***         
+  
+  
+    ********   WARNING MESSAGES   ******** 
+ RE W229      20       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      21       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      22       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      23       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      24       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      25       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      26       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      27       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ RE W229      28       DISCAR: Too Many Parameters - Inputs Ignored on Keyword        DISCCART
+ OU W540      43        OUTQA: No RECTABLE/MAXTABLE/DAYTABLE for Average Period         001-HR
+
+    ************************************
+    *** AERMOD Finishes Successfully ***
+    ************************************
+
