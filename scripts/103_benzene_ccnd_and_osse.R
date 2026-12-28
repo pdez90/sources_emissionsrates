@@ -11,7 +11,7 @@
 #   joint NNLS over all sites' sector hours (no intercept) with 5-fold day-block cross-validation.
 # Part 2, known-source benzene simulation (20 replicates, fixed seeds): truths (t/yr Suncor south / Suncor uniform / P66 / NuStar)
 #   inventory_mix 0.60/0/0.254/0.4895; P66_NEI_only 0/0/1.248/0; NuStar_only 0/0/0/0.4895; Suncor_south_only 1.5/0/0/0;
-#   Suncor_uniform_mix 0/0.73/0.254/0.4895. Truth footprints use the wind with AR(1) direction error (sd 15 or 30 deg, 1-h
+#   Suncor_uniform_mix 0/0.662/0.254/0.4895 (Suncor reported 0.73 US short tons = 0.662 t; SUNCOR_BZ_REPORTED_TPY, R/config.R). Truth footprints use the wind with AR(1) direction error (sd 15 or 30 deg, 1-h
 #   decorrelation) and lognormal speed error (sd 0.3); estimators use the model wind.
 #   Samplers: period mean = truth mean + 1.0 ug/m3 background + noise N(0, (0.05 + 0.1 x value)^2); NNLS on [1, shapes].
 #   CCND: hourly truth (ppb) + the real hourly benzene enhancement of the same site circularly shifted by a random whole number
@@ -50,7 +50,7 @@ hourly <- function(s, obs, FP) { m <- TR & hour_end(tt) & is.finite(obs) & is.fi
   sec <- Reduce(`|`, lapply(CEN, function(cc) abs(angdiff(d$wf, bearing(ALL_SITES[[s]], cc)[["bearing"]])) <= 30)); d[, `:=`(site = s, sector = sec)][] }
 # ---- Part 1: real CCND benzene ----
 HR <- rbindlist(lapply(BZS, function(s) hourly(s, ENH[, s], FPM[[s]])))
-INV <- list(Suncor_south_0.60 = c(Suncor_south = 0.60), Suncor_uniform_0.73 = c(Suncor_uniform = 0.73), P66_TRI = c(P66 = 0.254), P66_NEI_scaled = c(P66 = 1.248), NuStar = c(NuStar = 0.4895))
+INV <- list(Suncor_south_0.60 = c(Suncor_south = 0.60), Suncor_uniform_0.73 = c(Suncor_uniform = SUNCOR_BZ_REPORTED_TPY), P66_TRI = c(P66 = 0.254), P66_NEI_scaled = c(P66 = 1.248), NuStar = c(NuStar = 0.4895))
 RB <- HR[sector == TRUE, c(list(sector_hours = .N, obs_mean_enh_ppb = mean(o)), lapply(INV, function(q) mean(as.matrix(.SD[, names(q), with = FALSE]) %*% (q*GS)))), by = site]
 fwrite(RB[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 3) else x)], file.path(OUT, "real_by_site.csv")); print(RB)
 PRF <- rbindlist(lapply(BZS, function(s) { d <- HR[site == s]; br <- (bearing(ALL_SITES[[s]], CEN$Suncor_south)[["bearing"]] + angdiff(bearing(ALL_SITES[[s]], CEN$P66)[["bearing"]], bearing(ALL_SITES[[s]], CEN$Suncor_south)[["bearing"]])/2) %% 360
@@ -73,7 +73,7 @@ FC <- rbind(FC, data.table(receptor = "16 Method 325 samplers (time means across
 fwrite(FC[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 3) else x)], file.path(OUT, "fp_correlations.csv")); print(FC)
 # ---- Part 2: simulation ----
 TRUTHS <- list(inventory_mix = c(Suncor_south = 0.60, Suncor_uniform = 0, P66 = 0.254, NuStar = 0.4895), P66_NEI_only = c(0, 0, 1.248, 0), NuStar_only = c(0, 0, 0, 0.4895),
-               Suncor_south_only = c(1.5, 0, 0, 0), Suncor_uniform_mix = c(0, 0.73, 0.254, 0.4895)); TRUTHS <- lapply(TRUTHS, setNames, SN)
+               Suncor_south_only = c(1.5, 0, 0, 0), Suncor_uniform_mix = c(0, SUNCOR_BZ_REPORTED_TPY, 0.254, 0.4895)); TRUTHS <- lapply(TRUTHS, setNames, SN)
 rotate_wind <- function(U, V, dth, sf) { th <- dth*pi/180; list(U = sf*(U*cos(th) + V*sin(th)), V = sf*(V*cos(th) - U*sin(th))) }   # as R/osse.R
 ar1 <- function(n, phi) { e <- rnorm(n); x <- numeric(n); x[1] <- e[1]; for (i in 2:n) x[i] <- phi*x[i - 1] + sqrt(1 - phi^2)*e[i]; x }
 RECS <- c(BZS, FL$sampler); smean <- function(F) sapply(SN, function(k) mean(F[[k]], na.rm = TRUE))

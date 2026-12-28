@@ -19,7 +19,7 @@ imp <- function(f, optional = FALSE) { for (p in c(file.path(Sys.getenv("SUNCOR_
     if (length(txt) < 2) return(NULL); return(list(d = fread(text = paste(txt, collapse = "\n")), src = paste0("origin/suncor-import-fixes:suncor/results/", f))) }
   txt <- system2("git", c("-C", .repo, "show", paste0("origin/suncor-import:suncor/results/", f)), stdout = TRUE); stopifnot(length(txt) > 1)
   list(d = fread(text = paste(txt, collapse = "\n")), src = paste0("origin/suncor-import:suncor/results/", f)) }
-r3 <- function(x) signif(x, 3); ST <- 0.90718   # US short ton -> metric t
+r3 <- function(x) signif(x, 3); ST <- SHORT_TON_T   # US short ton -> metric t (R/config.R)
 ERG <- "ERG (2026) Colorado Refinery Assessment for CDPHE APCD, Table 3-2, p. 3-4 (2022 NEI)"
 # ---- benzene ----
 # m8 primary: WebFIRE record (owner, 21 Dec 2026); m8w: EIP copies of the 2026 periods (sensitivity)
@@ -43,7 +43,7 @@ B <- rbind(
      estimator = "as above", data = sprintf("%d samples, %d periods", m8w$d[model == "fS"]$n, m8w$d[model == "fS"]$periods), geometry = "as above", wind = "as above", background = "as above", receptors = "as above", source = m8w$src),
  if (!is.null(m8c)) row(quantity = "  same, periods to 31 Dec 2025 only (sensitivity)", value = r3(m8c$d[model == "fS"]$Q_suncor_tpy), lo = r3(m8c$d[model == "fS"]$Q_lo), hi = r3(m8c$d[model == "fS"]$Q_hi), unit = "t/yr",
      estimator = "as above", data = sprintf("%d samples, %d periods", m8c$d[model == "fS"]$n, m8c$d[model == "fS"]$periods), geometry = "as above", wind = "as above", background = "as above", receptors = "as above", source = m8c$src),
- row(quantity = "Suncor benzene, reported 2022 (0.73 short tons; step 101 used 0.73 as metric t/yr)", value = r3(0.73*ST), lo = NA, hi = NA, unit = "t/yr", estimator = "inventory (2022 NEI)", data = "2022", geometry = "", wind = "", background = "", receptors = "",
+ row(quantity = "Suncor benzene, reported 2022 (0.73 short tons)", value = r3(SUNCOR_BZ_REPORTED_TPY), lo = NA, hi = NA, unit = "t/yr", estimator = "inventory (2022 NEI)", data = "2022", geometry = "", wind = "", background = "", receptors = "",
      source = ERG),
  row(quantity = "Nearby sources within 3.5 miles, benzene, reported 2022 (excludes Suncor; 2.17 short tons)", value = r3(2.17*ST), lo = NA, hi = NA, unit = "t/yr", estimator = "inventory (2022 NEI)", data = "2022", geometry = "", wind = "", background = "", receptors = "",
      source = ERG),
@@ -57,7 +57,7 @@ B <- rbind(
      background = "as above", receptors = "as above", source = "results/benzene_fenceline/free_fits.csv"),
  row(quantity = "  same, Suncor uniform over the fence (the suncor/08 geometry)", value = r3(sunU$Q_tpy_suncor_uniform_3m), lo = NA, hi = NA, unit = "t/yr",
      estimator = sprintf("as above; R2 %.2f", sunU$R2), data = "as above", geometry = "Suncor uniform over fence polygon, 3 m", wind = "as above", background = "as above", receptors = "as above", source = "results/benzene_fenceline/free_fits.csv"),
- row(quantity = sprintf("Forward model: hotspot excess predicted from %.2f (fit) / 0.73 (reported) t/yr on the south tanks", m8s$Q_suncor_tpy), value = NA, lo = r3(inv("Suncor_southtanks_fit")$pred_hot_excess), hi = r3(inv("Suncor_southtanks_0.73")$pred_hot_excess), unit = "ug/m3",
+ row(quantity = sprintf("Forward model: hotspot excess predicted from %.2f (fit) / %.2f (reported 0.73 short tons) t/yr on the south tanks", m8s$Q_suncor_tpy, SUNCOR_BZ_REPORTED_TPY), value = NA, lo = r3(inv("Suncor_southtanks_fit")$pred_hot_excess), hi = r3(inv("Suncor_southtanks_0.73")$pred_hot_excess), unit = "ug/m3",
      estimator = "forward prediction, only b0 fitted", data = "as the spatial fit", geometry = "south tanks 9.1 m", wind = "CM8-scaled regional", background = "one constant b0",
      receptors = sprintf("hotspot (FL6, FL7, FL8, FL10) minus low group; observed %.2f ug/m3", inv("Suncor_southtanks_fit")$obs_hot_excess), source = "results/benzene_fenceline/inventory_forward.csv"),
  row(quantity = "Forward model: same rates spread uniformly over the fence", value = NA, lo = r3(inv("Suncor_uniform_fit")$pred_hot_excess), hi = r3(inv("Suncor_uniform_0.73")$pred_hot_excess), unit = "ug/m3",
@@ -68,7 +68,7 @@ B[, why := c(
  "A 20 m release puts less at the samplers per g/s, so a larger rate is needed; the interval is wide.",
  if (!is.null(m8w)) "Same periods; the WebFIRE and EIP copies of 2026 differ slightly, and the rate moves within its interval.",
  if (!is.null(m8c)) "Fewer periods (2026 dropped), so a wider interval; still above the shuffled-period p95.",
- "Inventory value; not a measurement. In metric t it is 0.66, so step 101's 'reported' scenario (0.73 t) is 10% high.",
+ "Inventory value; not a measurement. Reported as 0.73 US short tons, 0.66 metric t; the forward scenarios use 0.66.",
  "Other facilities' reported benzene within 3.5 miles is three times Suncor's.",
  "Uses the spatial pattern (south samplers about twice the rest) of two-year means; needs a concentrated source next to FL6-FL10.",
  "The rate scales with release height because the footprint at the samplers falls with height.",

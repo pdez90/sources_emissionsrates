@@ -58,6 +58,11 @@ ASPHALT_SPLIT <- list(Trumbull = 5.44/9.30, DenverRoofing = 3.86/9.30)     # spl
 
 PPB_PER_UGM3     <- 1/1.19   # H2S at ~83.5 kPa, 15 C (ug/m3 = 1.19 x ppb)
 TPY_PER_GS       <- 31.536   # t/yr per g/s
+SHORT_TON_T      <- 0.90718474   # metric t per US short ton (NEI and ERG "tpy" are short tons)
+# Suncor benzene, reported 2022: ERG, "Colorado Refinery Assessment" (CDPHE APCD, 10 Apr 2026), Table 3-2, p. 3-4: 0.73 tpy
+# (2022 NEI, US short tons). Used in metric t/yr everywhere: 0.73 x 0.90718 = 0.662 t/yr (review, 28 Dec 2026).
+SUNCOR_BZ_REPORTED_SHORT_TONS <- 0.73
+SUNCOR_BZ_REPORTED_TPY <- SUNCOR_BZ_REPORTED_SHORT_TONS*SHORT_TON_T
 CCND_GAIN        <- 0.70     # CM4 enhancement gain vs Birch reference (Q4 2025): applies to the original CCND H2S sensors
 # Instrument history (Onterris, relayed 18 Dec 2026; data/reference/ccnd_site_history.csv): Teledyne T101 (the same analyser
 # model as the Birch reference; no gain correction) at CM1, CM2, CM6, CM7 and CM10 from 1 Jan 2025 and at CM8 from 2 Apr 2025;

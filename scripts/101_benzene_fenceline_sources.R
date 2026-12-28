@@ -13,8 +13,9 @@
 #   the Suncor fixed-effects fit (R/p66.R suncor_m325_fit; 0.57 t/yr on the WebFIRE-based record) or reported 0.73, uniform or on the Plant 1 south tanks. Reported 0.73: ERG, "Colorado Refinery Assessment", prepared
 #   for CDPHE APCD, 10 April 2026, Table 3-2 (Suncor Refinery Year 2022 Facility-Wide Emissions Comparisons), p. 3-4, benzene
 #   0.73 tpy, from the 2022 NEI / EPA 2022v2 platform (Table 3-1, fn. 3); verified 18 Dec 2026 against the PDF at
-#   ~/Downloads/CDPHE REFINERY  ERG RPT__4_10_2026.pdf (not in the repo). "tpy" there is NEI tons, i.e. US short tons
-#   (0.73 short ton = 0.66 t); this script uses 0.73 in metric t/yr, so its "reported" scenario is 10% high. Predicted sampler mean = b0 + sum Q x F with only the
+#   ~/Downloads/CDPHE REFINERY  ERG RPT__4_10_2026.pdf (not in the repo). "tpy" there is NEI tons, i.e. US short tons:
+#   the scenarios use 0.73 short tons x 0.90718 = 0.662 metric t/yr (SUNCOR_BZ_REPORTED_TPY, R/config.R; review 28 Dec 2026).
+#   The scenario names keep "0.73" (the reported figure) because steps 109 and 90 read them; total_tpy and the note column carry the value used. Predicted sampler mean = b0 + sum Q x F with only the
 #   background b0 fitted (b0 = mean residual, >= 0); scored by R^2 over the 16 samplers, the predicted hotspot excess (hotspot
 #   mean minus low-group mean) against the observed, and the hotspot/low ratio.
 # Free fits: NNLS of the sampler means on [1, shapes] (Q >= 0, b0 >= 0) for each facility alone and jointly; leave-one-sampler-
@@ -58,7 +59,7 @@ score <- function(pr, y) { b0 <- max(0, mean(y - pr)); p <- pr + b0
 P66_TRI <- c(p66_tanks_9m = 0.1036, p66_rack_fug = 0.00527, p66_vcu = 0.14515); P66_NEI <- c(p66_tanks_NEIweights_9m = 0.1174, p66_vcu = 1.1304)
 NUS <- c(nustar_tanks_9m = 0.4895); NUS_SPLIT <- c(nustar_tanks_9m = 0.2098, nustar_vcu = 0.2797)
 QFE <- suncor_m325_fit()$Q_suncor_tpy   # Suncor fixed-effects fit (WebFIRE-based record), read from the Suncor branch output
-SUN <- list(uniform_fit = c(suncor_uniform_3m = QFE), uniform_0.73 = c(suncor_uniform_3m = 0.73), southtanks_fit = c(suncor_southtanks_9m = QFE), southtanks_0.73 = c(suncor_southtanks_9m = 0.73))
+SUN <- list(uniform_fit = c(suncor_uniform_3m = QFE), uniform_0.73 = c(suncor_uniform_3m = SUNCOR_BZ_REPORTED_TPY), southtanks_fit = c(suncor_southtanks_9m = QFE), southtanks_0.73 = c(suncor_southtanks_9m = SUNCOR_BZ_REPORTED_TPY))
 ALLC <- unlist(lapply(names(SUN), function(sn) list(c(SUN[[sn]], P66_TRI, NUS), c(SUN[[sn]], P66_NEI, NUS))), recursive = FALSE)
 names(ALLC) <- unlist(lapply(names(SUN), function(sn) paste0("all_Suncor_", sn, c("_P66TRI_NuStar", "_P66NEI_NuStar"))))
 INV <- c(list(P66_TRI = P66_TRI, P66_NEI = P66_NEI, NuStar = NUS, NuStar_split = NUS_SPLIT), setNames(SUN, paste0("Suncor_", names(SUN))),
@@ -66,6 +67,7 @@ INV <- c(list(P66_TRI = P66_TRI, P66_NEI = P66_NEI, NuStar = NUS, NuStar_split =
 fwd <- function(q) { pr <- drop(as.matrix(FM[, names(q), with = FALSE]) %*% (q*GS)); setNames(pr, FM$sampler) }
 FWD <- rbindlist(lapply(names(INV), function(n) { pr <- fwd(INV[[n]]); rbind(data.table(inventory = n, period = "2024-2025", total_tpy = sum(INV[[n]]), as.data.table(score(pr, obs)), FL10 = pr[["FL10"]], FL7 = pr[["FL7"]], FL1 = pr[["FL1"]]),
   data.table(inventory = n, period = "2018-2026", total_tpy = sum(INV[[n]]), as.data.table(score(pr, obs18))), fill = TRUE) }), fill = TRUE)
+FWD[, note := fifelse(grepl("0.73", inventory), sprintf("Suncor reported 0.73 US short tons (ERG Table 3-2, 2022 NEI) = %.3f t/yr", SUNCOR_BZ_REPORTED_TPY), "")]
 fwrite(FWD[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 4) else x)], file.path(OUT, "inventory_forward.csv"))
 CONTR <- rbindlist(lapply(c("P66_TRI", "P66_NEI", "NuStar", "Suncor_uniform_fit", "Suncor_southtanks_fit"), function(n) data.table(inventory = n, sampler = FM$sampler, ugm3 = fwd(INV[[n]]))))
 fwrite(dcast(CONTR, sampler ~ inventory, value.var = "ugm3")[, lapply(.SD, function(x) if (is.numeric(x)) signif(x, 3) else x)], file.path(OUT, "inventory_contributions.csv"))
