@@ -15,6 +15,7 @@
 #   in this repo) and asphalt shares of the cumulative concentration (all hours) and of the eligible-hour enhancement;
 #   the unattributed remainder = 1 - sum of the three (negative when the model exceeds the observation).
 # Network summary: median over the primary sites (CM1, CM2, CM3, CM4, CM5, CM7, CM8, CM10) and the pooled sums over them.
+# Sensitivity (end of script): pooled shares with hours lacking regional wind left out of the denominators.
 # Outputs: results/community_burden/attributable_exposure_by_site.csv, attributable_exposure_network.csv
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 OUT <- file.path(RESULTS, "community_burden")
@@ -67,3 +68,14 @@ print(num(S[window == "all hours", .(site, period, flag, hours, mean_ppb, pct_ho
 print(num(N))
 if (!Q1DROP) record("attributable_exposure", pooled_pct_conc_in_transport = N[summary %like% "pooled" & window == "all hours"]$pct_conc_in_eligible_transport,
        pooled_hite_pct_of_conc = N[summary %like% "pooled" & window == "all hours"]$hite_pct_of_conc, pooled_unattributed_pct_of_conc = N[summary %like% "pooled" & window == "all hours"]$unattributed_pct_of_conc)
+# ---- sensitivity: hours without regional wind left out of the denominators ----
+# Main shares keep hours with no regional wind (no footprint, so no modelled contribution) in every denominator; this
+# repeats the pooled all-hours shares over the primary sites with those hours removed, so the text can quote both.
+# Rule fixed before the result was seen in this script (27 Dec 2026 code audit; the value was first computed ad hoc).
+NW <- H[site %in% PRIM & is.finite(ws)]; mw <- met(NW)
+cat(sprintf("missing-wind hours dropped: %d of %d pooled hours (%.1f%% of concentration); Hite %.2f%% of concentration, transport-eligible share %.2f%%\n",
+  H[site %in% PRIM & !is.finite(ws), .N], H[site %in% PRIM, .N], 100*H[site %in% PRIM & !is.finite(ws), sum(obs)]/H[site %in% PRIM, sum(obs)],
+  mw$hite_pct_of_conc, mw$pct_conc_in_eligible_transport))
+if (!Q1DROP) record("attributable_exposure", nowind_dropped_pct_hours = 100*H[site %in% PRIM, mean(!is.finite(ws))],
+       nowind_dropped_pct_conc = 100*H[site %in% PRIM & !is.finite(ws), sum(obs)]/H[site %in% PRIM, sum(obs)],
+       nowind_dropped_hite_pct_of_conc = mw$hite_pct_of_conc, nowind_dropped_pct_conc_in_transport = mw$pct_conc_in_eligible_transport)
