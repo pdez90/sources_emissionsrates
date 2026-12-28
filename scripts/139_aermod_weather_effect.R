@@ -18,7 +18,11 @@ rd <- function(d, g) { x <- fread(cmd = sprintf("grep -v '^\\*' '%s'", file.path
 AW <- lapply(CS, function(d) { w <- dcast(rbindlist(lapply(c("HMAIN", "HNORTH", "SUNCOR"), function(g) rd(d, g))), date + site ~ group, value.var = "v"); w[, bad := all(HMAIN + HNORTH + SUNCOR == 0), by = date]
   w[bad == TRUE, c("HMAIN", "HNORTH", "SUNCOR") := NA]; w[, t := as.numeric(as.POSIXct(sprintf("20%s-%s-%s", substr(date, 1, 2), substr(date, 3, 4), substr(date, 5, 6)), tz = TZ_MST)) + as.integer(substr(date, 7, 8))*3600][] })
 A <- osse_frames()$A; sA <- A$sites; he <- ceiling(as.numeric(A$t)/3600)*3600; H <- sort(unique(he)); ih <- match(he, H)
-hmean <- function(x) { s <- rowsum(ifelse(is.finite(x), x, 0), ih, reorder = TRUE); n <- rowsum(as.numeric(is.finite(x)), ih, reorder = TRUE); o <- s/n; o[n < 6] <- NA; as.numeric(o) }
+# hourly values = hour-end stamps, as step 86 (R/hourly.R hour_end()): the published value and the footprint of the trailing-hour
+# wind there are clock-hour means; averaging the 12 stamps again was a two-hour smoothing (code audit 27-28 Dec 2026; rule
+# committed before the rerun)
+nH <- length(H); at_end <- (as.numeric(A$t) %% 3600) == 0
+hmean <- function(x) { o <- rep(NA_real_, nH); o[ih[at_end]] <- x[at_end]; o }
 E <- enhancement(A$real); Eh <- sapply(sA, function(s) hmean(E[, s])); U <- hmean(A$U); V <- hmean(A$V); th <- as.POSIXct(H, origin = "1970-01-01", tz = TZ_MST); dh <- day_of(th - 1); hr <- as.integer(format(th - 1800, "%H", tz = TZ_MST)); mo <- as.integer(format(th - 1800, "%m", tz = TZ_MST))
 sp <- sqrt(U^2 + V^2); tr <- !is.na(sp) & sp >= TRANSPORT_MIN_WS; mk <- list(CM8 = th > as.POSIXct("2025-04-01 00:30:00", tz = TZ_MST)); G <- lapply(A$FP, function(f) lapply(f, hmean))
 FP <- lapply(AW, function(a) setNames(lapply(sA, function(s) { w <- a[site == s][match(H, t)]; list(Hite = PPB_PER_UGM3*(HITE_SPLIT$HiteMain*w$HMAIN + HITE_SPLIT$HiteNorth*w$HNORTH), Suncor = PPB_PER_UGM3*w$SUNCOR, Asphalt = G[[s]]$Asphalt) }), sA)); FP$Gaussian <- G
