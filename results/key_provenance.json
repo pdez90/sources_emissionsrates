@@ -1,0 +1,212 @@
+{
+  "satellite_nondetection": {
+    "83_satellite_nondetection.R": {
+      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T091319-63242",
+      "time": "2026-12-28 09:13:20 MST",
+      "keys": [
+        "n_scenes",
+        "p_none_600_N1_d1",
+        "p_none_600_N10_d1",
+        "p_none_600_N1_d025",
+        "p_none_600_N10_d025",
+        "p_none_300_N10_d1",
+        "p_none_1000_N10_d025"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_figure": {
+    "130_methane_figure.R": {
+      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T091343-63273",
+      "time": "2026-12-28 09:13:44 MST",
+      "keys": [
+        "van_all_kg_h",
+        "car_median_kg_h",
+        "cm_scenes",
+        "map_cells"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "ms_fig6_benzene": {
+    "152_manuscript_figures.R": {
+      "commit": "4cdf788b0289d510ec63604643464dd2388e4356",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T092409-64894",
+      "time": "2026-12-28 09:24:10 MST",
+      "keys": [
+        "first_period_start",
+        "last_period_start",
+        "samples",
+        "periods",
+        "mean_ugm3_FL10",
+        "mean_ugm3_FL7",
+        "mean_ugm3_FL6",
+        "mean_ugm3_FL8",
+        "mean_ugm3_FL16",
+        "mean_ugm3_FL1",
+        "mean_ugm3_FL12",
+        "mean_ugm3_FL11",
+        "mean_ugm3_FL3",
+        "mean_ugm3_FL2",
+        "mean_ugm3_FL13",
+        "mean_ugm3_FL15",
+        "mean_ugm3_FL4",
+        "mean_ugm3_FL14",
+        "mean_ugm3_FL5",
+        "mean_ugm3_FL9"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "monitor_grid_confirm": {
+    "161_monitor_grid_figure.R": {
+      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T091407-63339",
+      "time": "2026-12-28 09:14:08 MST",
+      "keys": [
+        "selected",
+        "map_existing_jf_c4",
+        "map_existing_jp_c3",
+        "sites_jf_c4_below10",
+        "sites",
+        "fresh_dl_jp_c1",
+        "fresh_wrong_jp_c1",
+        "fresh_Dyears_jp_c1",
+        "fresh_dl_jp_c2",
+        "fresh_wrong_jp_c2",
+        "fresh_Dyears_jp_c2",
+        "fresh_dl_jp_c3",
+        "fresh_wrong_jp_c3",
+        "fresh_Dyears_jp_c3",
+        "fresh_dl_jp_c4",
+        "fresh_wrong_jp_c4",
+        "fresh_Dyears_jp_c4",
+        "fresh_dl_jf_c1",
+        "fresh_wrong_jf_c1",
+        "fresh_Dyears_jf_c1",
+        "fresh_dl_jf_c2",
+        "fresh_wrong_jf_c2",
+        "fresh_Dyears_jf_c2",
+        "fresh_dl_jf_c3",
+        "fresh_wrong_jf_c3",
+        "fresh_Dyears_jf_c3",
+        "fresh_dl_jf_c4",
+        "fresh_wrong_jf_c4",
+        "fresh_Dyears_jf_c4"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "ms_fig3_sampling": {
+    "168_fig3_sampling.R": {
+      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T091410-63368",
+      "time": "2026-12-28 09:14:10 MST",
+      "keys": [
+        "day10_daytime_n",
+        "day10_daytime_median",
+        "day10_daytime_p05",
+        "day10_daytime_p95",
+        "peak_inflation_hite_h2s",
+        "peak_inflation_refinery_h2s",
+        "peak_inflation_refinery_benzene"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "ms_fig5_attribution": {
+    "169_fig5_attribution.R": {
+      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T091411-63388",
+      "time": "2026-12-28 09:14:11 MST",
+      "keys": [
+        "step160_h21s0_years",
+        "step160_h21s0_wholly_above",
+        "step160_h21s0_wholly_below",
+        "ladder_R0_excl0",
+        "ladder_R0_above",
+        "ladder_R4_above",
+        "cover_refinery_min",
+        "cover_refinery_max",
+        "cover_plant_min",
+        "cover_plant_max"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "si_wind_sites": {
+    "178_si_wind_sites.R": {
+      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "code_dirty": false,
+      "run_id": "adhoc-20261228T091457-63488",
+      "time": "2026-12-28 09:14:57 MST",
+      "keys": [
+        "hours_birch",
+        "hours_den",
+        "cm2_monthly_diff_min",
+        "cm2_monthly_diff_max",
+        "speed_ratio_min",
+        "speed_ratio_max",
+        "cm8_speed_ratio"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  }
+}
