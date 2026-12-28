@@ -1,19 +1,19 @@
 id,pairing,Q_true,median_ratio,p05,p95
-AA,"AERMOD truth, AERMOD inversion",5,2.085,1.606,2.468
-AA,"AERMOD truth, AERMOD inversion",20,0.9703,0.8372,1.105
-AA,"AERMOD truth, AERMOD inversion",50,0.7839,0.7186,0.9459
-AG,"AERMOD truth, Gaussian inversion",5,2.36,1.714,2.616
-AG,"AERMOD truth, Gaussian inversion",20,1.135,1.018,1.324
-AG,"AERMOD truth, Gaussian inversion",50,0.94,0.8569,1.101
-GA0,"Gaussian truth (no wind error), AERMOD inversion",5,2.037,1.649,2.521
-GA0,"Gaussian truth (no wind error), AERMOD inversion",20,0.7437,0.6781,0.8338
-GA0,"Gaussian truth (no wind error), AERMOD inversion",50,0.5593,0.4766,0.596
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",5,1.985,1.643,2.454
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",20,0.7782,0.6974,0.8828
-GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",50,0.5394,0.4356,0.6095
-GG0,"Gaussian truth (no wind error), Gaussian inversion",5,2.597,2.009,2.829
-GG0,"Gaussian truth (no wind error), Gaussian inversion",20,1.241,1.065,1.312
-GG0,"Gaussian truth (no wind error), Gaussian inversion",50,1.001,0.8926,1.06
-GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",5,2.813,2.317,3.115
-GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",20,1.254,0.9442,1.342
-GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",50,0.9678,0.7686,1.093
+AA,"AERMOD truth, AERMOD inversion",5,2.296,1.8,2.84
+AA,"AERMOD truth, AERMOD inversion",20,1.197,1.038,1.324
+AA,"AERMOD truth, AERMOD inversion",50,1.007,0.9465,1.114
+AG,"AERMOD truth, Gaussian inversion",5,1.675,1.486,1.901
+AG,"AERMOD truth, Gaussian inversion",20,1.039,0.9298,1.124
+AG,"AERMOD truth, Gaussian inversion",50,0.8944,0.7961,1.02
+GA0,"Gaussian truth (no wind error), AERMOD inversion",5,2.503,2.023,2.983
+GA0,"Gaussian truth (no wind error), AERMOD inversion",20,0.9852,0.8625,1.04
+GA0,"Gaussian truth (no wind error), AERMOD inversion",50,0.694,0.6491,0.7662
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",5,2.525,1.998,2.936
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",20,1.018,0.8353,1.121
+GA15,"Gaussian truth (15 deg wind error), AERMOD inversion",50,0.6677,0.6123,0.7439
+GG0,"Gaussian truth (no wind error), Gaussian inversion",5,1.991,1.795,2.165
+GG0,"Gaussian truth (no wind error), Gaussian inversion",20,1.003,0.9056,1.118
+GG0,"Gaussian truth (no wind error), Gaussian inversion",50,0.827,0.7553,0.9235
+GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",5,2.026,1.771,2.247
+GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",20,0.922,0.8168,1.172
+GG15,"Gaussian truth (15 deg wind error), Gaussian inversion",50,0.7179,0.6475,0.8923
