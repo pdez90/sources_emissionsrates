@@ -49,7 +49,7 @@ fp54 <- function(lat, lon, U, V, hr, parts, zr = 3, umin = 0.5, H_over = NULL) {
     dth <- angdiff(wf, brg)*pi/180; xd <- dist*cos(dth); yd <- dist*sin(dth); xd[xd <= 10] <- NA; g <- sig(xd, cls)
     cc <- parts[[src]]/(2*pi*sp*g$sy*g$sz)*exp(-yd^2/(2*g$sy^2))*(exp(-(zr - H)^2/(2*g$sz^2)) + exp(-(zr + H)^2/(2*g$sz^2)))
     cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3 }
-  out[!is.finite(U) | !is.finite(V)] <- NA; out }
+  out[no_direction(U, V)] <- NA; out }
 hp <- SOURCES$HitePoint; hxy <- xy(hp[1], hp[2])
 s54_prep <- function(M) { pxy <- xy(M$Latitude, M$Longitude); M[, d_hite := sqrt((pxy[, 1] - hxy[1])^2 + (pxy[, 2] - hxy[2])^2)]
   M <- M[d_hite >= 200 & d_hite <= 2000 & is.finite(obs)]; pxy <- xy(M$Latitude, M$Longitude)

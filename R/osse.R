@@ -115,7 +115,7 @@ footprint_alt <- function(site, U, V, hr, pts, zr = 3, umin = 0.5, ky = KERNELS$
     cc <- pts$w[k]/(2*pi*sp*sy*sz)*exp(-yd^2/(2*sy^2))*(exp(-(zr - H)^2/(2*sz^2)) + exp(-(zr + H)^2/(2*sz^2)))
     cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3
   }
-  out[!is.finite(U) | !is.finite(V)] <- NA; out
+  out[no_direction(U, V)] <- NA; out
 }
 footprints_alt <- function(sites, U, V, hr, kernel = "alt") { ky <- KERNELS[[kernel]]; G <- if (ky$area) ALT_GROUPS else BASE_GROUPS
   setNames(lapply(sites, function(s) lapply(G, function(p) footprint_alt(s, U, V, hr, p, ky = ky))), sites) }

@@ -29,6 +29,15 @@ for (s in c("CM8", "BIRCH", "CM2")) {
   check(paste("centerline consistency", s), abs(g*f - 1) < 0.02, sprintf("footprint*factor=%.3f", g*f))
 }
 check("upwind footprint is zero", footprint("CM8", 0, -2, 12, list(HitePoint = 1)) == 0)
+# calm wind has no direction: no footprint for a vector-mean speed below CALM_WS_EPS, whatever the signs of the zeros
+zU <- c(0, -0, 1e-17, -1e-17, 0, 1e-7); zV <- c(0, -0, -1e-17, 1e-17, 1e-17, 0)
+check("no footprint for a zero wind (footprint)", all(is.na(footprint("CM8", zU, zV, rep(12, 6), list(HitePoint = 1)))))
+check("no footprint for a zero wind (footprint_points)", all(is.na(footprint_points("CM8", zU, zV, rep(12, 6), data.table(lat = SOURCES$HitePoint[1], lon = SOURCES$HitePoint[2], w = 1)))))
+check("footprint kept just above the calm tolerance", is.finite(footprint("CM8", 1e-5, 0, 12, list(HitePoint = 1))))
+kf <- c(list.files(file.path(REPO, "R"), "\\.R$", full.names = TRUE), list.files(file.path(REPO, "scripts"), "\\.R$", full.names = TRUE))
+kf <- setdiff(kf, file.path(REPO, "scripts", "99_vet.R")); kf <- kf[vapply(kf, function(f) any(grepl("pmax(n, umin)", readLines(f, warn = FALSE), fixed = TRUE)), NA)]
+nok <- kf[!vapply(kf, function(f) sum(grepl("pmax(n, umin)", readLines(f, warn = FALSE), fixed = TRUE)) <= sum(grepl("out[no_direction(U, V)] <- NA", readLines(f, warn = FALSE), fixed = TRUE)), NA)]
+check("every Gaussian kernel sets calm (no-direction) winds to NA", !length(nok), if (length(nok)) paste(basename(nok), collapse = " ") else paste(length(kf), "files"))
 # 3 reference validations
 v <- K$validation
 if (!is.null(v$clock_lag_raw_min)) {

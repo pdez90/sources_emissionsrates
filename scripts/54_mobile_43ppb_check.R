@@ -21,7 +21,7 @@ fp_points <- function(lat, lon, U, V, hr, parts, zr = 3, umin = 0.5, H_over = NU
     dth <- angdiff(wf, brg)*pi/180; xd <- dist*cos(dth); yd <- dist*sin(dth); xd[xd <= 10] <- NA; g <- sig(xd, cls)
     cc <- parts[[src]]/(2*pi*sp*g$sy*g$sz)*exp(-yd^2/(2*g$sy^2))*(exp(-(zr - H)^2/(2*g$sz^2)) + exp(-(zr + H)^2/(2*g$sz^2)))
     cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3 }
-  out[!is.finite(U) | !is.finite(V)] <- NA; out
+  out[no_direction(U, V)] <- NA; out
 }
 hr <- mst_hour(M$t, 0)
 # HRRR wind at the point (u10, v10 are vector-towards components)

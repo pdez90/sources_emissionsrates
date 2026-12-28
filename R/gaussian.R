@@ -7,6 +7,10 @@ bearing <- function(from, to) {
   c(bearing = (atan2(dx, dy) * 180/pi) %% 360, dist = sqrt(dx^2 + dy^2))
 }
 wind_from <- function(U, V) (atan2(-U, -V) * 180/pi) %% 360        # U,V = vector towards
+# TRUE where the wind gives no plume direction: missing, or a vector-mean speed below CALM_WS_EPS (calm). There atan2 of two
+# zeros would return 0 or 180 degrees from the signs of the zeros alone, and the speed would be clamped to umin, so the
+# footprint is set to NA instead (every footprint kernel ends with out[no_direction(U, V)] <- NA).
+no_direction <- function(U, V) !is.finite(U) | !is.finite(V) | sqrt(U^2 + V^2) < CALM_WS_EPS
 angdiff   <- function(a, b) ((a - b + 180) %% 360) - 180
 sig <- function(x, cls) {                                        # cls 1 = A-B, 2 = C, 3 = D, 4 = E-F
   f  <- sqrt(1/(1 + 0.0004 * x))
@@ -39,7 +43,7 @@ footprint <- function(site, U, V, hr, parts, zr = 3, umin = 0.5, t = NULL) {
     cc[!is.finite(cc)] <- 0
     out <- out + cc * 1e6 * PPB_PER_UGM3
   }
-  out[!is.finite(U) | !is.finite(V)] <- NA
+  out[no_direction(U, V)] <- NA
   out
 }
 # g/s per ppb for a centerline (y = 0) observation at distance `dist` (Patel et al. 2026 per-plume method)

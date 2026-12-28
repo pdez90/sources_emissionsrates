@@ -111,6 +111,7 @@ h2s_sensitivity <- function(H, t, agg = H2S_AGG_MIN, excl = EVENT_EXCLUDE_ON) {
 CM8_SPEED_SCALE  <- 1/0.37   # CM8 5-min vector-mean speed -> Birch-equivalent (Q4 2025)
 BIRCH_CLOCK_CUT  <- as.POSIXct("2025-10-24 01:45:26", tz = TZ_MST)   # Birch H2S stamps before this are 6 h early
 TRANSPORT_MIN_WS <- 0.8      # m/s (regional wind); below = stagnation
+CALM_WS_EPS      <- 1e-6     # m/s: a (vector-mean) wind slower than this has no direction; every Gaussian footprint is NA there
 
 src_files <- function() for (f in c("utils_ts","results","gaussian","ccnd_io","ccnd_native","birch_io","wind","validate","detect","invert","multipollutant","hourly")) {
   p <- file.path(REPO, "R", paste0(f, ".R")); if (file.exists(p)) source(p) }

@@ -35,7 +35,7 @@ footprint_points <- function(site, U, V, hr, pts, H = 1, zr = 3, umin = 0.5) {
     g <- sig(xd, cls); cc <- pts$w[k]/(2*pi*sp*g$sy*g$sz)*exp(-yd^2/(2*g$sy^2))*(exp(-(zr - H)^2/(2*g$sz^2)) + exp(-(zr + H)^2/(2*g$sz^2)))
     cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3
   }
-  out[!is.finite(U) | !is.finite(V)] <- NA; out
+  out[no_direction(U, V)] <- NA; out
 }
 # NB: PPB_PER_UGM3 is H2S-specific; footprints are therefore "ppb of an H2S-weight gas per g/s". A species with molar mass
 # MW has rate (g/s) = fitted value x MW / 34.08 (see mass_rate()).

@@ -42,7 +42,7 @@ fp_table <- function(rec, U, V, hr, pts, zr = 3, umin = 0.5) {
     dth <- angdiff(wf, bd["bearing"])*pi/180; xd <- bd["dist"]*cos(dth); yd <- bd["dist"]*sin(dth); xd[xd <= 10] <- NA
     g <- sig(xd, cls); cc <- pts$w[k]/(2*pi*sp*g$sy*g$sz)*exp(-yd^2/(2*g$sy^2))*(exp(-(zr - H)^2/(2*g$sz^2)) + exp(-(zr + H)^2/(2*g$sz^2)))
     cc[!is.finite(cc)] <- 0; out <- out + cc*1e6*PPB_PER_UGM3 }
-  out[!is.finite(U) | !is.finite(V)] <- NA; out }
+  out[no_direction(U, V)] <- NA; out }
 # NuStar (Sunoco LP) terminal: tank-area grid (about 60 m) inside its polygon at tank_H; VCU placeholder stack at the centroid
 nustar_points <- function(group, opts = list()) { o <- modifyList(list(tank_H = 9.1, vcu = list(H = 37.5, d = 1.66, Ts = 807, vs = 7.25), shift_m = c(0, 0)), opts)
   S <- P66_REF("nustar_sources_for_simulation.csv"); P <- P66_REF("nustar_tank_polygon.csv")

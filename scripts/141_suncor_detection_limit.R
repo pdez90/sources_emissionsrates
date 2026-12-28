@@ -36,7 +36,7 @@ fpm <- function(rec, U, V, hr, pts, sy = 1, sz = 1, neutral = FALSE, zr = 3, umi
   for (k in seq_len(nrow(pts))) { bd <- bearing(rec, c(pts$lat[k], pts$lon[k])); H <- if (is.na(pts$H[k])) pts$hs[k] + briggs_dh(n, cls, pts$d[k], pts$Ts[k], pts$vs[k]) else pts$H[k]
     dth <- (wf - bd[["bearing"]])*pi/180; xd <- bd[["dist"]]*cos(dth); i <- which(xd > 10); yd <- bd[["dist"]]*sin(dth[i]); g <- sig(xd[i], cls[i]); a <- g$sy*sy; b <- g$sz*sz; if (length(H) > 1) H <- H[i]   # upwind steps add nothing
     out[i] <- out[i] + pts$w[k]/(2*pi*sp[i]*a*b)*exp(-yd^2/(2*a^2))*(exp(-(zr - H)^2/(2*b^2)) + exp(-(zr + H)^2/(2*b^2)))*1e6*PPB_PER_UGM3 }
-  out[!is.finite(U) | !is.finite(V)] <- NA; out }
+  out[no_direction(U, V)] <- NA; out }
 all_fp <- function(U, V, L, ...) setNames(lapply(names(L), function(g) sapply(S, function(s) fpm(SITES[[s]], U, V, A$hr, L[[g]], ...))), names(L))     # group -> time x site
 FE <- setNames(parallel::mclapply(names(PTS), function(g) all_fp(A$U, A$V, PTS[g])[[1]], mc.cores = CORES), names(PTS)); z <- fp_table(SITES$CM2, A$U, A$V, A$hr, PTS$SunF); stopifnot(max(abs(z - FE$SunF[, "CM2"]), na.rm = TRUE) < 1e-9)
 FE$Mix <- (FE$Tanks + FE$Drains + FE$Stack)/3
