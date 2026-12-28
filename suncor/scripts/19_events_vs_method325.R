@@ -1,11 +1,11 @@
 # Routine vs disrupted: do 2-week Method 325 benzene periods with more reported events (all units, any pollutant,
-# from the quarterly excess-emission workbook 2018-2023 + sulfur table) show higher benzene, fence-wide or at the south tank farm?
-suppressMessages({library(data.table); library(readxl)}); BASE <- Sys.getenv("SUNCOR_BASE", file.path(Sys.getenv("EMIS_REPO", getwd()), "suncor")); set.seed(19)
-X <- as.data.table(read_excel(file.path(BASE, "raw/excess_emissions/2024-05-15_suncor_excess_emissions_2018_2023.xlsx"), "Violations"))
-num2date <- function(v) { v <- as.character(v); o <- suppressWarnings(as.Date(as.numeric(v), origin = "1899-12-30")); i <- is.na(o); o[i] <- suppressWarnings(as.Date(substr(v[i], 1, 10), optional = TRUE)); o }
-X[, sd := as.Date(StartDate)][, ed := num2date(EndDate)][is.na(ed), ed := sd]
+# from Suncor's excess-emission reports filed with the state, 2018-2023, raw/excess_emissions/suncor_excess_emission_events_2018_2023.csv) show higher benzene, fence-wide or at the south tank farm?
+suppressMessages(library(data.table)); BASE <- Sys.getenv("SUNCOR_BASE", file.path(Sys.getenv("EMIS_REPO", getwd()), "suncor")); set.seed(19)
+read_events <- function(f) as.data.table(readr::read_csv(f, col_types = readr::cols(.default = "c"), na = "", progress = FALSE))   # all fields as text, exactly as filed
+X <- read_events(file.path(BASE, "raw/excess_emissions/suncor_excess_emission_events_2018_2023.csv"))
+X[, sd := as.Date(start_date)][, ed := as.Date(end_date, format = "%Y-%m-%d")][is.na(ed), ed := sd]
 X <- X[is.finite(sd) & ed >= sd & ed - sd < 20 & year(sd) >= 2018]
-X[, grp := fcase(grepl("Flare", `Emissions Unit`), "flare", grepl("FCC", `Emissions Unit`), "FCCU", grepl("SRU|Sulfur", `Emissions Unit`), "sulfur", default = "other")]
+X[, grp := fcase(grepl("Flare", emissions_unit), "flare", grepl("FCC", emissions_unit), "FCCU", grepl("SRU|Sulfur", emissions_unit), "sulfur", default = "other")]
 S <- fread(file.path(BASE, "results/method325_benzene_samples_combined.csv"))[SamplerType == "Regular Monitor" & is.finite(benz)]
 S[, hi := SamplerName %in% c("FL6", "FL7", "FL8", "FL10")]
 P <- S[, .(start = as.Date(start[1]), end = as.Date(end[1]), all = mean(benz), south = mean(benz[hi]), rest = mean(benz[!hi])), by = PeriodId][, diff := south - rest]

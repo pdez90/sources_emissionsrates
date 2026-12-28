@@ -1,21 +1,21 @@
 # Sulfur event table (flares, SRU, fuel gas) and test against CM2 H2S/SO2 excess and the fence.
-# Sources: (a) quarterly excess-emission reports compiled in raw/excess_emissions xlsx (2Q2018-4Q2023 + some 2024),
+# Sources: (a) Suncor's excess-emission reports filed with the state, raw/excess_emissions/suncor_excess_emission_events_2018_2023.csv
+#   (2Q2018-4Q2023 plus rows from three state compliance advisories; compiled by a third party, reported fields only),
 # (b) event dates from Suncor monthly reports listed by the user (2024-2025, full days),
 # (c) CEMS hourly 3-h flare/fuel-gas H2S > 162 ppmv (Apr 2025 - Oct 2026).
-suppressMessages({library(data.table); library(readxl)})
+suppressMessages(library(data.table))
 .repo <- Sys.getenv("EMIS_REPO", getwd()); setwd(.repo); source(file.path(.repo, "R", "config.R")); src_files()
 BASE <- Sys.getenv("SUNCOR_BASE", file.path(Sys.getenv("EMIS_REPO", getwd()), "suncor")); set.seed(11)
-X <- as.data.table(read_excel(file.path(BASE, "raw/excess_emissions/2024-05-15_suncor_excess_emissions_2018_2023.xlsx"), "Violations"))
-X <- X[grepl("Flare|SRU|Sulfur|Fuel", `Emissions Unit`) & Pollutant %in% c("H2S", "SO2", "H2S/SO2", "Flow", "NHVcz", "Visible", "VOC")]
-num2date <- function(v) { v <- as.character(v); out <- suppressWarnings(as.Date(as.numeric(v), origin = "1899-12-30"))
-  i <- is.na(out); out[i] <- suppressWarnings(as.Date(substr(v[i], 1, 10))); out }
-X[, sd := as.Date(StartDate)][, ed := num2date(EndDate)]
-X[, st := format(StartTime, "%H:%M")][, et := format(EndTime, "%H:%M")]
+read_events <- function(f) as.data.table(readr::read_csv(f, col_types = readr::cols(.default = "c"), na = "", progress = FALSE))   # all fields as text, exactly as filed
+X <- read_events(file.path(BASE, "raw/excess_emissions/suncor_excess_emission_events_2018_2023.csv"))
+X <- X[grepl("Flare|SRU|Sulfur|Fuel", emissions_unit) & pollutant %in% c("H2S", "SO2", "H2S/SO2", "Flow", "NHVcz", "Visible", "VOC")]
+X[, sd := as.Date(start_date)][, ed := as.Date(end_date, format = "%Y-%m-%d")]
+X[, st := substr(start_time, 1, 5)][, et := substr(end_time, 1, 5)]
 X[is.na(et), et := "23:59"][is.na(st), st := "00:00"][is.na(ed), ed := sd]
 X[, start := as.POSIXct(paste(sd, st), tz = "America/Denver")][, end := as.POSIXct(paste(ed, et), tz = "America/Denver")]
 X <- X[is.finite(start) & is.finite(end) & end >= start & end - start < 20*86400]
-E1 <- X[, .(source = "quarterly excess-emission reports", unit = `Emissions Unit`, pollutant = Pollutant, start, end,
-            magnitude = `Reported Magnitude`, note = substr(Explanation, 1, 120))]
+E1 <- X[, .(source = "quarterly excess-emission reports", unit = emissions_unit, pollutant, start, end,
+            magnitude = reported_magnitude, note = substr(explanation, 1, 120))]
 U <- data.table(unit = c("Plant 1 Flare", "Plant 1 Flare", "Plant 2 Flare", "Plant 1 Flare", "Plant 1 Flare", "Plant 1 Flare (C-3910 trip)", "Plant 2 Flare"),
   s = c("2024-03-05", "2024-03-08", "2024-11-17", "2025-02-19", "2025-03-08", "2025-06-14 16:00", "2025-06-15"),
   e = c("2024-03-05 23:59", "2024-03-10 23:59", "2024-11-17 23:59", "2025-02-19 23:59", "2025-03-08 23:59", "2025-06-14 19:00", "2025-06-25 23:59"),
