@@ -669,13 +669,13 @@
     "fence_median_suncor_percentile": 95.522388
   },
   "aermod_weather": {
-    "all_first": 15.99833,
-    "all_used": 20.657072,
-    "common_first": 15.794269,
-    "common_station_only": 15.795727,
-    "common_used": 16.084743,
-    "common_riverton": 16.10198,
-    "sep_dec_used": 18.207557,
+    "all_first": 21.880164,
+    "all_used": 23.60844,
+    "common_first": 20.480005,
+    "common_station_only": 20.479654,
+    "common_used": 20.932769,
+    "common_riverton": 20.933107,
+    "sep_dec_used": 20.069772,
     "valid_hours_first": 4151,
     "valid_hours_used": 8484
   },

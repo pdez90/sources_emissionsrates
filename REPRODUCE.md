@@ -169,6 +169,7 @@ Data sources and their provenance: [DATA.md](DATA.md). AERMOD inputs, version an
 | 178 | `178_si_wind_sites.R` | SI wind figure (owner's review, 24 Dec 2026), results/si/figS_wind_sites.png, with the plotted values as figS_wind_*.csv. | committed files only | data.table | not run in the last full rerun | 2: CCND / Birch St wind speed ratio and direction difference, Oct-Dec 2025 (step 178); CCND - DEN monthly wind direction difference, 2025 (step 178) |
 | 179 | `179_hrrr_hpbl_extend_fetch.R` | Step 179 (fetch): HRRR boundary-layer height (HPBL, surface product, analysis fxx = 0) for the hours around the step-110 year, so that | committed files only | data.table, reticulate | not run in the last full rerun |  |
 | 180 | `180_hourly_definition_check.R` | which hourly H2S value is a true 1-hour mean? (code audit relayed by the coordinator, 27 Dec 2026.) | CCND native 5-min data 2024-2025 (`../ccnd_native_5min`, `data/processed/ccnd_native_5min.csv.gz`) [private: request from Onterris (Antonios Tasoglou); Onterris asked that it stay out of the public repo] | data.table | not run in the last full rerun |  |
+| 181 | `181_h2s_hourly_sites.R` | the hourly H2S series of step 131, written out for the website (coordinator request, 28 Dec 2026). | CCND native 5-min data 2024-2025 (`../ccnd_native_5min`, `data/processed/ccnd_native_5min.csv.gz`) [private: request from Onterris (Antonios Tasoglou); Onterris asked that it stay out of the public repo] | data.table | not run in the last full rerun |  |
 
 ## Steps that cannot yet be reproduced from the repo alone
 
@@ -237,6 +238,7 @@ These need private files that are not in the repo. Everything else runs from com
 | `174_dmml_aeris_methane.R` | needs AMMBEC car methane survey, Oct 2025 (`merged_1hz.csv`, CAR_1HZ_FILE), rebuilt by `car_methane/` from Methane_Raw_Data.zip (private: raw car data (Methane_Raw_Data.zip, P. deSouza)) |
 | `176_si_mobile_map.R` | needs CDPHE mobile-lab 1 Hz record (`mobile.RData`; extended `mobile_ext.RData` via MOBILE_RDATA) and pass/grid files derived from it (private: request from CDPHE (shared for this project); only aggregates committed); needs CDPHE evening and night deployments workbook and PTR files (`../cdphe_evening_deployments`) (private: request from CDPHE (shared for this project)); needs AMMBEC car methane survey, Oct 2025 (`merged_1hz.csv`, CAR_1HZ_FILE), rebuilt by `car_methane/` from Methane_Raw_Data.zip (private: raw car data (Methane_Raw_Data.zip, P. deSouza)) |
 | `180_hourly_definition_check.R` | needs CCND native 5-min data 2024-2025 (`../ccnd_native_5min`, `data/processed/ccnd_native_5min.csv.gz`) (private: request from Onterris (Antonios Tasoglou); Onterris asked that it stay out of the public repo) |
+| `181_h2s_hourly_sites.R` | needs CCND native 5-min data 2024-2025 (`../ccnd_native_5min`, `data/processed/ccnd_native_5min.csv.gz`) (private: request from Onterris (Antonios Tasoglou); Onterris asked that it stay out of the public repo) |
 
 Steps that were not part of the last full rerun, and why:
 
