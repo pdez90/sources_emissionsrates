@@ -60,7 +60,7 @@ error SDs, and all four caches came out bit-identical to the files used for the 
 ### Reruns (about 4–5 hours in total)
 
 ```bash
-Rscript scripts/P01_stage1_checks.R basic; Rscript scripts/P01_stage1_checks.R d5; Rscript scripts/P01_stage1_checks.R timing; Rscript scripts/P01b_rep_counts.R
+Rscript scripts/P01_stage1_checks.R basic; Rscript scripts/P01_stage1_checks.R d5; Rscript scripts/P01_stage1_checks.R timing
 for p in b d pt; do Rscript scripts/P03_intervals.R $p v2; done                                                                      # ~45 min
 for g in old nei; do Rscript scripts/P04_diagnostics.R real $g; Rscript scripts/P04_diagnostics.R n10sim $g; Rscript scripts/P04_diagnostics.R n18sim $g; done
 Rscript scripts/P04_diagnostics.R eval; Rscript scripts/P04s_verdicts.R                                                             # ~50 min
@@ -68,10 +68,18 @@ Rscript scripts/P05_timing_invest.R invest; Rscript scripts/P05_timing_invest.R 
 for s in trim mad1 double; do for u in 2.286 2.62; do Rscript scripts/P06_headline.R $s $u; done; done; Rscript scripts/P06s_summary.R   # ~1 min each
 for s in trim mad1; do for p in setups real real10 grid g n19 n23 info neg nocorr nine n19h; do Rscript scripts/P08_paper_reruns.R $p $s; done; done   # ~2.5 h
 N4_NREP=1000 Rscript scripts/P09_structural_ensemble.R                                                                              # ~14 min
+Rscript scripts/P01b_rep_counts.R                 # replicate counts; needs the P04, P08 and P09 replicate files (~5 s)
+Rscript scripts/P10_unit_tests.R                  # held-out split and shared random streams: 24 checks
+Rscript scripts/P10_groupings.R                   # Sect. 3.3 source groupings (configuration B)
+Rscript scripts/P10_wind_overall.R                # Sect. 2.2 station wind-direction difference over all speeds
+Rscript scripts/P10_event_tests.R                 # Sect. 4.5 event tests and flare-day counts, public records only (~2 min)
 Rscript scripts/P07_paper_numbers.R                                                                                                 # the number table (~10 s)
 ```
 
 Script notes:
+- Held-out split (P10). Wherever an inversion is fitted to odd days and scored on even days, the 7-day background is estimated from the fitted days only (`prel(..., est=)` in `M_engine.R`; rules in `results/P/P10/P10_rules_frozen.txt`). `options(P.hofix=FALSE)` reproduces the earlier split, in which the background came from the full record.
+- Shared random streams (P10). The investment comparison (`P05_timing_invest.R invest`, `P08_paper_reruns.R n19` and `n19h`) sets `options(P.paired=TRUE)`, so every configuration with the same seed has the same flare events, background and meteorological errors. All other runs keep the original single stream.
+- `data/K/public_events/` holds the event windows and dates used in Sect. 4.5, transcribed from the refinery's published monthly summaries and notices and from CDPHE's public upset reports, with EPA hourly SO2.
 - Names. `M_engine_v2.R` is the engine used for every result; it sources `M_run.R`, `M_engine.R` and `L_plume.R` and replaces the
   parts that were corrected, so all four files are needed. The `_v2` suffix on result files and `P2v2_`/`paper2_v2` on the figure
   scripts mark outputs of that engine; there is no other version in this folder.

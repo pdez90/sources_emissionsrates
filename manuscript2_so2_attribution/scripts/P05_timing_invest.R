@@ -24,7 +24,7 @@ if(part=="timing"){
     m[,`:=`(duty=cl$duty,truth_case=if(cl$zero) "C005 = 0" else "LOW",plume=R$pn,timing=R$tn,no_detection=if(R$z) "kept inactive" else "constant (v1)",gauss_cov95=metrics(rbind(r$gauss,r$total,fill=TRUE))$M[match(m$el,el)]$cov95)]
     out[[lab]] <- m; fwrite(rbindlist(out,fill=TRUE),file.path(OUT,"P05_timing_cases_v2.csv")); cat(lab,"done",format(Sys.time()-t0),"\n") }
 }
-if(part=="invest"){
+if(part=="invest"){ options(P.paired=TRUE)   # shared random streams: same flare events and background in every configuration (P10)
   src <- readLines("scripts/N12b_investments_timing.R")[1:39]
   src[2] <- 'options(M.nei2023pos=TRUE); source("scripts/M_engine_v2.R"); source("scripts/N_interval.R")'
   src[13] <- sub('readLines("scripts/M07_viirs_sampling.R")[9:18]','readLines(file.path(tempdir(),"m07.R"))',src[13],fixed=TRUE); stopifnot(grepl("m07.R",src[13]))

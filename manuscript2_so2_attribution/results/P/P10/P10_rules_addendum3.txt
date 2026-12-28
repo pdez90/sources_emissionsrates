@@ -1,0 +1,23 @@
+P10 rules, addendum 3 (frozen 2026-12-28, before the event tests below were run). The three event means of Sect. 4.5 came from K04, whose event list
+included a spreadsheet of excess-emission records that cannot be released. They are repeated from public records only. Not a blind test: the earlier
+K04 results for these events are known (+1.73, +0.58, +0.50 ppb), and K04 also tested summary-based versions of the April 2023 events.
+
+D. EVENT TESTS FROM PUBLIC RECORDS, scripts/P10_event_tests.R
+ D1 Event lists: Suncor monthly reportable-event summaries (Feb 2023 - Nov 2026), Suncor notices (Jun 2025 - Dec 2026), the 7 Jul 2025 summary's
+    15-16 June 2025 event, and CDPHE upset reports (Apr 2024 - Dec 2026). The spreadsheet is not read anywhere.
+ D2 Windows. 12-13 April 2023: 12 April 05:00 to 13 April 15:00 local; 28-30 April 2023: 28 April 22:00 to 30 April 06:00 local, the start and end
+    stated in the summaries published 30 April and 31 May 2023. 8 May 2026: the notice window used in K04 (its end is assumed, the notice gives none).
+    All other events: K04 rules (summaries run to the end of the last stated date; notices trimmed to 7 days; CDPHE reports as K13).
+ D3 Data and statistic as K04: EPA hourly SO2 (AQS, then AirNow), wind >= 1.5 m/s, mean deviation of monitors within 45 degrees of downwind minus
+    monitors more than 60 degrees off. Deviation = value minus the monitor's mean for that hour of day and calendar month, leaving out the hours of every
+    public SO2 episode (D1, all lists). SO2 up to 19 Dec 2026 only.
+ D4 Comparison periods: 300 windows of the same length, random hour within 60 days either side, overlapping no public SO2 episode. One-sided
+    p = (1 + number >= observed)/(1 + number of windows).
+ D5 q: Benjamini-Hochberg over every testable EPA SO2 episode of the summaries, the June 2025 event and the notices (the K04 family without the
+    spreadsheet). The family is smaller than before, so q can fall for that reason alone; the family size is reported with q.
+ D6 Sensitivities, reported whichever way they come out: (a) April windows by the K04 rule (to the end of the last date); (b) CDPHE reports added to
+    the q family; (c) every distinct comparison window instead of 300; (d) comparison windows also avoid the local day of every event date in
+    CDPHE's public listing of Suncor upset reports (dates only, available for 2023).
+ D7 Reading: an event is called significant after correction only if q < 0.05 in the main version.
+E. FLARE DAYS. Strong-flare days on or after 15 May 2025 (lit Sentinel-2 or Landsat scene with a signal at or above the median lit scene of that
+    sensor) and those not within one day of any Suncor summary, notice or CDPHE upset report are recounted from the same public files (earlier: 62 and 28).

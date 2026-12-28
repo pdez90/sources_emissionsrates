@@ -41,8 +41,8 @@ one_rep <- function(r,U,I,seed){ set.seed(seed+r)
     out$boot_total <- rbindlist(lapply(names(agv),\(a){ v <- agv[[a]]*gn; cbind(ints(sum(iv$m*v),NULL,a,sum(truth*agv[[a]]),boot=matrix(colSums(iv$boot*v),nrow=1)),rep=r) })) }
   out$cor <- data.table(rep=r,pair=if(length(el)>1) apply(combn(el,2),2,paste,collapse="~") else character(0),r=if(length(el)>1) cov2cor(iv$P)[upper.tri(iv$P)] else numeric(0))
   out$dofs <- data.table(rep=r,el=el,dofs=diag(diag(length(el))-iv$P%*%diag(1/psd^2,length(el))))
-  if(I$skill){ odd <- matrix(rep(dayi%%2==1,nm),nh,nm); ivo <- invert(Xg,y,psd,sig,I$tau,I$Lkm,use=odd,D=Dm)
-    pt <- prel(tr$Ytr,mask); pr <- matrix(Xg%*%ivo$m,nh,nm); k <- !odd&matrix(rep(!bad_h,nm),nh,nm)&!is.na(y)
+  if(I$skill){ odd <- matrix(rep(dayi%%2==1,nm),nh,nm); trn <- ho_est(mask,odd); Xh <- agg(columns(G,wts,mask,trn),grp)   # background from training days only (P10)
+    ivo <- invert(Xh,prel(yraw,mask,trn),psd,sig,I$tau,I$Lkm,use=odd,D=Dm); pt <- prel(tr$Ytr,mask,trn); pr <- matrix(Xh%*%ivo$m,nh,nm); k <- !odd&matrix(rep(!bad_h,nm),nh,nm)&!is.na(y)
     out$skill <- data.table(rep=r,r_pred=cor(pr[k],pt[k]),rmse_pred=sqrt(mean((pr[k]-pt[k])^2)),sd_true=sd(pt[k])) }
   out }
 run_config <- function(case,U,I,nrep=200,seed=1000){

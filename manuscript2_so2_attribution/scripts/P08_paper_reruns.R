@@ -37,13 +37,13 @@ if(part=="n23"){ st <- 0.907185; SZ <- list(LOW=list(F1=4,GBR=2,C005=4),INTERMED
     m[,`:=`(size=sn,plume=pn,variant=z,gauss_cov95=g$cov95[match(m$el,g$el)])]; if(z!="all on"){ gg <- r$gauss[el=="GBR"]; m[el=="GBR",false_det_gauss_onesided:=mean(gg$lo95_1s>0)] }; out[[lab]] <- m
     t <- dcast(r$total,rep~el,value.var=c("est","truth")); cr[[lab]] <- data.table(size=sn,plume=pn,variant=z,cor_flare_stack_err=cor(t$est_FLARES-t$truth_FLARES,t$est_STACKS-t$truth_STACKS)); cat(lab,"done\n") }
   fwrite(tagf(rbindlist(out,fill=TRUE)),sprintf("%s/P08_flare_size_%s.csv",OUT,SG)); fwrite(tagf(rbindlist(cr)),sprintf("%s/P08_flare_stack_cor_%s.csv",OUT,SG)) }
-if(part=="real"){ y <- prel(Y0,mask0); odd <- matrix(rep(dayi%%2==1,NM),nh,NM); kk <- !odd&mask0     # N21_6 (all hours to 31 Oct 2026; nothing from 20 Dec 2026 on)
+if(part=="real"){ y <- prel(Y0,mask0); odd <- matrix(rep(dayi%%2==1,NM),nh,NM); kk <- !odd&mask0; trn <- ho_est(mask0,odd); yh <- prel(Y0,mask0,trn)     # N21_6 (all hours to 31 Oct 2026; nothing from 20 Dec 2026 on)
   res <- rbindlist(lapply(c(0,5,10,20,30,45),\(s){ Ua <- upd(REF,wd_sd=s); G <- if(s==0) G0 else if(s==20) ldG("data/N/Gbar_ref20_nei.rds") else gbar(Ua); X <- columns(G,wl1,mask0)
     sig <- sqrt(matrix(rep(SIGM,each=nh),nh,NM)^2+tvar(Ua)); psd <- grp_psd(GROUPS$E)
-    ivo <- invert(X,y,psd,sig,TAU,LKM,use=odd); pr <- matrix(X%*%ivo$m,nh,NM); iv <- invert(X,y,psd,sig,TAU,LKM); gn <- grp_nom(GROUPS$E); est <- iv$m*gn; cat("real",s,"done\n")
-    data.table(assumed_deg=s,r_even_days=cor(pr[kk],y[kk]),rmse_even=sqrt(mean((pr[kk]-y[kk])^2)),total_est=sum(est),H25_est=est[4],SRU3_est=est[5],F1=est[1],GBR=est[2],C005=est[3]) }))
+    Xh <- columns(G,wl1,mask0,trn); ivo <- invert(Xh,yh,psd,sig,TAU,LKM,use=odd); pr <- matrix(Xh%*%ivo$m,nh,NM); iv <- invert(X,y,psd,sig,TAU,LKM); gn <- grp_nom(GROUPS$E); est <- iv$m*gn; cat("real",s,"done\n")
+    data.table(assumed_deg=s,r_even_days=cor(pr[kk],yh[kk]),rmse_even=sqrt(mean((pr[kk]-yh[kk])^2)),total_est=sum(est),H25_est=est[4],SRU3_est=est[5],F1=est[1],GBR=est[2],C005=est[3]) }))
   fwrite(tagf(res),sprintf("%s/P08_real_by_assumed_size_%s.csv",OUT,SG)); print(res) }
-if(part=="n19"){ src <- readLines("scripts/P05_timing_invest.R"); i0 <- grep('^if\\(part=="invest"\\)',src); i1 <- grep("^  Uall <- ",src)
+if(part=="n19"){ options(P.paired=TRUE); src <- readLines("scripts/P05_timing_invest.R"); i0 <- grep('^if\\(part=="invest"\\)',src); i1 <- grep("^  Uall <- ",src)
   hdr <- src[1:grep("^writeLines",src)]; hdr[1] <- 'OUT <- "results/P/P08"; ZFB <- FALSE'; eval(parse(text=hdr)); OUT <- "results/P/P08"
   blk <- src[(i0+1):i1]; blk <- sub("options(M.nei2023pos=TRUE); source(\"scripts/M_engine_v2.R\"); source(\"scripts/N_interval.R\")","invisible(0)",blk,fixed=TRUE); eval(parse(text=blk))
   mk <- function(U,ex,t) list(U=U,ex=ex,t=t)
@@ -57,7 +57,7 @@ if(part=="n19"){ src <- readLines("scripts/P05_timing_invest.R"); i0 <- grep('^i
     out[[n]] <- data.table(config=n,n_rep=length(eT),T_bias=pv(eT)[1],T_sd=pv(eT)[2],T_rmse=pv(eT)[3],F_bias=pv(eF)[1],F_sd=pv(eF)[2],S_bias=pv(eS)[1],S_sd=pv(eS)[2],
       varF=pv(eF)[2]^2,varS=pv(eS)[2]^2,twocov=2*cv,varT=pv(eT)[2]^2,corFS=cor(eF,eS)); ER[[n]] <- data.table(config=n,rep=t$rep,eT,eF,eS); rm(G,TVc,r); invisible(gc()); cat(n,"done\n") }
   fwrite(tagf(rbindlist(out)),sprintf("%s/P08_variance_identity_seed16000_%s.csv",OUT,SG)); fwrite(tagf(rbindlist(ER)),sprintf("%s/P08_rep_errors_seed16000_%s.csv",OUT,SG)) }
-if(part=="n19h"){ src <- readLines("scripts/P05_timing_invest.R"); i0 <- grep('^if\\(part=="invest"\\)',src); i1 <- grep("^  Uall <- ",src)   # N19 weighting tests, seed 19000
+if(part=="n19h"){ options(P.paired=TRUE); src <- readLines("scripts/P05_timing_invest.R"); i0 <- grep('^if\\(part=="invest"\\)',src); i1 <- grep("^  Uall <- ",src)   # N19 weighting tests, seed 19000
   hdr <- src[1:grep("^writeLines",src)]; hdr[1] <- 'OUT <- "results/P/P08"; ZFB <- FALSE'; eval(parse(text=hdr)); eval(parse(text=src[(i0+1):i1])); OUT <- "results/P/P08"
   ALL <- list(U=Umet,ex=rbind(BETW,PERI),t=TRUE); cfgs <- list(baseline=list(U=REF,ex=NULL,t=FALSE),all=ALL,`H2a all, added obs error x2`=c(ALL,list(sk=2)),
     `H2b all, correlated transport cov`=c(ALL,list(anom=TRUE)),`H2c all, chi-square inflation`=c(ALL,list(vif=TRUE)),`H3 all, independent transport error at added monitors`=c(ALL,list(indep=TRUE)))

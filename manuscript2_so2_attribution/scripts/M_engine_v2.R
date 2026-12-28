@@ -68,4 +68,25 @@ run_config <- function(case,U,I,nrep=200,seed=1000){
   pick <- function(k) { x <- rbindlist(lapply(L,`[[`,k)); if(nrow(x)) x[,case:=case]; x }
   list(gauss=pick("gauss"),total=pick("total"),nonneg=if(I$nonneg) pick("nonneg") else NULL,boot=if(I$boot>0) pick("boot") else NULL,boot_total=if(I$boot>0) pick("boot_total") else NULL,
     cor=pick("cor"),dofs=pick("dofs"),skill=if(I$skill) pick("skill") else NULL,n_reps=nrep) }
+# ---- 7. paired truths (rules results/P/P10): options(P.paired=TRUE) draws emissions, background and each meteorological error from separate
+#         random streams seeded from (seed + replicate, stream id), so configurations that share a seed share flare events and background
+#         whatever uncertainty options are on. Default off: all other results keep the original single stream. Transport ensembles
+#         (trans_ens, fixed seeds 909 / 313) are part of the inversion set-up, not of the truth, and are never affected.
+#         Streams: 1 wind direction, 2 wind speed, 3 stability, 4 plume height, 11-13 events of F1/GBR/C005, 20 background, 31-33 second wind
+#         field (N19 H3), 54-55 release parameters of H-25/SRU3. The main stream then serves only the inversion side (satellite detection, bootstrap).
+PS <- new.env(); PS$base <- NULL
+st_ <- function(id,expr){ if(is.null(PS$base)) return(expr); old <- get(".Random.seed",globalenv()); on.exit(assign(".Random.seed",old,globalenv())); set.seed(PS$base*100+id); expr }
+truth_met_v1 <- truth_met; make_truth_v1 <- make_truth; gen_events_v1 <- gen_events; draw_release_v1 <- draw_release; background_v1 <- background; one_rep_v1 <- one_rep
+truth_met <- function(U){ if(is.null(PS$base)) return(truth_met_v1(U)); o <- 30L*PS$nmet; PS$nmet <- PS$nmet+1L; wd0 <- W$wd_3001; ws0 <- W$ws_3001   # as truth_met, one stream per error
+  if(U$truth_wind=="lacasa"){ wd0 <- fifelse(is.na(W$wd_0026),wd0,W$wd_0026); ws0 <- fifelse(is.na(W$ws_0026),ws0,W$ws_0026) }
+  if(U$truth_wind=="ccnd"){ wd0 <- fifelse(is.na(W$wd_ccnd),wd0,W$wd_ccnd); ws0 <- fifelse(is.na(W$ws_ccnd),ws0,W$ws_ccnd) }
+  wd <- (wd0+if(!is.null(U$wd_fun)) st_(o+1L,ar1(nh,U$ar,1))*U$wd_fun(pmax(fifelse(is.na(ws0),1,ws0),0.5)) else if(U$wd_sd>0) st_(o+1L,ar1(nh,U$ar,U$wd_sd)) else 0)%%360
+  ws <- ws0*if(U$ws_sd>0) exp(st_(o+2L,ar1(nh,U$ar,U$ws_sd))) else 1
+  sh <- if(U$p_stab>0) st_(o+3L,sample(c(-1L,0L,1L),nd,TRUE,prob=c(U$p_stab/2,1-U$p_stab,U$p_stab/2)))[dayi] else 0L
+  m <- met_base(wd,ws); m[,cls:=pmin(pmax(stab(ws,el)+sh,1L),6L)]; m }
+gen_events <- function(rate_m,target_tyr,U){ if(is.null(PS$base)) return(gen_events_v1(rate_m,target_tyr,U)); PS$nev <- PS$nev+1L; st_(10L+PS$nev,gen_events_v1(rate_m,target_tyr,U)) }
+draw_release <- function(i,U) st_(50L+i,draw_release_v1(i,U))
+background <- function(U,ncol=NM) st_(20L,background_v1(U,ncol))
+make_truth <- function(...){ PS$nmet <- 0L; PS$nev <- 0L; st_(4L,make_truth_v1(...)) }
+one_rep <- function(r,U,I,seed){ PS$base <- if(isTRUE(getOption("P.paired",FALSE))) seed+r else NULL; on.exit(PS$base <- NULL); one_rep_v1(r,U,I,seed) }
 cat(sprintf("M_engine_v2: sigma=%s, ug/m3 per ppb=%.3f (footprints x%.4f), bootfix=%s, tmvnfix=%s\n",V2$sigma,V2$ugppb,KPPB,V2$bootfix,V2$tmvnfix))

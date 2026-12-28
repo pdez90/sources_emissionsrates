@@ -1,0 +1,20 @@
+posted_local,title,flare_related,win_start,win_end,win_basis
+2025-06-27 10:22:36 MDT,Update 06-27-25 sheen at Sand Creek outfall,0,,,
+2025-06-28 15:43:24 MDT,Update 06-28-2025 planned equipment startup,1,2025-06-28,2025-07-02,"text: 'over the next few days'; 5 days assumed"
+2025-09-25 15:43:35 MDT,Training exercise,0,,,
+2026-03-16 10:49:11 MDT,Planned maintenance 'over the coming weeks',1,2026-03-16,2026-04-13,"open-ended; assumed to run to the next notice"
+2026-04-14 15:18:21 MDT,Shutdown and startup activities,1,2026-04-14,2026-04-20,"text: 'several days'; 7 days assumed"
+2026-05-08 13:42:03 MDT,Continuing startup after maintenance,1,2026-05-08,2026-05-10,"no duration; assumed to run to the next notice"
+2026-05-11 13:05:55 MDT,Increased smoke and flaring (power outage),1,2026-05-11,2026-05-18,"outage + restart; 7 days from the 12 May notice assumed"
+2026-05-12 14:30:14 MDT,Restart after third-party outage,1,2026-05-11,2026-05-18,"same event as above"
+2026-06-16 14:34:50 MDT,Process-water odor,0,,,
+2026-07-22 18:24:58 MDT,Planned reliability maintenance (smoke),1,2026-07-22,2026-07-27,"text: 'next few days'"
+2026-07-28 10:01:27 MDT,Unit startup (smoke),1,2026-07-28,2026-07-31,"assumed to run to the next notice"
+2026-08-01 13:57:15 MDT,Unit startup (smoke),1,2026-08-01,2026-08-05,"text: 'next few days'; 5 days assumed"
+2026-09-10 08:14:03 MDT,Training exercise,0,,,
+2026-09-23 10:26:22 MDT,Training exercise,0,,,
+2026-09-25 09:23:35 MDT,Maintenance over the next week,1,2026-09-25,2026-10-02,"text: 'next week'"
+2026-10-19 08:44:47 MDT,Maintenance over the next week,1,2026-10-19,2026-10-26,"text: 'next week'"
+2026-11-04 13:10:47 MST,Maintenance over the next week,1,2026-11-04,2026-11-11,"text: 'next week'"
+2026-11-13 09:50:01 MST,Maintenance over the next week,1,2026-11-13,2026-11-20,"text: 'next week'"
+2026-12-02 11:20:52 MST,Maintenance over the next week,1,2026-12-02,2026-12-09,"text: 'next week'"

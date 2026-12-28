@@ -2,6 +2,7 @@
 source("scripts/P2_theme.R"); set.seed(222)
 src <- readLines("scripts/N17_score_aermod.R"); src[2] <- 'suppressMessages(library(data.table)); OUT <- "results/N/aermod_return"; ST <- "results/hysplit"'
 eval(parse(text=src[2:14]))   # builds X: common sample of all models (N17 lines 2-14, unchanged apart from fixed OUT)
+X[,pred:=pred*2.62/2.286]   # all six models wrote ppb at 2.62 ug/m3 per ppb; the paper uses 2.286 (Sect. 2.6). Ranks are unaffected.
 X <- X[model!="AERMOD ens mean"]; X[model=="AERMOD m0",model:="AERMOD"]; X[model=="HYSPLIT (HRRR 3 km)",model:="HYSPLIT"]
 lev <- c("sharp plume","wind-averaged 10 deg","wind-averaged 20 deg","puff (Welby winds)","HYSPLIT","AERMOD")
 lab <- c("Gaussian plume","Wind-avg. 10\u00b0","Wind-avg. 20\u00b0","Puff","HYSPLIT","AERMOD"); X[,model:=factor(model,lev,lab)]

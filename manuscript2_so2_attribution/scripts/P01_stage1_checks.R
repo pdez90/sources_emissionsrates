@@ -33,7 +33,7 @@ if(part=="d5"){ # 1. omission diagnostic on real data, both geometries, with and
     stopifnot(any(grepl("D5_no_phantom",src))); eval(parse(text=src[1:34]))
     RW <- as.POSIXct(fread("results/N/N00_reserved_hours.csv")$t,tz="UTC"); resv <- W$t%in%unique(as.POSIXct(unlist(lapply(-3:3,\(k) as.numeric(RW)+k*3600)),origin="1970-01-01",tz="UTC"))
     mask0 <- !is.na(Y0)&matrix(rep(!bad_h&!resv,NM),nh,NM); y <- prel(Y0,mask0)
-    out <- rbindlist(lapply(c(0,10,20,30),\(a) cbind(data.table(geometry=g,assumed_sd=a),diagnose(y,mask0,a))))
+    out <- rbindlist(lapply(c(0,10,20,30),\(a) cbind(data.table(geometry=g,assumed_sd=a),diagnose(y,mask0,a,Y0))))
     fwrite(out,file.path(OUT,sprintf("P01_01_real_d5_%s.csv",g))); print(out[,.(geometry,assumed_sd,total=round(total,1),SRU3_in_omit_fit=round(SRU3_in_omit_fit,1),D5=round(D5_omit_sru3,3),D5_no_phantom=round(D5_no_phantom,3))]) } }
 if(part=="timing"){ # 8. hourly zero-fill: share of emitted mass in zero-weight hours, and no-detection fallback, N11B seeds
   options(M.nei2023pos=TRUE); src <- readLines("scripts/N11B_timing_cases.R"); i <- grep("^TVs <- ens_var",src); eval(parse(text=src[1:(i-1)]))

@@ -13,12 +13,12 @@ if(!file.exists(CACHE)){ J <- list()
   saveRDS(J,CACHE); cat("Jacobians cached\n") }
 J <- readRDS(CACHE)
 sect_all <- floor(((W$wd_3001+22.5)%%360)/45)+1
-diagnose <- function(y,mask,a){ # a = assumed size (0,10,20,30)
+diagnose <- function(y,mask,a,yraw){ # a = assumed size (0,10,20,30); yraw = unprocessed observations, for the held-out split (P10)
   odd <- matrix(rep(dayi%%2==1,NM),nh,NM); sig <- sqrt(matrix(rep(SIGM,each=nh),nh,NM)^2+J[[sprintf("T_%d",a)]]); psd <- grp_psd(GROUPS$E); gn <- grp_nom(GROUPS$E)
   fit <- function(G,drop=NULL,use=NULL){ X <- columns(G,wl1,mask); p <- psd; if(!is.null(drop)){ X[,drop] <- 0; p[drop] <- 1e-3 }
     iv <- invert(X,y,p,sig,TAU,LKM,use=use); list(est=iv$m*gn,X=X,iv=iv) }
   b <- fit(J[[sprintf("G_%d_1",a)]]); est <- b$est
-  ho <- fit(J[[sprintf("G_%d_1",a)]],use=odd); pr <- matrix(b$X%*%ho$iv$m,nh,NM); k <- !odd&mask&!is.na(y)
+  trn <- ho_est(mask,odd); yh <- prel(yraw,mask,trn); Xh <- columns(J[[sprintf("G_%d_1",a)]],wl1,mask,trn); pr <- matrix(Xh%*%invert(Xh,yh,psd,sig,TAU,LKM,use=odd)$m,nh,NM); k <- !odd&mask&!is.na(yh)
   p10 <- fit(J[[sprintf("G_%d_1",a+10)]])$est; s07 <- fit(J[[sprintf("G_%d_0.7",a)]])$est; s14 <- fit(J[[sprintf("G_%d_1.4",a)]])$est
   nos <- fit(J[[sprintf("G_%d_1",a)]],drop=5)$est
   res <- y-matrix(b$X%*%b$iv$m,nh,NM); ok <- mask&!is.na(y); sc <- rep(sect_all,NM)[ok]; rr <- res[ok]
@@ -26,7 +26,7 @@ diagnose <- function(y,mask,a){ # a = assumed size (0,10,20,30)
   tot <- sum(est)
   data.table(F1=est[1],GBR=est[2],C005=est[3],H25=est[4],SRU3=est[5],total=tot,
     D1_neg_count=sum(est<0), D1_neg_size=sum(pmax(-est,0))/max(abs(tot),1),
-    D2_heldout_r=cor(pr[k],y[k]),
+    D2_heldout_r=cor(pr[k],yh[k]),
     D3_wind_sens=abs(sum(p10)-tot)/max(abs(tot),1),
     D4_disp_disagree=abs(sum(s14)-sum(s07))/max(abs(tot),1),
     D5_omit_sru3=abs(sum(nos)-tot)/max(abs(tot),1),
@@ -36,7 +36,7 @@ if(part=="sim"){
   set.seed(1010); NR <- 1000; tr_s <- sample(c(5,10,20,30,45),NR,TRUE); as_s <- sample(c(0,10,20,30),NR,TRUE)
   L <- mclapply(seq_len(NR),\(r){ set.seed(101000+r); U <- upd(REF,wd_sd=tr_s[r]); tr <- make_truth(U)
     yraw <- background(U,NM)+tr$Ytr; mask <- !is.na(yraw)&matrix(rep(!bad_h,NM),nh,NM); y <- prel(yraw,mask)
-    d <- diagnose(y,mask,as_s[r]); cbind(data.table(rep=r,true_sd=tr_s[r],assumed_sd=as_s[r],true_total=sum(tr$tm),true_H25=tr$tm[["H-25"]],true_SRU3=tr$tm[["SRU3"]]),d) },mc.cores=NCORE)
+    d <- diagnose(y,mask,as_s[r],yraw); cbind(data.table(rep=r,true_sd=tr_s[r],assumed_sd=as_s[r],true_total=sum(tr$tm),true_H25=tr$tm[["H-25"]],true_SRU3=tr$tm[["SRU3"]]),d) },mc.cores=NCORE)
   bad <- sapply(L,inherits,"try-error"); if(any(bad)) message(sum(bad)," failed: ",L[[which(bad)[1]]]); D <- rbindlist(L[!bad])
   fwrite(D,"results/N/N10_sim_replicates.csv"); cat("replicates:",nrow(D),"\n") }
 if(part=="eval"){ suppressMessages(library(pROC))
@@ -61,7 +61,7 @@ if(part=="eval"){ suppressMessages(library(pROC))
 if(part=="real"){
   RW <- as.POSIXct(fread("results/N/N00_reserved_hours.csv")$t,tz="UTC"); resv <- W$t%in%unique(as.POSIXct(unlist(lapply(-3:3,\(k) as.numeric(RW)+k*3600)),origin="1970-01-01",tz="UTC"))
   mask0 <- !is.na(Y0)&matrix(rep(!bad_h&!resv,NM),nh,NM); y <- prel(Y0,mask0)
-  out <- rbindlist(lapply(c(0,10,20,30),\(a) cbind(data.table(assumed_sd=a),diagnose(y,mask0,a))))
+  out <- rbindlist(lapply(c(0,10,20,30),\(a) cbind(data.table(assumed_sd=a),diagnose(y,mask0,a,Y0))))
   fwrite(out,"results/N/N10_real_diagnostics.csv"); options(width=220); print(out[,lapply(.SD,\(z) if(is.numeric(z)) round(z,3) else z)])
   D <- fread("results/N/N10_sim_replicates.csv"); D[,acc_total:=abs(total/true_total-1)<=0.25]
   q <- D[,lapply(.SD,\(z) quantile(z,.5,na.rm=TRUE)),by=acc_total,.SDcols=patterns("^D[0-9]")]; cat("\nSimulation medians by accuracy (total within 25%):\n"); print(q[,lapply(.SD,\(z) if(is.numeric(z)) round(z,3) else z)]) }

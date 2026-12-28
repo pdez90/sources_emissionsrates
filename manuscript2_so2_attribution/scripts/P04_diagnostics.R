@@ -19,7 +19,7 @@ if(part!="eval"){
 if(part=="n10sim"){ set.seed(1010); NR <- 1000; tr_s <- sample(c(5,10,20,30,45),NR,TRUE); as_s <- sample(c(0,10,20,30),NR,TRUE)
   D <- runL(NR,\(r){ set.seed(101000+r); U <- upd(REF,wd_sd=tr_s[r]); tr <- make_truth(U)
     yraw <- background(U,NM)+tr$Ytr; mask <- !is.na(yraw)&matrix(rep(!bad_h,NM),nh,NM); y <- prel(yraw,mask)
-    d <- diagnose(y,mask,as_s[r]); cbind(data.table(rep=r,true_sd=tr_s[r],assumed_sd=as_s[r],true_total=sum(tr$tm),true_H25=tr$tm[["H-25"]],true_SRU3=tr$tm[["SRU3"]]),d) })
+    d <- diagnose(y,mask,as_s[r],yraw); cbind(data.table(rep=r,true_sd=tr_s[r],assumed_sd=as_s[r],true_total=sum(tr$tm),true_H25=tr$tm[["H-25"]],true_SRU3=tr$tm[["SRU3"]]),d) })
   fwrite(D,sprintf("%s/P04_N10_sim_replicates_%s.csv",OUT,geom)); cat("replicates:",nrow(D),"\n") }
 if(part=="n18sim"){ sp <- fread("results/P/P02/P02_speed_sigma_single_mad.csv"); fsd <- function(ws) sp$sigma[findInterval(ws,sp$lo,all.inside=TRUE)]
   mon <- as.integer(format(W$t,"%m",tz="America/Denver")); winter <- mon%in%c(11,12,1,2,3,4)
@@ -37,7 +37,7 @@ if(part=="n18sim"){ sp <- fread("results/P/P02/P02_speed_sigma_single_mad.csv");
       if(!is.null(f$sgm)) options(M.sgm=f$sgm); tr <- make_truth(f$U); options(M.sgm=1)
       yraw <- background(f$U,NM)+tr$Ytr; mask <- !is.na(yraw)&matrix(rep(!bad_h,NM),nh,NM); if(!is.null(f$sub)) mask <- mask&matrix(rep(f$sub,NM),nh,NM)
       y <- prel(yraw,mask); y[!mask] <- NA
-      d <- diagnose(y,mask,g$assumed); d[,D7_h25_vs_cems:=abs(H25/tr$tm[["H-25"]]-1)]
+      d <- diagnose(y,mask,g$assumed,yraw); d[,D7_h25_vs_cems:=abs(H25/tr$tm[["H-25"]]-1)]
       cbind(data.table(family=g$fam,label=f$lab,rep=g$r,id=g$id,assumed_sd=g$assumed,true_total=sum(tr$tm),true_F1=tr$tm[["F1"]],true_GBR=tr$tm[["GBR"]],
         true_C005=tr$tm[["C005"]],true_H25=tr$tm[["H-25"]],true_SRU3=tr$tm[["SRU3"]]),d) }) }
   if(geom=="old"){ D <- sim_fams(FAM,FALSE); fwrite(D,sprintf("%s/P04_N18_replicates_sim_old.csv",OUT)) }   # the 12 N18 families, original positions
@@ -46,7 +46,7 @@ if(part=="n18sim"){ sp <- fread("results/P/P02/P02_speed_sigma_single_mad.csv");
   cat("n18sim",geom,"done\n") }
 if(part=="real"){ RW <- as.POSIXct(fread("results/N/N00_reserved_hours.csv")$t,tz="UTC"); resv <- W$t%in%unique(as.POSIXct(unlist(lapply(-3:3,\(k) as.numeric(RW)+k*3600)),origin="1970-01-01",tz="UTC"))
   mask0 <- !is.na(Y0)&matrix(rep(!bad_h&!resv,NM),nh,NM); y <- prel(Y0,mask0)
-  out <- rbindlist(lapply(c(0,10,20,30),\(a) cbind(data.table(geometry=geom,assumed_sd=a),diagnose(y,mask0,a))))
+  out <- rbindlist(lapply(c(0,10,20,30),\(a) cbind(data.table(geometry=geom,assumed_sd=a),diagnose(y,mask0,a,Y0))))
   fwrite(out,sprintf("%s/P04_real_diagnostics_%s.csv",OUT,geom)); print(out[,lapply(.SD,\(z) if(is.numeric(z)) round(z,3) else z)]) }
 if(part=="eval"){ suppressMessages({library(data.table); library(pROC)})
   dg <- c("D1_neg_count","D1_neg_size","D2_heldout_r","D3_wind_sens","D4_disp_disagree","D5_omit_sru3","D6_sector_ratio","D7_h25_vs_cems"); sgn <- setNames(ifelse(dg=="D2_heldout_r",-1,1),dg); nd <- setdiff(dg,"D7_h25_vs_cems")

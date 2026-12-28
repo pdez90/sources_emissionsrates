@@ -1,166 +1,52 @@
-file,case,min_reps,max_reps,n_cases
-results/N/N02_grid_reps.rds,true 5deg | assumed 0deg (sharp),200,200,1
-results/N/N02_grid_reps.rds,true 10deg | assumed 0deg (sharp),200,200,1
-results/N/N02_grid_reps.rds,true 20deg | assumed 0deg (sharp),200,200,1
-results/N/N02_grid_reps.rds,true 30deg | assumed 0deg (sharp),200,200,1
-results/N/N02_grid_reps.rds,true 45deg | assumed 0deg (sharp),200,200,1
-results/N/N02_grid_reps.rds,true 5deg | assumed 5deg,200,200,1
-results/N/N02_grid_reps.rds,true 10deg | assumed 5deg,200,200,1
-results/N/N02_grid_reps.rds,true 20deg | assumed 5deg,200,200,1
-results/N/N02_grid_reps.rds,true 30deg | assumed 5deg,200,200,1
-results/N/N02_grid_reps.rds,true 45deg | assumed 5deg,200,200,1
-results/N/N02_grid_reps.rds,true 5deg | assumed 10deg,200,200,1
-results/N/N02_grid_reps.rds,true 10deg | assumed 10deg,200,200,1
-results/N/N02_grid_reps.rds,true 20deg | assumed 10deg,200,200,1
-results/N/N02_grid_reps.rds,true 30deg | assumed 10deg,200,200,1
-results/N/N02_grid_reps.rds,true 45deg | assumed 10deg,200,200,1
-results/N/N02_grid_reps.rds,true 5deg | assumed 20deg,200,200,1
-results/N/N02_grid_reps.rds,true 10deg | assumed 20deg,200,200,1
-results/N/N02_grid_reps.rds,true 20deg | assumed 20deg,200,200,1
-results/N/N02_grid_reps.rds,true 30deg | assumed 20deg,200,200,1
-results/N/N02_grid_reps.rds,true 45deg | assumed 20deg,200,200,1
-results/N/N02_grid_reps.rds,true 5deg | assumed 30deg,200,200,1
-results/N/N02_grid_reps.rds,true 10deg | assumed 30deg,200,200,1
-results/N/N02_grid_reps.rds,true 20deg | assumed 30deg,200,200,1
-results/N/N02_grid_reps.rds,true 30deg | assumed 30deg,200,200,1
-results/N/N02_grid_reps.rds,true 45deg | assumed 30deg,200,200,1
-results/N/N02_grid_reps.rds,true 5deg | assumed 45deg,200,200,1
-results/N/N02_grid_reps.rds,true 10deg | assumed 45deg,200,200,1
-results/N/N02_grid_reps.rds,true 20deg | assumed 45deg,200,200,1
-results/N/N02_grid_reps.rds,true 30deg | assumed 45deg,200,200,1
-results/N/N02_grid_reps.rds,true 45deg | assumed 45deg,200,200,1
-results/N/N02_speed_reps.rds,true speed-dependent | assumed speed-dependent,200,200,1
-results/N/N02_speed_reps.rds,true speed-dependent | assumed 20deg,200,200,1
-results/N/N02_speed_reps.rds,true speed-dependent | assumed 0deg (sharp),200,200,1
-results/N/N04a_block1.rds,block 1 d,1000,1000,1
-results/N/N04a_block3.rds,block 3 d,1000,1000,1
-results/N/N04a_block7.rds,block 7 d,1000,1000,1
-results/N/N04b_lowrank.rds,low-rank,1000,1000,1
-results/N/N04c_structural.rds,"(c) structural ensemble, equal-weight mixture",1000,1000,1
-results/N/N04c_structural.rds,"(c) structural ensemble, best-skill member",1000,1000,1
-results/N/N09_sim_reps.rds,A,200,200,1
-results/N/N09_sim_reps.rds,B,200,200,1
-results/N/N09_sim_reps.rds,C,200,200,1
-results/N/N09_sim_reps.rds,D,200,200,1
-results/N/N09_sim_reps.rds,E,200,200,1
-results/N/N09_sim_reps_neigeom.rds,A,200,200,1
-results/N/N09_sim_reps_neigeom.rds,B,200,200,1
-results/N/N09_sim_reps_neigeom.rds,C,200,200,1
-results/N/N09_sim_reps_neigeom.rds,D,200,200,1
-results/N/N09_sim_reps_neigeom.rds,E,200,200,1
-results/N/N10_eval.rds,,1000,1000,1
-results/N/N11_timing_reps.rds,rare-short | LOW | sharp | T0 none,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | sharp | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | sharp | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | sharp | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | sharp | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | sharp | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | wind-averaged | T0 none,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | wind-averaged | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | wind-averaged | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | wind-averaged | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | wind-averaged | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,rare-short | LOW | wind-averaged | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | sharp | T0 none,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | sharp | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | sharp | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | sharp | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | sharp | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | sharp | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | wind-averaged | T0 none,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | wind-averaged | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | wind-averaged | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | wind-averaged | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | wind-averaged | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | LOW | wind-averaged | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | sharp | T0 none,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | sharp | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | sharp | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | sharp | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | sharp | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | sharp | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | wind-averaged | T0 none,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | wind-averaged | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | wind-averaged | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | wind-averaged | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | wind-averaged | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,frequent | LOW | wind-averaged | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | sharp | T0 none,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | sharp | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | sharp | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | sharp | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | sharp | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | sharp | T3 assimilation,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | wind-averaged | T0 none,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | wind-averaged | T1 perfect hourly,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | wind-averaged | T2a naive zero-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | wind-averaged | T2b naive carry-forward,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | wind-averaged | T2c M7 day-fill,200,200,1
-results/N/N11_timing_reps.rds,baseline | C005=0 | wind-averaged | T3 assimilation,200,200,1
-results/N/N19/runs/B_between.rds,B between,200,200,1
-results/N/N19/runs/H2a_all_added_obs_error_x2.rds,"H2a all, added obs error x2",200,200,1
-results/N/N19/runs/H2b_all_correlated_transport_cov.rds,"H2b all, correlated transport cov",200,200,1
-results/N/N19/runs/H2c_all_chi_square_inflation.rds,"H2c all, chi-square inflation",200,200,1
-results/N/N19/runs/H3_all_independent_transport_error_at_added_monitors.rds,"H3 all, independent transport error at added monitors",200,200,1
-results/N/N19/runs/H4_order1_M_T.rds,H4 order1 M+T,200,200,1
-results/N/N19/runs/H4_order1_M_T_B.rds,H4 order1 M+T+B,200,200,1
-results/N/N19/runs/H4_order2_P_B.rds,H4 order2 P+B,200,200,1
-results/N/N19/runs/H4_order2_P_B_T.rds,H4 order2 P+B+T,200,200,1
-results/N/N19/runs/H4_order3_T_M.rds,H4 order3 T+M,200,200,1
-results/N/N19/runs/H4_order3_T_M_P.rds,H4 order3 T+M+P,200,200,1
-results/N/N19/runs/M_met_tower.rds,M met tower,200,200,1
-results/N/N19/runs/P_perimeter.rds,P perimeter,200,200,1
-results/N/N19/runs/T_timing.rds,T timing,200,200,1
-results/N/N19/runs/all.rds,all,200,200,1
-results/N/N19/runs/baseline.rds,baseline,200,200,1
-results/N/N19/runs_seed16000/B_between.rds,B between,200,200,1
-results/N/N19/runs_seed16000/H4_order1_M_T.rds,H4 order1 M+T,200,200,1
-results/N/N19/runs_seed16000/M_met_tower.rds,M met tower,200,200,1
-results/N/N19/runs_seed16000/P_perimeter.rds,P perimeter,200,200,1
-results/N/N19/runs_seed16000/T_timing.rds,T timing,200,200,1
-results/N/N19/runs_seed16000/all.rds,all,200,200,1
-results/N/N19/runs_seed16000/baseline.rds,baseline,200,200,1
-results/N/N21/N21b_m9a_reps.rds,sharp plume (tvar REF),200,200,1
-results/N/N21/N21b_m9a_reps.rds,wind-averaged 20 deg (tvar REF),200,200,1
-results/N/N22/N22c_reps.rds,true 20deg | assumed 20deg,200,200,1
-results/N/N23/reps/INTERMEDIATE_sharp_GBR_true_zero.rds,INTERMEDIATE | sharp | GBR true zero,200,200,1
-results/N/N23/reps/INTERMEDIATE_sharp_all_on.rds,INTERMEDIATE | sharp | all on,200,200,1
-results/N/N23/reps/INTERMEDIATE_speed_dependent_GBR_true_zero.rds,INTERMEDIATE | speed-dependent | GBR true zero,200,200,1
-results/N/N23/reps/INTERMEDIATE_speed_dependent_all_on.rds,INTERMEDIATE | speed-dependent | all on,200,200,1
-results/N/N23/reps/INTERMEDIATE_wind_averaged_20_GBR_true_zero.rds,INTERMEDIATE | wind-averaged 20 | GBR true zero,200,200,1
-results/N/N23/reps/INTERMEDIATE_wind_averaged_20_all_on.rds,INTERMEDIATE | wind-averaged 20 | all on,200,200,1
-results/N/N23/reps/INVENTORY_sharp_GBR_true_zero.rds,INVENTORY | sharp | GBR true zero,200,200,1
-results/N/N23/reps/INVENTORY_sharp_all_on.rds,INVENTORY | sharp | all on,200,200,1
-results/N/N23/reps/INVENTORY_speed_dependent_GBR_true_zero.rds,INVENTORY | speed-dependent | GBR true zero,200,200,1
-results/N/N23/reps/INVENTORY_speed_dependent_all_on.rds,INVENTORY | speed-dependent | all on,200,200,1
-results/N/N23/reps/INVENTORY_wind_averaged_20_GBR_true_zero.rds,INVENTORY | wind-averaged 20 | GBR true zero,200,200,1
-results/N/N23/reps/INVENTORY_wind_averaged_20_all_on.rds,INVENTORY | wind-averaged 20 | all on,200,200,1
-results/N/N23/reps/LOW_sharp_GBR_true_zero.rds,LOW | sharp | GBR true zero,200,200,1
-results/N/N23/reps/LOW_sharp_all_on.rds,LOW | sharp | all on,200,200,1
-results/N/N23/reps/LOW_speed_dependent_GBR_true_zero.rds,LOW | speed-dependent | GBR true zero,200,200,1
-results/N/N23/reps/LOW_speed_dependent_all_on.rds,LOW | speed-dependent | all on,200,200,1
-results/N/N23/reps/LOW_wind_averaged_20_GBR_true_zero.rds,LOW | wind-averaged 20 | GBR true zero,200,200,1
-results/N/N23/reps/LOW_wind_averaged_20_all_on.rds,LOW | wind-averaged 20 | all on,200,200,1
-results/N/N23/reps_incomplete_segfault/INTERMEDIATE_speed_dependent_all_on.rds,INTERMEDIATE | speed-dependent | all on,184,184,1
-results/N/N23/reps_incomplete_segfault/INVENTORY_speed_dependent_all_on.rds,INVENTORY | speed-dependent | all on,183,183,1
-results/N/N23/reps_incomplete_segfault/LOW_wind_averaged_20_all_on.rds,LOW | wind-averaged 20 | all on,183,183,1
-results/N/N24/g_reps/flare_heat_x1_5.rds,flare heat x1.5,200,200,1
-results/N/N24/g_reps/flare_heat_x2.rds,flare heat x2,200,200,1
-results/N/N24/g_reps/plume_height_10_.rds,plume height +/-10%,200,200,1
-results/N/N24/g_reps/plume_height_50_.rds,plume height +/-50%,200,200,1
-results/N/N24/g_reps/reference_wd_20_ws_25_h_25_heat_x4_.rds,S1,200,200,1
-results/N/N24/g_reps/wind_speed_error_0_.rds,wind speed error 0%,200,200,1
-results/N/N24/g_reps/wind_speed_error_10_.rds,wind speed error 10%,200,200,1
-results/N/N24/g_reps/wind_speed_error_50_.rds,wind speed error 50%,200,200,1
-results/N/N24/grid_reps/wd00.rds,"S1 sharp, true wind dir error 0 deg",200,200,1
-results/N/N24/grid_reps/wd05.rds,"S1 sharp, true wind dir error 5 deg",200,200,1
-results/N/N24/grid_reps/wd10.rds,"S1 sharp, true wind dir error 10 deg",200,200,1
-results/N/N24/grid_reps/wd20.rds,"S1 sharp, true wind dir error 20 deg",200,200,1
-results/N/N24/grid_reps/wd30.rds,"S1 sharp, true wind dir error 30 deg",200,200,1
-results/N/N24/grid_reps/wd45.rds,"S1 sharp, true wind dir error 45 deg",200,200,1
-results/N/N24/reps/S0.rds,S0,200,200,1
-results/N/N24/reps/S1.rds,S1,200,200,1
-results/N/N24/reps/S2.rds,S2,200,200,1
-results/N/N24/reps/S3.rds,S3,200,200,1
-results/N/N24/reps/S4.rds,S4,200,200,1
-results/N/N24/reps/W.rds,W,200,200,1
+file,script,case,min_reps,max_reps,n_tables
+results/P/P04/P04_N10_sim_replicates_old.csv,P04_diagnostics.R n10sim,,1000,1000,1
+results/P/P04/P04_N10_sim_replicates_nei.csv,P04_diagnostics.R n10sim,,1000,1000,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,M1,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,M2,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,P1,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,P2,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,P3,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,S1,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,S2,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,S3,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,W1,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,W2,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,W3,300,300,1
+results/P/P04/P04_N18_replicates_sim_old.csv,P04_diagnostics.R n18sim,W4,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,M1,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,M2,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,P1,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,P2,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,P3,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,S1,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,S2,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,S3,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,W1,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,W2,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,W3,300,300,1
+results/P/P04/P04_N18_replicates_sim_nei.csv,P04_diagnostics.R n18sim,W4,300,300,1
+results/P/P04/P04_N18_replicates_simG_nei.csv,P04_diagnostics.R n18sim,G1,300,300,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,baseline,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,M met tower,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,T timing,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,B between,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,P perimeter,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,V plume-height wind,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,H4 order1 M+T,200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,"met tower + timing + 7 added monitors, no plume-height wind",200,200,1
+results/P/P08/P08_rep_errors_seed16000_trim.csv,P08_paper_reruns.R n19,everything incl. plume-height wind,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,baseline,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,M met tower,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,T timing,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,B between,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,P perimeter,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,V plume-height wind,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,H4 order1 M+T,200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,"met tower + timing + 7 added monitors, no plume-height wind",200,200,1
+results/P/P08/P08_rep_errors_seed16000_mad1.csv,P08_paper_reruns.R n19,everything incl. plume-height wind,200,200,1
+results/P/P08/reps/S1_trim.rds,P08_paper_reruns.R setups,S1,200,200,2
+results/P/P08/reps/W_trim.rds,P08_paper_reruns.R setups,W,200,200,2
+results/P/P08/reps/S1_mad1.rds,P08_paper_reruns.R setups,S1,200,200,2
+results/P/P08/reps/W_mad1.rds,P08_paper_reruns.R setups,W,200,200,2
+results/P/P09/P09_structural_reps_1000.rds,"P09_structural_ensemble.R (not shipped, rebuild)","(c) structural ensemble, equal-weight mixture",1000,1000,1
+results/P/P09/P09_structural_reps_1000.rds,"P09_structural_ensemble.R (not shipped, rebuild)","(c) structural ensemble, best-skill member",1000,1000,1

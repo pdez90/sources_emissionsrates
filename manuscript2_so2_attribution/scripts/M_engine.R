@@ -28,10 +28,14 @@ Y0 <- as.matrix(dcast(merge(W[,.(t)],MM[,.(t,site,v)],by="t",all.x=TRUE),t~site,
 pre1 <- function(v){ ok <- !is.na(v); if(sum(ok)<200) return(v*NA); f <- approx(which(ok),v[ok],seq_along(v),rule=2)$y; v-runmed(f,169,endrule="median") }
 pre <- function(M) apply(M,2,pre1)
 # linear pre-processing (DEVIATION 1): subtract the 7-day centred running mean over the hours where that monitor has data; mask = logical nh x nm
-prel <- function(M,mask){ out <- M; for(j in seq_len(ncol(M))){ ok <- mask[,j]; v <- ifelse(ok,M[,j],0)
-  num <- frollsum(v,169,align="center",fill=NA); den <- frollsum(as.numeric(ok),169,align="center",fill=NA)
-  num[is.na(num)] <- cumsum(v)[length(v)]; den[is.na(den)] <- sum(ok)  # edges: whole-series mean
-  out[,j] <- ifelse(ok,M[,j]-num/pmax(den,1),NA) }; out }
+# est = hours from which the running mean is estimated (default: all observed hours). Held-out splits pass the TRAINING hours only (rules
+# results/P/P10/P10_rules_frozen.txt), so no withheld observation enters the background of any hour.
+prel <- function(M,mask,est=mask){ out <- M; for(j in seq_len(ncol(M))){ ok <- mask[,j]; eo <- est[,j]; v <- ifelse(eo,M[,j],0)
+  num <- frollsum(v,169,align="center",fill=NA); den <- frollsum(as.numeric(eo),169,align="center",fill=NA)
+  num[is.na(num)] <- cumsum(v)[length(v)]; den[is.na(den)] <- sum(eo)  # edges: whole-series mean
+  bg <- num/pmax(den,1); gap <- den<0.5; if(any(gap&ok)&&sum(!gap)>1) bg <- approx(which(!gap),bg[!gap],seq_along(bg),rule=2)$y   # no training hour in the window: interpolate in time
+  out[,j] <- ifelse(ok,M[,j]-bg,NA) }; out }
+ho_est <- function(mask,train) if(getOption("P.hofix",TRUE)) mask&train else mask   # P.hofix=FALSE reproduces the earlier split (background from the full record)
 P0 <- pre(Y0); SIGM <- apply(P0,2,\(v){ s <- 1.4826*mad(v,na.rm=TRUE); if(s<0.05){ q <- quantile(v,c(.01,.99),na.rm=TRUE); s <- sd(v[v>=q[1]&v<=q[2]],na.rm=TRUE) }; s })
 # ---- footprint with plume-height multiplier and explicit release spec
 fp <- function(s,met,rec,hmult=1){ p <- src_params(s); sxy <- xy(s$lat,s$lon)
@@ -105,8 +109,8 @@ weights <- function(e,mode){ if(mode=="none") return(rep(1,nh))
   if(sum(w[!bad_h])==0) w <- rep(1,nh); w/mean(w[!bad_h]) }
 # ---- design columns: nominal enhancement for each source (scale-factor states)
 # G: nh x nm x NS footprints for inversion; wts: list of flare weight vectors
-columns <- function(G,wts,mask){ sapply(seq_len(NS),\(i){ s <- SRC$src[i]; e <- if(s=="H-25") EH else if(s=="SRU3") NOM[["SRU3"]]*tyr*SH3 else NOM[[s]]*tyr*wts[[s]]
-  as.vector(prel(G[,,i]*e,mask)) }) }
+columns <- function(G,wts,mask,est=mask){ sapply(seq_len(NS),\(i){ s <- SRC$src[i]; e <- if(s=="H-25") EH else if(s=="SRU3") NOM[["SRU3"]]*tyr*SH3 else NOM[[s]]*tyr*wts[[s]]
+  as.vector(prel(G[,,i]*e,mask,est)) }) }
 # grouping (aggregation): list of character vectors
 GROUPS <- list(E=as.list(SRC$src), D=list("F1","GBR","C005","H-25"), C=list(c("F1","GBR"),"C005",c("H-25","SRU3")),
                B=list(c("F1","GBR","C005"),c("H-25","SRU3")), A=list(SRC$src))
