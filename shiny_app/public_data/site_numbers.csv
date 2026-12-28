@@ -7,24 +7,24 @@ hite_wide_hi,33.3637,0,33,from results,results/key_numbers.json: suncor_detectio
 hite_headline,21,0,21,hand-entered,"hand-entered: headline rounding used in the paper for the preferred estimate (21.4 reference, 21.5 calibrated)"
 t101_q10_cal,21.515094,1,21.5,from results,results/key_numbers.json: instrument_gap.t101_q10_cal
 t101_cw_cal,25.398676,1,25.4,from results,results/key_numbers.json: instrument_gap.t101_cw_cal
-t101_gam_cal,20.009241,1,20,from results,results/key_numbers.json: instrument_gap.t101_gam_cal
+t101_gam_cal,20.672628,1,20.7,from results,results/key_numbers.json: instrument_gap.t101_gam_cal
 t101_aermod_cal,19.184665,1,19.2,from results,results/key_numbers.json: instrument_gap.t101_q10_aermod_cal
 hite_native5,21.833467,1,21.8,from results,results/key_numbers.json: invert_native5.hite_2025_transport
 hite_traffic,20.760493,1,20.8,from results,results/key_numbers.json: plume_chemistry_2025.hite_traffic
 hite_birch,16.41948,1,16.4,from results,results/key_numbers.json: instrument_gap.birch_q10
-aermod_h,20.7,1,20.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD
-aermod_h_lo,17.2,1,17.2,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD lo
-aermod_h_hi,25.3,1,25.3,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD hi
-gauss_h,27.7,1,27.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base
-gauss_h_lo,25.2,1,25.2,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base lo
-gauss_h_hi,32.9,1,32.9,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base hi
-neutral_night,107,0,107,from results,results/transport_plausibility/transport_harmonised_estimates.csv: alt
-aa_implied,20.707617,1,20.7,from results,results/key_numbers.json: aermod_osse_harmonised.aa_implied
-gg_implied,22.994274,1,23,from results,results/key_numbers.json: aermod_osse_harmonised.gg15_implied
+aermod_h,23.6,1,23.6,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD
+aermod_h_lo,21.2,1,21.2,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD lo
+aermod_h_hi,28.7,1,28.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: AERMOD hi
+gauss_h,20.1,1,20.1,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base
+gauss_h_lo,17.5,1,17.5,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base lo
+gauss_h_hi,24.7,1,24.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base hi
+neutral_night,102,0,102,from results,results/transport_plausibility/transport_harmonised_estimates.csv: alt
+aa_implied,19.047166,1,19,from results,results/key_numbers.json: aermod_osse_harmonised.aa_implied
+gg_implied,22.161303,1,22.2,from results,results/key_numbers.json: aermod_osse_harmonised.gg15_implied
 cross5_lo,24,0,24,from results,results/key_numbers.json: aermod_osse.ag_implied_5min_step63
 cross5_hi,27,0,27,from results,results/key_numbers.json: aermod_osse.ga0_implied
-cross_lo,25.950768,0,26,from results,results/key_numbers.json: aermod_osse_harmonised.ag_implied_hourly_step87
-cross_hi,34.14,0,34,from results,results/osse/aermod_osse_harmonised_calibration.csv: GA15 implied
+cross_lo,19.086316,0,19,from results,results/key_numbers.json: aermod_osse_harmonised.ag_implied_hourly_step87
+cross_hi,28.14,0,28,from results,results/osse/aermod_osse_harmonised_calibration.csv: GA15 implied
 night_stable_pct,86.1678,0,86,from results,results/key_numbers.json: night_stability.aermet_night_tr_stable + aermet_night_tr_slightly
 pl_p05,4.7214,1,4.7,from results,results/placebo/placebo_grid.csv: 5th percentile of the distance-matched clean nodes
 pl_median,8.69,1,8.7,from results,results/key_numbers.json: placebo_map.dm_median
@@ -32,8 +32,8 @@ pl_p95,17.61,1,17.6,from results,results/key_numbers.json: placebo_map.dm_p95
 pl_hite_pct,96.9,0,97,from results,results/key_numbers.json: placebo_map.dm_hite_percentile
 pl_cw_median,1.063,1,1.1,from results,results/key_numbers.json: background_methods.placebo_median_crosswind
 pl_cw_p95,7.198,1,7.2,from results,results/key_numbers.json: background_methods.placebo_p95_crosswind
-pl_gam_median,0.313,1,0.3,from results,results/key_numbers.json: background_methods.placebo_median_gam
-pl_gam_p95,3.459,1,3.5,from results,results/key_numbers.json: background_methods.placebo_p95_gam
+pl_gam_median,0.054,2,0.05,from results,results/key_numbers.json: background_methods.placebo_median_gam
+pl_gam_p95,2.239,1,2.2,from results,results/key_numbers.json: background_methods.placebo_p95_gam
 sun_apparent,7.69745,1,7.7,from results,results/key_numbers.json: suncor_placebo.suncor_point_tpy
 sun_pl_n,370,0,370,from results,results/key_numbers.json: suncor_placebo.point_all_n
 sun_pl_med_lo,6.846017,1,6.8,from results,results/key_numbers.json: suncor_placebo.point_nearest2_placebo_median
@@ -74,8 +74,16 @@ sat_seen_pct,8,0,8,hand-entered,"hand-entered: manuscript 2 draft, section 3.4: 
 sat_low_pct,93,0,93,hand-entered,"hand-entered: manuscript 2 draft, section 3.4: flare bias when unobserved hours are assumed inactive"
 zero_flare_lo,15,0,15,hand-entered,"hand-entered: manuscript 2 draft, section 3.4: estimate for a flare with zero true emissions, t/yr"
 zero_flare_hi,31,0,31,hand-entered,"hand-entered: manuscript 2 draft, section 3.4"
+stag_top1_pct,80.2,0,80,from results,results/key_numbers.json: t101_aggregation.stag_top1_5min
+stag_hours_pct,30.6,0,31,from results,results/key_numbers.json: t101_aggregation.stag_hours_5min
+stag_enh_pct,55.8,0,56,from results,results/key_numbers.json: t101_aggregation.stag_enh_5min
+ep_n,196,0,196,from results,results/key_numbers.json: t101_aggregation.cm8_episodes_gt10_9of12_5min
+ep_night_pct,94.39,0,94,from results,results/key_numbers.json: t101_aggregation.cm8_episodes_gt10_9of12_night_start_5min
+cm8_rel_hours,50,0,50,from results,results/key_numbers.json: health_benchmarks.cm8_2025_hours_gt_oehha_acute
+cm8_t101_hours,4266,0,4266,from results,results/key_numbers.json: health_benchmarks.cm8_2025_hours_t101
+work_hours_pct,18.9931,0,19,from results,results/key_numbers.json: community_burden.median_hite_outside_08_18
 asphalt_est,19.103964,0,19,from results,results/key_numbers.json: invert_2024_2025.asphalt_2025_transport
-asphalt_joint,22.276754,0,22,from results,results/key_numbers.json: p66_h2s_sensitivity.joint_nnls_asphalt
+asphalt_joint,17.055129,0,17,from results,results/key_numbers.json: p66_h2s_sensitivity.joint_nnls_asphalt
 asphalt_rep,9.298636,1,9.3,from results,results/key_numbers.json: multipollutant_2025.asphalt_h2s_tac2024
 mobile_mean,1036.043393,0,1036,from results,results/key_numbers.json: mobile_audit.orig_mean
-cm8_unattrib_pct,76.9508,0,77,from results,results/key_numbers.json: community_burden.cm8_not_attributable
+cm8_unattrib_pct,80.2836,0,80,from results,results/key_numbers.json: community_burden.cm8_not_attributable

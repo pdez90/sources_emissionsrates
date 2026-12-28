@@ -92,15 +92,21 @@ S$h2s <- list(estimates = rd(RES, "estimates.csv"), hite_by_site = rd(RES, "2025
   burden = K$community_burden, invert = K$invert_2024_2025)
 
 # ---------------- instrument history, exclusions and hourly H2S as in the paper (step 131) ----------------
-# Same rules as scripts/131_health_benchmarks.R: concentration exclusions applied, hourly means of the 5-min panel
-# (>= 9 of 12 values), divided by the gain of the instrument in place at that hour (0.70 for the original RAMP sensors, 1 for T101).
+# Same rules as scripts/131_health_benchmarks.R: concentration exclusions applied, clock-hour means, divided by the gain of the instrument in place at that hour (0.70 for the original RAMP sensors, 1 for T101).
 local({
   REPO <<- REPO; source(file.path(REPO, "R", "config.R")); src_files()
   S$inst <<- rbindlist(lapply(SITE_LIST, function(s) as.data.table(site_hist(s, "h2s"))[, .(site, from_t, to_t, instrument)]))
   S$excl <<- rbindlist(lapply(CONC_EXCLUDE, as.data.table))[, `:=`(from = as.POSIXct(from, tz = TZ_MST), to = as.POSIXct(to, tz = TZ_MST))]
-  P <- apply_conc_exclusions(load_panel()); hb <- floor((as.numeric(P$t) - 1) / 3600) * 3600
-  S$h2s_hourly <<- rbindlist(lapply(SITE_LIST, function(s) { d <- data.table(hb, x = P$h2s[, s])[, .(n = sum(is.finite(x)), x = mean(x, na.rm = TRUE)), by = hb][n >= 9]
-    d[, `:=`(site = s, instrument = site_at(s, .POSIXct(hb + 1, tz = TZ_MST))$instrument)]
+  # Hourly values are true clock-hour means (R/hourly.R, code audit of 27 Dec 2026). The paper's own hourly series (native clock-hour
+  # means with >= 9 of 12 valid values, else the published hour-end value) is read from results/ when the pipeline has written it.
+  # Until then the published value at the hour-end stamp is used (it is the mean over that clock hour), kept when at least 9 of the
+  # hour's 12 published stamps have a value; the native validity mask is not public, so counts differ slightly from the paper's.
+  P <- apply_conc_exclusions(load_panel()); hf <- file.path(RES, "health_benchmarks", "h2s_hourly_sites.csv.gz")
+  if (file.exists(hf)) { D <- fread(hf, colClasses = list(character = "hb"))[src != "native" | n >= 9, .(hb = as.numeric(as.POSIXct(hb, format = "%Y-%m-%d %H:%M", tz = TZ_MST)), site, x)]; S$h2s_hourly_src <<- "paper"
+  } else { hb <- floor((as.numeric(P$t) - 1) / 3600) * 3600; he <- as.numeric(P$t) %% 3600 == 0; S$h2s_hourly_src <<- "published hour-end"
+    D <- rbindlist(lapply(SITE_LIST, function(s) data.table(hb, x = P$h2s[, s], he)[, .(n = sum(is.finite(x)), x = x[he][1]), by = hb][n >= 9 & is.finite(x), .(hb, site = s, x)])) }
+  S$h2s_hourly <<- rbindlist(lapply(SITE_LIST, function(s) { d <- D[site == s]; if (!nrow(d)) return(NULL)
+    d[, instrument := site_at(s, .POSIXct(hb + 1, tz = TZ_MST))$instrument]
     d[, .(site, t = .POSIXct(hb, tz = TZ_MST), raw = round(x, 3), v = round(x / fifelse(instrument == "RAMP", CCND_GAIN, 1), 3), instrument)] }))
 })
 
