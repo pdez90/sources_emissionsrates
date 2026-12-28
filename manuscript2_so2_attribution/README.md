@@ -79,7 +79,8 @@ Script notes:
   positions. It is a geometry label, not an earlier version. The paper reports the NEI positions as the main result and the
   original positions (the "mixed" set) as a comparison, so both are needed.
 - `P03_intervals.R` also accepts `v1`, and `P06_headline.R` accepts `double` and `2.62`. These rerun the settings used before the
-  measurement-error and unit-conversion corrections and are kept only so the size of each correction can be checked.
+  measurement-error and unit-conversion corrections and are kept only so the size of each correction can be checked. The default
+  in every script is the final setting (trimmed SD, 2.286), and removing the switches would need a full rerun.
 - Some scripts read small tables in `results/N/` written by the helper scripts they source.
 
 ### Figures (seconds each; PNG and PDF, Okabe–Ito colours)

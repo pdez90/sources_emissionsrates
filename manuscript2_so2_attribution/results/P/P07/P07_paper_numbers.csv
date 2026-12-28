@@ -14,7 +14,7 @@ row,section,quantity,value_trimmed_sd,value_single_mad,source_file,note
 13,Abstract,record length; H-25 mean,19 months; 27.7 t/yr (unchanged),,results/P/P01/P01_11_period_counts.csv; P01_05,engine-independent
 14,2.7,perfect transport: bias and coverage,"M01c (white noise, exact timing): bias -0.0% to +0.2%, posterior coverage 92% to 98%; paper configuration: total bias -0.2%, posterior coverage 8% to 14%, corrected bootstrap 84% to 94%",,results/P/P03/P03pt_perfect_transport_v2.csv,the printed claim holds only for the white-noise exact-timing setup
 15,Table 2,"A: 20 deg, Gaussian, no timing - total bias (range by error model S0-S2)",-83% (-83% to -56%),-101% (-101% to -45%),results/P/P08/P08_setups_<rule>.csv,""
-16,Table 2,"B: 20 deg, wind-averaged - total bias",-6%,-5%,results/P/P08/P08_setups_<rule>.csv,old range end -5% not traced to a single file; new value is W
+16,Table 2,"B: 20 deg, wind-averaged - total bias",-6%,-5%,results/P/P08/P08_setups_<rule>.csv,value is the W setup
 17,Table 2,"C: speed-dependent, wind-averaged, no timing - total bias (3 duty cycles)",-12% to -10%,,results/P/P05/P05_timing_cases_v2.csv,""
 18,Table 2,"D: speed-dependent, wind-averaged, any timing - total bias, typical and frequent",-27% to -20%,,results/P/P05/P05_timing_cases_v2.csv,""
 19,Table 2,"D: same, rare-short",-25% to -7%,,results/P/P05/P05_timing_cases_v2.csv,constant-activity fallback; kept-off variant in the same file (no_detection = kept inactive)
