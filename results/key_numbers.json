@@ -472,7 +472,11 @@
   "attributable_exposure": {
     "pooled_pct_conc_in_transport": 38.915512,
     "pooled_hite_pct_of_conc": 3.077562,
-    "pooled_unattributed_pct_of_conc": 94.809015
+    "pooled_unattributed_pct_of_conc": 94.809015,
+    "nowind_dropped_pct_hours": 11.86388,
+    "nowind_dropped_pct_conc": 14.416494,
+    "nowind_dropped_hite_pct_of_conc": 3.595976,
+    "nowind_dropped_pct_conc_in_transport": 45.470808
   },
   "three_facility_osse": {
     "nrep": 30,
