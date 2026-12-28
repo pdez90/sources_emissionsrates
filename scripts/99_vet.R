@@ -1,7 +1,16 @@
 # Step 99: vet the run. Checks data integrity, physics/unit consistency, the reference validations, internal consistency
 # of the estimates, and that the headline numbers match tests/expected.json within tolerance. Exits 1 if any check fails.
+# Added after the review of 28 Dec 2026 (record() merges into key_numbers.json, so a key from an older run could pass):
+#   6 reconciliation: headline keys must equal the output tables they come from (results/estimates.csv for the step-30
+#     estimates and intervals, and the step-86/87/99/105 tables), so a key that no longer matches its table fails;
+#   7 staleness: from results/key_provenance.json (written by record()). A section is STALE when the processed inputs it was
+#     computed from differ from the current files, or, in a full run (RUN_ID set, as run_all.sh does), when no step wrote it
+#     in this run. STALE headline sections (expected.json, reconciliation) fail; others are listed. Sections written before
+#     provenance existed are listed as "no provenance".
+#   Native-data checks report SKIP, not PASS, when data/processed/ccnd_native_5min.csv.gz is absent, even if old keys exist.
 .repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 K <- load_keys(); EXP <- jsonlite::read_json(file.path(REPO, "tests", "expected.json")); fails <- character()
+NATIVE <- file.exists(file.path(PROCESSED, "ccnd_native_5min.csv.gz"))
 check <- function(name, ok, detail = "") { ok <- isTRUE(ok); cat(if (ok) "PASS " else "FAIL ", name, if (nzchar(detail)) paste0("  [", detail, "]"), "\n", sep = "")
   if (!ok) fails <<- c(fails, name) }
 # 1 data integrity
@@ -31,19 +40,19 @@ check("CM4 gain (Deming) 0.6-0.85", v$cm4_deming_slope >= 0.6 && v$cm4_deming_sl
 check("CM8 direction within 10 deg of Birch", abs(v$cm8_dir_offset_vs_birch) <= 10, round(v$cm8_dir_offset_vs_birch, 1))
 check("CM8 direction stable vs DEN (-20..0 deg every quarter)", v$cm8_dir_vs_den_range[1] >= -20 && v$cm8_dir_vs_den_range[2] <= 0, paste(round(v$cm8_dir_vs_den_range, 1), collapse = ".."))
 # 3b native 5-min data (Onterris)
-if (!is.null(v$native_reproduces_published_frac)) {
+if (NATIVE && !is.null(v$native_reproduces_published_frac)) {
   check("native 5-min: trailing 1-h mean reproduces published H2S (>= 99% within 0.02 ppb, every site)", v$native_reproduces_published_frac >= 0.99, round(v$native_reproduces_published_frac, 4))
   check("native 5-min: no negative H2S (Onterris invalidates negatives)", v$native_negatives == 0, v$native_negatives)
   check("native 5-min: CM4 gain vs Birch 0.6-0.85", v$cm4_native5_deming_slope >= 0.6 && v$cm4_native5_deming_slope <= 0.85, round(v$cm4_native5_deming_slope, 3))
   check("native 5-min: 2024 far more censored than 2025 (median zero share)", v$native_zero_share_2024_median > 0.8 && v$native_zero_share_2025_median < 0.6,
         sprintf("%.2f vs %.2f", v$native_zero_share_2024_median, v$native_zero_share_2025_median))
-} else cat("SKIP native 5-min checks (run scripts/05_build_native.R)\n")
+} else cat("SKIP native 5-min checks (", if (!NATIVE) "native file absent" else "run scripts/05_build_native.R", ")\n", sep = "")
 # 4 internal consistency
 q4 <- K$invert_q4_2025; yr <- K$invert_2024_2025
 check("plume-conditioned Hite > zeros-retained (selection bias)", q4$plumecond_Hite_median > q4$hite_split_transport)
 check("area split fits better than north-only (site spread)", q4$spread_split < q4$spread_north, sprintf("%.2f vs %.2f", q4$spread_split, q4$spread_north))
 check("instrument-specific gain lowers 2025 Hite vs uniform 0.70", yr$hite_2025_transport < yr$hite_2025_transport_uniformgain, sprintf("%.1f vs %.1f", yr$hite_2025_transport, yr$hite_2025_transport_uniformgain))
-if (!is.null(K$invert_native5)) check("native 5-min inversion within 25% of the 1-h primary (2025 Hite)", abs(K$invert_native5$hite_2025_transport/yr$hite_2025_transport - 1) < 0.25,
+if (!NATIVE) cat("SKIP native 5-min inversion check (native file absent)\n") else if (!is.null(K$invert_native5)) check("native 5-min inversion within 25% of the 1-h primary (2025 Hite)", abs(K$invert_native5$hite_2025_transport/yr$hite_2025_transport - 1) < 0.25,
       sprintf("%.1f vs %.1f", K$invert_native5$hite_2025_transport, yr$hite_2025_transport))
 check("CM8-scaled wind reproduces Birch-wind Q4 Hite within 30%", abs(yr$hite_q4_cm8wind_transport/q4$hite_split_transport - 1) < 0.3, sprintf("%.1f vs %.1f", yr$hite_q4_cm8wind_transport, q4$hite_split_transport))
 mp <- K$multipollutant_2025
@@ -65,10 +74,66 @@ us <- K$unknown_source_2025
 if (!is.null(us)) { d <- bearing(SOURCES$HitePoint, c(us$peak_lat_no_cm6_cm9, us$peak_lon_no_cm6_cm9))["dist"]
   check("unknown-source scan: best extra source within 1.5 km of Hite (same peak with and without CM6/CM9)", d < 1500 &&
         us$peak_lat_all == us$peak_lat_no_cm6_cm9 && us$peak_lon_all == us$peak_lon_no_cm6_cm9, sprintf("%.0f m", d)) }
+# 6 reconciliation: keys against the tables they come from
+E <- fread(file.path(RESULTS, "estimates.csv")); E[is.na(period), period := ""]; E[is.na(geometry), geometry := ""]
+ev <- function(part_, target_, regime_, period_ = "", col = "site_median", geometry_ = NULL) { r <- E[part == part_ & target == target_ & regime == regime_ & period == period_]
+  if (!is.null(geometry_)) r <- r[geometry == geometry_]; if (nrow(r)) as.numeric(r[[col]][1]) else NA_real_ }
+rec <- function(name, key, tab, tol = 1e-5) { key <- if (is.null(key)) NA_real_ else as.numeric(key)
+  check(paste("key = table:", name), length(key) == 1 && is.finite(key) && is.finite(tab) && abs(key - tab) <= tol*max(1, abs(tab)), sprintf("key %s, table %s", format(key), format(tab))) }
+k <- K$invert_2024_2025
+rec("invert_2024_2025.hite_2025_transport (estimates.csv B 2025)", k$hite_2025_transport, ev("B_cm8wind", "Hite", "transport", "2025"))
+rec("invert_2024_2025.hite_2025_all", k$hite_2025_all, ev("B_cm8wind", "Hite", "all", "2025"))
+rec("invert_2024_2025.refinery_2025_transport", k$refinery_2025_transport, ev("B_cm8wind", "Refinery", "transport", "2025"))
+rec("invert_2024_2025.suncor_2025_transport", k$suncor_2025_transport, ev("B_cm8wind", "Suncor", "transport", "2025"))
+rec("invert_2024_2025.asphalt_2025_transport", k$asphalt_2025_transport, ev("B_cm8wind", "Asphalt", "transport", "2025"))
+rec("invert_2024_2025.hite_2024_transport", k$hite_2024_transport, ev("B_cm8wind", "Hite", "transport", "2024"))
+rec("invert_2024_2025.hite_q4_cm8wind_transport", k$hite_q4_cm8wind_transport, ev("B_cm8wind", "Hite", "transport", "Q4_2025"))
+rec("invert_2024_2025.hite_2025_transport_uniformgain", k$hite_2025_transport_uniformgain, ev("B_cm8wind", "Hite", "transport", "2025", "median_uniformgain"))
+rec("invert_2024_2025.hite_2025_transport_t101_sites", k$hite_2025_transport_t101_sites, ev("B_cm8wind", "Hite", "transport", "2025", "median_t101_sites"))
+k <- K$invert_q4_2025
+rec("invert_q4_2025.hite_split_transport (estimates.csv A)", k$hite_split_transport, ev("A_Q4_2025_birchwind", "Hite", "transport", geometry_ = "split"))
+rec("invert_q4_2025.hite_split_all", k$hite_split_all, ev("A_Q4_2025_birchwind", "Hite", "all", geometry_ = "split"))
+rec("invert_q4_2025.hite_split_transport_uniformgain", k$hite_split_transport_uniformgain, ev("A_Q4_2025_birchwind", "Hite", "transport_uniformgain0.7", geometry_ = "split"))
+rec("invert_q4_2025.refinery_transport", k$refinery_transport, ev("A_Q4_2025_birchwind", "Refinery", "transport"))
+for (tg in c("hite", "refinery")) for (b in c("lo", "hi")) { tab <- ev("B_cm8wind", if (tg == "hite") "Hite" else "Refinery", "transport", "2025", paste0("ci_", b))
+  rec(sprintf("event_exclusion.%s_%s_primary = 2025 transport interval (estimates.csv)", tg, b), K$event_exclusion[[sprintf("%s_%s_primary", tg, b)]], tab)
+  rec(sprintf("t101_aggregation.%s_%s_5min = 2025 transport interval (estimates.csv)", tg, b), K$t101_aggregation[[sprintf("%s_%s_5min", tg, b)]], tab) }
+if (NATIVE && "C_native5min" %in% E$part) { rec("invert_native5.hite_2025_transport", K$invert_native5$hite_2025_transport, ev("C_native5min", "Hite", "transport", "2025"))
+  rec("invert_native5.refinery_2025_transport", K$invert_native5$refinery_2025_transport, ev("C_native5min", "Refinery", "transport", "2025"))
+} else cat("SKIP native rows of estimates.csv (", if (!NATIVE) "native file absent" else "no C_native5min rows", ")\n", sep = "")
+f <- file.path(RESULTS, "placebo", "placebo_summary.csv"); if (file.exists(f)) { PS <- fread(f)
+  rec("placebo_summary 'Hite estimate' = estimates.csv (1 decimal)", as.numeric(PS[quantity %like% "^Hite estimate"]$value), round(ev("B_cm8wind", "Hite", "transport", "2025"), 1), 1e-9)
+  ci <- as.numeric(strsplit(PS[quantity == "Hite 95% day-bootstrap"]$value, "-")[[1]])
+  rec("placebo_summary Hite interval = estimates.csv (1 decimal)", ci[1] + 1000*ci[2], round(ev("B_cm8wind", "Hite", "transport", "2025", "ci_lo"), 1) + 1000*round(ev("B_cm8wind", "Hite", "transport", "2025", "ci_hi"), 1), 1e-9) }
+f <- file.path(RESULTS, "transport_plausibility", "transport_harmonised_estimates.csv"); if (file.exists(f)) { TH <- fread(f)
+  rec("transport_plausibility.harm_base = transport_harmonised_estimates.csv", K$transport_plausibility$harm_base, TH[transport == "base"]$Q, 5e-3)
+  rec("transport_plausibility.harm_aermod = transport_harmonised_estimates.csv", K$transport_plausibility$harm_aermod, TH[transport == "AERMOD"]$Q, 5e-3)
+  rec("aermod_osse_harmonised.real_aermod = transport_harmonised_estimates.csv (same estimator)", K$aermod_osse_harmonised$real_aermod, TH[transport == "AERMOD"]$Q, 5e-3) }
+f <- file.path(RESULTS, "osse", "aermod_osse_harmonised_calibration.csv"); if (file.exists(f)) { OC <- fread(f)
+  rec("aermod_osse_harmonised.ag_implied_hourly_step87 = calibration csv", K$aermod_osse_harmonised$ag_implied_hourly_step87, OC[id == "AG"]$Q_true_implied, 5e-4)
+  rec("aermod_osse_harmonised.aa_implied = calibration csv", K$aermod_osse_harmonised$aa_implied, OC[id == "AA"]$Q_true_implied, 5e-4) }
+f <- file.path(RESULTS, "community_burden", "attributable_exposure_network.csv"); if (file.exists(f)) { AN <- fread(f)[summary %like% "pooled" & window == "all hours"]
+  rec("attributable_exposure.pooled_hite_pct_of_conc = network csv", K$attributable_exposure$pooled_hite_pct_of_conc, AN$hite_pct_of_conc, 5e-4)
+  rec("attributable_exposure.pooled_pct_conc_in_transport = network csv", K$attributable_exposure$pooled_pct_conc_in_transport, AN$pct_conc_in_eligible_transport, 5e-4) }
+RECON <- c("invert_2024_2025", "invert_q4_2025", "event_exclusion", "t101_aggregation", "transport_plausibility", "aermod_osse_harmonised", "attributable_exposure", if (NATIVE) "invert_native5")
+# 7 staleness, from results/key_provenance.json
+PV <- if (file.exists(PROVFILE)) jsonlite::read_json(PROVFILE) else list(); CUR <- input_hashes(); RUN <- Sys.getenv("RUN_ID")
+HEAD_SEC <- union(names(EXP), RECON); nprov <- character(); stale <- character()
+for (sec in names(K)) { e <- PV[[sec]]
+  if (is.null(e)) { nprov <- c(nprov, sec); next }
+  why <- character()
+  for (sc in names(e)) { h <- e[[sc]]$inputs; com <- intersect(names(h), names(CUR)); bad <- com[unlist(h[com]) != unlist(CUR[com])]
+    if (length(bad)) why <- c(why, sprintf("%s: inputs changed since (%s)", sc, paste(bad, collapse = ", "))) }
+  if (nzchar(RUN) && !any(sapply(e, function(x) identical(x$run_id, RUN)))) why <- c(why, sprintf("not written in run %s", RUN))
+  if (length(why)) { stale <- c(stale, sec)
+    if (sec %in% HEAD_SEC) check(paste("headline section not stale:", sec), FALSE, paste(why, collapse = "; ")) else cat("STALE ", sec, "  [", paste(why, collapse = "; "), "]\n", sep = "") }
+  else if (sec %in% HEAD_SEC) check(paste("headline section not stale:", sec), TRUE, paste(unique(sapply(e, function(x) x$run_id)), collapse = ", ")) }
+if (length(nprov)) cat(sprintf("NO PROVENANCE %d section(s), written before key_provenance.json existed: %s\n", length(nprov), paste(nprov, collapse = ", ")))
+cat(sprintf("staleness: %d section(s) stale, %d with provenance, %d without%s\n", length(stale), length(PV), length(nprov), if (nzchar(RUN)) paste0("; run ", RUN) else "; no RUN_ID (ad hoc run: run-membership not checked)"))
 # 5 regression against expected values
 for (sec in names(EXP)) for (k in names(EXP[[sec]])) {
   e <- EXP[[sec]][[k]]; got <- K[[sec]][[k]]
-  if (is.null(got) && (sec == "invert_native5" || grepl("native", k))) { cat("SKIP expected", sec, k, "(native 5-min file not present)\n"); next }
+  if ((sec == "invert_native5" || grepl("native", k)) && !NATIVE) { cat("SKIP expected", sec, k, "(native 5-min file absent)\n"); next }
   check(sprintf("expected %s.%s = %s +/- %.0f%%", sec, k, format(e[[1]]), 100*e[[2]]), !is.null(got) && abs(got - e[[1]]) <= e[[2]]*abs(e[[1]]) + 1e-9, paste("got", format(got)))
 }
 cat(sprintf("\n%d failure(s)\n", length(fails))); quit(status = if (length(fails)) 1 else 0)

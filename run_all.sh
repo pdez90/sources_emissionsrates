@@ -3,6 +3,7 @@
 # Raw-data locations default to ../ccnd_network, ../cdphe_birch_st_ADCO/mtgoat, ../noaa_isd (override with EMIS_RAW_*).
 set -euo pipefail
 cd "$(dirname "$0")"
+export RUN_ID=${RUN_ID:-run-$(date +%Y%m%dT%H%M%S)}   # one id for every step of this run (R/results.R record(), scripts/99_vet.R staleness)
 RS=${RSCRIPT:-Rscript}
 if [[ "${1:-}" != "--from-processed" ]]; then
   $RS scripts/01_extract_ccnd.R        # ~8 min: CCND workbooks -> data/interim/ccnd_sheets
