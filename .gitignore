@@ -38,3 +38,7 @@ results/paper_figs/night_mobile_map.png
 results/paper_figs/peak_bias_waterfall.png
 results/paper_figs/placebo_map.png
 results/paper_figs/virtual_campaigns.png
+
+# Suncor raw inputs fetched on request (public, but kept out of git): CCND canister trigger reports (PDF) and the NAIP image
+suncor/raw/ccnd_trigger_reports/
+suncor/raw/naip/
