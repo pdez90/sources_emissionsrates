@@ -23,11 +23,7 @@ if(part=="timing"){
     if(cl$zero){ z <- r$boot[el=="C005"]; g <- r$gauss[el=="C005"]; m[el=="C005",`:=`(false_detect=mean(z$lo95>0),false_detect_gauss_onesided=mean(g$lo95_1s>0),mean_est=mean(z$est))] }
     m[,`:=`(duty=cl$duty,truth_case=if(cl$zero) "C005 = 0" else "LOW",plume=R$pn,timing=R$tn,no_detection=if(R$z) "kept inactive" else "constant (v1)",gauss_cov95=metrics(rbind(r$gauss,r$total,fill=TRUE))$M[match(m$el,el)]$cov95)]
     out[[lab]] <- m; fwrite(rbindlist(out,fill=TRUE),file.path(OUT,"P05_timing_cases_v2.csv")); cat(lab,"done",format(Sys.time()-t0),"\n") }
-  S <- rbindlist(out,fill=TRUE); O <- fread("results/N/N11_timing_cases.csv")
-  X <- merge(O[,.(duty,truth_case,plume,timing,el,rel_bias_old=rel_bias,rmse_old=rmse,cov95_old=cov95,false_detect_old=if("false_detect"%in%names(O)) false_detect else NA_real_)],
-    S[no_detection=="constant (v1)",.(duty,truth_case,plume,timing,el,rel_bias_new=rel_bias,rmse_new=rmse,cov95_new=cov95,false_detect_new=false_detect)],by=c("duty","truth_case","plume","timing","el"),all=TRUE)
-  X <- merge(X,S[no_detection=="kept inactive",.(duty,truth_case,plume,timing,el,rel_bias_inactive=rel_bias,rmse_inactive=rmse,cov95_inactive=cov95,false_detect_inactive=false_detect)],by=c("duty","truth_case","plume","timing","el"),all.x=TRUE)
-  fwrite(X,file.path(OUT,"P05_timing_old_vs_new.csv")) }
+}
 if(part=="invest"){
   src <- readLines("scripts/N12b_investments_timing.R")[1:39]
   src[2] <- 'options(M.nei2023pos=TRUE); source("scripts/M_engine_v2.R"); source("scripts/N_interval.R")'
@@ -54,8 +50,5 @@ if(part=="invest"){
     m <- rbind(metrics(tb$unit)$M,metrics(tb$agg)$M,fill=TRUE); g <- metrics(rbind(r$gauss,r$total,fill=TRUE))$M
     m[,`:=`(config=n,old_name=if(is.null(c$old)) n else c$old,interval=ic$method,joint_cov95_all5=j,gauss_cov95=g$cov95[match(m$el,g$el)],gauss_joint_cov95_all5=jg)]; out[[n]] <- m
     rm(G,TVc,r,tb); invisible(gc()); fwrite(rbindlist(out,fill=TRUE),file.path(OUT,"P05_investments_v2.csv")); cat(n,"done",format(Sys.time()),"\n") }
-  S <- rbindlist(out,fill=TRUE); O <- fread("results/N/N12_investments_full.csv")
-  if(!"baseline"%in%O$config) O <- rbind(O,fread("results/N/N12_investments_timing.csv")[config=="baseline"],fill=TRUE)
-  X <- merge(O[,.(old_name=config,el,rel_bias_old=rel_bias,rmse_old=rmse,cov95_old=cov95,joint_old=joint_cov95_all5)],S[,.(config,old_name,el,rel_bias_new=rel_bias,rmse_new=rmse,cov95_new=cov95,joint_new=joint_cov95_all5,gauss_cov95,gauss_joint_cov95_all5)],by=c("old_name","el"),all=TRUE)
-  fwrite(X,file.path(OUT,"P05_investments_old_vs_new.csv")) }
+}
 cat("P05",part,"finished\n")

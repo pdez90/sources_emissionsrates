@@ -1,140 +1,140 @@
-row,section,quantity,old_printed,new_trimmed_sd,new_single_mad,source_file,note
-1,Abstract,"reserved-set rank correlation, range over models",0.08 to 0.18,0.08 to 0.18 (unchanged),,results/N/aermod_return/N17_skill.csv,Spearman ranks do not depend on the engine or the ppb factor
-2,Abstract,"refinery-total bias, reference Gaussian (S1)",-93%,-83%,-101%,results/P/P08/P08_setups_<rule>.csv,""
-3,Abstract,"total bias range across three transport-error representations (S0, S1, S2)",-49 to -93%,-83% to -56%,-101% to -45%,results/P/P08/P08_setups_<rule>.csv,"S0 measurement error only, S1 reference, S2 true wind spread"
-4,Abstract,"total bias, wind-averaged 20 deg (W)",-3%,-6%,-5%,results/P/P08/P08_setups_<rule>.csv,""
-5,Abstract,"flare-sum bias, W (t/yr; 'nearly fivefold')",+38 t/yr (nearly fivefold),+37 t/yr (x4.7 of truth),+30 t/yr (x3.9),results/P/P08/P08_setups_<rule>.csv,""
-6,Abstract,"stack-sum bias, W (t/yr)",-42,-45,-37,results/P/P08/P08_setups_<rule>.csv,""
-7,Abstract,'wind at plume height the only single addition that improved both the total and joint coverage',holds (old),does not hold: additions improving both = none; plume-height wind total RMSE 16.3 vs 19.2 but joint coverage 0.105 vs 0.115,,results/P/P05/P05_investments_v2.csv,""
-8,Abstract,"zero between overpasses: flare-sum bias, typical duty cycle",about 93% low,-95%,,results/P/P05/P05_timing_cases_v2.csv,""
-9,Abstract,"diagnostics: pooled AUC, combined score (all_nei positions)",0.90,0.91,,results/P/P04/P04_N18_performance_v2.csv,""
-10,Abstract,diagnostics: conditions where combined AUC < 0.70 (all_nei),2 of 13,1 of 13 (P1),,results/P/P04/P04_N18_performance_v2.csv,""
-11,Abstract,"diagnostics: pooled AUC, combined score (mixed positions)",0.90,0.90,,results/P/P04/P04_N18_performance_v2.csv,""
-12,Abstract,diagnostics: conditions where combined AUC < 0.70 (mixed),2 of 13,1 of 13 (P1),,results/P/P04/P04_N18_performance_v2.csv,""
-13,Abstract,record length; H-25 mean,19 months; 27.7 t/yr,19 months; 27.7 t/yr (unchanged),,results/P/P01/P01_11_period_counts.csv; P01_05,engine-independent
-14,2.7,perfect transport: bias and coverage,"zero bias, 92 to 96% coverage","M01c (white noise, exact timing): bias -0.0% to +0.2%, posterior coverage 92% to 98%; paper configuration: total bias -0.2%, posterior coverage 8% to 14%, corrected bootstrap 84% to 94%",,results/P/P03/P03pt_perfect_transport_v2.csv,the printed claim holds only for the white-noise exact-timing setup
-15,Table 2,"A: 20 deg, Gaussian, no timing - total bias (range by error model S0-S2)",-93% (-49 to -93%),-83% (-83% to -56%),-101% (-101% to -45%),results/P/P08/P08_setups_<rule>.csv,""
-16,Table 2,"B: 20 deg, wind-averaged - total bias",-3 to -5%,-6%,-5%,results/P/P08/P08_setups_<rule>.csv,old range end -5% not traced to a single file; new value is W
-17,Table 2,"C: speed-dependent, wind-averaged, no timing - total bias (3 duty cycles)",-12 to -14%,-12% to -10%,,results/P/P05/P05_timing_cases_v2.csv,""
-18,Table 2,"D: speed-dependent, wind-averaged, any timing - total bias, typical and frequent",-23 to -31%,-27% to -20%,,results/P/P05/P05_timing_cases_v2.csv,""
-19,Table 2,"D: same, rare-short",-2 to -28%,-25% to -7%,,results/P/P05/P05_timing_cases_v2.csv,constant-activity fallback; kept-off variant in P05_timing_old_vs_new.csv
-20,Table 3,Spearman evaluation/held-out/reserved: AERMOD ens mean,-0.03/0.32/0.09,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-21,Table 3,Spearman evaluation/held-out/reserved: AERMOD m0,-0.02/0.33/0.08,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-22,Table 3,Spearman evaluation/held-out/reserved: HYSPLIT (HRRR 3 km),0.12/-0.02/0.08,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-23,Table 3,Spearman evaluation/held-out/reserved: puff (Welby winds),0.10/0.40/0.10,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-24,Table 3,Spearman evaluation/held-out/reserved: sharp plume,0.24/0.27/0.18,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-25,Table 3,Spearman evaluation/held-out/reserved: wind-averaged 10 deg,0.19/0.30/0.16,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-26,Table 3,Spearman evaluation/held-out/reserved: wind-averaged 20 deg,0.16/0.29/0.15,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
-27,3.1,hardest-hit monitor: reserved events (13 to 17 of 31; HYSPLIT 10),13 to 17 of 31 (HYSPLIT 10),unchanged,,not traced to a result file on this machine,location of predicted maxima does not depend on the ppb factor
-28,3.1,observed / AERMOD ratio,2.4 to 12.5,2.1 to 10.9 if the ratio uses AERMOD ppb at 2.62 (divide by 1.146),,not traced to a result file on this machine,"derived, not recomputed"
-29,3.1,"monitor-hours above 2 ppb (11, 1, 7)","11, 1, 7",not recomputed,,not traced to a result file on this machine,"if these are predicted ppb, counts can only rise under 2.286"
-30,3.1,real record: H-25 estimate across assumed wind error 0-45 deg (t/yr),-1 to -17,-5 to +0,-17 to -1,results/P/P08/P08_real_by_assumed_size_<rule>.csv,""
-31,3.1,real record: total across assumed wind error (t/yr),-7 to +34,-1 to +17,-13 to +33,results/P/P08/P08_real_by_assumed_size_<rule>.csv,""
-32,3.1,real record: withheld-day skill r,-0.01 to 0.04,-0.007 to 0.026,-0.014 to 0.045,results/P/P08/P08_real_by_assumed_size_<rule>.csv,""
-33,Table 4,"bias % H-25/SRU3/total, true wind error 0 deg",+6/-13/+6,+8/-14/+3,+5/-11/+6,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
-34,Table 4,"bias % H-25/SRU3/total, true wind error 5 deg",-19/-49/+2,-24/-53/-2,-18/-45/+6,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
-35,Table 4,"bias % H-25/SRU3/total, true wind error 10 deg",-5/-121/-29,-37/-120/-30,+19/-127/-26,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
-36,Table 4,"bias % H-25/SRU3/total, true wind error 20 deg",+11/-170/-93,-43/-160/-83,+48/-188/-101,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
-37,Table 4,"bias % H-25/SRU3/total, true wind error 30 deg",-16/-166/-116,-54/-154/-103,+13/-185/-127,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
-38,Table 4,"bias % H-25/SRU3/total, true wind error 45 deg",-51/-150/-121,-72/-139/-109,-39/-165/-131,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
-39,3.2,"total bias at 20 deg, S0",69% low (measurement error only),-76%,-69%,results/P/P08/P08_setups_<rule>.csv,""
-40,3.2,"total bias at 20 deg, S1",93% low (reference),-83%,-101%,results/P/P08/P08_setups_<rule>.csv,""
-41,3.2,"total bias at 20 deg, S2",49% low (true wind spread),-56%,-45%,results/P/P08/P08_setups_<rule>.csv,""
-42,3.2,"total low with error correlations off (S0, S1, S2; 100 reps)","55%, 43%, 16%","62%, 43%, 24%","56%, 46%, 14%",results/P/P08/P08_no_correlation_<rule>.csv,""
-43,3.2,other transport errors: total bias range,90 to 94% low,-84% to -81%,-102% to -97%,results/P/P08/P08_transport_factors_S1_<rule>.csv,""
-44,3.2,other transport errors: SRU3 bias range (spread at most 11 points),spread <= 11 points,-168% to -150%,-193% to -175%,results/P/P08/P08_transport_factors_S1_<rule>.csv,""
-45,3.2,other transport errors: H-25 bias range,7% low to 22% high,-48% to -33%,+20% to +59%,results/P/P08/P08_transport_factors_S1_<rule>.csv,""
-46,3.2,DOFS across nine configurations (of 5),4.90 to 5.00,4.85 to 5.00,4.94 to 5.00,results/P/P08/P08_information_<rule>.csv,""
-47,3.2,posterior SD across nine configurations (t/yr),0 to 3,0.0 to 3.5,0.0 to 2.5,results/P/P08/P08_information_<rule>.csv,range over five sources x nine configurations
-48,3.2,per-source RMSE across nine configurations (t/yr),1.3 to 85,1.1 to 87.3,1.6 to 85.3,results/P/P08/P08_nine_configs_<rule>.csv,""
-49,3.2,posterior coverage across nine configurations,0 to 19%,0% to 34%,0% to 14%,results/P/P08/P08_nine_configs_<rule>.csv,""
-50,3.2,total covered by Gaussian posterior,7%,11%,,results/P/P03/P03d_coverage_v2.csv,""
-51,3.2,total covered by ensemble,74%,not rerun,,results/N/N04c_coverage.csv (old),"74% is the N04c structural-ensemble equal-weight mixture (old engine, old positions), not rerun; the low-rank ensemble covers the total in 2.9% (P03d)"
-52,3.2,total covered by 1-day bootstrap,80%,72%,,results/P/P03/P03d_coverage_v2.csv,""
-53,3.2,SRU3 covered by bootstrap,40%,28%,,results/P/P03/P03d_coverage_v2.csv,""
-54,3.2,"SRU3 omitted: C005 (Plant 2 flare) bias, wind-averaged W (t/yr; truth 4)",+69,+72,+69,results/P/P06/P06_<rule>_2.286.csv,reference S1: -5 t/yr
-55,3.2,GBR estimate negative (share of simulations),64%,86%,72%,results/P/P08/P08_negative_share_<rule>.csv,""
-56,3.2,GBR = 0: bias added by the non-negativity constraint (t/yr),11.5,20.5,,results/P/P03/P03b_nonneg_v2.csv,""
-57,3.2,GBR = 0: false detection without -> with constraint,35% -> 54%,one-sided unconstrained 13%; constrained P(>1 t/yr)>=0.95 10.5%,,results/P/P03/P03b_nonneg_v2.csv,old rule (interval excludes 0) is an artefact of the sampler
-58,3.2,"C005 = 0: falsely detected, with or without constraint",98%,99.5% / 97.0%,,results/P/P03/P03b_nonneg_v2.csv,""
-59,3.3,total bias range S1 to W,-93% to -3%,-83% to -6%,-101% to -5%,results/P/P08/P08_setups_<rule>.csv,""
-60,3.3,total RMSE S1 to W (t/yr),129 to 26,115 to 19,140 to 32,results/P/P08/P08_setups_<rule>.csv,""
-61,Table 5,mean bias t/yr Gaussian/wind-averaged: F1,+27/+9,+19/+7,+30/+11,results/P/P08/P08_setups_<rule>.csv,""
-62,Table 5,mean bias t/yr Gaussian/wind-averaged: GBR,-40/+29,-10/+21,-51/+22,results/P/P08/P08_setups_<rule>.csv,""
-63,Table 5,mean bias t/yr Gaussian/wind-averaged: Plant 2 flare (C005),+52/+1,+48/+9,+57/-3,results/P/P08/P08_setups_<rule>.csv,""
-64,Table 5,mean bias t/yr Gaussian/wind-averaged: H-25,+3/-4,-12/-5,+13/-1,results/P/P08/P08_setups_<rule>.csv,""
-65,Table 5,mean bias t/yr Gaussian/wind-averaged: SRU3,-170/-39,-160/-40,-188/-36,results/P/P08/P08_setups_<rule>.csv,""
-66,Table 5,mean bias t/yr Gaussian/wind-averaged: FLARES,+38/+38,+58/+37,+36/+30,results/P/P08/P08_setups_<rule>.csv,""
-67,Table 5,mean bias t/yr Gaussian/wind-averaged: STACKS,-167/-42,-172/-45,-175/-37,results/P/P08/P08_setups_<rule>.csv,""
-68,Table 5,mean bias t/yr Gaussian/wind-averaged: TOTAL,-129 (-93%)/-4 (-3%),-114 (-83%)/-8 (-6%),-139 (-101%)/-7 (-5%),results/P/P08/P08_setups_<rule>.csv,""
-69,3.3,W: flare and stack errors of opposite sign; correlation,"90%, r = -0.79","92%, r = -0.85","87%, r = -0.79",results/P/P08/P08_setups_flare_stack_<rule>.csv,""
-70,Table 6,"wind-averaged 20 deg, LOW flares: true flare sum; flare bias/RMSE; stack bias/RMSE; total bias/RMSE; total coverage",10; +39/55; -42/54; -3/23; 0.83,10; +38/47; -45/53; -7/17; 0.77,10; +32/56; -38/53; -6/28; 0.83,results/P/P08/P08_flare_size_<rule>.csv,coverage = corrected 1-day bootstrap
-71,Table 6,"wind-averaged 20 deg, INTERMEDIATE flares: true flare sum; flare bias/RMSE; stack bias/RMSE; total bias/RMSE; total coverage",19; +37/63; -41/57; -4/32; 0.80,19; +36/49; -43/54; -8/21; 0.79,19; +29/66; -36/57; -7/39; 0.82,results/P/P08/P08_flare_size_<rule>.csv,coverage = corrected 1-day bootstrap
-72,Table 6,"wind-averaged 20 deg, INVENTORY flares: true flare sum; flare bias/RMSE; stack bias/RMSE; total bias/RMSE; total coverage",48; +27/115; -36/85; -9/70; 0.77,48; +27/72; -38/67; -11/42; 0.79,48; +18/125; -32/89; -14/88; 0.82,results/P/P08/P08_flare_size_<rule>.csv,coverage = corrected 1-day bootstrap
-73,3.3,"SRU3 deficit across flare sizes, wind-averaged (t/yr)",-34 to -37,-40 to -36,-35 to -35,results/P/P08/P08_flare_size_<rule>.csv,""
-74,3.3,"flare-stack error correlation across flare sizes, wind-averaged",-0.75 to -0.89,-0.84 to -0.80,-0.79 to -0.72,results/P/P08/P08_flare_stack_cor_<rule>.csv,""
-75,3.3,speed-dependent wind error: total low,10 to 16%,-14% to -11%,-22% to -11%,results/P/P08/P08_flare_size_<rule>.csv,single-MAD speed sigma (P02)
-76,3.3,reference Gaussian: total low,95 to 99%,-86% to -84%,-107% to -103%,results/P/P08/P08_flare_size_<rule>.csv,""
-77,3.4,flares active; share of active hours at a clear night overpass,1 to 3%; 8%,unchanged,,results/N/N11A_timing_audit.csv,generator and overpass schedule do not depend on the engine
-78,Table 7,flare bias % (coverage) rare-short/typical/frequent: none,+530 (0.55)/+491 (0.50)/+509 (0.51),+430 (0.47)/+460 (0.42)/+448 (0.39),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper)
-79,Table 7,flare bias % (coverage) rare-short/typical/frequent: perfect hourly,-5 (0.07)/-23 (0.41)/+19 (0.80),-18 (0.74)/-21 (0.75)/+15 (0.93),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper)
-80,Table 7,flare bias % (coverage) rare-short/typical/frequent: zero between overpasses,+237 (0.51)/-93 (0.01)/-101 (0.01),+188 (0.56)/-95 (0.03)/-99 (0.05),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper); rare-short with no detection kept off: -52 (0.25)
-81,Table 7,flare bias % (coverage) rare-short/typical/frequent: carry forward,+486 (0.56)/-77 (0.22)/-47 (0.70),+261 (0.59)/-76 (0.27)/-53 (0.74),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper); rare-short with no detection kept off: +19 (0.32)
-82,Table 7,flare bias % (coverage) rare-short/typical/frequent: uncertain between overpasses,+389 (0.76)/+60 (0.85)/+75 (0.81),+350 (0.43)/+51 (0.80)/+69 (0.78),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper)
-83,3.4,share of flare mass in zero-weight hours (hourly zero-fill),about 95%,94 to 96% (unchanged; weights do not depend on the engine),,results/P/P01/P01_08_zero_fill_mass_share.csv,""
-84,3.4,"flare RMSE, typical duty: none -> uncertain between overpasses (t/yr)",78 to about 14,54 to 13,,results/P/P05/P05_timing_cases_v2.csv,""
-85,3.4,"coverage with uncertain-between-overpasses, typical/frequent",about 0.8,0.80/0.78,,results/P/P05/P05_timing_cases_v2.csv,""
-86,3.4,"flares overestimated with uncertain-between-overpasses, typical/frequent",60 to 75%,+51% to +69%,,results/P/P05/P05_timing_cases_v2.csv,""
-87,3.4,"total low with timing (any T1-T3, typical/frequent)",23 to 31%,-27% to -20%,,results/P/P05/P05_timing_cases_v2.csv,""
-88,3.4,total low without timing,12 to 14%,-12% to -10%,,results/P/P05/P05_timing_cases_v2.csv,""
-89,3.4,"zero flare (C005 = 0) estimated at (t/yr), wind-averaged",15 to 31,23 to 31,,results/P/P05/P05_timing_cases_v2.csv,""
-90,3.4,zero flare: interval excluded zero,19 to 36%,30% to 54%,,results/P/P05/P05_timing_cases_v2.csv,corrected bootstrap; Gaussian one-sided rule gives higher shares (P05)
-91,Table 8,AUC development/independent: omission (D5) (all_nei),0.90/0.87,0.71/0.75 (0.73 to 0.76),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-92,Table 8,AUC development/independent: omission (D5) (mixed),0.90/0.87,0.77/0.74 (0.72 to 0.75),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-93,Table 8,AUC development/independent: negatives (D1 size) (all_nei),0.87/0.88,0.84/0.86 (0.85 to 0.87),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-94,Table 8,AUC development/independent: negatives (D1 size) (mixed),0.87/0.88,0.85/0.86 (0.85 to 0.87),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-95,Table 8,AUC development/independent: withheld skill (D2) (all_nei),0.86/0.78,0.92/0.79 (0.77 to 0.80),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-96,Table 8,AUC development/independent: withheld skill (D2) (mixed),0.86/0.78,0.86/0.75 (0.74 to 0.77),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-97,Table 8,AUC development/independent: wind-error sensitivity (D3) (all_nei),0.83/0.84,0.78/0.82 (0.80 to 0.83),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-98,Table 8,AUC development/independent: wind-error sensitivity (D3) (mixed),0.83/0.84,0.81/0.84 (0.82 to 0.85),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-99,Table 8,AUC development/independent: combined (all_nei),0.91/0.90 (0.89 to 0.91),0.95/0.91 (0.90 to 0.92),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-100,Table 8,AUC development/independent: combined (mixed),0.91/0.90 (0.89 to 0.91),0.90/0.90 (0.89 to 0.91),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
-101,3.5,combined: AUC range in conditions that held; number held (all_nei),0.87 to 0.98 in 11 conditions,0.80 to 0.97 in 12 conditions,,results/P/P04/P04_N18_performance_v2.csv,""
-102,3.5,narrow true plume (P1): AUC; share of failures missed (all_nei),0.40; 91%,0.26; 100%,,results/P/P04/P04_N18_performance_v2.csv,""
-103,3.5,fixed 10 deg wind error (W2): AUC (all_nei),0.68,0.82,,results/P/P04/P04_N18_performance_v2.csv,""
-104,3.5,false alarms overall (other conditions); stacks halved S2 (all_nei),5% to 15%; 83%,0% to 63%; 60%,,results/P/P04/P04_N18_performance_v2.csv,""
-105,3.5,calibration slope (all_nei),0.52,0.58,,results/P/P04/P04_N18_calibration_v2.csv,""
-106,3.5,combined: AUC range in conditions that held; number held (mixed),0.87 to 0.98 in 11 conditions,0.75 to 0.97 in 12 conditions,,results/P/P04/P04_N18_performance_v2.csv,""
-107,3.5,narrow true plume (P1): AUC; share of failures missed (mixed),0.40; 91%,0.48; 97%,,results/P/P04/P04_N18_performance_v2.csv,""
-108,3.5,fixed 10 deg wind error (W2): AUC (mixed),0.68,0.75,,results/P/P04/P04_N18_performance_v2.csv,""
-109,3.5,false alarms overall (other conditions); stacks halved S2 (mixed),5% to 15%; 83%,3% to 38%; 21%,,results/P/P04/P04_N18_performance_v2.csv,""
-110,3.5,calibration slope (mixed),0.52,0.66,,results/P/P04/P04_N18_calibration_v2.csv,""
-111,3.5,attribution among stacks (H-25 or SRU3 off by > 50%): pooled AUC of the combined score (all_nei),0.62,0.75,,results/P/P04/P04_N18_replicates_*.csv (computed in P07),""
-112,3.5,attribution among stacks (H-25 or SRU3 off by > 50%): pooled AUC of the combined score (mixed),0.62,0.66,,results/P/P04/P04_N18_replicates_*.csv (computed in P07),""
-113,3.5,"real record, assumed 20 deg (NEI positions): negatives, size relative to total",171%,158%,194%,results/P/P04/P04_real_diagnostics_*.csv,""
-114,3.5,real record (NEI positions): withheld r,-0.003,0.004,,results/P/P04/P04_real_diagnostics_*.csv,""
-115,3.5,"real record (NEI positions): change when SRU3 omitted, primary / secondary definition",413%,+165% / +33%,,results/P/P04/P04_real_diagnostics_*.csv,primary: change in the retained sources; secondary: omitted fit vs full five-source total
-116,3.5,real record (NEI positions): H-25 estimate (t/yr),-12.9,-3.9,,results/P/P04/P04_real_diagnostics_*.csv,""
-117,3.5,"real record, assumed 20 deg (original positions): negatives, size relative to total",171%,143%,,results/P/P04/P04_real_diagnostics_*.csv,""
-118,3.5,real record (original positions): withheld r,-0.003,0.006,,results/P/P04/P04_real_diagnostics_*.csv,""
-119,3.5,"real record (original positions): change when SRU3 omitted, primary / secondary definition",413%,+148% / +34%,,results/P/P04/P04_real_diagnostics_*.csv,primary: change in the retained sources; secondary: omitted fit vs full five-source total
-120,3.5,real record (original positions): H-25 estimate (t/yr),-12.9,-4.7,,results/P/P04/P04_real_diagnostics_*.csv,""
-121,Table 9,Existing: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,26 (0.76); 25; 25; 48; 0.17,19 (0.70); 18; 21; 49; 0.12,,results/P/P05/P05_investments_v2.csv,""
-122,Table 9,Tower: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,22 (0.57); 6; 20; 35; 0.10,22 (0.36); 6; 19; 35; 0.03,,results/P/P05/P05_investments_v2.csv,""
-123,Table 9,Plume-height wind: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,18 (0.72); 9; 21; 37; 0.30,16 (0.56); 7; 17; 27; 0.10,,results/P/P05/P05_investments_v2.csv,""
-124,Table 9,Between monitor: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,27 (0.70); 12; 23; 68; 0.03,23 (0.62); 8; 23; 72; 0.01,,results/P/P05/P05_investments_v2.csv,""
-125,Table 9,Six perimeter: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,19 (0.72); 18; 22; 49; 0.07,17 (0.57); 16; 23; 50; 0.05,,results/P/P05/P05_investments_v2.csv,""
-126,Table 9,Timing: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,30 (0.45); 10; 21; 41; 0.17,31 (0.36); 8; 20; 42; 0.12,,results/P/P05/P05_investments_v2.csv,""
-127,Table 9,Tower + timing: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,23 (0.45); 6; 25; 33; 0.10,21 (0.29); 5; 25; 33; 0.03,,results/P/P05/P05_investments_v2.csv,""
-128,Table 9,All additions (no plume-height wind): total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,31 (0.23); 5; 16; 45; 0.00,32 (0.20); 4; 16; 45; 0.00,,results/P/P05/P05_investments_v2.csv,""
-129,Table 9,NEW: everything incl. plume-height wind: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,new row,26 (0.18); 4; 16; 40; 0.01,,results/P/P05/P05_investments_v2.csv,""
-130,3.6,"SRU3 individual coverage: existing, plume-height wind, all additions","0.34, 0.55, 0.09","0.24, 0.46, 0.03",,results/P/P05/P05_investments_v2.csv,""
-131,3.6,other four sources: individual coverage range (existing),0.79 to 0.85,0.69 to 0.80,,results/P/P05/P05_investments_v2.csv,""
-132,3.6,paired total-RMSE difference existing minus plume-height wind (SE),5.0 (1.9),2.9 (1.1),,results/P/P08/P08_rep_errors_seed16000_trim.csv,""
-133,3.6,total bias in both (t/yr),4 to 5 low,-8.6 and -3.5,,results/P/P08/P08_rep_errors_seed16000_trim.csv,""
-134,Table 10,"existing: flare-sum bias, SD; stack-sum bias, SD; correlation; total bias, SD","+36, 44; -41, 38; -0.81; -5, 26","flares +36, 33; stacks -44, 35; r -0.87; total -9, 17","flares +30, 54; stacks -37, 42; r -0.80; total -7, 32",results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
-135,Table 10,all additions (no plume-height wind): same,"+5, 16; -9, 39; -0.65; -4, 31","flares +5, 16; stacks -10, 40; r -0.66; total -4, 32","flares +4, 18; stacks -9, 39; r -0.66; total -5, 31",results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
-136,Table 10,NEW: everything incl. plume-height wind: same,new row,"flares -1, 14; stacks +5, 32; r -0.63; total +4, 25","flares -3, 14; stacks +5, 30; r -0.63; total +2, 24",results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
-137,Table 10,tower + timing: stack-sum SD,24,23,25,results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
-138,3.6,weighting tests: doubled added-monitor error / correlated transport error recover about three quarters; coverage near 0.2; interval narrowed about fourfold,~0.75; ~0.2; ~4x,"share of the RMSE gain lost to 'all' that is recovered: H2a 0.28, H2b 0.38, H2c 0.00, H3 -0.00; total coverage all 0.17, tests 0.17 to 0.39; 95% width baseline/all = 2.8x","share of the RMSE gain lost to 'all' that is recovered: H2a -1.89, H2b -1.31, H2c -0.00, H3 -0.02; total coverage all 0.21, tests 0.17 to 0.41; 95% width baseline/all = 5.1x",results/P/P08/P08_weighting_tests_seed19000_<rule>.csv,seed 19000 as N19
-139,4.2,W: total within 5% while flares overestimated nearly fivefold,within 5%; ~5x,total -6%; flares x4.7,total -5%; flares x3.9,results/P/P08/P08_setups_<rule>.csv,""
+row,section,quantity,value_trimmed_sd,value_single_mad,source_file,note
+1,Abstract,"reserved-set rank correlation, range over models",0.08 to 0.18 (unchanged),,results/N/aermod_return/N17_skill.csv,Spearman ranks do not depend on the engine or the ppb factor
+2,Abstract,"refinery-total bias, reference Gaussian (S1)",-83%,-101%,results/P/P08/P08_setups_<rule>.csv,""
+3,Abstract,"total bias range across three transport-error representations (S0, S1, S2)",-83% to -56%,-101% to -45%,results/P/P08/P08_setups_<rule>.csv,"S0 measurement error only, S1 reference, S2 true wind spread"
+4,Abstract,"total bias, wind-averaged 20 deg (W)",-6%,-5%,results/P/P08/P08_setups_<rule>.csv,""
+5,Abstract,"flare-sum bias, W (t/yr; 'nearly fivefold')",+37 t/yr (x4.7 of truth),+30 t/yr (x3.9),results/P/P08/P08_setups_<rule>.csv,""
+6,Abstract,"stack-sum bias, W (t/yr)",-45,-37,results/P/P08/P08_setups_<rule>.csv,""
+7,Abstract,'wind at plume height the only single addition that improved both the total and joint coverage',does not hold: additions improving both = none; plume-height wind total RMSE 16.3 vs 19.2 but joint coverage 0.105 vs 0.115,,results/P/P05/P05_investments_v2.csv,""
+8,Abstract,"zero between overpasses: flare-sum bias, typical duty cycle",-95%,,results/P/P05/P05_timing_cases_v2.csv,""
+9,Abstract,"diagnostics: pooled AUC, combined score (all_nei positions)",0.91,,results/P/P04/P04_N18_performance_v2.csv,""
+10,Abstract,diagnostics: conditions where combined AUC < 0.70 (all_nei),1 of 13 (P1),,results/P/P04/P04_N18_performance_v2.csv,""
+11,Abstract,"diagnostics: pooled AUC, combined score (mixed positions)",0.90,,results/P/P04/P04_N18_performance_v2.csv,""
+12,Abstract,diagnostics: conditions where combined AUC < 0.70 (mixed),1 of 13 (P1),,results/P/P04/P04_N18_performance_v2.csv,""
+13,Abstract,record length; H-25 mean,19 months; 27.7 t/yr (unchanged),,results/P/P01/P01_11_period_counts.csv; P01_05,engine-independent
+14,2.7,perfect transport: bias and coverage,"M01c (white noise, exact timing): bias -0.0% to +0.2%, posterior coverage 92% to 98%; paper configuration: total bias -0.2%, posterior coverage 8% to 14%, corrected bootstrap 84% to 94%",,results/P/P03/P03pt_perfect_transport_v2.csv,the printed claim holds only for the white-noise exact-timing setup
+15,Table 2,"A: 20 deg, Gaussian, no timing - total bias (range by error model S0-S2)",-83% (-83% to -56%),-101% (-101% to -45%),results/P/P08/P08_setups_<rule>.csv,""
+16,Table 2,"B: 20 deg, wind-averaged - total bias",-6%,-5%,results/P/P08/P08_setups_<rule>.csv,old range end -5% not traced to a single file; new value is W
+17,Table 2,"C: speed-dependent, wind-averaged, no timing - total bias (3 duty cycles)",-12% to -10%,,results/P/P05/P05_timing_cases_v2.csv,""
+18,Table 2,"D: speed-dependent, wind-averaged, any timing - total bias, typical and frequent",-27% to -20%,,results/P/P05/P05_timing_cases_v2.csv,""
+19,Table 2,"D: same, rare-short",-25% to -7%,,results/P/P05/P05_timing_cases_v2.csv,constant-activity fallback; kept-off variant in the same file (no_detection = kept inactive)
+20,Table 3,Spearman evaluation/held-out/reserved: AERMOD ens mean,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+21,Table 3,Spearman evaluation/held-out/reserved: AERMOD m0,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+22,Table 3,Spearman evaluation/held-out/reserved: HYSPLIT (HRRR 3 km),unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+23,Table 3,Spearman evaluation/held-out/reserved: puff (Welby winds),unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+24,Table 3,Spearman evaluation/held-out/reserved: sharp plume,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+25,Table 3,Spearman evaluation/held-out/reserved: wind-averaged 10 deg,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+26,Table 3,Spearman evaluation/held-out/reserved: wind-averaged 20 deg,unchanged,,results/N/aermod_return/N17_skill.csv,rank statistic; unaffected by the ppb factor or the engine
+27,3.1,hardest-hit monitor: reserved events (13 to 17 of 31; HYSPLIT 10),unchanged,,not traced to a result file on this machine,location of predicted maxima does not depend on the ppb factor
+28,3.1,observed / AERMOD ratio,2.1 to 10.9 if the ratio uses AERMOD ppb at 2.62 (divide by 1.146),,not traced to a result file on this machine,"derived, not recomputed"
+29,3.1,"monitor-hours above 2 ppb (11, 1, 7)",not recomputed,,not traced to a result file on this machine,"if these are predicted ppb, counts can only rise under 2.286"
+30,3.1,real record: H-25 estimate across assumed wind error 0-45 deg (t/yr),-5 to +0,-17 to -1,results/P/P08/P08_real_by_assumed_size_<rule>.csv,""
+31,3.1,real record: total across assumed wind error (t/yr),-1 to +17,-13 to +33,results/P/P08/P08_real_by_assumed_size_<rule>.csv,""
+32,3.1,real record: withheld-day skill r,-0.007 to 0.026,-0.014 to 0.045,results/P/P08/P08_real_by_assumed_size_<rule>.csv,""
+33,Table 4,"bias % H-25/SRU3/total, true wind error 0 deg",+8/-14/+3,+5/-11/+6,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
+34,Table 4,"bias % H-25/SRU3/total, true wind error 5 deg",-24/-53/-2,-18/-45/+6,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
+35,Table 4,"bias % H-25/SRU3/total, true wind error 10 deg",-37/-120/-30,+19/-127/-26,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
+36,Table 4,"bias % H-25/SRU3/total, true wind error 20 deg",-43/-160/-83,+48/-188/-101,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
+37,Table 4,"bias % H-25/SRU3/total, true wind error 30 deg",-54/-154/-103,+13/-185/-127,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
+38,Table 4,"bias % H-25/SRU3/total, true wind error 45 deg",-72/-139/-109,-39/-165/-131,results/P/P08/P08_wind_grid_S1_<rule>.csv,""
+39,3.2,"total bias at 20 deg, S0",-76%,-69%,results/P/P08/P08_setups_<rule>.csv,""
+40,3.2,"total bias at 20 deg, S1",-83%,-101%,results/P/P08/P08_setups_<rule>.csv,""
+41,3.2,"total bias at 20 deg, S2",-56%,-45%,results/P/P08/P08_setups_<rule>.csv,""
+42,3.2,"total low with error correlations off (S0, S1, S2; 100 reps)","62%, 43%, 24%","56%, 46%, 14%",results/P/P08/P08_no_correlation_<rule>.csv,""
+43,3.2,other transport errors: total bias range,-84% to -81%,-102% to -97%,results/P/P08/P08_transport_factors_S1_<rule>.csv,""
+44,3.2,other transport errors: SRU3 bias range (spread at most 11 points),-168% to -150%,-193% to -175%,results/P/P08/P08_transport_factors_S1_<rule>.csv,""
+45,3.2,other transport errors: H-25 bias range,-48% to -33%,+20% to +59%,results/P/P08/P08_transport_factors_S1_<rule>.csv,""
+46,3.2,DOFS across nine configurations (of 5),4.85 to 5.00,4.94 to 5.00,results/P/P08/P08_information_<rule>.csv,""
+47,3.2,posterior SD across nine configurations (t/yr),0.0 to 3.5,0.0 to 2.5,results/P/P08/P08_information_<rule>.csv,range over five sources x nine configurations
+48,3.2,per-source RMSE across nine configurations (t/yr),1.1 to 87.3,1.6 to 85.3,results/P/P08/P08_nine_configs_<rule>.csv,""
+49,3.2,posterior coverage across nine configurations,0% to 34%,0% to 14%,results/P/P08/P08_nine_configs_<rule>.csv,""
+50,3.2,total covered by Gaussian posterior,11%,,results/P/P03/P03d_coverage_v2.csv,""
+51,3.2,total covered by ensemble,not rerun,,results/N/N04c_coverage.csv (old),"74% is the N04c structural-ensemble equal-weight mixture (old engine, old positions), not rerun; the low-rank ensemble covers the total in 2.9% (P03d)"
+52,3.2,total covered by 1-day bootstrap,72%,,results/P/P03/P03d_coverage_v2.csv,""
+53,3.2,SRU3 covered by bootstrap,28%,,results/P/P03/P03d_coverage_v2.csv,""
+54,3.2,"SRU3 omitted: C005 (Plant 2 flare) bias, wind-averaged W (t/yr; truth 4)",+72,+69,results/P/P06/P06_<rule>_2.286.csv,reference S1: -5 t/yr
+55,3.2,GBR estimate negative (share of simulations),86%,72%,results/P/P08/P08_negative_share_<rule>.csv,""
+56,3.2,GBR = 0: bias added by the non-negativity constraint (t/yr),20.5,,results/P/P03/P03b_nonneg_v2.csv,""
+57,3.2,GBR = 0: false detection without -> with constraint,one-sided unconstrained 13%; constrained P(>1 t/yr)>=0.95 10.5%,,results/P/P03/P03b_nonneg_v2.csv,old rule (interval excludes 0) is an artefact of the sampler
+58,3.2,"C005 = 0: falsely detected, with or without constraint",99.5% / 97.0%,,results/P/P03/P03b_nonneg_v2.csv,""
+59,3.3,total bias range S1 to W,-83% to -6%,-101% to -5%,results/P/P08/P08_setups_<rule>.csv,""
+60,3.3,total RMSE S1 to W (t/yr),115 to 19,140 to 32,results/P/P08/P08_setups_<rule>.csv,""
+61,Table 5,mean bias t/yr Gaussian/wind-averaged: F1,+19/+7,+30/+11,results/P/P08/P08_setups_<rule>.csv,""
+62,Table 5,mean bias t/yr Gaussian/wind-averaged: GBR,-10/+21,-51/+22,results/P/P08/P08_setups_<rule>.csv,""
+63,Table 5,mean bias t/yr Gaussian/wind-averaged: Plant 2 flare (C005),+48/+9,+57/-3,results/P/P08/P08_setups_<rule>.csv,""
+64,Table 5,mean bias t/yr Gaussian/wind-averaged: H-25,-12/-5,+13/-1,results/P/P08/P08_setups_<rule>.csv,""
+65,Table 5,mean bias t/yr Gaussian/wind-averaged: SRU3,-160/-40,-188/-36,results/P/P08/P08_setups_<rule>.csv,""
+66,Table 5,mean bias t/yr Gaussian/wind-averaged: FLARES,+58/+37,+36/+30,results/P/P08/P08_setups_<rule>.csv,""
+67,Table 5,mean bias t/yr Gaussian/wind-averaged: STACKS,-172/-45,-175/-37,results/P/P08/P08_setups_<rule>.csv,""
+68,Table 5,mean bias t/yr Gaussian/wind-averaged: TOTAL,-114 (-83%)/-8 (-6%),-139 (-101%)/-7 (-5%),results/P/P08/P08_setups_<rule>.csv,""
+69,3.3,W: flare and stack errors of opposite sign; correlation,"92%, r = -0.85","87%, r = -0.79",results/P/P08/P08_setups_flare_stack_<rule>.csv,""
+70,Table 6,"wind-averaged 20 deg, LOW flares: true flare sum; flare bias/RMSE; stack bias/RMSE; total bias/RMSE; total coverage",10; +38/47; -45/53; -7/17; 0.77,10; +32/56; -38/53; -6/28; 0.83,results/P/P08/P08_flare_size_<rule>.csv,coverage = corrected 1-day bootstrap
+71,Table 6,"wind-averaged 20 deg, INTERMEDIATE flares: true flare sum; flare bias/RMSE; stack bias/RMSE; total bias/RMSE; total coverage",19; +36/49; -43/54; -8/21; 0.79,19; +29/66; -36/57; -7/39; 0.82,results/P/P08/P08_flare_size_<rule>.csv,coverage = corrected 1-day bootstrap
+72,Table 6,"wind-averaged 20 deg, INVENTORY flares: true flare sum; flare bias/RMSE; stack bias/RMSE; total bias/RMSE; total coverage",48; +27/72; -38/67; -11/42; 0.79,48; +18/125; -32/89; -14/88; 0.82,results/P/P08/P08_flare_size_<rule>.csv,coverage = corrected 1-day bootstrap
+73,3.3,"SRU3 deficit across flare sizes, wind-averaged (t/yr)",-40 to -36,-35 to -35,results/P/P08/P08_flare_size_<rule>.csv,""
+74,3.3,"flare-stack error correlation across flare sizes, wind-averaged",-0.84 to -0.80,-0.79 to -0.72,results/P/P08/P08_flare_stack_cor_<rule>.csv,""
+75,3.3,speed-dependent wind error: total low,-14% to -11%,-22% to -11%,results/P/P08/P08_flare_size_<rule>.csv,single-MAD speed sigma (P02)
+76,3.3,reference Gaussian: total low,-86% to -84%,-107% to -103%,results/P/P08/P08_flare_size_<rule>.csv,""
+77,3.4,flares active; share of active hours at a clear night overpass,unchanged,,results/N/N11A_timing_audit.csv,generator and overpass schedule do not depend on the engine
+78,Table 7,flare bias % (coverage) rare-short/typical/frequent: none,+430 (0.47)/+460 (0.42)/+448 (0.39),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper)
+79,Table 7,flare bias % (coverage) rare-short/typical/frequent: perfect hourly,-18 (0.74)/-21 (0.75)/+15 (0.93),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper)
+80,Table 7,flare bias % (coverage) rare-short/typical/frequent: zero between overpasses,+188 (0.56)/-95 (0.03)/-99 (0.05),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper); rare-short with no detection kept off: -52 (0.25)
+81,Table 7,flare bias % (coverage) rare-short/typical/frequent: carry forward,+261 (0.59)/-76 (0.27)/-53 (0.74),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper); rare-short with no detection kept off: +19 (0.32)
+82,Table 7,flare bias % (coverage) rare-short/typical/frequent: uncertain between overpasses,+350 (0.43)/+51 (0.80)/+69 (0.78),,results/P/P05/P05_timing_cases_v2.csv,fallback when no detection: constant activity (as the paper)
+83,3.4,share of flare mass in zero-weight hours (hourly zero-fill),94 to 96% (unchanged; weights do not depend on the engine),,results/P/P01/P01_08_zero_fill_mass_share.csv,""
+84,3.4,"flare RMSE, typical duty: none -> uncertain between overpasses (t/yr)",54 to 13,,results/P/P05/P05_timing_cases_v2.csv,""
+85,3.4,"coverage with uncertain-between-overpasses, typical/frequent",0.80/0.78,,results/P/P05/P05_timing_cases_v2.csv,""
+86,3.4,"flares overestimated with uncertain-between-overpasses, typical/frequent",+51% to +69%,,results/P/P05/P05_timing_cases_v2.csv,""
+87,3.4,"total low with timing (any T1-T3, typical/frequent)",-27% to -20%,,results/P/P05/P05_timing_cases_v2.csv,""
+88,3.4,total low without timing,-12% to -10%,,results/P/P05/P05_timing_cases_v2.csv,""
+89,3.4,"zero flare (C005 = 0) estimated at (t/yr), wind-averaged",23 to 31,,results/P/P05/P05_timing_cases_v2.csv,""
+90,3.4,zero flare: interval excluded zero,30% to 54%,,results/P/P05/P05_timing_cases_v2.csv,corrected bootstrap; Gaussian one-sided rule gives higher shares (P05)
+91,Table 8,AUC development/independent: omission (D5) (all_nei),0.71/0.75 (0.73 to 0.76),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+92,Table 8,AUC development/independent: omission (D5) (mixed),0.77/0.74 (0.72 to 0.75),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+93,Table 8,AUC development/independent: negatives (D1 size) (all_nei),0.84/0.86 (0.85 to 0.87),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+94,Table 8,AUC development/independent: negatives (D1 size) (mixed),0.85/0.86 (0.85 to 0.87),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+95,Table 8,AUC development/independent: withheld skill (D2) (all_nei),0.92/0.79 (0.77 to 0.80),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+96,Table 8,AUC development/independent: withheld skill (D2) (mixed),0.86/0.75 (0.74 to 0.77),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+97,Table 8,AUC development/independent: wind-error sensitivity (D3) (all_nei),0.78/0.82 (0.80 to 0.83),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+98,Table 8,AUC development/independent: wind-error sensitivity (D3) (mixed),0.81/0.84 (0.82 to 0.85),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+99,Table 8,AUC development/independent: combined (all_nei),0.95/0.91 (0.90 to 0.92),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+100,Table 8,AUC development/independent: combined (mixed),0.90/0.90 (0.89 to 0.91),,results/P/P04/P04_N10_performance_v2.csv; P04_N18_performance_v2.csv,""
+101,3.5,combined: AUC range in conditions that held; number held (all_nei),0.80 to 0.97 in 12 conditions,,results/P/P04/P04_N18_performance_v2.csv,""
+102,3.5,narrow true plume (P1): AUC; share of failures missed (all_nei),0.26; 100%,,results/P/P04/P04_N18_performance_v2.csv,""
+103,3.5,fixed 10 deg wind error (W2): AUC (all_nei),0.82,,results/P/P04/P04_N18_performance_v2.csv,""
+104,3.5,false alarms overall (other conditions); stacks halved S2 (all_nei),0% to 63%; 60%,,results/P/P04/P04_N18_performance_v2.csv,""
+105,3.5,calibration slope (all_nei),0.58,,results/P/P04/P04_N18_calibration_v2.csv,""
+106,3.5,combined: AUC range in conditions that held; number held (mixed),0.75 to 0.97 in 12 conditions,,results/P/P04/P04_N18_performance_v2.csv,""
+107,3.5,narrow true plume (P1): AUC; share of failures missed (mixed),0.48; 97%,,results/P/P04/P04_N18_performance_v2.csv,""
+108,3.5,fixed 10 deg wind error (W2): AUC (mixed),0.75,,results/P/P04/P04_N18_performance_v2.csv,""
+109,3.5,false alarms overall (other conditions); stacks halved S2 (mixed),3% to 38%; 21%,,results/P/P04/P04_N18_performance_v2.csv,""
+110,3.5,calibration slope (mixed),0.66,,results/P/P04/P04_N18_calibration_v2.csv,""
+111,3.5,attribution among stacks (H-25 or SRU3 off by > 50%): pooled AUC of the combined score (all_nei),0.75,,results/P/P04/P04_N18_replicates_*.csv (computed in P07),""
+112,3.5,attribution among stacks (H-25 or SRU3 off by > 50%): pooled AUC of the combined score (mixed),0.66,,results/P/P04/P04_N18_replicates_*.csv (computed in P07),""
+113,3.5,"real record, assumed 20 deg (NEI positions): negatives, size relative to total",158%,194%,results/P/P04/P04_real_diagnostics_*.csv,""
+114,3.5,real record (NEI positions): withheld r,0.004,,results/P/P04/P04_real_diagnostics_*.csv,""
+115,3.5,"real record (NEI positions): change when SRU3 omitted, primary / secondary definition",+165% / +33%,,results/P/P04/P04_real_diagnostics_*.csv,primary: change in the retained sources; secondary: omitted fit vs full five-source total
+116,3.5,real record (NEI positions): H-25 estimate (t/yr),-3.9,,results/P/P04/P04_real_diagnostics_*.csv,""
+117,3.5,"real record, assumed 20 deg (original positions): negatives, size relative to total",143%,,results/P/P04/P04_real_diagnostics_*.csv,""
+118,3.5,real record (original positions): withheld r,0.006,,results/P/P04/P04_real_diagnostics_*.csv,""
+119,3.5,"real record (original positions): change when SRU3 omitted, primary / secondary definition",+148% / +34%,,results/P/P04/P04_real_diagnostics_*.csv,primary: change in the retained sources; secondary: omitted fit vs full five-source total
+120,3.5,real record (original positions): H-25 estimate (t/yr),-4.7,,results/P/P04/P04_real_diagnostics_*.csv,""
+121,Table 9,Existing: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,19 (0.70); 18; 21; 49; 0.12,,results/P/P05/P05_investments_v2.csv,""
+122,Table 9,Tower: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,22 (0.36); 6; 19; 35; 0.03,,results/P/P05/P05_investments_v2.csv,""
+123,Table 9,Plume-height wind: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,16 (0.56); 7; 17; 27; 0.10,,results/P/P05/P05_investments_v2.csv,""
+124,Table 9,Between monitor: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,23 (0.62); 8; 23; 72; 0.01,,results/P/P05/P05_investments_v2.csv,""
+125,Table 9,Six perimeter: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,17 (0.57); 16; 23; 50; 0.05,,results/P/P05/P05_investments_v2.csv,""
+126,Table 9,Timing: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,31 (0.36); 8; 20; 42; 0.12,,results/P/P05/P05_investments_v2.csv,""
+127,Table 9,Tower + timing: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,21 (0.29); 5; 25; 33; 0.03,,results/P/P05/P05_investments_v2.csv,""
+128,Table 9,All additions (no plume-height wind): total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,32 (0.20); 4; 16; 45; 0.00,,results/P/P05/P05_investments_v2.csv,""
+129,Table 9,NEW: everything incl. plume-height wind: total RMSE (coverage); F1; H-25; SRU3 RMSE; joint coverage,26 (0.18); 4; 16; 40; 0.01,,results/P/P05/P05_investments_v2.csv,""
+130,3.6,"SRU3 individual coverage: existing, plume-height wind, all additions","0.24, 0.46, 0.03",,results/P/P05/P05_investments_v2.csv,""
+131,3.6,other four sources: individual coverage range (existing),0.69 to 0.80,,results/P/P05/P05_investments_v2.csv,""
+132,3.6,paired total-RMSE difference existing minus plume-height wind (SE),2.9 (1.1),,results/P/P08/P08_rep_errors_seed16000_trim.csv,""
+133,3.6,total bias in both (t/yr),-8.6 and -3.5,,results/P/P08/P08_rep_errors_seed16000_trim.csv,""
+134,Table 10,"existing: flare-sum bias, SD; stack-sum bias, SD; correlation; total bias, SD","flares +36, 33; stacks -44, 35; r -0.87; total -9, 17","flares +30, 54; stacks -37, 42; r -0.80; total -7, 32",results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
+135,Table 10,all additions (no plume-height wind): same,"flares +5, 16; stacks -10, 40; r -0.66; total -4, 32","flares +4, 18; stacks -9, 39; r -0.66; total -5, 31",results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
+136,Table 10,NEW: everything incl. plume-height wind: same,"flares -1, 14; stacks +5, 32; r -0.63; total +4, 25","flares -3, 14; stacks +5, 30; r -0.63; total +2, 24",results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
+137,Table 10,tower + timing: stack-sum SD,23,25,results/P/P08/P08_variance_identity_seed16000_<rule>.csv,""
+138,3.6,weighting tests: doubled added-monitor error / correlated transport error recover about three quarters; coverage near 0.2; interval narrowed about fourfold,"share of the RMSE gain lost to 'all' that is recovered: H2a 0.28, H2b 0.38, H2c 0.00, H3 -0.00; total coverage all 0.17, tests 0.17 to 0.39; 95% width baseline/all = 2.8x","share of the RMSE gain lost to 'all' that is recovered: H2a -1.89, H2b -1.31, H2c -0.00, H3 -0.02; total coverage all 0.21, tests 0.17 to 0.41; 95% width baseline/all = 5.1x",results/P/P08/P08_weighting_tests_seed19000_<rule>.csv,seed 19000 as N19
+139,4.2,W: total within 5% while flares overestimated nearly fivefold,total -6%; flares x4.7,total -5%; flares x3.9,results/P/P08/P08_setups_<rule>.csv,""

@@ -73,11 +73,5 @@ if(part=="eval"){ suppressMessages({library(data.table); library(pROC)})
       p <- plogis(S[["logistic combination (all)"]]); f <- N$fail; lp <- qlogis(pmin(pmax(p,1e-6),1-1e-6))
       CAL[[paste(dev,sn)]] <- data.table(set=sn,brier=mean((p-f)^2),brier_climatology=mean((mean(f)-f)^2),cal_intercept=coef(glm(f~offset(lp),family=binomial))[1],cal_slope=coef(glm(f~lp,family=binomial))[2]) } }
   fwrite(rbindlist(PERF),file.path(OUT,"P04_N10_performance_v2.csv")); fwrite(rbindlist(TRANS),file.path(OUT,"P04_N18_performance_v2.csv")); fwrite(rbindlist(CAL),file.path(OUT,"P04_N18_calibration_v2.csv"))
-  # old vs new side by side
-  o10 <- fread("results/N/N10_diagnostic_performance.csv")[target=="acc_total",.(diagnostic,AUC_test_old=AUC_test,false_alarm_old=1-specificity_test,miss_old=1-sensitivity_test)]
-  fwrite(merge(o10,rbindlist(PERF)[development_geometry=="old"],by="diagnostic",all=TRUE),file.path(OUT,"P04_N10_old_vs_new.csv"))
-  o18 <- fread("results/N/N18/N18_performance.csv")[,.(family,diagnostic,AUC_old=AUC,false_alarm_old=false_alarm,miss_old=miss)]
-  T2 <- dcast(rbindlist(TRANS),family+diagnostic~set,value.var=c("AUC","false_alarm","miss"))
-  fwrite(merge(o18,T2,by=c("family","diagnostic"),all=TRUE),file.path(OUT,"P04_N18_old_vs_new.csv"))
   print(rbindlist(PERF)[,lapply(.SD,\(z) if(is.numeric(z)) round(z,3) else z)]); print(rbindlist(CAL)) }
 cat("P04",part,if(length(a)>1) geom,"finished\n")

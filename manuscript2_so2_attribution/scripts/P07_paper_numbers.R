@@ -1,5 +1,5 @@
-# P07: one row per number printed in the manuscript-2 draft (list of printed values, 28 Dec 2026), old printed value vs new value under
-# the corrected engine (default: one trimmed SD for all nine monitors, 2.286 ug/m3 per ppb) and the single-MAD variant where it was run.
+# P07: one row per number printed in manuscript 2, under the final settings (one trimmed SD for all nine monitors, 2.286 ug/m3 per ppb)
+# and the single-MAD variant where it was run.
 # Writes results/P/P07/P07_paper_numbers.csv. Reads only result files; numbers that cannot be traced to a result file say so.
 suppressMessages({library(data.table); library(pROC)}); dir.create("results/P/P07",FALSE,TRUE); P8 <- "results/P/P08"
 rows <- list(); add <- function(sec,q,old,new,mad1=NA,src="",note="") rows[[length(rows)+1]] <<- data.table(section=sec,quantity=q,old_printed=as.character(old),
@@ -53,7 +53,7 @@ add("Table 2","B: 20 deg, wind-averaged - total bias","-3 to -5%",pc(sv("trim","
 tw <- P5t[truth_case=="LOW"&plume=="wind-averaged"&el=="TOTAL"&no_detection=="constant (v1)"]
 add("Table 2","C: speed-dependent, wind-averaged, no timing - total bias (3 duty cycles)","-12 to -14%",rng(tw[timing=="T0 none"]$rel_bias),NA,"results/P/P05/P05_timing_cases_v2.csv")
 add("Table 2","D: speed-dependent, wind-averaged, any timing - total bias, typical and frequent","-23 to -31%",rng(tw[timing!="T0 none"&duty!="rare-short"]$rel_bias),NA,"results/P/P05/P05_timing_cases_v2.csv")
-add("Table 2","D: same, rare-short","-2 to -28%",rng(tw[timing!="T0 none"&duty=="rare-short"]$rel_bias),NA,"results/P/P05/P05_timing_cases_v2.csv","constant-activity fallback; kept-off variant in P05_timing_old_vs_new.csv")
+add("Table 2","D: same, rare-short","-2 to -28%",rng(tw[timing!="T0 none"&duty=="rare-short"]$rel_bias),NA,"results/P/P05/P05_timing_cases_v2.csv","constant-activity fallback; kept-off variant in the same file (no_detection = kept inactive)")
 
 # ---------------- 3.1 and Table 3
 s3 <- sk[,.(set,model,spearman)]
@@ -197,4 +197,4 @@ wt <- function(W){ if(is.null(W)) return(NA); b <- W[config=="baseline"]; a <- W
 add("3.6","weighting tests: doubled added-monitor error / correlated transport error recover about three quarters; coverage near 0.2; interval narrowed about fourfold","~0.75; ~0.2; ~4x",wt(WT_trim),wt(WT_mad1),"results/P/P08/P08_weighting_tests_seed19000_<rule>.csv","seed 19000 as N19")
 add("4.2","W: total within 5% while flares overestimated nearly fivefold","within 5%; ~5x",sprintf("total %s; flares x%.1f",pc(sv("trim","W","TOTAL")),1+sv("trim","W","FLARES","bias")/sv("trim","W","FLARES","truth")),
   sprintf("total %s; flares x%.1f",pc(sv("mad1","W","TOTAL")),1+sv("mad1","W","FLARES","bias")/sv("mad1","W","FLARES","truth")),"results/P/P08/P08_setups_<rule>.csv")
-O <- rbindlist(rows); O[,row:=.I]; setcolorder(O,"row"); fwrite(O,"results/P/P07/P07_paper_numbers.csv"); cat(nrow(O),"rows\n")
+O <- rbindlist(rows); O[,row:=.I]; setcolorder(O,"row"); O[,old_printed:=NULL]; setnames(O,c("new_trimmed_sd","new_single_mad"),c("value_trimmed_sd","value_single_mad")); fwrite(O,"results/P/P07/P07_paper_numbers.csv"); cat(nrow(O),"rows\n")

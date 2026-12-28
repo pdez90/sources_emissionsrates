@@ -10,7 +10,7 @@ Final settings used throughout:
 - Positions: NEI 2023 release points.
 - Engine: `scripts/M_engine_v2.R`.
 
-Single MAD (`mad1`) is reported as a sensitivity check. Every value printed in the paper, with its old and new value and the file it
+Single MAD (`mad1`) is reported as a sensitivity check. Every value printed in the paper, with the file it
 comes from, is in `results/P/P07/P07_paper_numbers.csv`.
 
 Run every command from this folder (the release root). All paths are relative to it.
@@ -61,7 +61,7 @@ error SDs, and all four caches came out bit-identical to the files used for the 
 
 ```bash
 Rscript scripts/P01_stage1_checks.R basic; Rscript scripts/P01_stage1_checks.R d5; Rscript scripts/P01_stage1_checks.R timing; Rscript scripts/P01b_rep_counts.R
-for p in b d pt; do for e in v2 v1; do Rscript scripts/P03_intervals.R $p $e; done; done; Rscript scripts/P03s_summary.R     # ~1.5 h
+for p in b d pt; do Rscript scripts/P03_intervals.R $p v2; done                                                                      # ~45 min
 for g in old nei; do Rscript scripts/P04_diagnostics.R real $g; Rscript scripts/P04_diagnostics.R n10sim $g; Rscript scripts/P04_diagnostics.R n18sim $g; done
 Rscript scripts/P04_diagnostics.R eval; Rscript scripts/P04s_verdicts.R                                                             # ~50 min
 Rscript scripts/P05_timing_invest.R invest; Rscript scripts/P05_timing_invest.R timing                                              # ~30 min
@@ -72,9 +72,15 @@ Rscript scripts/P07_paper_numbers.R                                             
 ```
 
 Script notes:
-- `v1` in P03 runs the old engine settings: double MAD, 2.62 µg/m³ per ppb, and no bootstrap or sampler fixes. It exists only for the
-  old-vs-new comparison tables.
-- P03s, P04s, P05 and P06s compare new against old values. They read the earlier results in `results/N/`, which are shipped for that purpose.
+- Names. `M_engine_v2.R` is the engine used for every result; it sources `M_run.R`, `M_engine.R` and `L_plume.R` and replaces the
+  parts that were corrected, so all four files are needed. The `_v2` suffix on result files and `P2v2_`/`paper2_v2` on the figure
+  scripts mark outputs of that engine; there is no other version in this folder.
+- In `results/P/P01` and `results/P/P04`, the suffix `_old` on a file name means the original stack positions and `_nei` the NEI 2023
+  positions. It is a geometry label, not an earlier version. The paper reports the NEI positions as the main result and the
+  original positions (the "mixed" set) as a comparison, so both are needed.
+- `P03_intervals.R` also accepts `v1`, and `P06_headline.R` accepts `double` and `2.62`. These rerun the settings used before the
+  measurement-error and unit-conversion corrections and are kept only so the size of each correction can be checked.
+- Some scripts read small tables in `results/N/` written by the helper scripts they source.
 
 ### Figures (seconds each; PNG and PDF, Okabe–Ito colours)
 
@@ -177,7 +183,7 @@ Run failures are never silent: a replicate that fails is rerun once on its own, 
 | data/D/viirs_overpasses.csv | VIIRS night overpass times and geometry | NASA VJ114IMG / VNP14IMG 375 m active fire granules (LP DAAC / LAADS; granule IDs and SHA-256 in the file) |
 | results/D/s2_timeseries.csv, results/D/landsat_timeseries.csv | clear-sky Sentinel-2 and Landsat overpass dates | Sentinel-2 L2A (Earth Search on AWS, https://earth-search.aws.element84.com/v1), Landsat 8/9 Collection 2 Level-2 (Microsoft Planetary Computer) |
 | data/N/Gbar_ref20_nei.rds | wind-averaged 20° footprints (computed) | rebuild with prep_04_caches.R gbar (checked identical) |
-| results/M, results/N | correlation scales, reserved and selected hours, earlier results used for old-vs-new comparisons, AERMOD handover and return | computed |
+| results/M, results/N | correlation scales, reserved and selected hours, tables read by the helper scripts, AERMOD handover and return | computed |
 
 NEI 2023 stack positions (H-25 = release point -100, SRU3 = -220) are written into `scripts/M_engine.R` from the EPA 2023 NEI point-source
 data. Flare positions and stack parameters are listed in `results/N/aermod_handover/sources.csv`.
