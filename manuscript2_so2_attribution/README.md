@@ -70,15 +70,18 @@ for s in trim mad1; do for p in setups real real10 grid g n19 n23 info neg nocor
 N4_NREP=1000 Rscript scripts/P09_structural_ensemble.R                                                                              # ~14 min
 Rscript scripts/P01b_rep_counts.R                 # replicate counts; needs the P04, P08 and P09 replicate files (~5 s)
 Rscript scripts/P10_unit_tests.R                  # held-out split and shared random streams: 24 checks
+Rscript scripts/P10_c005_height.R                 # Sect. 3.3 Plant 2 flare (C005) release height 30, 46, 76 m; needs the P03b and P06 results (~35 min)
 Rscript scripts/P10_groupings.R                   # Sect. 3.3 source groupings (configuration B)
 Rscript scripts/P10_wind_overall.R                # Sect. 2.2 station wind-direction difference over all speeds
-Rscript scripts/P10_event_tests.R                 # Sect. 4.5 event tests and flare-day counts, public records only (~2 min)
+Rscript scripts/P10_event_tests.R                 # Sect. 4.5 event tests, public records only (~2 min)
 Rscript scripts/P07_paper_numbers.R                                                                                                 # the number table (~10 s)
 ```
 
 Script notes:
 - Held-out split (P10). Wherever an inversion is fitted to odd days and scored on even days, the 7-day background is estimated from the fitted days only (`prel(..., est=)` in `M_engine.R`; rules in `results/P/P10/P10_rules_frozen.txt`). `options(P.hofix=FALSE)` reproduces the earlier split, in which the background came from the full record.
 - Shared random streams (P10). The investment comparison (`P05_timing_invest.R invest`, `P08_paper_reruns.R n19` and `n19h`) sets `options(P.paired=TRUE)`, so every configuration with the same seed has the same flare events, background and meteorological errors. All other runs keep the original single stream.
+- Part E of `results/P/P10/P10_rules_addendum3.txt` (satellite flare-day counts) is no longer part of this paper; the frozen rules file is kept unedited, and the counts and their code are not in this folder.
+- Numbers that are not rows of `P07_paper_numbers.csv` come straight from the P10 tables: source groupings and the Plant 2 flare height range (Sect. 3.3; `P10_groupings*.csv`, `P10_c005_height*.csv`), the all-speed wind-direction difference (Sect. 2.2; `P10_wind_difference_overall.csv`), paired RMSE differences (Sect. 3.6; `P10_paired_rmse_differences.csv`) and the event tests (Sect. 4.5; `P10_event_tests.csv`).
 - `data/K/public_events/` holds the event windows and dates used in Sect. 4.5, transcribed from the refinery's published monthly summaries and notices and from CDPHE's public upset reports, with EPA hourly SO2.
 - Names. `M_engine_v2.R` is the engine used for every result; it sources `M_run.R`, `M_engine.R` and `L_plume.R` and replaces the
   parts that were corrected, so all four files are needed. The `_v2` suffix on result files and `P2v2_`/`paper2_v2` on the figure

@@ -1,4 +1,4 @@
-# P10: event means of Sect. 4.5 and flare-day counts from public records only (rules results/P/P10/P10_rules_addendum3.txt; method as K04).
+# P10: event means of Sect. 4.5 from public records only (rules results/P/P10/P10_rules_addendum3.txt, parts D; method as K04).
 # Args: prep <folder with data/I/aqs_hourly.rds, data/K/airnow_hourly.psv, results/K/K12_cdphe_upset_listing.csv>  writes the two shipped inputs once
 #       tests (default)                                                                                         needs only shipped files
 library(data.table); a <- commandArgs(TRUE); PD <- "data/K/public_events"; OUT <- "results/P/P10"; LT <- "America/Denver"; utc <- function(x) as.POSIXct(format(x,tz="UTC"),tz="UTC")
@@ -43,10 +43,4 @@ fwrite(R[order(start)][,`:=`(start=format(start,"%Y-%m-%dT%H:%MZ"),end=format(en
 E4 <- build(FALSE); R4 <- run(E4); R4[grp!="CDPHE upset report"&!is.na(p),q:=p.adjust(p,"BH")]; Rc <- run(E,TRUE); Rc[grp!="CDPHE upset report"&!is.na(p),q:=p.adjust(p,"BH")]; Rd <- run(E,FALSE,LX); Rd[grp!="CDPHE upset report"&!is.na(p),q:=p.adjust(p,"BH")]
 pick <- function(r,v,qn="q") r[k%in%key$k,.(event=lab[ref],version=v,start_local=format(start,"%Y-%m-%d %H:%M",tz=LT),end_local=format(end,"%Y-%m-%d %H:%M",tz=LT),obs_ppb=obs,downwind_hours=nd,other_hours=no,null_mean,null_sd,n_windows,share_windows_free,p,q=get(qn),family=sum(!is.na(r[[qn]])))]
 S <- rbind(pick(R,"main"),pick(R4,"(a) April windows to end of last date"),pick(R,"(b) CDPHE reports in the q family","q_with_cdphe"),pick(Rc,"(c) every distinct comparison window"),pick(Rd,"(d) also avoiding CDPHE listing dates")); fwrite(S,file.path(OUT,"P10_event_tests.csv"))
-# ---- flare days
-s <- fread("results/D/s2_timeseries.csv")[clear==TRUE,.(t=as.POSIXct(datetime,tz="UTC"),lit=Suncor,m=pmax(R_B_Plant1_west,R_C_Plant2_SW,R_D_Plant1_tall),sen="S2")]
-l <- fread("results/D/landsat_timeseries.csv")[,.(t=as.POSIXct(t,tz="UTC"),lit=(B|C|D),m=pmax(R_B,R_C,R_D),sen="L")]
-x <- rbind(s,l); x[,g:=0L]; x[lit==TRUE,g:=1L+(m>=median(m)),by=sen]; x[,d:=as.Date(t-7*3600)]; F <- x[g==2&d>=as.Date("2025-05-15"),.(sensors=paste(unique(sen),collapse="+"),max_ratio=max(m)),by=d][order(d)]
-w <- rbind(MO[,.(start,end)],NO[,.(start,end)],JU[,.(start,end)])[,.(a=as.Date(start-86400),b=as.Date(end+86400))]; u <- CD0[,.(a=as.Date(format(start,tz=LT))-1,b=as.Date(format(end,tz=LT))+1)]
-F[,`:=`(suncor=vapply(d,\(z) any(z>=w$a&z<=w$b),NA),cdphe=vapply(d,\(z) any(z>=u$a&z<=u$b),NA))][,unmatched:=!suncor&!cdphe]; fwrite(F,file.path(OUT,"P10_flare_days.csv"))
-options(width=230); print(S[,lapply(.SD,\(v) if(is.numeric(v)) signif(v,4) else v)]); cat("\nStrong-flare days since 15 May 2025:",nrow(F),"; unmatched:",sum(F$unmatched),"\nP10 event tests finished\n")
+options(width=230); print(S[,lapply(.SD,\(v) if(is.numeric(v)) signif(v,4) else v)]); cat("\nP10 event tests finished\n")
