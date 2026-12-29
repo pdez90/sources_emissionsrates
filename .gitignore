@@ -42,3 +42,10 @@ results/paper_figs/virtual_campaigns.png
 # Suncor raw inputs fetched on request (public, but kept out of git): CCND canister trigger reports (PDF) and the NAIP image
 suncor/raw/ccnd_trigger_reports/
 suncor/raw/naip/
+
+# P66 intermediates (rebuilt by p66/scripts 02, 04, 05, 05b)
+p66/data/p66_benzene_with_wind.csv.gz
+p66/results/p66_cv_rows.csv
+p66/results/p66_cv_Q.csv
+p66/results/locmap/
+p66/results/locmap_multistart/
