@@ -1,0 +1,13 @@
+file,cells,min_reps,max_reps
+results/diagnostics/development_reps.csv,1,1000,1000
+results/diagnostics/validation_reps.csv,13,300,300
+results/investments/rep_errors_trim.csv,15,200,200
+results/investments/rep_errors_mad.csv,15,200,200
+results/groupings/reps.csv,10,200,200
+results/plant2_flare_height/reps.csv,29,200,200
+results/sru3_stack/reps.csv,10,200,200
+results/intervals/structural_ensemble_reps.rds,2,1000,1000
+results/headline/reps/sharp_trim.rds,1,200,200
+results/headline/reps/wind_averaged_trim.rds,1,200,200
+results/headline/reps/sharp_mad.rds,1,200,200
+results/headline/reps/wind_averaged_mad.rds,1,200,200

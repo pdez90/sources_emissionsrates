@@ -1,0 +1,2 @@
+source,lat,lon,type,height_m,diameter_m,exit_temp_K,exit_vel_m_s,ensemble_ranges
+H-25,39.804306,-104.945188,stack,45.7,1.22,850,16.8,"position U(0-200 m); height x U(0.8,1.2); Ts U(700,900) K; vs U(8,20) m/s; d fixed 1.22 m"

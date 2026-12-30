@@ -1,0 +1,40 @@
+test,value,target,pass
+source positions: largest difference from the reported UTM coordinates after projecting back (m),0.0038081,< 0.02,TRUE
+"source heights F1, GBR, C005, H-25, SRU3 (m)",30.48 76.2 60.35 45.72 45.72,30.48 76.2 60.35 45.72 45.72,TRUE
+distance F1 to C005 in the engine's local coordinates against UTM (m),-1.2464,within 2,TRUE
+"H-25 plume centreline, 2 km downwind, neutral hour: engine / hand calculation",1,1,TRUE
+"measurement-error SD, all nine monitors (minimum, ppb)",0.25628,> 0.05,TRUE
+"truncated normal, mu = -8 sd: draw mean",0.12235,0.1214,TRUE
+"truncated normal, mu = -8 sd: share of exact zeros",0,0,TRUE
+"truncated normal, mu = -3 sd: draw mean",0.27966,0.2831,TRUE
+"truncated normal, mu = -3 sd: share of exact zeros",0,0,TRUE
+"truncated normal, mu = +0 sd: draw mean",0.79289,0.7979,TRUE
+"truncated normal, mu = +0 sd: share of exact zeros",0,0,TRUE
+"truncated normal, mu = +3 sd: draw mean",3.0073,3.0044,TRUE
+"truncated normal, mu = +3 sd: share of exact zeros",0,0,TRUE
+"truncated normal, mu = +8 sd: draw mean",8.0024,8.0000,TRUE
+"truncated normal, mu = +8 sd: share of exact zeros",0,0,TRUE
+"bivariate truncated normal, mu = (-8, 2): smallest draw",6.6019e-05,> 0,TRUE
+"P(> 1 t/yr) for draws |N(0, 0.1)|",0,0,TRUE
+"one-sided lower bound, mean 0.5, sd 1",-1.1449,-1.1449,TRUE
+"bootstrap SD / posterior SD, 40% of days missing",1.0302,0.9 to 1.1,TRUE
+"bootstrap SD / posterior SD, fully observed",0.99699,0.9 to 1.1,TRUE
+"bootstrap SD / posterior SD, AR(1) errors, tau 5 h, 40% of days missing",1.0252,0.9 to 1.1,TRUE
++1 ppb on one withheld observation: training values changed (maximum over 200),0,0,TRUE
+the same: training-fit emissions unchanged (10 observations),TRUE,TRUE,TRUE
+"positive control, +1 ppb on one training observation: training values changed (minimum over 20)",74,> 0,TRUE
++5 ppb on every withheld observation: smallest and largest change in withheld values; training values changed,"5.000, 5.000; 0","5, 5; 0",TRUE
+the same through one simulated replicate: training values changed,0,0,TRUE
+"paired streams, seed 16001: existing network and plume-height wind share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16001: existing network and met tower share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16001: existing network and all transport errors off share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16001: existing network and one added monitor share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16137: existing network and plume-height wind share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16137: existing network and met tower share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16137: existing network and all transport errors off share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 16137: existing network and one added monitor share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 19001: existing network and plume-height wind share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 19001: existing network and met tower share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 19001: existing network and all transport errors off share events, background and main stream",TRUE,TRUE,TRUE
+"paired streams, seed 19001: existing network and one added monitor share events, background and main stream",TRUE,TRUE,TRUE
+paired streams: the plumes of the two still differ,TRUE,TRUE,TRUE

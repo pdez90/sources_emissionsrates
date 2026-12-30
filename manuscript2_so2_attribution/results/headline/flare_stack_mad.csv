@@ -1,0 +1,5 @@
+case,cor_flare_stack,opposite_sign,joint_cov95,error_rule
+sharp_measurement_only,-0.696162006318917,0.875,0,mad
+sharp,-0.892057802273319,0.985,0,mad
+sharp_true_spread,-0.81015382485543,0.685,0,mad
+wind_averaged,-0.815459374317421,0.885,0,mad

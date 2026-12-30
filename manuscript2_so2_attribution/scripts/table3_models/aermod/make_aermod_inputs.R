@@ -25,7 +25,7 @@ for(m in MEM){
   L <- lab(full); qs <- q[format(full,"%Y%m%d%H",tz="UTC")]; qs[is.na(qs)] <- 0
   writeLines(sprintf("SO HOUREMIS %s %s %s %s H25 %.5f %.1f %.2f",L$yy,L$mm,L$dd,L$hh,qs,p$exit_temp_K,p$exit_vel_m_s),file.path(d,"h25_houremis.txt"))
   s0 <- lab(full[1]); s1 <- lab(full[length(full)])
-  inp <- c("CO STARTING",sprintf("CO TITLEONE  Suncor H-25 forward comparison (N6), member %d",m),"CO MODELOPT  CONC FLAT","CO AVERTIME  1",
+  inp <- c("CO STARTING",sprintf("CO TITLEONE  Suncor H-25 forward comparison, member %d",m),"CO MODELOPT  CONC FLAT","CO AVERTIME  1",
     "CO POLLUTID  SO2","CO RUNORNOT  RUN", if(UPOP>0) sprintf("CO URBANOPT  %.0f",UPOP),"CO FINISHED","",
     "SO STARTING",sprintf("SO LOCATION  H25 POINT %.2f %.2f 0.0",S[1],S[2]),
     sprintf("SO SRCPARAM  H25 1.0 %.2f %.1f %.2f %.3f",p$height_m,p$exit_temp_K,p$exit_vel_m_s,p$diameter_m),

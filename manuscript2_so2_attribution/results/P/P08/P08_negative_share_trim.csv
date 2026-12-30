@@ -1,6 +1,0 @@
-case,el,share_negative,sigma_rule,ug_per_ppb
-reference,F1,0,trim,2.286
-reference,GBR,0.855,trim,2.286
-reference,C005,0.01,trim,2.286
-reference,H-25,0.03,trim,2.286
-reference,SRU3,0.03,trim,2.286

@@ -1,0 +1,10 @@
+# Table 3: skill of the six forward models against observed SO2 on the common sample, and which models can be ranked (rules: data/aermod/return/).
+set.seed(505); source("scripts/forward_common.R"); cnt <- merge(base[,.(full=.N),by=set],X[model=="AERMOD",.(common=.N,events=uniqueN(ev)),by=set],by="set"); rho <- \(p,o) suppressWarnings(cor(p,o,method="spearman"))
+S <- X[,.(events=uniqueN(ev),monitor_hours=.N,n_obs_gt2=sum(obs>2),spearman=rho(pred,obs),pearson=suppressWarnings(cor(pred,obs)),obs_when_hit=mean(obs[pred>0.5]),n_hit=sum(pred>0.5),obs_when_zero=mean(obs[pred<0.05])),by=.(set,model)]
+ID <- X[,.(pi=sum(pred),oi=sum(pmax(obs,0))),by=.(set,model,ev,site)][,.(tp=site[which.max(pi)],to=site[which.max(oi)],pz=sum(pi)==0,pi=sum(pi),oi=sum(oi)),by=.(set,model,ev)][,.(correct_top_monitor=sum(tp==to&!pz),correct_top_zero_pred=sum(tp==to&pz),obs_over_pred=sum(oi)/sum(pi)),by=.(set,model)]
+S <- merge(S,ID,by=c("set","model")); mn <- setdiff(unique(X$model),"AERMOD, mean of 11 stack cases"); mn <- c(setdiff(mn,"AERMOD"),"AERMOD")
+rk <- rbindlist(lapply(c("evaluation","held_out","reserved"),\(st){ D <- X[set==st]; evs <- unique(D$ev); Ds <- split(D,by="ev")
+  bs <- replicate(1000,{ Z <- rbindlist(Ds[sample(evs,length(evs),TRUE)]); sapply(mn,\(m) with(Z[model==m],rho(pred,obs))) })
+  rbindlist(combn(mn,2,simplify=FALSE,FUN=\(p){ q <- quantile(bs[p[1],]-bs[p[2],],c(.05,.95),na.rm=TRUE)
+    data.table(set=st,model_x=p[1],model_y=p[2],spearman_diff=S[set==st&model==p[1]]$spearman-S[set==st&model==p[2]]$spearman,lo90=q[1],hi90=q[2],verdict=fifelse(q[1]>0,paste(p[1],"beats",p[2]),fifelse(q[2]<0,paste(p[2],"beats",p[1]),"cannot rank"))) })) }))
+for(z in list(list(cnt,"sample_counts.csv"),list(S,"skill.csv"),list(rk,"ranking.csv"))) fwrite(z[[1]],file.path("results/forward_models",z[[2]])); print(cnt); print(S[order(set,-spearman),.(set,model,monitor_hours,n_obs_gt2,spearman=round(spearman,2),correct_top_monitor,obs_over_pred=round(obs_over_pred,2))]); print(rk[verdict!="cannot rank"])

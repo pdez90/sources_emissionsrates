@@ -1,0 +1,6 @@
+src,lat,lon,utm_e_m,utm_n_m,flare,h,d,Ts,vs,position_source
+F1,39.8044988,-104.9512398,504174,4406060,TRUE,30.48,,,,"2021 modelling report, NAD83 / UTM 13N"
+GBR,39.80459,-104.94848,,,TRUE,76.2,,,,"mapped from imagery, not surveyed"
+C005,39.8010818,-104.9463828,504590,4405681,TRUE,60.35,,,,"2021 modelling report, NAD83 / UTM 13N"
+H-25,39.8043069,-104.9451888,504692,4406039,FALSE,45.72,1.22,850,16.8,"2021 modelling report, NAD83 / UTM 13N"
+SRU3,39.8023334,-104.9446296,504740,4405820,FALSE,45.72,0.8,1000,8,"2021 modelling report, NAD83 / UTM 13N"

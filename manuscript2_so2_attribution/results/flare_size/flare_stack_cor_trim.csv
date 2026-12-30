@@ -1,0 +1,19 @@
+size,plume,variant,cor_flare_stack_err,error_rule
+LOW,sharp,all on,-0.89220539671673,trim
+LOW,sharp,GBR true zero,-0.883345548926046,trim
+LOW,wind-averaged 20,all on,-0.863104724287847,trim
+LOW,wind-averaged 20,GBR true zero,-0.846067423789835,trim
+LOW,speed-dependent,all on,-0.84753313540317,trim
+LOW,speed-dependent,GBR true zero,-0.884519208555883,trim
+INTERMEDIATE,sharp,all on,-0.886888902333175,trim
+INTERMEDIATE,sharp,GBR true zero,-0.874829138179545,trim
+INTERMEDIATE,wind-averaged 20,all on,-0.844970421396998,trim
+INTERMEDIATE,wind-averaged 20,GBR true zero,-0.840856549860378,trim
+INTERMEDIATE,speed-dependent,all on,-0.839047855434512,trim
+INTERMEDIATE,speed-dependent,GBR true zero,-0.862131603527995,trim
+INVENTORY,sharp,all on,-0.872694765049345,trim
+INVENTORY,sharp,GBR true zero,-0.869082926012765,trim
+INVENTORY,wind-averaged 20,all on,-0.822710724547845,trim
+INVENTORY,wind-averaged 20,GBR true zero,-0.841139240343314,trim
+INVENTORY,speed-dependent,all on,-0.842541440115899,trim
+INVENTORY,speed-dependent,GBR true zero,-0.823862751190202,trim

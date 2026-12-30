@@ -1,0 +1,11 @@
+setup,cell,flare_stack_error_cor,share_opposite_signs,share_flares_high_stacks_low
+sharp,main,-0.936209210162274,1,1
+sharp,report truth,-0.924470791404926,1,1
+sharp,report truth and inversion,-0.892322727617333,1,1
+sharp,"report truth, position drawn",-0.922638202892849,1,1
+sharp,"table truth, no draw",-0.929951288542633,1,1
+wind_averaged,main,-0.87188254468363,0.915,0.845
+wind_averaged,report truth,-0.870847121145822,0.86,0.595
+wind_averaged,report truth and inversion,-0.86015215850099,0.93,0.905
+wind_averaged,"report truth, position drawn",-0.8818638798779,0.885,0.555
+wind_averaged,"table truth, no draw",-0.860527855881133,0.94,0.915

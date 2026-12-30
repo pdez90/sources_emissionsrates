@@ -1,0 +1,93 @@
+panel,config,metric,value
+"a,b",Existing network,total_rmse,16.2639187277962
+"a,b",+ Met tower,total_rmse,20.8651841939523
+"a,b",+ Wind at plume height,total_rmse,14.7677148366196
+"a,b",+ 1 SO₂ monitor,total_rmse,28.7579512945626
+"a,b",+ 6 perimeter monitors,total_rmse,15.297682099954
+"a,b",+ Satellite timing,total_rmse,29.5665964907405
+"a,b",+ Met tower + timing,total_rmse,19.7124122397709
+"a,b",+ Met tower + timing + 7 monitors,total_rmse,29.1978164547821
+"a,b",Everything incl. plume-height wind,total_rmse,26.0985048764372
+b,Existing network,Refinery total,0.79
+b,+ Met tower,Refinery total,0.345
+b,+ Wind at plume height,Refinery total,0.6
+b,+ 1 SO₂ monitor,Refinery total,0.565
+b,+ 6 perimeter monitors,Refinery total,0.665
+b,+ Satellite timing,Refinery total,0.325
+b,+ Met tower + timing,Refinery total,0.35
+b,+ Met tower + timing + 7 monitors,Refinery total,0.25
+b,Everything incl. plume-height wind,Refinery total,0.27
+b,Existing network,All five sources jointly,0.145
+b,+ Met tower,All five sources jointly,0.035
+b,+ Wind at plume height,All five sources jointly,0.13
+b,+ 1 SO₂ monitor,All five sources jointly,0.02
+b,+ 6 perimeter monitors,All five sources jointly,0.02
+b,+ Satellite timing,All five sources jointly,0.12
+b,+ Met tower + timing,All five sources jointly,0.03
+b,+ Met tower + timing + 7 monitors,All five sources jointly,0.005
+b,Everything incl. plume-height wind,All five sources jointly,0.01
+c,Existing network,rmse F1,18.8522965269166
+c,Existing network,rmse GBR,37.1868398912255
+c,Existing network,rmse C005,41.0564855529926
+c,Existing network,rmse H-25,16.6482485515787
+c,Existing network,rmse SRU3,50.9203884809658
+c,+ Met tower,rmse F1,5.55325022353347
+c,+ Met tower,rmse GBR,31.5394405751765
+c,+ Met tower,rmse C005,37.58913538714
+c,+ Met tower,rmse H-25,18.0903863489979
+c,+ Met tower,rmse SRU3,32.4489847844426
+c,+ Wind at plume height,rmse F1,8.38858315457287
+c,+ Wind at plume height,rmse GBR,28.200679192688
+c,+ Wind at plume height,rmse C005,33.9207590280471
+c,+ Wind at plume height,rmse H-25,16.4988034977541
+c,+ Wind at plume height,rmse SRU3,29.8622416308041
+c,+ 1 SO₂ monitor,rmse F1,7.29224591552173
+c,+ 1 SO₂ monitor,rmse GBR,41.2533408661532
+c,+ 1 SO₂ monitor,rmse C005,92.5848696357996
+c,+ 1 SO₂ monitor,rmse H-25,21.0431151635393
+c,+ 1 SO₂ monitor,rmse SRU3,74.1573521722498
+c,+ 6 perimeter monitors,rmse F1,16.3356360180962
+c,+ 6 perimeter monitors,rmse GBR,33.04049879462
+c,+ 6 perimeter monitors,rmse C005,39.731684719879
+c,+ 6 perimeter monitors,rmse H-25,16.1053624589611
+c,+ 6 perimeter monitors,rmse SRU3,47.6097262910855
+c,+ Satellite timing,rmse F1,7.51111225036515
+c,+ Satellite timing,rmse GBR,9.52174257731871
+c,+ Satellite timing,rmse C005,7.8300546365826
+c,+ Satellite timing,rmse H-25,17.42587525595
+c,+ Satellite timing,rmse SRU3,41.4844277616937
+c,+ Met tower + timing,rmse F1,4.64060530783382
+c,+ Met tower + timing,rmse GBR,7.0548673505691
+c,+ Met tower + timing,rmse C005,8.16088308551722
+c,+ Met tower + timing,rmse H-25,25.1209600440682
+c,+ Met tower + timing,rmse SRU3,31.6078957977383
+c,+ Met tower + timing + 7 monitors,rmse F1,4.0497312343829
+c,+ Met tower + timing + 7 monitors,rmse GBR,7.35566763144911
+c,+ Met tower + timing + 7 monitors,rmse C005,14.3485973949219
+c,+ Met tower + timing + 7 monitors,rmse H-25,13.7856217838287
+c,+ Met tower + timing + 7 monitors,rmse SRU3,42.0098194210042
+c,Everything incl. plume-height wind,rmse F1,3.89598363437888
+c,Everything incl. plume-height wind,rmse GBR,7.02869420013995
+c,Everything incl. plume-height wind,rmse C005,12.6778597867391
+c,Everything incl. plume-height wind,rmse H-25,16.2041829246744
+c,Everything incl. plume-height wind,rmse SRU3,38.9605684067546
+d,Existing,var F,921.026970936875
+d,Met + timing,var F,86.1882349944436
+d,"Met + timing
++ 7 monitors",var F,272.255737376521
+d,Everything,var F,222.181566063541
+d,Existing,var S,924.618408082991
+d,Met + timing,var S,438.903942460453
+d,"Met + timing
++ 7 monitors",var S,1364.93813068023
+d,Everything,var S,1105.00756266218
+d,Existing,"2 cov(F,S)",-1616.4975087333
+d,Met + timing,"2 cov(F,S)",-142.425742140879
+d,"Met + timing
++ 7 monitors","2 cov(F,S)",-805.878879511733
+d,Everything,"2 cov(F,S)",-653.381446662136
+d,Existing,var total,229.14787028657
+d,Met + timing,var total,382.666435314018
+d,"Met + timing
++ 7 monitors",var total,831.314988545023
+d,Everything,var total,673.807682063586

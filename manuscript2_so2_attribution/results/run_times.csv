@@ -1,0 +1,48 @@
+step,seconds
+prepare/02_ccnd_hourly.R,32
+prepare/03_engine_inputs.R,2
+prepare/05_settings.R,1
+prepare/06_caches.R,39
+unit_tests.R,8
+headline.R trim,183
+headline.R mad,195
+intervals.R nonneg,41
+forward_models.R,5
+score_forward_models.R,7
+groupings.R,200
+event_tests.R,212
+record_checks.R,18
+diagnostics.R real trim,13
+diagnostics.R real mad,13
+real_record.R trim,27
+real_record.R mad,27
+sru3_stack.R,338
+information.R trim,294
+diagnostics.R develop,783
+information.R mad,251
+transport_factors.R trim,415
+investments.R trim,1023
+transport_factors.R mad,290
+intervals.R perfect,104
+plant2_flare_height.R,476
+investments.R mad,737
+diagnostics.R validate,1951
+diagnostics.R eval,53
+intervals.R coverage,637
+weighting_tests.R trim,1267
+weighting_tests.R mad,1283
+wind_error_grid.R trim,238
+timing.R,2977
+wind_error_grid.R mad,204
+structural_ensemble.R,2028
+flare_size.R trim,494
+flare_size.R mad,463
+replicate_counts.R,0
+paper_numbers.R,0
+fig3_wind_error.R,1
+fig4_compensating.R,1
+fig5_timing.R,1
+fig6_diagnostics.R,2
+fig1_map.R,2
+fig7_investments.R,2
+fig2_forward_models.R,18
