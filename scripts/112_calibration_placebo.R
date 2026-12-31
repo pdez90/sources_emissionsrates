@@ -14,7 +14,7 @@
 #     asphalt all off).
 # Outputs: results/calibration/ (grid_rows.csv.gz, grid_summary.csv, placebo_decomposition.csv). Env: CAL_NREP (200), CAL_CORES (8).
 # Every replicate is reproducible on its own (osse_draw() sets the seed from the replicate number), and the step stops if any
-# parallel call fails to deliver its replicate. Summaries are computed from the rows as stored (4 significant digits).
+# parallel call fails to deliver its replicate. Summaries are computed from grid_rows.csv.gz as written (4 significant digits), read back.
 # CAL_RESUME=1: keep the replicates already in grid_rows.csv.gz and compute only the missing ones. First the replicates in
 #   CAL_CHECK_REPS (default 1,100,200) are recomputed and must equal the stored rows exactly; afterwards replicates 1..CAL_NREP
 #   must each be present once with the same number of rows, or the step stops. Can be run with Rscript -e 'source("scripts/112_...R")'.
@@ -88,7 +88,7 @@ if (RESUME) {
   N <- if (length(MISS)) as_stored(run_reps(MISS)) else S0[0]; setcolorder(N, names(S0)); R <- rbind(S0, N)[order(replicate)]
   nr <- R[, .N, by = replicate]; stopifnot(identical(sort(nr$replicate), seq_len(NREP)), uniqueN(nr$N) == 1, !anyDuplicated(R))
 } else { R <- run_reps(seq_len(NREP)); CHK <- integer(0); MISS <- integer(0); same <- NA }
-fwrite(R, GRF)
+fwrite(R, GRF); R <- fread(GRF)   # summaries always from the rows as written to grid_rows.csv.gz, in a full run and a resume alike
 G <- R[part == "grid", .(n = sum(is.finite(Q_est)), est_median = median(Q_est, na.rm = TRUE), est_q25 = quantile(Q_est, .25, na.rm = TRUE, names = FALSE), est_q75 = quantile(Q_est, .75, na.rm = TRUE, names = FALSE),
   ratio_median = if (Q_true[1] > 0) median(Q_est/Q_true[1], na.rm = TRUE) else NA_real_, coverage = if (all(is.na(lo))) NA_real_ else mean(Q_true >= lo & Q_true <= hi, na.rm = TRUE)),
   by = .(estimator, target, true_hite, true_complex, Q_true)]
