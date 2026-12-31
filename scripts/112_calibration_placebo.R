@@ -13,7 +13,13 @@
 #     every transport step), all_hours (stagnant and variable hours included), and all_off (background, noise, floor and
 #     asphalt all off).
 # Outputs: results/calibration/ (grid_rows.csv.gz, grid_summary.csv, placebo_decomposition.csv). Env: CAL_NREP (200), CAL_CORES (8).
-.repo <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "..")); source(file.path(.repo, "R", "config.R")); src_files()
+# Every replicate is reproducible on its own (osse_draw() sets the seed from the replicate number), and the step stops if any
+# parallel call fails to deliver its replicate. Summaries are computed from the rows as stored (4 significant digits).
+# CAL_RESUME=1: keep the replicates already in grid_rows.csv.gz and compute only the missing ones. First the replicates in
+#   CAL_CHECK_REPS (default 1,100,200) are recomputed and must equal the stored rows exactly; afterwards replicates 1..CAL_NREP
+#   must each be present once with the same number of rows, or the step stops. Can be run with Rscript -e 'source("scripts/112_...R")'.
+.f <- grep("--file=", commandArgs(FALSE), value = TRUE)[1]; .f <- if (is.na(.f)) sys.frame(1)$ofile else sub("--file=", "", .f)
+.repo <- normalizePath(file.path(dirname(.f), "..")); source(file.path(.repo, "R", "config.R")); src_files()
 source(file.path(REPO, "R", "osse.R"))
 OUT <- file.path(RESULTS, "calibration"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 NREP <- as.integer(envpath("CAL_NREP", "200")); CORES <- as.integer(envpath("CAL_CORES", "8")); T0 <- Sys.time(); NBOOT <- 200
@@ -65,9 +71,24 @@ run_rep <- function(rep) { rnd <- osse_draw(fr, rep); W <- rotate_wind(A$U, A$V,
             all_off = function() est(enhancement(synth(rnd, FPT, z0, bg = FALSE, noise = FALSE, floor0 = FALSE, asph = 0)), boot = FALSE))
   p <- rbindlist(lapply(names(V), function(v) V[[v]]()[, variant := v]))[, `:=`(part = "placebo", true_hite = 0, true_complex = 0)]
   rbind(g, p, fill = TRUE)[, replicate := rep] }
-R <- rbindlist(parallel::mclapply(seq_len(NREP), run_rep, mc.cores = CORES, mc.preschedule = FALSE))
-R[, Q_true := fifelse(target == "Hite", true_hite, true_complex)][, target := fifelse(target == "Refinery", "Suncor + P66", target)]
-fwrite(R[, lapply(.SD, function(x) if (is.double(x)) signif(x, 4) else x)], file.path(OUT, "grid_rows.csv.gz"))
+run_reps <- function(reps) { L <- parallel::mclapply(reps, run_rep, mc.cores = CORES, mc.preschedule = FALSE)
+  bad <- length(L) != length(reps) | vapply(L, function(x) is.null(x) || inherits(x, "try-error"), TRUE)
+  if (any(bad)) stop(sprintf("replicate(s) %s did not deliver a result", paste(reps[bad], collapse = ", ")))
+  R <- rbindlist(L); R[, Q_true := fifelse(target == "Hite", true_hite, true_complex)][, target := fifelse(target == "Refinery", "Suncor + P66", target)]
+  R[, lapply(.SD, function(x) if (is.double(x)) signif(x, 4) else x)] }
+as_stored <- function(X) { f <- tempfile(fileext = ".csv"); fwrite(X, f); Y <- fread(f); unlink(f); Y }   # the rows as grid_rows.csv.gz holds them
+GRF <- file.path(OUT, "grid_rows.csv.gz"); RESUME <- envpath("CAL_RESUME", "0") == "1"
+if (RESUME) {
+  S0 <- fread(GRF); CHK <- as.integer(strsplit(envpath("CAL_CHECK_REPS", "1,100,200"), ",")[[1]]); stopifnot(all(CHK %in% S0$replicate))
+  C <- as_stored(run_reps(CHK)); setcolorder(C, names(S0))
+  same <- isTRUE(all.equal(C[order(replicate)], S0[replicate %in% CHK][order(replicate)], check.attributes = FALSE, tolerance = 0))
+  cat(sprintf("resume check: replicates %s recomputed, identical to the stored rows: %s\n", paste(CHK, collapse = ", "), same))
+  if (!same) stop("recomputed check replicates differ from the stored rows: resume not used")
+  MISS <- setdiff(seq_len(NREP), S0$replicate); cat(sprintf("resume: %d replicates stored, computing %s\n", uniqueN(S0$replicate), paste(MISS, collapse = ", ")))
+  N <- if (length(MISS)) as_stored(run_reps(MISS)) else S0[0]; setcolorder(N, names(S0)); R <- rbind(S0, N)[order(replicate)]
+  nr <- R[, .N, by = replicate]; stopifnot(identical(sort(nr$replicate), seq_len(NREP)), uniqueN(nr$N) == 1, !anyDuplicated(R))
+} else { R <- run_reps(seq_len(NREP)); CHK <- integer(0); MISS <- integer(0); same <- NA }
+fwrite(R, GRF)
 G <- R[part == "grid", .(n = sum(is.finite(Q_est)), est_median = median(Q_est, na.rm = TRUE), est_q25 = quantile(Q_est, .25, na.rm = TRUE, names = FALSE), est_q75 = quantile(Q_est, .75, na.rm = TRUE, names = FALSE),
   ratio_median = if (Q_true[1] > 0) median(Q_est/Q_true[1], na.rm = TRUE) else NA_real_, coverage = if (all(is.na(lo))) NA_real_ else mean(Q_true >= lo & Q_true <= hi, na.rm = TRUE)),
   by = .(estimator, target, true_hite, true_complex, Q_true)]
@@ -76,5 +97,6 @@ PL <- rbind(R[part == "grid" & true_hite == 0 & true_complex == 0][, variant := 
   est_q25 = quantile(Q_est, .25, na.rm = TRUE, names = FALSE), est_q75 = quantile(Q_est, .75, na.rm = TRUE, names = FALSE)), by = .(variant, estimator, target)]
 fwrite(PL[, lapply(.SD, function(x) if (is.double(x)) signif(x, 3) else x)], file.path(OUT, "placebo_decomposition.csv"))
 options(width = 220); print(dcast(G[estimator == "zeros-retained"], target + true_hite ~ true_complex, value.var = "est_median")); print(PL)
-record("calibration", nrep = NREP, runtime_min = round(as.numeric(Sys.time() - T0, units = "mins"), 1))
+record("calibration", nrep = NREP, runtime_min = round(as.numeric(Sys.time() - T0, units = "mins"), 1), resumed = RESUME,
+  resume_computed_reps = MISS, resume_check_reps = CHK, resume_check_identical = same)
 cat(sprintf("runtime %.1f min\n", as.numeric(Sys.time() - T0, units = "mins")))
