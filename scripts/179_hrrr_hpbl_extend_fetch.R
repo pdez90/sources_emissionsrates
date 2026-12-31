@@ -28,6 +28,8 @@ SH <- as.integer(Sys.getenv("HR_SHARD", "1")); NS <- as.integer(Sys.getenv("HR_N
 PTS <- rbind(data.table(site = names(SITES), lat = sapply(SITES, `[`, 1), lon = sapply(SITES, `[`, 2)), data.table(site = "BIRCH", lat = BIRCH[1], lon = BIRCH[2]),
              data.table(site = c("HITE", "SUNCOR"), lat = c(SOURCES$HiteMain[1], SOURCES$Suncor[1]), lon = c(SOURCES$HiteMain[2], SOURCES$Suncor[2])))
 hrs <- HRS[seq_along(HRS) %% NS == (SH - 1) %% NS]; out <- file.path(DIR, sprintf("hpbl_ext_shard%02d.csv", SH))
+EX <- as.integer(sub("hpbl_ext_shard(\\d+)\\.csv", "\\1", list.files(DIR, "^hpbl_ext_shard\\d+\\.csv$")))
+if (length(EX) && max(EX) > NS) stop(sprintf("%s holds shard files of a %d-shard fetch; run with HR_NSHARD=%d (HR_SHARD=1..%d) so hours already fetched are not fetched again", DIR, max(EX), max(EX), max(EX)))
 done <- if (file.exists(out)) unique(fread(out, colClasses = list(character = "hour_utc"))[is.finite(hpbl_m)]$hour_utc) else character(0)
 if (!file.exists(out)) writeLines("hour_utc,site,hpbl_m,grid_lat,grid_lon", out)
 todo <- hrs[!fmt(hrs) %in% done]; cat(sprintf("shard %d/%d: %d hours, %d to fetch\n", SH, NS, length(hrs), length(todo)))
