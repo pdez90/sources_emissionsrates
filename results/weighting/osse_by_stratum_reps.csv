@@ -22,7 +22,7 @@ season_x_hour,DJF 06-12,19.8432673436658,steady,1
 season_x_hour,MAM 06-12,21.3363007881451,steady,1
 season_x_hour,JJA 06-12,18.3348845568967,steady,1
 season_x_hour,SON 06-12,19.3458465435778,steady,1
-season_x_hour,DJF 12-18,9.38743375896913,steady,1
+season_x_hour,DJF 12-18,9.35390277402156,steady,1
 season_x_hour,MAM 12-18,20.9243383808509,steady,1
 season_x_hour,JJA 12-18,12.6846027492616,steady,1
 season_x_hour,SON 12-18,9.88778571181165,steady,1
@@ -55,7 +55,7 @@ month_x_hour,Oct 06-12,21.1310191700125,steady,1
 month_x_hour,Nov 06-12,21.5163057645815,steady,1
 month_x_hour,Dec 06-12,23.1999937663201,steady,1
 month_x_hour,Jan 12-18,15.9390052800625,steady,1
-month_x_hour,Feb 12-18,21.9578618648261,steady,1
+month_x_hour,Feb 12-18,21.7809503490662,steady,1
 month_x_hour,Mar 12-18,32.6731338536125,steady,1
 month_x_hour,Apr 12-18,28.4619023372149,steady,1
 month_x_hour,May 12-18,11.5722626241851,steady,1
@@ -135,7 +135,7 @@ month_x_hour,Oct 06-12,27.1873658450542,stable_plus50,1
 month_x_hour,Nov 06-12,27.1514499428803,stable_plus50,1
 month_x_hour,Dec 06-12,27.1424524018145,stable_plus50,1
 month_x_hour,Jan 12-18,14.5634021835613,stable_plus50,1
-month_x_hour,Feb 12-18,25.9183302214558,stable_plus50,1
+month_x_hour,Feb 12-18,25.8918441126256,stable_plus50,1
 month_x_hour,Mar 12-18,31.155434236979,stable_plus50,1
 month_x_hour,Apr 12-18,28.4545633227466,stable_plus50,1
 month_x_hour,May 12-18,10.7670382029216,stable_plus50,1
@@ -159,7 +159,7 @@ month_x_hour,Oct 18-24,16.8480837764436,stable_plus50,1
 month_x_hour,Nov 18-24,18.4173623842337,stable_plus50,1
 month_x_hour,Dec 18-24,16.5556858757072,stable_plus50,1
 pooled,transport,19.701577915328,stable_plus50,1
-season,DJF,14.9853497886286,stable_minus50,1
+season,DJF,14.9584159862234,stable_minus50,1
 season,MAM,14.0953138146469,stable_minus50,1
 season,JJA,11.819467154235,stable_minus50,1
 season,SON,10.767512303194,stable_minus50,1
@@ -182,7 +182,7 @@ season_x_hour,DJF 06-12,15.5019063030612,stable_minus50,1
 season_x_hour,MAM 06-12,17.3813710301374,stable_minus50,1
 season_x_hour,JJA 06-12,14.0128305433721,stable_minus50,1
 season_x_hour,SON 06-12,14.7835531357486,stable_minus50,1
-season_x_hour,DJF 12-18,11.0970077238416,stable_minus50,1
+season_x_hour,DJF 12-18,11.0372014229985,stable_minus50,1
 season_x_hour,MAM 12-18,21.4668263035331,stable_minus50,1
 season_x_hour,JJA 12-18,9.59993947054586,stable_minus50,1
 season_x_hour,SON 12-18,11.4158592607705,stable_minus50,1
@@ -215,7 +215,7 @@ month_x_hour,Oct 06-12,13.9067250852279,stable_minus50,1
 month_x_hour,Nov 06-12,16.0804079718023,stable_minus50,1
 month_x_hour,Dec 06-12,19.438733356005,stable_minus50,1
 month_x_hour,Jan 12-18,18.2644219597104,stable_minus50,1
-month_x_hour,Feb 12-18,18.347555032945,stable_minus50,1
+month_x_hour,Feb 12-18,18.0223631369198,stable_minus50,1
 month_x_hour,Mar 12-18,34.5072554870285,stable_minus50,1
 month_x_hour,Apr 12-18,28.5030811322215,stable_minus50,1
 month_x_hour,May 12-18,13.2475334040448,stable_minus50,1
@@ -238,7 +238,7 @@ month_x_hour,Sep 18-24,7.74091025933542,stable_minus50,1
 month_x_hour,Oct 18-24,7.29490124525371,stable_minus50,1
 month_x_hour,Nov 18-24,9.26336546788777,stable_minus50,1
 month_x_hour,Dec 18-24,9.9945865979454,stable_minus50,1
-pooled,transport,12.8983897417355,stable_minus50,1
+pooled,transport,12.8961254211943,stable_minus50,1
 season,DJF,15.6525624455253,warm_plus50,1
 season,MAM,16.6155597492184,warm_plus50,1
 season,JJA,18.3424859858898,warm_plus50,1
@@ -295,7 +295,7 @@ month_x_hour,Oct 06-12,21.569545810506,warm_plus50,1
 month_x_hour,Nov 06-12,19.7000524664147,warm_plus50,1
 month_x_hour,Dec 06-12,20.5153994091161,warm_plus50,1
 month_x_hour,Jan 12-18,13.3695497013974,warm_plus50,1
-month_x_hour,Feb 12-18,20.8721564285353,warm_plus50,1
+month_x_hour,Feb 12-18,20.8318365338526,warm_plus50,1
 month_x_hour,Mar 12-18,32.9765181417735,warm_plus50,1
 month_x_hour,Apr 12-18,29.3947625212328,warm_plus50,1
 month_x_hour,May 12-18,13.7789068331223,warm_plus50,1
@@ -325,7 +325,7 @@ season,JJA,14.3241603177179,windy_plus50,1
 season,SON,13.5772611255524,windy_plus50,1
 hour_block,00-06,14.2506209095643,windy_plus50,1
 hour_block,06-12,21.0982343546215,windy_plus50,1
-hour_block,12-18,11.6636102266291,windy_plus50,1
+hour_block,12-18,11.6594932217614,windy_plus50,1
 hour_block,18-24,12.5014010414905,windy_plus50,1
 wind_class,0.8-1.5,12.6704300045481,windy_plus50,1
 wind_class,1.5-3,15.5083412984118,windy_plus50,1
@@ -342,7 +342,7 @@ season_x_hour,DJF 06-12,19.9787293546198,windy_plus50,1
 season_x_hour,MAM 06-12,21.1652163276558,windy_plus50,1
 season_x_hour,JJA 06-12,16.7423254893959,windy_plus50,1
 season_x_hour,SON 06-12,17.771778727061,windy_plus50,1
-season_x_hour,DJF 12-18,10.0306277269919,windy_plus50,1
+season_x_hour,DJF 12-18,10.0078193635631,windy_plus50,1
 season_x_hour,MAM 12-18,21.5497092495319,windy_plus50,1
 season_x_hour,JJA 12-18,13.1488955229232,windy_plus50,1
 season_x_hour,SON 12-18,10.9186107722781,windy_plus50,1
@@ -375,7 +375,7 @@ month_x_hour,Oct 06-12,18.7807031531749,windy_plus50,1
 month_x_hour,Nov 06-12,19.4614495350391,windy_plus50,1
 month_x_hour,Dec 06-12,24.4866039211735,windy_plus50,1
 month_x_hour,Jan 12-18,17.970992683991,windy_plus50,1
-month_x_hour,Feb 12-18,25.9774288768866,windy_plus50,1
+month_x_hour,Feb 12-18,25.8578330806514,windy_plus50,1
 month_x_hour,Mar 12-18,33.7131207163603,windy_plus50,1
 month_x_hour,Apr 12-18,31.0936175548608,windy_plus50,1
 month_x_hour,May 12-18,13.0177363422255,windy_plus50,1
@@ -398,7 +398,7 @@ month_x_hour,Sep 18-24,11.2660573293547,windy_plus50,1
 month_x_hour,Oct 18-24,11.8561269348956,windy_plus50,1
 month_x_hour,Nov 18-24,14.4570309777271,windy_plus50,1
 month_x_hour,Dec 18-24,13.4296195333532,windy_plus50,1
-pooled,transport,16.1418978097196,windy_plus50,1
+pooled,transport,16.141145729521,windy_plus50,1
 season,DJF,18.7133271565704,calm_plus50,1
 season,MAM,17.5168246432395,calm_plus50,1
 season,JJA,15.9339693508437,calm_plus50,1
@@ -422,7 +422,7 @@ season_x_hour,DJF 06-12,19.9284418461132,calm_plus50,1
 season_x_hour,MAM 06-12,21.5188214213828,calm_plus50,1
 season_x_hour,JJA 06-12,18.8601769630858,calm_plus50,1
 season_x_hour,SON 06-12,20.8490623719992,calm_plus50,1
-season_x_hour,DJF 12-18,9.25168443998275,calm_plus50,1
+season_x_hour,DJF 12-18,9.21806578457408,calm_plus50,1
 season_x_hour,MAM 12-18,20.3909490672637,calm_plus50,1
 season_x_hour,JJA 12-18,11.6814076143054,calm_plus50,1
 season_x_hour,SON 12-18,9.31169300695225,calm_plus50,1
@@ -455,7 +455,7 @@ month_x_hour,Oct 06-12,23.2263978571102,calm_plus50,1
 month_x_hour,Nov 06-12,24.0610020529372,calm_plus50,1
 month_x_hour,Dec 06-12,22.4369584195414,calm_plus50,1
 month_x_hour,Jan 12-18,14.564796301184,calm_plus50,1
-month_x_hour,Feb 12-18,18.6284461866048,calm_plus50,1
+month_x_hour,Feb 12-18,18.4514221622904,calm_plus50,1
 month_x_hour,Mar 12-18,31.7213508888721,calm_plus50,1
 month_x_hour,Apr 12-18,26.3011183000671,calm_plus50,1
 month_x_hour,May 12-18,10.79035287794,calm_plus50,1
@@ -485,10 +485,10 @@ season,JJA,13.227537959707,day_plus50,1
 season,SON,12.797418669725,day_plus50,1
 hour_block,00-06,9.55312957980559,day_plus50,1
 hour_block,06-12,21.0750273408312,day_plus50,1
-hour_block,12-18,16.0618271008832,day_plus50,1
+hour_block,12-18,16.0507819590261,day_plus50,1
 hour_block,18-24,9.51249720195051,day_plus50,1
 wind_class,0.8-1.5,12.0085442772445,day_plus50,1
-wind_class,1.5-3,12.8061888174051,day_plus50,1
+wind_class,1.5-3,12.801586111993,day_plus50,1
 wind_class,>=3,49.2691494949046,day_plus50,1
 stability,A-B,69.8653228228266,day_plus50,1
 stability,C,62.4835727563345,day_plus50,1
@@ -502,7 +502,7 @@ season_x_hour,DJF 06-12,17.8768439440414,day_plus50,1
 season_x_hour,MAM 06-12,19.5788896597656,day_plus50,1
 season_x_hour,JJA 06-12,16.1236635607062,day_plus50,1
 season_x_hour,SON 06-12,21.9925923257621,day_plus50,1
-season_x_hour,DJF 12-18,15.0361940250716,day_plus50,1
+season_x_hour,DJF 12-18,14.9780021524414,day_plus50,1
 season_x_hour,MAM 12-18,22.804305482237,day_plus50,1
 season_x_hour,JJA 12-18,18.7228328776391,day_plus50,1
 season_x_hour,SON 12-18,13.3493999957,day_plus50,1
@@ -535,7 +535,7 @@ month_x_hour,Oct 06-12,18.3407218173035,day_plus50,1
 month_x_hour,Nov 06-12,25.7535983426739,day_plus50,1
 month_x_hour,Dec 06-12,21.7206355892672,day_plus50,1
 month_x_hour,Jan 12-18,20.5018057057305,day_plus50,1
-month_x_hour,Feb 12-18,33.7553559716381,day_plus50,1
+month_x_hour,Feb 12-18,33.4500258305773,day_plus50,1
 month_x_hour,Mar 12-18,35.0317730836282,day_plus50,1
 month_x_hour,Apr 12-18,32.3416397302626,day_plus50,1
 month_x_hour,May 12-18,17.0719445337175,day_plus50,1
@@ -558,7 +558,7 @@ month_x_hour,Sep 18-24,7.72666848107464,day_plus50,1
 month_x_hour,Oct 18-24,7.58647708897266,day_plus50,1
 month_x_hour,Nov 18-24,9.81317342363133,day_plus50,1
 month_x_hour,Dec 18-24,11.2121487037239,day_plus50,1
-pooled,transport,13.9379425958425,day_plus50,1
+pooled,transport,13.9357220014363,day_plus50,1
 season,DJF,19.563607618392,steady,2
 season,MAM,14.7143890851029,steady,2
 season,JJA,11.9867867396404,steady,2
@@ -567,13 +567,13 @@ hour_block,00-06,18.2475790711222,steady,2
 hour_block,06-12,17.8280792429229,steady,2
 hour_block,12-18,11.0969554402115,steady,2
 hour_block,18-24,12.2969137964089,steady,2
-wind_class,0.8-1.5,14.3387746893855,steady,2
+wind_class,0.8-1.5,14.3389255981029,steady,2
 wind_class,1.5-3,15.1583500127909,steady,2
 wind_class,>=3,58.0915172206474,steady,2
 stability,A-B,47.7236871867765,steady,2
 stability,C,24.7154761171317,steady,2
 stability,D,58.9761120133396,steady,2
-stability,E-F,13.5408082815629,steady,2
+stability,E-F,13.5408082595647,steady,2
 season_x_hour,DJF 00-06,22.8574346812333,steady,2
 season_x_hour,MAM 00-06,20.1027806342097,steady,2
 season_x_hour,JJA 00-06,12.1030008014559,steady,2
@@ -615,7 +615,7 @@ month_x_hour,Oct 06-12,17.4194646102439,steady,2
 month_x_hour,Nov 06-12,15.9378373887938,steady,2
 month_x_hour,Dec 06-12,22.9977991384704,steady,2
 month_x_hour,Jan 12-18,22.7090915964532,steady,2
-month_x_hour,Feb 12-18,30.1966173408288,steady,2
+month_x_hour,Feb 12-18,30.07640675915,steady,2
 month_x_hour,Mar 12-18,23.9454879614337,steady,2
 month_x_hour,Apr 12-18,19.2915245619219,steady,2
 month_x_hour,May 12-18,8.97733868641056,steady,2
@@ -638,7 +638,7 @@ month_x_hour,Sep 18-24,8.44349397551008,steady,2
 month_x_hour,Oct 18-24,12.0288537650978,steady,2
 month_x_hour,Nov 18-24,11.4650796149759,steady,2
 month_x_hour,Dec 18-24,15.8598217008101,steady,2
-pooled,transport,15.4632030128506,steady,2
+pooled,transport,15.4624130156209,steady,2
 season,DJF,22.9018440144206,stable_plus50,2
 season,MAM,18.775224596712,stable_plus50,2
 season,JJA,14.9095774606761,stable_plus50,2
@@ -647,7 +647,7 @@ hour_block,00-06,22.4070574239167,stable_plus50,2
 hour_block,06-12,21.6342074716267,stable_plus50,2
 hour_block,12-18,11.1822442348507,stable_plus50,2
 hour_block,18-24,15.9053934847788,stable_plus50,2
-wind_class,0.8-1.5,17.9583130882221,stable_plus50,2
+wind_class,0.8-1.5,17.9591513209929,stable_plus50,2
 wind_class,1.5-3,18.5655392148544,stable_plus50,2
 wind_class,>=3,59.9166204095115,stable_plus50,2
 stability,A-B,45.6115801836384,stable_plus50,2
@@ -695,7 +695,7 @@ month_x_hour,Oct 06-12,21.7967255842274,stable_plus50,2
 month_x_hour,Nov 06-12,19.10489090914,stable_plus50,2
 month_x_hour,Dec 06-12,25.771798141473,stable_plus50,2
 month_x_hour,Jan 12-18,21.9545697811488,stable_plus50,2
-month_x_hour,Feb 12-18,29.6257671577662,stable_plus50,2
+month_x_hour,Feb 12-18,29.6601096346764,stable_plus50,2
 month_x_hour,Mar 12-18,23.0959561620985,stable_plus50,2
 month_x_hour,Apr 12-18,17.6327214147663,stable_plus50,2
 month_x_hour,May 12-18,8.06305466365956,stable_plus50,2
@@ -727,7 +727,7 @@ hour_block,00-06,13.3433428906896,stable_minus50,2
 hour_block,06-12,13.279214641044,stable_minus50,2
 hour_block,12-18,11.4198793397712,stable_minus50,2
 hour_block,18-24,8.35540729919028,stable_minus50,2
-wind_class,0.8-1.5,10.045873183542,stable_minus50,2
+wind_class,0.8-1.5,10.044538169168,stable_minus50,2
 wind_class,1.5-3,10.8823618335037,stable_minus50,2
 wind_class,>=3,56.1275551752768,stable_minus50,2
 stability,A-B,51.842347142224,stable_minus50,2
@@ -742,7 +742,7 @@ season_x_hour,DJF 06-12,17.724121204175,stable_minus50,2
 season_x_hour,MAM 06-12,11.3871789713896,stable_minus50,2
 season_x_hour,JJA 06-12,12.0159147339756,stable_minus50,2
 season_x_hour,SON 06-12,12.8954035172072,stable_minus50,2
-season_x_hour,DJF 12-18,12.1694981253404,stable_minus50,2
+season_x_hour,DJF 12-18,12.0529586961891,stable_minus50,2
 season_x_hour,MAM 12-18,14.8918229818551,stable_minus50,2
 season_x_hour,JJA 12-18,7.71262512920365,stable_minus50,2
 season_x_hour,SON 12-18,15.9376380705406,stable_minus50,2
@@ -775,7 +775,7 @@ month_x_hour,Oct 06-12,12.5047803403493,stable_minus50,2
 month_x_hour,Nov 06-12,12.2126754137975,stable_minus50,2
 month_x_hour,Dec 06-12,19.8260356775365,stable_minus50,2
 month_x_hour,Jan 12-18,24.2797035021709,stable_minus50,2
-month_x_hour,Feb 12-18,31.2694876566109,stable_minus50,2
+month_x_hour,Feb 12-18,30.6451443070063,stable_minus50,2
 month_x_hour,Mar 12-18,26.7741187375846,stable_minus50,2
 month_x_hour,Apr 12-18,21.8197921359351,stable_minus50,2
 month_x_hour,May 12-18,10.3350149490907,stable_minus50,2
@@ -798,7 +798,7 @@ month_x_hour,Sep 18-24,6.34652462479834,stable_minus50,2
 month_x_hour,Oct 18-24,6.80253761052855,stable_minus50,2
 month_x_hour,Nov 18-24,8.18273766232377,stable_minus50,2
 month_x_hour,Dec 18-24,10.8764144884418,stable_minus50,2
-pooled,transport,12.0555031919012,stable_minus50,2
+pooled,transport,12.0511528834663,stable_minus50,2
 season,DJF,16.7337244571769,warm_plus50,2
 season,MAM,14.0694508992951,warm_plus50,2
 season,JJA,15.4566410553125,warm_plus50,2
@@ -808,7 +808,7 @@ hour_block,06-12,18.4804967426076,warm_plus50,2
 hour_block,12-18,11.8572209977902,warm_plus50,2
 hour_block,18-24,11.6253098040384,warm_plus50,2
 wind_class,0.8-1.5,14.093414905258,warm_plus50,2
-wind_class,1.5-3,15.000802476357,warm_plus50,2
+wind_class,1.5-3,15.0008078493261,warm_plus50,2
 wind_class,>=3,56.2786599780875,warm_plus50,2
 stability,A-B,50.3435932412335,warm_plus50,2
 stability,C,26.3044987253531,warm_plus50,2
@@ -855,7 +855,7 @@ month_x_hour,Oct 06-12,17.202325031652,warm_plus50,2
 month_x_hour,Nov 06-12,15.5838126118749,warm_plus50,2
 month_x_hour,Dec 06-12,20.0791667826075,warm_plus50,2
 month_x_hour,Jan 12-18,20.6974913921034,warm_plus50,2
-month_x_hour,Feb 12-18,27.5639479654605,warm_plus50,2
+month_x_hour,Feb 12-18,27.5812596457942,warm_plus50,2
 month_x_hour,Mar 12-18,24.4468310838174,warm_plus50,2
 month_x_hour,Apr 12-18,19.8042249105795,warm_plus50,2
 month_x_hour,May 12-18,10.7289567258486,warm_plus50,2
@@ -885,15 +885,15 @@ season,JJA,11.7871454646575,windy_plus50,2
 season,SON,14.1070151783396,windy_plus50,2
 hour_block,00-06,18.2083543916291,windy_plus50,2
 hour_block,06-12,16.7568026594942,windy_plus50,2
-hour_block,12-18,11.2890681702941,windy_plus50,2
+hour_block,12-18,11.281259842434,windy_plus50,2
 hour_block,18-24,12.7738767312815,windy_plus50,2
-wind_class,0.8-1.5,12.4893461327732,windy_plus50,2
+wind_class,0.8-1.5,12.4893638794799,windy_plus50,2
 wind_class,1.5-3,15.7432924779243,windy_plus50,2
 wind_class,>=3,66.1597891642312,windy_plus50,2
 stability,A-B,46.8554806868327,windy_plus50,2
 stability,C,27.8338218172164,windy_plus50,2
 stability,D,67.3115451196634,windy_plus50,2
-stability,E-F,12.9785499851228,windy_plus50,2
+stability,E-F,12.97854810569,windy_plus50,2
 season_x_hour,DJF 00-06,25.7074351007858,windy_plus50,2
 season_x_hour,MAM 00-06,20.741148877743,windy_plus50,2
 season_x_hour,JJA 00-06,11.4638894109217,windy_plus50,2
@@ -935,7 +935,7 @@ month_x_hour,Oct 06-12,17.0349685073017,windy_plus50,2
 month_x_hour,Nov 06-12,14.7547683878143,windy_plus50,2
 month_x_hour,Dec 06-12,23.5257793187668,windy_plus50,2
 month_x_hour,Jan 12-18,23.8598417597173,windy_plus50,2
-month_x_hour,Feb 12-18,32.1968959407012,windy_plus50,2
+month_x_hour,Feb 12-18,31.9875290173225,windy_plus50,2
 month_x_hour,Mar 12-18,26.0272040441095,windy_plus50,2
 month_x_hour,Apr 12-18,23.1598109622769,windy_plus50,2
 month_x_hour,May 12-18,10.1436429258913,windy_plus50,2
@@ -958,7 +958,7 @@ month_x_hour,Sep 18-24,8.99511504490448,windy_plus50,2
 month_x_hour,Oct 18-24,11.5221770750897,windy_plus50,2
 month_x_hour,Nov 18-24,10.7917739539566,windy_plus50,2
 month_x_hour,Dec 18-24,16.020652262069,windy_plus50,2
-pooled,transport,15.7448068875432,windy_plus50,2
+pooled,transport,15.7433742517375,windy_plus50,2
 season,DJF,19.2186461396832,calm_plus50,2
 season,MAM,15.5704618851304,calm_plus50,2
 season,JJA,12.2695899779388,calm_plus50,2
@@ -967,7 +967,7 @@ hour_block,00-06,18.3226677278939,calm_plus50,2
 hour_block,06-12,18.2948621124012,calm_plus50,2
 hour_block,12-18,10.7955904304626,calm_plus50,2
 hour_block,18-24,12.7455674311739,calm_plus50,2
-wind_class,0.8-1.5,16.0027297527214,calm_plus50,2
+wind_class,0.8-1.5,16.002963545451,calm_plus50,2
 wind_class,1.5-3,14.7209077763862,calm_plus50,2
 wind_class,>=3,51.0947524949706,calm_plus50,2
 stability,A-B,49.1390925643546,calm_plus50,2
@@ -1015,7 +1015,7 @@ month_x_hour,Oct 06-12,17.8158196978075,calm_plus50,2
 month_x_hour,Nov 06-12,16.9710344950661,calm_plus50,2
 month_x_hour,Dec 06-12,22.6743441658866,calm_plus50,2
 month_x_hour,Jan 12-18,21.9559220564257,calm_plus50,2
-month_x_hour,Feb 12-18,28.5466529033315,calm_plus50,2
+month_x_hour,Feb 12-18,28.4632954431635,calm_plus50,2
 month_x_hour,Mar 12-18,23.2948806010421,calm_plus50,2
 month_x_hour,Apr 12-18,16.4328922644163,calm_plus50,2
 month_x_hour,May 12-18,8.12090832504666,calm_plus50,2
@@ -1045,15 +1045,15 @@ season,JJA,9.94409319128359,day_plus50,2
 season,SON,12.6421795830258,day_plus50,2
 hour_block,00-06,12.7249337258868,day_plus50,2
 hour_block,06-12,16.4839493549411,day_plus50,2
-hour_block,12-18,14.7177914478879,day_plus50,2
+hour_block,12-18,14.6961429413881,day_plus50,2
 hour_block,18-24,8.44348340997277,day_plus50,2
-wind_class,0.8-1.5,11.1689157048379,day_plus50,2
+wind_class,0.8-1.5,11.1676891967167,day_plus50,2
 wind_class,1.5-3,12.4945052539386,day_plus50,2
 wind_class,>=3,51.7937355554478,day_plus50,2
 stability,A-B,54.5514657425271,day_plus50,2
 stability,C,32.4278636429563,day_plus50,2
 stability,D,52.141634908072,day_plus50,2
-stability,E-F,10.0997444177216,day_plus50,2
+stability,E-F,10.0997305374849,day_plus50,2
 season_x_hour,DJF 00-06,17.7881421132258,day_plus50,2
 season_x_hour,MAM 00-06,14.8132847470358,day_plus50,2
 season_x_hour,JJA 00-06,7.83156704423131,day_plus50,2
@@ -1095,7 +1095,7 @@ month_x_hour,Oct 06-12,19.6147310041968,day_plus50,2
 month_x_hour,Nov 06-12,15.4139323287563,day_plus50,2
 month_x_hour,Dec 06-12,19.5924986788991,day_plus50,2
 month_x_hour,Jan 12-18,26.3075794917843,day_plus50,2
-month_x_hour,Feb 12-18,36.0373101904497,day_plus50,2
+month_x_hour,Feb 12-18,35.442536569961,day_plus50,2
 month_x_hour,Mar 12-18,27.9012058610659,day_plus50,2
 month_x_hour,Apr 12-18,24.1450021977291,day_plus50,2
 month_x_hour,May 12-18,13.3666800023301,day_plus50,2
@@ -1118,7 +1118,7 @@ month_x_hour,Sep 18-24,6.70772563991175,day_plus50,2
 month_x_hour,Oct 18-24,8.6638923623049,day_plus50,2
 month_x_hour,Nov 18-24,8.4622027796734,day_plus50,2
 month_x_hour,Dec 18-24,13.1952809657644,day_plus50,2
-pooled,transport,13.1124522265166,day_plus50,2
+pooled,transport,13.1081936139086,day_plus50,2
 season,DJF,20.1031716123058,steady,3
 season,MAM,14.1611722751019,steady,3
 season,JJA,15.6172968312244,steady,3
@@ -1127,7 +1127,7 @@ hour_block,00-06,17.3461915484796,steady,3
 hour_block,06-12,21.1855548314196,steady,3
 hour_block,12-18,12.4189568216129,steady,3
 hour_block,18-24,13.6449861124958,steady,3
-wind_class,0.8-1.5,14.2208935437625,steady,3
+wind_class,0.8-1.5,14.2200971051345,steady,3
 wind_class,1.5-3,15.828657446801,steady,3
 wind_class,>=3,48.3615182490226,steady,3
 stability,A-B,41.3239791480955,steady,3
@@ -1142,7 +1142,7 @@ season_x_hour,DJF 06-12,21.74281888453,steady,3
 season_x_hour,MAM 06-12,18.9884681845699,steady,3
 season_x_hour,JJA 06-12,22.232100385216,steady,3
 season_x_hour,SON 06-12,16.6943914355533,steady,3
-season_x_hour,DJF 12-18,12.0196352009105,steady,3
+season_x_hour,DJF 12-18,11.9123144242309,steady,3
 season_x_hour,MAM 12-18,15.2060584425448,steady,3
 season_x_hour,JJA 12-18,9.82890065423821,steady,3
 season_x_hour,SON 12-18,11.0910289230177,steady,3
@@ -1175,7 +1175,7 @@ month_x_hour,Oct 06-12,17.9067557216147,steady,3
 month_x_hour,Nov 06-12,15.2192323116159,steady,3
 month_x_hour,Dec 06-12,22.7091536841776,steady,3
 month_x_hour,Jan 12-18,15.6592424814743,steady,3
-month_x_hour,Feb 12-18,19.835796659353,steady,3
+month_x_hour,Feb 12-18,19.2413910090322,steady,3
 month_x_hour,Mar 12-18,21.882719297467,steady,3
 month_x_hour,Apr 12-18,7.06885666025105,steady,3
 month_x_hour,May 12-18,12.5077787765018,steady,3
@@ -1198,7 +1198,7 @@ month_x_hour,Sep 18-24,11.8190552889394,steady,3
 month_x_hour,Oct 18-24,12.1130164893188,steady,3
 month_x_hour,Nov 18-24,13.2244973189022,steady,3
 month_x_hour,Dec 18-24,19.6039047616358,steady,3
-pooled,transport,16.3480001531619,steady,3
+pooled,transport,16.3440812702471,steady,3
 season,DJF,23.1326626103588,stable_plus50,3
 season,MAM,16.5076121288002,stable_plus50,3
 season,JJA,19.6312185061494,stable_plus50,3
@@ -1207,13 +1207,13 @@ hour_block,00-06,21.5214112346561,stable_plus50,3
 hour_block,06-12,25.9342683377695,stable_plus50,3
 hour_block,12-18,11.9925607868341,stable_plus50,3
 hour_block,18-24,17.3777718859583,stable_plus50,3
-wind_class,0.8-1.5,18.3882400150248,stable_plus50,3
+wind_class,0.8-1.5,18.3889248655021,stable_plus50,3
 wind_class,1.5-3,19.831095938304,stable_plus50,3
 wind_class,>=3,51.3062391237597,stable_plus50,3
 stability,A-B,43.5784199124605,stable_plus50,3
 stability,C,21.5335543849133,stable_plus50,3
 stability,D,52.7311967409847,stable_plus50,3
-stability,E-F,17.6296388662242,stable_plus50,3
+stability,E-F,17.629644712933,stable_plus50,3
 season_x_hour,DJF 00-06,30.1806926985249,stable_plus50,3
 season_x_hour,MAM 00-06,20.4003779333375,stable_plus50,3
 season_x_hour,JJA 00-06,17.149958204432,stable_plus50,3
@@ -1255,7 +1255,7 @@ month_x_hour,Oct 06-12,20.0258267198884,stable_plus50,3
 month_x_hour,Nov 06-12,18.6263140112783,stable_plus50,3
 month_x_hour,Dec 06-12,26.0608854765231,stable_plus50,3
 month_x_hour,Jan 12-18,15.502423373915,stable_plus50,3
-month_x_hour,Feb 12-18,19.8119779544268,stable_plus50,3
+month_x_hour,Feb 12-18,19.7075558650166,stable_plus50,3
 month_x_hour,Mar 12-18,19.0237325508112,stable_plus50,3
 month_x_hour,Apr 12-18,7.58014166663542,stable_plus50,3
 month_x_hour,May 12-18,12.0248576917244,stable_plus50,3
@@ -1287,7 +1287,7 @@ hour_block,00-06,12.6411625263788,stable_minus50,3
 hour_block,06-12,15.7091936331552,stable_minus50,3
 hour_block,12-18,12.3258164545754,stable_minus50,3
 hour_block,18-24,9.73303765680365,stable_minus50,3
-wind_class,0.8-1.5,9.70259962326672,stable_minus50,3
+wind_class,0.8-1.5,9.70002571107453,stable_minus50,3
 wind_class,1.5-3,11.6683112566591,stable_minus50,3
 wind_class,>=3,46.1172630816888,stable_minus50,3
 stability,A-B,39.3309433596086,stable_minus50,3
@@ -1302,7 +1302,7 @@ season_x_hour,DJF 06-12,17.5172412732737,stable_minus50,3
 season_x_hour,MAM 06-12,14.9713901651393,stable_minus50,3
 season_x_hour,JJA 06-12,14.4187176187649,stable_minus50,3
 season_x_hour,SON 06-12,13.0015256256435,stable_minus50,3
-season_x_hour,DJF 12-18,12.8775156221993,stable_minus50,3
+season_x_hour,DJF 12-18,12.680233732052,stable_minus50,3
 season_x_hour,MAM 12-18,18.8986405735905,stable_minus50,3
 season_x_hour,JJA 12-18,9.51532956510798,stable_minus50,3
 season_x_hour,SON 12-18,12.1912910408434,stable_minus50,3
@@ -1335,7 +1335,7 @@ month_x_hour,Oct 06-12,14.685905866523,stable_minus50,3
 month_x_hour,Nov 06-12,11.6700626719535,stable_minus50,3
 month_x_hour,Dec 06-12,17.4303231251771,stable_minus50,3
 month_x_hour,Jan 12-18,16.3173105931077,stable_minus50,3
-month_x_hour,Feb 12-18,20.9279696346718,stable_minus50,3
+month_x_hour,Feb 12-18,19.847832378286,stable_minus50,3
 month_x_hour,Mar 12-18,25.4342266469454,stable_minus50,3
 month_x_hour,Apr 12-18,6.67067845498169,stable_minus50,3
 month_x_hour,May 12-18,13.6594002700723,stable_minus50,3
@@ -1358,7 +1358,7 @@ month_x_hour,Sep 18-24,7.5927978405583,stable_minus50,3
 month_x_hour,Oct 18-24,7.43481944694406,stable_minus50,3
 month_x_hour,Nov 18-24,11.1060146189314,stable_minus50,3
 month_x_hour,Dec 18-24,11.4240523024462,stable_minus50,3
-pooled,transport,12.9249028673487,stable_minus50,3
+pooled,transport,12.917497919964,stable_minus50,3
 season,DJF,15.6419798042142,warm_plus50,3
 season,MAM,13.4826961240667,warm_plus50,3
 season,JJA,20.0150472093888,warm_plus50,3
@@ -1367,7 +1367,7 @@ hour_block,00-06,16.4445155800742,warm_plus50,3
 hour_block,06-12,23.6647606506631,warm_plus50,3
 hour_block,12-18,13.6300884777136,warm_plus50,3
 hour_block,18-24,14.3741794663561,warm_plus50,3
-wind_class,0.8-1.5,15.8311451554928,warm_plus50,3
+wind_class,0.8-1.5,15.831570591878,warm_plus50,3
 wind_class,1.5-3,16.0012130462307,warm_plus50,3
 wind_class,>=3,44.8261428809545,warm_plus50,3
 stability,A-B,51.1746714666726,warm_plus50,3
@@ -1415,7 +1415,7 @@ month_x_hour,Oct 06-12,19.0878224492369,warm_plus50,3
 month_x_hour,Nov 06-12,13.2982965524755,warm_plus50,3
 month_x_hour,Dec 06-12,19.8697697392465,warm_plus50,3
 month_x_hour,Jan 12-18,12.4467075240347,warm_plus50,3
-month_x_hour,Feb 12-18,18.6048717072649,warm_plus50,3
+month_x_hour,Feb 12-18,18.4629950593043,warm_plus50,3
 month_x_hour,Mar 12-18,21.5635961650912,warm_plus50,3
 month_x_hour,Apr 12-18,7.54932450993573,warm_plus50,3
 month_x_hour,May 12-18,14.6907008748372,warm_plus50,3
@@ -1447,13 +1447,13 @@ hour_block,00-06,17.6103965325274,windy_plus50,3
 hour_block,06-12,19.1676947469057,windy_plus50,3
 hour_block,12-18,12.3148451815874,windy_plus50,3
 hour_block,18-24,13.7635941752195,windy_plus50,3
-wind_class,0.8-1.5,12.0605592652133,windy_plus50,3
+wind_class,0.8-1.5,12.0595025120148,windy_plus50,3
 wind_class,1.5-3,16.781577715747,windy_plus50,3
 wind_class,>=3,59.9956785302946,windy_plus50,3
 stability,A-B,36.0066951987581,windy_plus50,3
 stability,C,27.1207306181558,windy_plus50,3
 stability,D,60.8834268763568,windy_plus50,3
-stability,E-F,12.6092351324657,windy_plus50,3
+stability,E-F,12.6092112555928,windy_plus50,3
 season_x_hour,DJF 00-06,24.7157207853777,windy_plus50,3
 season_x_hour,MAM 00-06,17.4210797929517,windy_plus50,3
 season_x_hour,JJA 00-06,12.4409085639827,windy_plus50,3
@@ -1462,7 +1462,7 @@ season_x_hour,DJF 06-12,22.5317445615391,windy_plus50,3
 season_x_hour,MAM 06-12,18.8491802641158,windy_plus50,3
 season_x_hour,JJA 06-12,19.8358996334984,windy_plus50,3
 season_x_hour,SON 06-12,16.2983501458165,windy_plus50,3
-season_x_hour,DJF 12-18,12.6427623083209,windy_plus50,3
+season_x_hour,DJF 12-18,12.5097839258795,windy_plus50,3
 season_x_hour,MAM 12-18,18.9424793170218,windy_plus50,3
 season_x_hour,JJA 12-18,9.58635219996897,windy_plus50,3
 season_x_hour,SON 12-18,11.8727943383919,windy_plus50,3
@@ -1495,7 +1495,7 @@ month_x_hour,Oct 06-12,16.6083287933198,windy_plus50,3
 month_x_hour,Nov 06-12,13.9126703198355,windy_plus50,3
 month_x_hour,Dec 06-12,20.8471834762482,windy_plus50,3
 month_x_hour,Jan 12-18,17.3242992395579,windy_plus50,3
-month_x_hour,Feb 12-18,21.5977218039656,windy_plus50,3
+month_x_hour,Feb 12-18,20.8624671726953,windy_plus50,3
 month_x_hour,Mar 12-18,23.9247118529974,windy_plus50,3
 month_x_hour,Apr 12-18,8.2955549341326,windy_plus50,3
 month_x_hour,May 12-18,14.5271698676788,windy_plus50,3
@@ -1518,7 +1518,7 @@ month_x_hour,Sep 18-24,10.6437614029216,windy_plus50,3
 month_x_hour,Oct 18-24,11.5847044980553,windy_plus50,3
 month_x_hour,Nov 18-24,14.3068048135244,windy_plus50,3
 month_x_hour,Dec 18-24,19.8573038445214,windy_plus50,3
-pooled,transport,16.7295267809053,windy_plus50,3
+pooled,transport,16.7246348379339,windy_plus50,3
 season,DJF,18.8622316162467,calm_plus50,3
 season,MAM,14.1711239284247,calm_plus50,3
 season,JJA,16.5554875040189,calm_plus50,3
@@ -1527,7 +1527,7 @@ hour_block,00-06,17.3297988830366,calm_plus50,3
 hour_block,06-12,23.0288359471461,calm_plus50,3
 hour_block,12-18,12.266015662635,calm_plus50,3
 hour_block,18-24,13.9516447961997,calm_plus50,3
-wind_class,0.8-1.5,16.242017951262,calm_plus50,3
+wind_class,0.8-1.5,16.2413593866719,calm_plus50,3
 wind_class,1.5-3,15.0637396209289,calm_plus50,3
 wind_class,>=3,40.2614663550802,calm_plus50,3
 stability,A-B,46.1319539864376,calm_plus50,3
@@ -1575,7 +1575,7 @@ month_x_hour,Oct 06-12,19.1082171695533,calm_plus50,3
 month_x_hour,Nov 06-12,17.3121482231362,calm_plus50,3
 month_x_hour,Dec 06-12,24.3521264697683,calm_plus50,3
 month_x_hour,Jan 12-18,14.3038102705145,calm_plus50,3
-month_x_hour,Feb 12-18,18.5797268439754,calm_plus50,3
+month_x_hour,Feb 12-18,18.0425963771881,calm_plus50,3
 month_x_hour,Mar 12-18,20.1546256268007,calm_plus50,3
 month_x_hour,Apr 12-18,6.28725284556847,calm_plus50,3
 month_x_hour,May 12-18,10.9659501148267,calm_plus50,3
@@ -1599,7 +1599,7 @@ month_x_hour,Oct 18-24,12.6140607481206,calm_plus50,3
 month_x_hour,Nov 18-24,12.3392140220615,calm_plus50,3
 month_x_hour,Dec 18-24,18.3032330060072,calm_plus50,3
 pooled,transport,16.9450692725987,calm_plus50,3
-season,DJF,17.6221733881758,day_plus50,3
+season,DJF,17.5511555321075,day_plus50,3
 season,MAM,11.7914815050174,day_plus50,3
 season,JJA,13.8223467532455,day_plus50,3
 season,SON,14.7283243867137,day_plus50,3
@@ -1607,8 +1607,8 @@ hour_block,00-06,11.7366719040699,day_plus50,3
 hour_block,06-12,19.7432222472409,day_plus50,3
 hour_block,12-18,15.2082844109758,day_plus50,3
 hour_block,18-24,9.9933621548407,day_plus50,3
-wind_class,0.8-1.5,11.5073160266445,day_plus50,3
-wind_class,1.5-3,13.8807352487977,day_plus50,3
+wind_class,0.8-1.5,11.5054004698255,day_plus50,3
+wind_class,1.5-3,13.8691759048805,day_plus50,3
 wind_class,>=3,39.3456281796086,day_plus50,3
 stability,A-B,59.2569738492703,day_plus50,3
 stability,C,30.2008958598001,day_plus50,3
@@ -1622,7 +1622,7 @@ season_x_hour,DJF 06-12,20.8575014963808,day_plus50,3
 season_x_hour,MAM 06-12,15.778235423682,day_plus50,3
 season_x_hour,JJA 06-12,21.1103360915365,day_plus50,3
 season_x_hour,SON 06-12,12.6365341035455,day_plus50,3
-season_x_hour,DJF 12-18,16.1341026972593,day_plus50,3
+season_x_hour,DJF 12-18,15.9775632423731,day_plus50,3
 season_x_hour,MAM 12-18,19.6958627900316,day_plus50,3
 season_x_hour,JJA 12-18,11.3699282580544,day_plus50,3
 season_x_hour,SON 12-18,15.3876929395357,day_plus50,3
@@ -1655,7 +1655,7 @@ month_x_hour,Oct 06-12,17.8280480795884,day_plus50,3
 month_x_hour,Nov 06-12,16.5676027179915,day_plus50,3
 month_x_hour,Dec 06-12,23.335285327404,day_plus50,3
 month_x_hour,Jan 12-18,20.5942577100542,day_plus50,3
-month_x_hour,Feb 12-18,24.538112124892,day_plus50,3
+month_x_hour,Feb 12-18,23.6714890473136,day_plus50,3
 month_x_hour,Mar 12-18,26.517777457386,day_plus50,3
 month_x_hour,Apr 12-18,9.30011698169735,day_plus50,3
 month_x_hour,May 12-18,18.3001103083227,day_plus50,3
@@ -1678,14 +1678,14 @@ month_x_hour,Sep 18-24,7.41087633005572,day_plus50,3
 month_x_hour,Oct 18-24,7.73079009927178,day_plus50,3
 month_x_hour,Nov 18-24,11.0919808177331,day_plus50,3
 month_x_hour,Dec 18-24,12.9941280271701,day_plus50,3
-pooled,transport,14.488896615958,day_plus50,3
+pooled,transport,14.4829796415813,day_plus50,3
 season,DJF,25.7096130020633,steady,4
 season,MAM,17.9060727958931,steady,4
 season,JJA,14.7615179337617,steady,4
 season,SON,16.7575499827072,steady,4
 hour_block,00-06,17.3240568031592,steady,4
 hour_block,06-12,23.6482752223774,steady,4
-hour_block,12-18,10.8679938594205,steady,4
+hour_block,12-18,10.8374009636793,steady,4
 hour_block,18-24,14.925048426073,steady,4
 wind_class,0.8-1.5,16.7489987222632,steady,4
 wind_class,1.5-3,15.0321390084091,steady,4
@@ -1735,7 +1735,7 @@ month_x_hour,Oct 06-12,18.1382598614131,steady,4
 month_x_hour,Nov 06-12,20.976174441631,steady,4
 month_x_hour,Dec 06-12,34.3113729380966,steady,4
 month_x_hour,Jan 12-18,34.7365294250966,steady,4
-month_x_hour,Feb 12-18,42.7153505304091,steady,4
+month_x_hour,Feb 12-18,41.8448880850003,steady,4
 month_x_hour,Mar 12-18,25.6337372388825,steady,4
 month_x_hour,Apr 12-18,53.2970879686009,steady,4
 month_x_hour,May 12-18,11.4136943355641,steady,4
@@ -1815,7 +1815,7 @@ month_x_hour,Oct 06-12,24.2638759266453,stable_plus50,4
 month_x_hour,Nov 06-12,25.5602675674142,stable_plus50,4
 month_x_hour,Dec 06-12,38.7921535103698,stable_plus50,4
 month_x_hour,Jan 12-18,34.3736676460508,stable_plus50,4
-month_x_hour,Feb 12-18,43.1316234357759,stable_plus50,4
+month_x_hour,Feb 12-18,42.7013721713414,stable_plus50,4
 month_x_hour,Mar 12-18,25.2525680443684,stable_plus50,4
 month_x_hour,Apr 12-18,52.9114360844305,stable_plus50,4
 month_x_hour,May 12-18,10.5433820437463,stable_plus50,4
@@ -1862,7 +1862,7 @@ season_x_hour,DJF 06-12,21.5978982966238,stable_minus50,4
 season_x_hour,MAM 06-12,14.5402038711813,stable_minus50,4
 season_x_hour,JJA 06-12,14.040265291364,stable_minus50,4
 season_x_hour,SON 06-12,14.4987980045831,stable_minus50,4
-season_x_hour,DJF 12-18,11.0441749911173,stable_minus50,4
+season_x_hour,DJF 12-18,10.7985140874413,stable_minus50,4
 season_x_hour,MAM 12-18,15.8109663616161,stable_minus50,4
 season_x_hour,JJA 12-18,10.0540445325562,stable_minus50,4
 season_x_hour,SON 12-18,14.6524990015072,stable_minus50,4
@@ -1895,7 +1895,7 @@ month_x_hour,Oct 06-12,10.8976521392595,stable_minus50,4
 month_x_hour,Nov 06-12,15.5545694089951,stable_minus50,4
 month_x_hour,Dec 06-12,29.0035446277176,stable_minus50,4
 month_x_hour,Jan 12-18,35.8965157728231,stable_minus50,4
-month_x_hour,Feb 12-18,42.7125934340856,stable_minus50,4
+month_x_hour,Feb 12-18,41.3759156396829,stable_minus50,4
 month_x_hour,Mar 12-18,26.291992816977,stable_minus50,4
 month_x_hour,Apr 12-18,53.8045227811421,stable_minus50,4
 month_x_hour,May 12-18,12.8102192504884,stable_minus50,4
@@ -1918,14 +1918,14 @@ month_x_hour,Sep 18-24,7.76371492209069,stable_minus50,4
 month_x_hour,Oct 18-24,3.37729077070063,stable_minus50,4
 month_x_hour,Nov 18-24,9.2946085478879,stable_minus50,4
 month_x_hour,Dec 18-24,14.5845243214316,stable_minus50,4
-pooled,transport,13.7064440022265,stable_minus50,4
+pooled,transport,13.6972594327135,stable_minus50,4
 season,DJF,21.729827315391,warm_plus50,4
 season,MAM,17.2139467957844,warm_plus50,4
 season,JJA,18.1168033296202,warm_plus50,4
 season,SON,17.1665371524678,warm_plus50,4
 hour_block,00-06,16.6116956784915,warm_plus50,4
 hour_block,06-12,26.1902300908885,warm_plus50,4
-hour_block,12-18,13.092202259509,warm_plus50,4
+hour_block,12-18,13.0765429802533,warm_plus50,4
 hour_block,18-24,15.3530299473486,warm_plus50,4
 wind_class,0.8-1.5,17.8404378609471,warm_plus50,4
 wind_class,1.5-3,15.6573445463206,warm_plus50,4
@@ -1975,7 +1975,7 @@ month_x_hour,Oct 06-12,17.8120183642335,warm_plus50,4
 month_x_hour,Nov 06-12,19.6092883236425,warm_plus50,4
 month_x_hour,Dec 06-12,31.0220807343578,warm_plus50,4
 month_x_hour,Jan 12-18,33.8079925259978,warm_plus50,4
-month_x_hour,Feb 12-18,41.0959607848492,warm_plus50,4
+month_x_hour,Feb 12-18,40.6303142474517,warm_plus50,4
 month_x_hour,Mar 12-18,26.1568729523127,warm_plus50,4
 month_x_hour,Apr 12-18,53.5291548590406,warm_plus50,4
 month_x_hour,May 12-18,13.259899176688,warm_plus50,4
@@ -2055,7 +2055,7 @@ month_x_hour,Oct 06-12,15.9852421677041,windy_plus50,4
 month_x_hour,Nov 06-12,20.3003496345455,windy_plus50,4
 month_x_hour,Dec 06-12,33.8827141954847,windy_plus50,4
 month_x_hour,Jan 12-18,35.0728219481405,windy_plus50,4
-month_x_hour,Feb 12-18,44.4245400388212,windy_plus50,4
+month_x_hour,Feb 12-18,43.4983996783671,windy_plus50,4
 month_x_hour,Mar 12-18,26.7891172431226,windy_plus50,4
 month_x_hour,Apr 12-18,54.1641582411795,windy_plus50,4
 month_x_hour,May 12-18,13.0457068819915,windy_plus50,4
@@ -2078,14 +2078,14 @@ month_x_hour,Sep 18-24,10.5266460788862,windy_plus50,4
 month_x_hour,Oct 18-24,4.73369071012478,windy_plus50,4
 month_x_hour,Nov 18-24,11.1683713476782,windy_plus50,4
 month_x_hour,Dec 18-24,20.5736674528711,windy_plus50,4
-pooled,transport,17.0541057416061,windy_plus50,4
+pooled,transport,17.0478246666322,windy_plus50,4
 season,DJF,26.0500394688682,calm_plus50,4
 season,MAM,18.7106247085175,calm_plus50,4
 season,JJA,14.7887944431865,calm_plus50,4
 season,SON,17.1905883615183,calm_plus50,4
 hour_block,00-06,17.4201656867274,calm_plus50,4
 hour_block,06-12,25.9356462367178,calm_plus50,4
-hour_block,12-18,10.581306787864,calm_plus50,4
+hour_block,12-18,10.5528638515138,calm_plus50,4
 hour_block,18-24,15.3324832465635,calm_plus50,4
 wind_class,0.8-1.5,18.8392621022264,calm_plus50,4
 wind_class,1.5-3,14.2421427004869,calm_plus50,4
@@ -2135,7 +2135,7 @@ month_x_hour,Oct 06-12,20.070684718342,calm_plus50,4
 month_x_hour,Nov 06-12,21.62443532663,calm_plus50,4
 month_x_hour,Dec 06-12,34.8409106920352,calm_plus50,4
 month_x_hour,Jan 12-18,34.6084774768054,calm_plus50,4
-month_x_hour,Feb 12-18,41.3897517454695,calm_plus50,4
+month_x_hour,Feb 12-18,40.5806927228501,calm_plus50,4
 month_x_hour,Mar 12-18,25.0351219005422,calm_plus50,4
 month_x_hour,Apr 12-18,52.6601651078444,calm_plus50,4
 month_x_hour,May 12-18,10.3468879517572,calm_plus50,4
@@ -2168,7 +2168,7 @@ hour_block,06-12,20.797532896792,day_plus50,4
 hour_block,12-18,15.8344134010668,day_plus50,4
 hour_block,18-24,11.0468142908523,day_plus50,4
 wind_class,0.8-1.5,13.22848783914,day_plus50,4
-wind_class,1.5-3,11.9784370844423,day_plus50,4
+wind_class,1.5-3,11.9611966345036,day_plus50,4
 wind_class,>=3,41.1893829811502,day_plus50,4
 stability,A-B,61.9244080618163,day_plus50,4
 stability,C,42.5106191519961,day_plus50,4
@@ -2215,7 +2215,7 @@ month_x_hour,Oct 06-12,14.3549689805968,day_plus50,4
 month_x_hour,Nov 06-12,19.9619458755438,day_plus50,4
 month_x_hour,Dec 06-12,30.3984491664076,day_plus50,4
 month_x_hour,Jan 12-18,36.737207916132,day_plus50,4
-month_x_hour,Feb 12-18,47.7912865931021,day_plus50,4
+month_x_hour,Feb 12-18,46.4717470924009,day_plus50,4
 month_x_hour,Mar 12-18,27.3872060917846,day_plus50,4
 month_x_hour,Apr 12-18,54.3879352035909,day_plus50,4
 month_x_hour,May 12-18,16.465372271802,day_plus50,4
@@ -2245,7 +2245,7 @@ season,JJA,16.3297243407921,steady,5
 season,SON,16.3282813578474,steady,5
 hour_block,00-06,16.1513683083759,steady,5
 hour_block,06-12,19.9855505356243,steady,5
-hour_block,12-18,10.3864539114871,steady,5
+hour_block,12-18,10.3322832287172,steady,5
 hour_block,18-24,12.4684967471296,steady,5
 wind_class,0.8-1.5,15.1989377610285,steady,5
 wind_class,1.5-3,14.1971638713137,steady,5
@@ -2262,7 +2262,7 @@ season_x_hour,DJF 06-12,22.7090562594973,steady,5
 season_x_hour,MAM 06-12,17.339026621756,steady,5
 season_x_hour,JJA 06-12,19.7630409406762,steady,5
 season_x_hour,SON 06-12,21.9482691835728,steady,5
-season_x_hour,DJF 12-18,10.3429205278954,steady,5
+season_x_hour,DJF 12-18,10.0600830637071,steady,5
 season_x_hour,MAM 12-18,16.2392511325973,steady,5
 season_x_hour,JJA 12-18,8.04301087241203,steady,5
 season_x_hour,SON 12-18,11.5612671571765,steady,5
@@ -2295,7 +2295,7 @@ month_x_hour,Oct 06-12,21.723041984629,steady,5
 month_x_hour,Nov 06-12,17.4497009248315,steady,5
 month_x_hour,Dec 06-12,20.9550607567895,steady,5
 month_x_hour,Jan 12-18,35.3068340043605,steady,5
-month_x_hour,Feb 12-18,28.105819671252,steady,5
+month_x_hour,Feb 12-18,26.5808595688621,steady,5
 month_x_hour,Mar 12-18,18.9862572366343,steady,5
 month_x_hour,Apr 12-18,12.179244732898,steady,5
 month_x_hour,May 12-18,10.9040963583379,steady,5
@@ -2375,7 +2375,7 @@ month_x_hour,Oct 06-12,25.6628002665552,stable_plus50,5
 month_x_hour,Nov 06-12,20.5814369672299,stable_plus50,5
 month_x_hour,Dec 06-12,22.4533437904087,stable_plus50,5
 month_x_hour,Jan 12-18,33.3506234969769,stable_plus50,5
-month_x_hour,Feb 12-18,26.1793194595398,stable_plus50,5
+month_x_hour,Feb 12-18,25.1405226831032,stable_plus50,5
 month_x_hour,Mar 12-18,17.4408483528343,stable_plus50,5
 month_x_hour,Apr 12-18,9.23180876988163,stable_plus50,5
 month_x_hour,May 12-18,9.56488889347287,stable_plus50,5
@@ -2405,10 +2405,10 @@ season,JJA,11.2572653452513,stable_minus50,5
 season,SON,12.1251252424535,stable_minus50,5
 hour_block,00-06,12.1559479726341,stable_minus50,5
 hour_block,06-12,14.2923453811503,stable_minus50,5
-hour_block,12-18,12.6613385590694,stable_minus50,5
+hour_block,12-18,12.5870966297495,stable_minus50,5
 hour_block,18-24,8.33880183432027,stable_minus50,5
 wind_class,0.8-1.5,10.3700576138671,stable_minus50,5
-wind_class,1.5-3,10.5241304033059,stable_minus50,5
+wind_class,1.5-3,10.4958989071248,stable_minus50,5
 wind_class,>=3,39.9889868834338,stable_minus50,5
 stability,A-B,33.97880146694,stable_minus50,5
 stability,C,26.958968736934,stable_minus50,5
@@ -2422,7 +2422,7 @@ season_x_hour,DJF 06-12,18.753475036195,stable_minus50,5
 season_x_hour,MAM 06-12,12.918798704377,stable_minus50,5
 season_x_hour,JJA 06-12,12.7466057765787,stable_minus50,5
 season_x_hour,SON 06-12,16.9698555476298,stable_minus50,5
-season_x_hour,DJF 12-18,12.1328253777928,stable_minus50,5
+season_x_hour,DJF 12-18,11.745432327911,stable_minus50,5
 season_x_hour,MAM 12-18,17.0440196307003,stable_minus50,5
 season_x_hour,JJA 12-18,8.78736958591576,stable_minus50,5
 season_x_hour,SON 12-18,14.9571708325955,stable_minus50,5
@@ -2455,7 +2455,7 @@ month_x_hour,Oct 06-12,17.0598918850637,stable_minus50,5
 month_x_hour,Nov 06-12,13.8740001364628,stable_minus50,5
 month_x_hour,Dec 06-12,19.3070035449199,stable_minus50,5
 month_x_hour,Jan 12-18,37.8290949253788,stable_minus50,5
-month_x_hour,Feb 12-18,30.5089754991573,stable_minus50,5
+month_x_hour,Feb 12-18,28.4142886251392,stable_minus50,5
 month_x_hour,Mar 12-18,21.1415050209553,stable_minus50,5
 month_x_hour,Apr 12-18,16.2297555532776,stable_minus50,5
 month_x_hour,May 12-18,13.1756986538541,stable_minus50,5
@@ -2478,14 +2478,14 @@ month_x_hour,Sep 18-24,7.08885628105101,stable_minus50,5
 month_x_hour,Oct 18-24,3.31428479814541,stable_minus50,5
 month_x_hour,Nov 18-24,10.9819086034185,stable_minus50,5
 month_x_hour,Dec 18-24,10.144895281393,stable_minus50,5
-pooled,transport,11.3172802555035,stable_minus50,5
+pooled,transport,11.3027747597373,stable_minus50,5
 season,DJF,14.7179030989965,warm_plus50,5
 season,MAM,12.8956728306818,warm_plus50,5
 season,JJA,21.037672103978,warm_plus50,5
 season,SON,16.5847999868311,warm_plus50,5
 hour_block,00-06,16.4638374835291,warm_plus50,5
 hour_block,06-12,22.4121868059241,warm_plus50,5
-hour_block,12-18,12.5727800280585,warm_plus50,5
+hour_block,12-18,12.5351152740393,warm_plus50,5
 hour_block,18-24,14.0875616148891,warm_plus50,5
 wind_class,0.8-1.5,16.9594409630042,warm_plus50,5
 wind_class,1.5-3,15.5172652968999,warm_plus50,5
@@ -2535,7 +2535,7 @@ month_x_hour,Oct 06-12,22.1845525492757,warm_plus50,5
 month_x_hour,Nov 06-12,16.6300508820466,warm_plus50,5
 month_x_hour,Dec 06-12,19.6367789696493,warm_plus50,5
 month_x_hour,Jan 12-18,33.3114200210552,warm_plus50,5
-month_x_hour,Feb 12-18,26.0157893384976,warm_plus50,5
+month_x_hour,Feb 12-18,24.9366926676507,warm_plus50,5
 month_x_hour,Mar 12-18,18.9451467857513,warm_plus50,5
 month_x_hour,Apr 12-18,13.5484565687754,warm_plus50,5
 month_x_hour,May 12-18,12.8108745041882,warm_plus50,5
@@ -2565,7 +2565,7 @@ season,JJA,14.3256569750644,windy_plus50,5
 season,SON,15.09925500147,windy_plus50,5
 hour_block,00-06,15.37176605441,windy_plus50,5
 hour_block,06-12,17.80993601909,windy_plus50,5
-hour_block,12-18,11.3927190788165,windy_plus50,5
+hour_block,12-18,11.3316033469407,windy_plus50,5
 hour_block,18-24,11.8663358429598,windy_plus50,5
 wind_class,0.8-1.5,12.9805284910038,windy_plus50,5
 wind_class,1.5-3,14.9970378494616,windy_plus50,5
@@ -2582,7 +2582,7 @@ season_x_hour,DJF 06-12,21.7711384791969,windy_plus50,5
 season_x_hour,MAM 06-12,16.9764023858688,windy_plus50,5
 season_x_hour,JJA 06-12,16.6367435587456,windy_plus50,5
 season_x_hour,SON 06-12,18.892665050918,windy_plus50,5
-season_x_hour,DJF 12-18,10.7537905398687,windy_plus50,5
+season_x_hour,DJF 12-18,10.4343314004935,windy_plus50,5
 season_x_hour,MAM 12-18,16.438855691817,windy_plus50,5
 season_x_hour,JJA 12-18,8.7162967766613,windy_plus50,5
 season_x_hour,SON 12-18,12.2201855991204,windy_plus50,5
@@ -2615,7 +2615,7 @@ month_x_hour,Oct 06-12,18.2597319805926,windy_plus50,5
 month_x_hour,Nov 06-12,16.5372996197742,windy_plus50,5
 month_x_hour,Dec 06-12,21.1546581995864,windy_plus50,5
 month_x_hour,Jan 12-18,36.8040912616404,windy_plus50,5
-month_x_hour,Feb 12-18,29.451957786682,windy_plus50,5
+month_x_hour,Feb 12-18,27.7281249703106,windy_plus50,5
 month_x_hour,Mar 12-18,20.5203766891976,windy_plus50,5
 month_x_hour,Apr 12-18,15.6216505707236,windy_plus50,5
 month_x_hour,May 12-18,12.9246029605198,windy_plus50,5
@@ -2645,7 +2645,7 @@ season,JJA,18.1889302319794,calm_plus50,5
 season,SON,17.5392928564156,calm_plus50,5
 hour_block,00-06,16.9162206612471,calm_plus50,5
 hour_block,06-12,21.9637600511498,calm_plus50,5
-hour_block,12-18,9.82851890787601,calm_plus50,5
+hour_block,12-18,9.77852533485589,calm_plus50,5
 hour_block,18-24,13.3298569389944,calm_plus50,5
 wind_class,0.8-1.5,17.2148131394675,calm_plus50,5
 wind_class,1.5-3,13.5377994451764,calm_plus50,5
@@ -2695,7 +2695,7 @@ month_x_hour,Oct 06-12,24.5781557531846,calm_plus50,5
 month_x_hour,Nov 06-12,18.3505215046424,calm_plus50,5
 month_x_hour,Dec 06-12,21.1415851817457,calm_plus50,5
 month_x_hour,Jan 12-18,34.0109421786351,calm_plus50,5
-month_x_hour,Feb 12-18,26.9690570907945,calm_plus50,5
+month_x_hour,Feb 12-18,25.5638596436862,calm_plus50,5
 month_x_hour,Mar 12-18,17.7679578270215,calm_plus50,5
 month_x_hour,Apr 12-18,9.44282193055602,calm_plus50,5
 month_x_hour,May 12-18,9.31894639474439,calm_plus50,5
@@ -2725,10 +2725,10 @@ season,JJA,13.3947568428301,day_plus50,5
 season,SON,15.1036029276701,day_plus50,5
 hour_block,00-06,11.8069191234603,day_plus50,5
 hour_block,06-12,19.2078771604978,day_plus50,5
-hour_block,12-18,15.7258212809917,day_plus50,5
+hour_block,12-18,15.6520719867119,day_plus50,5
 hour_block,18-24,8.4341126496985,day_plus50,5
 wind_class,0.8-1.5,12.0438344234708,day_plus50,5
-wind_class,1.5-3,12.616739552635,day_plus50,5
+wind_class,1.5-3,12.5885982385006,day_plus50,5
 wind_class,>=3,36.1636638694124,day_plus50,5
 stability,A-B,44.1561181319033,day_plus50,5
 stability,C,27.4645592096354,day_plus50,5
@@ -2742,7 +2742,7 @@ season_x_hour,DJF 06-12,19.6876759545706,day_plus50,5
 season_x_hour,MAM 06-12,14.4611655299724,day_plus50,5
 season_x_hour,JJA 06-12,20.3469241186286,day_plus50,5
 season_x_hour,SON 06-12,24.3807231347951,day_plus50,5
-season_x_hour,DJF 12-18,15.5138984807757,day_plus50,5
+season_x_hour,DJF 12-18,15.1285996136525,day_plus50,5
 season_x_hour,MAM 12-18,18.7449591069261,day_plus50,5
 season_x_hour,JJA 12-18,12.3301928035083,day_plus50,5
 season_x_hour,SON 12-18,17.7637053161258,day_plus50,5
@@ -2775,7 +2775,7 @@ month_x_hour,Oct 06-12,20.8802836653473,day_plus50,5
 month_x_hour,Nov 06-12,17.0151405468053,day_plus50,5
 month_x_hour,Dec 06-12,19.5835763945727,day_plus50,5
 month_x_hour,Jan 12-18,38.6560679243392,day_plus50,5
-month_x_hour,Feb 12-18,33.0348358612903,day_plus50,5
+month_x_hour,Feb 12-18,30.9608235487942,day_plus50,5
 month_x_hour,Mar 12-18,22.2699959385194,day_plus50,5
 month_x_hour,Apr 12-18,17.8235668134081,day_plus50,5
 month_x_hour,May 12-18,16.2161226188279,day_plus50,5
@@ -2798,14 +2798,14 @@ month_x_hour,Sep 18-24,6.87980341001244,day_plus50,5
 month_x_hour,Oct 18-24,4.37547424506444,day_plus50,5
 month_x_hour,Nov 18-24,10.9468115002636,day_plus50,5
 month_x_hour,Dec 18-24,10.9251947066016,day_plus50,5
-pooled,transport,12.4492982046704,day_plus50,5
+pooled,transport,12.4348768836038,day_plus50,5
 season,DJF,20.3534847816796,steady,6
 season,MAM,17.0153129457163,steady,6
 season,JJA,14.9541416916743,steady,6
 season,SON,15.7904834621539,steady,6
 hour_block,00-06,15.2799213282374,steady,6
 hour_block,06-12,22.4290054286955,steady,6
-hour_block,12-18,13.4887014725385,steady,6
+hour_block,12-18,13.4902167849856,steady,6
 hour_block,18-24,13.1425495705597,steady,6
 wind_class,0.8-1.5,14.365409546081,steady,6
 wind_class,1.5-3,14.5883500466132,steady,6
@@ -2855,7 +2855,7 @@ month_x_hour,Oct 06-12,12.2860665171849,steady,6
 month_x_hour,Nov 06-12,19.211750738009,steady,6
 month_x_hour,Dec 06-12,25.8997298683602,steady,6
 month_x_hour,Jan 12-18,11.9348284406851,steady,6
-month_x_hour,Feb 12-18,38.7337869885545,steady,6
+month_x_hour,Feb 12-18,38.7671606661368,steady,6
 month_x_hour,Mar 12-18,24.5116350574155,steady,6
 month_x_hour,Apr 12-18,25.7258795861662,steady,6
 month_x_hour,May 12-18,14.5247002931332,steady,6
@@ -2935,7 +2935,7 @@ month_x_hour,Oct 06-12,14.6148250977578,stable_plus50,6
 month_x_hour,Nov 06-12,23.220572725938,stable_plus50,6
 month_x_hour,Dec 06-12,28.6406614207438,stable_plus50,6
 month_x_hour,Jan 12-18,11.5177341603339,stable_plus50,6
-month_x_hour,Feb 12-18,38.5533671042794,stable_plus50,6
+month_x_hour,Feb 12-18,38.5799000138648,stable_plus50,6
 month_x_hour,Mar 12-18,24.4741602230761,stable_plus50,6
 month_x_hour,Apr 12-18,25.0234546053747,stable_plus50,6
 month_x_hour,May 12-18,14.6842679945743,stable_plus50,6
@@ -2965,10 +2965,10 @@ season,JJA,11.1616729148529,stable_minus50,6
 season,SON,11.9641079317473,stable_minus50,6
 hour_block,00-06,11.3936682508569,stable_minus50,6
 hour_block,06-12,16.2995295292625,stable_minus50,6
-hour_block,12-18,14.71112513647,stable_minus50,6
+hour_block,12-18,14.712873565782,stable_minus50,6
 hour_block,18-24,9.6688590510427,stable_minus50,6
-wind_class,0.8-1.5,10.2592819586087,stable_minus50,6
-wind_class,1.5-3,11.0236062035951,stable_minus50,6
+wind_class,0.8-1.5,10.2596914217853,stable_minus50,6
+wind_class,1.5-3,11.0236812940906,stable_minus50,6
 wind_class,>=3,50.8641763443902,stable_minus50,6
 stability,A-B,38.8591909805398,stable_minus50,6
 stability,C,47.3023052157513,stable_minus50,6
@@ -2982,7 +2982,7 @@ season_x_hour,DJF 06-12,19.2624091983072,stable_minus50,6
 season_x_hour,MAM 06-12,19.0650563897356,stable_minus50,6
 season_x_hour,JJA 06-12,13.3372264923987,stable_minus50,6
 season_x_hour,SON 06-12,16.6907040618518,stable_minus50,6
-season_x_hour,DJF 12-18,13.8929097427427,stable_minus50,6
+season_x_hour,DJF 12-18,13.8998801259221,stable_minus50,6
 season_x_hour,MAM 12-18,26.9038755924853,stable_minus50,6
 season_x_hour,JJA 12-18,8.90934753303522,stable_minus50,6
 season_x_hour,SON 12-18,14.0540138047917,stable_minus50,6
@@ -3015,7 +3015,7 @@ month_x_hour,Oct 06-12,10.5848596971658,stable_minus50,6
 month_x_hour,Nov 06-12,15.0462772070057,stable_minus50,6
 month_x_hour,Dec 06-12,22.8312704194536,stable_minus50,6
 month_x_hour,Jan 12-18,12.8798424180339,stable_minus50,6
-month_x_hour,Feb 12-18,40.8657837863977,stable_minus50,6
+month_x_hour,Feb 12-18,40.9047262922977,stable_minus50,6
 month_x_hour,Mar 12-18,25.1642026867608,stable_minus50,6
 month_x_hour,Apr 12-18,26.7995564244456,stable_minus50,6
 month_x_hour,May 12-18,15.1249773625537,stable_minus50,6
@@ -3038,7 +3038,7 @@ month_x_hour,Sep 18-24,5.9798244195067,stable_minus50,6
 month_x_hour,Oct 18-24,6.28463729209948,stable_minus50,6
 month_x_hour,Nov 18-24,9.42715789238047,stable_minus50,6
 month_x_hour,Dec 18-24,12.2754280168236,stable_minus50,6
-pooled,transport,12.8825506031794,stable_minus50,6
+pooled,transport,12.8828089184562,stable_minus50,6
 season,DJF,17.6765807668832,warm_plus50,6
 season,MAM,16.948926578505,warm_plus50,6
 season,JJA,18.751841244231,warm_plus50,6
@@ -3048,7 +3048,7 @@ hour_block,06-12,24.6269358022484,warm_plus50,6
 hour_block,12-18,15.0903899633106,warm_plus50,6
 hour_block,18-24,13.7805561213219,warm_plus50,6
 wind_class,0.8-1.5,15.8386451757627,warm_plus50,6
-wind_class,1.5-3,15.5731794122735,warm_plus50,6
+wind_class,1.5-3,15.5733310146212,warm_plus50,6
 wind_class,>=3,50.7373269871927,warm_plus50,6
 stability,A-B,45.984266319133,warm_plus50,6
 stability,C,47.9013585981287,warm_plus50,6
@@ -3095,7 +3095,7 @@ month_x_hour,Oct 06-12,12.1792842498624,warm_plus50,6
 month_x_hour,Nov 06-12,17.7088984109731,warm_plus50,6
 month_x_hour,Dec 06-12,23.7339083772633,warm_plus50,6
 month_x_hour,Jan 12-18,10.0553190013895,warm_plus50,6
-month_x_hour,Feb 12-18,38.2178174683812,warm_plus50,6
+month_x_hour,Feb 12-18,38.2415982145861,warm_plus50,6
 month_x_hour,Mar 12-18,25.1812483287619,warm_plus50,6
 month_x_hour,Apr 12-18,26.7839260273879,warm_plus50,6
 month_x_hour,May 12-18,17.77090379368,warm_plus50,6
@@ -3125,7 +3125,7 @@ season,JJA,14.3642720011944,windy_plus50,6
 season,SON,14.9468380011813,windy_plus50,6
 hour_block,00-06,15.6303977826591,windy_plus50,6
 hour_block,06-12,20.1884780332347,windy_plus50,6
-hour_block,12-18,14.5292070416722,windy_plus50,6
+hour_block,12-18,14.5309911889592,windy_plus50,6
 hour_block,18-24,13.3160829912936,windy_plus50,6
 wind_class,0.8-1.5,12.4079934801253,windy_plus50,6
 wind_class,1.5-3,15.2876297572054,windy_plus50,6
@@ -3133,7 +3133,7 @@ wind_class,>=3,59.1654699321525,windy_plus50,6
 stability,A-B,36.9345187251431,windy_plus50,6
 stability,C,48.7499129302861,windy_plus50,6
 stability,D,56.8842166400667,windy_plus50,6
-stability,E-F,12.6527468460891,windy_plus50,6
+stability,E-F,12.652752270744,windy_plus50,6
 season_x_hour,DJF 00-06,25.3379372037879,windy_plus50,6
 season_x_hour,MAM 00-06,15.0256271862852,windy_plus50,6
 season_x_hour,JJA 00-06,9.31176098948535,windy_plus50,6
@@ -3175,7 +3175,7 @@ month_x_hour,Oct 06-12,12.8257223873696,windy_plus50,6
 month_x_hour,Nov 06-12,16.5597209176289,windy_plus50,6
 month_x_hour,Dec 06-12,25.6782036268115,windy_plus50,6
 month_x_hour,Jan 12-18,12.9551295670351,windy_plus50,6
-month_x_hour,Feb 12-18,41.0593317513642,windy_plus50,6
+month_x_hour,Feb 12-18,41.096008637433,windy_plus50,6
 month_x_hour,Mar 12-18,24.4499752012564,windy_plus50,6
 month_x_hour,Apr 12-18,27.051982337363,windy_plus50,6
 month_x_hour,May 12-18,16.1300669716415,windy_plus50,6
@@ -3198,7 +3198,7 @@ month_x_hour,Sep 18-24,7.76037888067295,windy_plus50,6
 month_x_hour,Oct 18-24,9.74440640234973,windy_plus50,6
 month_x_hour,Nov 18-24,10.6265743175038,windy_plus50,6
 month_x_hour,Dec 18-24,15.726426020246,windy_plus50,6
-pooled,transport,16.0732899947502,windy_plus50,6
+pooled,transport,16.0736666321422,windy_plus50,6
 season,DJF,20.6477604175125,calm_plus50,6
 season,MAM,17.4845014492238,calm_plus50,6
 season,JJA,15.4058149782513,calm_plus50,6
@@ -3255,7 +3255,7 @@ month_x_hour,Oct 06-12,12.5439834697183,calm_plus50,6
 month_x_hour,Nov 06-12,22.172465748596,calm_plus50,6
 month_x_hour,Dec 06-12,26.325197400571,calm_plus50,6
 month_x_hour,Jan 12-18,11.1942685198962,calm_plus50,6
-month_x_hour,Feb 12-18,37.2542727445317,calm_plus50,6
+month_x_hour,Feb 12-18,37.2833540204755,calm_plus50,6
 month_x_hour,Mar 12-18,24.7405387635512,calm_plus50,6
 month_x_hour,Apr 12-18,24.6949322491797,calm_plus50,6
 month_x_hour,May 12-18,13.5558206317054,calm_plus50,6
@@ -3285,10 +3285,10 @@ season,JJA,12.8072463290723,day_plus50,6
 season,SON,14.4616828889989,day_plus50,6
 hour_block,00-06,10.766358719571,day_plus50,6
 hour_block,06-12,19.2071522488014,day_plus50,6
-hour_block,12-18,17.7742312369283,day_plus50,6
+hour_block,12-18,17.7763138365111,day_plus50,6
 hour_block,18-24,9.62600317807156,day_plus50,6
-wind_class,0.8-1.5,11.4333466409598,day_plus50,6
-wind_class,1.5-3,12.5347803547557,day_plus50,6
+wind_class,0.8-1.5,11.4338622071976,day_plus50,6
+wind_class,1.5-3,12.5348572832852,day_plus50,6
 wind_class,>=3,46.6635165092476,day_plus50,6
 stability,A-B,51.5261368023151,day_plus50,6
 stability,C,50.9534385384568,day_plus50,6
@@ -3335,7 +3335,7 @@ month_x_hour,Oct 06-12,14.7052253863496,day_plus50,6
 month_x_hour,Nov 06-12,20.0953889683409,day_plus50,6
 month_x_hour,Dec 06-12,24.1187270614608,day_plus50,6
 month_x_hour,Jan 12-18,14.9244234338315,day_plus50,6
-month_x_hour,Feb 12-18,44.9222521598124,day_plus50,6
+month_x_hour,Feb 12-18,44.9670510704305,day_plus50,6
 month_x_hour,Mar 12-18,25.7613033127122,day_plus50,6
 month_x_hour,Apr 12-18,27.5452334892982,day_plus50,6
 month_x_hour,May 12-18,22.9617240945295,day_plus50,6
@@ -3358,14 +3358,14 @@ month_x_hour,Sep 18-24,5.84614528185017,day_plus50,6
 month_x_hour,Oct 18-24,6.74114726049067,day_plus50,6
 month_x_hour,Nov 18-24,9.41272136418264,day_plus50,6
 month_x_hour,Dec 18-24,12.7523244862988,day_plus50,6
-pooled,transport,13.9106764669808,day_plus50,6
+pooled,transport,13.9109825691848,day_plus50,6
 season,DJF,21.6469428638162,steady,7
 season,MAM,15.9872815396225,steady,7
 season,JJA,16.201022467358,steady,7
 season,SON,17.6514406495657,steady,7
 hour_block,00-06,17.639253929266,steady,7
 hour_block,06-12,22.9989499783785,steady,7
-hour_block,12-18,12.1700800756176,steady,7
+hour_block,12-18,12.1433190852099,steady,7
 hour_block,18-24,12.5355809503141,steady,7
 wind_class,0.8-1.5,16.2797675597482,steady,7
 wind_class,1.5-3,16.3892169741293,steady,7
@@ -3415,7 +3415,7 @@ month_x_hour,Oct 06-12,20.9776458515654,steady,7
 month_x_hour,Nov 06-12,19.4172098968111,steady,7
 month_x_hour,Dec 06-12,26.6491631636312,steady,7
 month_x_hour,Jan 12-18,38.2434184064553,steady,7
-month_x_hour,Feb 12-18,45.3896859975977,steady,7
+month_x_hour,Feb 12-18,44.6323239079452,steady,7
 month_x_hour,Mar 12-18,21.7689168753115,steady,7
 month_x_hour,Apr 12-18,25.980302982275,steady,7
 month_x_hour,May 12-18,11.5543408227403,steady,7
@@ -3495,7 +3495,7 @@ month_x_hour,Oct 06-12,26.8494785518791,stable_plus50,7
 month_x_hour,Nov 06-12,22.0425744326132,stable_plus50,7
 month_x_hour,Dec 06-12,30.7903268510283,stable_plus50,7
 month_x_hour,Jan 12-18,37.1027342032452,stable_plus50,7
-month_x_hour,Feb 12-18,44.7640307938923,stable_plus50,7
+month_x_hour,Feb 12-18,44.5212120156487,stable_plus50,7
 month_x_hour,Mar 12-18,19.2671647874154,stable_plus50,7
 month_x_hour,Apr 12-18,23.9467024294226,stable_plus50,7
 month_x_hour,May 12-18,11.4331691374378,stable_plus50,7
@@ -3525,7 +3525,7 @@ season,JJA,12.2957594303584,stable_minus50,7
 season,SON,13.0557923748218,stable_minus50,7
 hour_block,00-06,13.4463008876719,stable_minus50,7
 hour_block,06-12,16.014744924565,stable_minus50,7
-hour_block,12-18,13.8542270768783,stable_minus50,7
+hour_block,12-18,13.8086917783278,stable_minus50,7
 hour_block,18-24,8.96044038012566,stable_minus50,7
 wind_class,0.8-1.5,11.1894772306794,stable_minus50,7
 wind_class,1.5-3,11.7062384529632,stable_minus50,7
@@ -3542,7 +3542,7 @@ season_x_hour,DJF 06-12,20.8695589707203,stable_minus50,7
 season_x_hour,MAM 06-12,12.1928927512615,stable_minus50,7
 season_x_hour,JJA 06-12,15.2320975254465,stable_minus50,7
 season_x_hour,SON 06-12,15.4241740495782,stable_minus50,7
-season_x_hour,DJF 12-18,12.7179292530672,stable_minus50,7
+season_x_hour,DJF 12-18,12.4796149778486,stable_minus50,7
 season_x_hour,MAM 12-18,20.4253176359174,stable_minus50,7
 season_x_hour,JJA 12-18,11.1476691135393,stable_minus50,7
 season_x_hour,SON 12-18,17.1683251846846,stable_minus50,7
@@ -3575,7 +3575,7 @@ month_x_hour,Oct 06-12,14.4698171561028,stable_minus50,7
 month_x_hour,Nov 06-12,14.0288984835073,stable_minus50,7
 month_x_hour,Dec 06-12,22.8464503175153,stable_minus50,7
 month_x_hour,Jan 12-18,40.612678792502,stable_minus50,7
-month_x_hour,Feb 12-18,47.5166678016421,stable_minus50,7
+month_x_hour,Feb 12-18,46.2202099882431,stable_minus50,7
 month_x_hour,Mar 12-18,25.0718209127038,stable_minus50,7
 month_x_hour,Apr 12-18,28.320035498166,stable_minus50,7
 month_x_hour,May 12-18,12.1802550655431,stable_minus50,7
@@ -3598,14 +3598,14 @@ month_x_hour,Sep 18-24,6.73031235958587,stable_minus50,7
 month_x_hour,Oct 18-24,6.43938057668338,stable_minus50,7
 month_x_hour,Nov 18-24,12.3101955371506,stable_minus50,7
 month_x_hour,Dec 18-24,11.1346137368321,stable_minus50,7
-pooled,transport,12.4877351181609,stable_minus50,7
+pooled,transport,12.4788033430617,stable_minus50,7
 season,DJF,18.0820313693418,warm_plus50,7
 season,MAM,15.0935135805589,warm_plus50,7
 season,JJA,19.7848769092658,warm_plus50,7
 season,SON,17.9312017077448,warm_plus50,7
 hour_block,00-06,17.8578818840037,warm_plus50,7
 hour_block,06-12,25.2160882295131,warm_plus50,7
-hour_block,12-18,14.5602976640783,warm_plus50,7
+hour_block,12-18,14.5507201700432,warm_plus50,7
 hour_block,18-24,12.6878965346957,warm_plus50,7
 wind_class,0.8-1.5,17.8002511359705,warm_plus50,7
 wind_class,1.5-3,17.3687353304766,warm_plus50,7
@@ -3655,7 +3655,7 @@ month_x_hour,Oct 06-12,20.3955131475751,warm_plus50,7
 month_x_hour,Nov 06-12,16.0161016433549,warm_plus50,7
 month_x_hour,Dec 06-12,24.6237088798448,warm_plus50,7
 month_x_hour,Jan 12-18,35.4068077358031,warm_plus50,7
-month_x_hour,Feb 12-18,43.6971871423755,warm_plus50,7
+month_x_hour,Feb 12-18,43.4063120425263,warm_plus50,7
 month_x_hour,Mar 12-18,21.6269196167974,warm_plus50,7
 month_x_hour,Apr 12-18,28.1571071881616,warm_plus50,7
 month_x_hour,May 12-18,13.4162409637997,warm_plus50,7
@@ -3685,7 +3685,7 @@ season,JJA,15.342906053728,windy_plus50,7
 season,SON,17.2937083189954,windy_plus50,7
 hour_block,00-06,18.1507303439572,windy_plus50,7
 hour_block,06-12,20.3553009577793,windy_plus50,7
-hour_block,12-18,13.01096219356,windy_plus50,7
+hour_block,12-18,12.9780788449588,windy_plus50,7
 hour_block,18-24,12.7922678661301,windy_plus50,7
 wind_class,0.8-1.5,13.9019589105144,windy_plus50,7
 wind_class,1.5-3,17.2593533316002,windy_plus50,7
@@ -3702,7 +3702,7 @@ season_x_hour,DJF 06-12,23.4833749807099,windy_plus50,7
 season_x_hour,MAM 06-12,15.3343461286771,windy_plus50,7
 season_x_hour,JJA 06-12,18.8277577645728,windy_plus50,7
 season_x_hour,SON 06-12,20.735656864812,windy_plus50,7
-season_x_hour,DJF 12-18,12.9904723944803,windy_plus50,7
+season_x_hour,DJF 12-18,12.9000383233937,windy_plus50,7
 season_x_hour,MAM 12-18,20.3947534688843,windy_plus50,7
 season_x_hour,JJA 12-18,10.6599136256815,windy_plus50,7
 season_x_hour,SON 12-18,14.6630464587612,windy_plus50,7
@@ -3735,7 +3735,7 @@ month_x_hour,Oct 06-12,21.7690968304521,windy_plus50,7
 month_x_hour,Nov 06-12,16.9850063515192,windy_plus50,7
 month_x_hour,Dec 06-12,25.9760495303323,windy_plus50,7
 month_x_hour,Jan 12-18,39.8595207620462,windy_plus50,7
-month_x_hour,Feb 12-18,47.8840260555717,windy_plus50,7
+month_x_hour,Feb 12-18,46.953434610324,windy_plus50,7
 month_x_hour,Mar 12-18,23.9679521095909,windy_plus50,7
 month_x_hour,Apr 12-18,29.3787354323013,windy_plus50,7
 month_x_hour,May 12-18,11.6770670478442,windy_plus50,7
@@ -3758,14 +3758,14 @@ month_x_hour,Sep 18-24,9.19027427355253,windy_plus50,7
 month_x_hour,Oct 18-24,10.6577497553312,windy_plus50,7
 month_x_hour,Nov 18-24,17.2623684430506,windy_plus50,7
 month_x_hour,Dec 18-24,15.6400346683589,windy_plus50,7
-pooled,transport,15.8670228289116,windy_plus50,7
+pooled,transport,15.8606503465293,windy_plus50,7
 season,DJF,21.862361816689,calm_plus50,7
 season,MAM,16.1589842977631,calm_plus50,7
 season,JJA,17.3310213352294,calm_plus50,7
 season,SON,18.9037043452955,calm_plus50,7
 hour_block,00-06,18.2099617049463,calm_plus50,7
 hour_block,06-12,25.4148025735126,calm_plus50,7
-hour_block,12-18,11.9005948876949,calm_plus50,7
+hour_block,12-18,11.8807712348278,calm_plus50,7
 hour_block,18-24,12.3755704685201,calm_plus50,7
 wind_class,0.8-1.5,18.4241518432107,calm_plus50,7
 wind_class,1.5-3,15.6702341363532,calm_plus50,7
@@ -3815,7 +3815,7 @@ month_x_hour,Oct 06-12,20.4500956961747,calm_plus50,7
 month_x_hour,Nov 06-12,20.6584419869485,calm_plus50,7
 month_x_hour,Dec 06-12,27.4372410677395,calm_plus50,7
 month_x_hour,Jan 12-18,37.1295523040465,calm_plus50,7
-month_x_hour,Feb 12-18,43.5888302855581,calm_plus50,7
+month_x_hour,Feb 12-18,42.9467918162106,calm_plus50,7
 month_x_hour,Mar 12-18,19.9298508843585,calm_plus50,7
 month_x_hour,Apr 12-18,23.0286129839481,calm_plus50,7
 month_x_hour,May 12-18,11.5693275981146,calm_plus50,7
@@ -3845,10 +3845,10 @@ season,JJA,13.6530050206779,day_plus50,7
 season,SON,17.1340694078598,day_plus50,7
 hour_block,00-06,12.6546321511473,day_plus50,7
 hour_block,06-12,19.9822418768681,day_plus50,7
-hour_block,12-18,18.2382958866134,day_plus50,7
+hour_block,12-18,18.1934239306072,day_plus50,7
 hour_block,18-24,9.32225991789189,day_plus50,7
 wind_class,0.8-1.5,12.5084419047753,day_plus50,7
-wind_class,1.5-3,13.7393886528512,day_plus50,7
+wind_class,1.5-3,13.7223319494215,day_plus50,7
 wind_class,>=3,40.1199408031952,day_plus50,7
 stability,A-B,60.8961168684537,day_plus50,7
 stability,C,43.9453100203317,day_plus50,7
@@ -3862,7 +3862,7 @@ season_x_hour,DJF 06-12,22.6189047876659,day_plus50,7
 season_x_hour,MAM 06-12,13.9264900787726,day_plus50,7
 season_x_hour,JJA 06-12,17.5084497866801,day_plus50,7
 season_x_hour,SON 06-12,23.2823919031431,day_plus50,7
-season_x_hour,DJF 12-18,16.464982276382,day_plus50,7
+season_x_hour,DJF 12-18,16.4477256259143,day_plus50,7
 season_x_hour,MAM 12-18,20.4513566775412,day_plus50,7
 season_x_hour,JJA 12-18,15.3257979221802,day_plus50,7
 season_x_hour,SON 12-18,20.038489689004,day_plus50,7
@@ -3895,7 +3895,7 @@ month_x_hour,Oct 06-12,22.8953124044506,day_plus50,7
 month_x_hour,Nov 06-12,20.276564694445,day_plus50,7
 month_x_hour,Dec 06-12,25.1646434131244,day_plus50,7
 month_x_hour,Jan 12-18,43.2176787361878,day_plus50,7
-month_x_hour,Feb 12-18,51.4743858344589,day_plus50,7
+month_x_hour,Feb 12-18,50.2049473954111,day_plus50,7
 month_x_hour,Mar 12-18,26.2330078928376,day_plus50,7
 month_x_hour,Apr 12-18,29.7168699046018,day_plus50,7
 month_x_hour,May 12-18,16.2909624584264,day_plus50,7
@@ -3918,7 +3918,7 @@ month_x_hour,Sep 18-24,6.72032969608476,day_plus50,7
 month_x_hour,Oct 18-24,8.05954187020363,day_plus50,7
 month_x_hour,Nov 18-24,12.646902317043,day_plus50,7
 month_x_hour,Dec 18-24,10.84864924664,day_plus50,7
-pooled,transport,13.7666149846979,day_plus50,7
+pooled,transport,13.7577785223645,day_plus50,7
 season,DJF,19.3639824805776,steady,8
 season,MAM,16.4725619215994,steady,8
 season,JJA,14.4010569211999,steady,8
@@ -3975,7 +3975,7 @@ month_x_hour,Oct 06-12,18.1327352009796,steady,8
 month_x_hour,Nov 06-12,19.785832757621,steady,8
 month_x_hour,Dec 06-12,22.753947237099,steady,8
 month_x_hour,Jan 12-18,34.1051782351206,steady,8
-month_x_hour,Feb 12-18,23.7718362365839,steady,8
+month_x_hour,Feb 12-18,23.533978703864,steady,8
 month_x_hour,Mar 12-18,24.9943051790445,steady,8
 month_x_hour,Apr 12-18,32.4465636128353,steady,8
 month_x_hour,May 12-18,10.6889998484864,steady,8
@@ -4055,7 +4055,7 @@ month_x_hour,Oct 06-12,22.7780198046506,stable_plus50,8
 month_x_hour,Nov 06-12,24.940321883539,stable_plus50,8
 month_x_hour,Dec 06-12,24.7384884854068,stable_plus50,8
 month_x_hour,Jan 12-18,33.1412064547633,stable_plus50,8
-month_x_hour,Feb 12-18,22.0306835446795,stable_plus50,8
+month_x_hour,Feb 12-18,22.1183594342646,stable_plus50,8
 month_x_hour,Mar 12-18,24.3984968373284,stable_plus50,8
 month_x_hour,Apr 12-18,32.0751290015388,stable_plus50,8
 month_x_hour,May 12-18,9.6820969183369,stable_plus50,8
@@ -4085,7 +4085,7 @@ season,JJA,10.0130183566236,stable_minus50,8
 season,SON,12.7807992402133,stable_minus50,8
 hour_block,00-06,12.4716759768675,stable_minus50,8
 hour_block,06-12,16.6537245901292,stable_minus50,8
-hour_block,12-18,12.7336339657528,stable_minus50,8
+hour_block,12-18,12.6977218383948,stable_minus50,8
 hour_block,18-24,9.86620122086122,stable_minus50,8
 wind_class,0.8-1.5,10.5780604366596,stable_minus50,8
 wind_class,1.5-3,11.0917764140013,stable_minus50,8
@@ -4135,7 +4135,7 @@ month_x_hour,Oct 06-12,13.2583301256876,stable_minus50,8
 month_x_hour,Nov 06-12,14.1103950885942,stable_minus50,8
 month_x_hour,Dec 06-12,20.9949847081566,stable_minus50,8
 month_x_hour,Jan 12-18,35.5787771331741,stable_minus50,8
-month_x_hour,Feb 12-18,27.1677297385061,stable_minus50,8
+month_x_hour,Feb 12-18,26.1460046113122,stable_minus50,8
 month_x_hour,Mar 12-18,25.5613122777052,stable_minus50,8
 month_x_hour,Apr 12-18,32.9030278743668,stable_minus50,8
 month_x_hour,May 12-18,12.4009955542466,stable_minus50,8
@@ -4158,7 +4158,7 @@ month_x_hour,Sep 18-24,5.68113430323698,stable_minus50,8
 month_x_hour,Oct 18-24,9.63027869150265,stable_minus50,8
 month_x_hour,Nov 18-24,10.6670435648833,stable_minus50,8
 month_x_hour,Dec 18-24,10.5807466448206,stable_minus50,8
-pooled,transport,12.6293733595956,stable_minus50,8
+pooled,transport,12.6223362976396,stable_minus50,8
 season,DJF,17.627522974378,warm_plus50,8
 season,MAM,15.8879060343074,warm_plus50,8
 season,JJA,19.1496854923606,warm_plus50,8
@@ -4168,7 +4168,7 @@ hour_block,06-12,24.988375216945,warm_plus50,8
 hour_block,12-18,13.483387732232,warm_plus50,8
 hour_block,18-24,14.0107806592132,warm_plus50,8
 wind_class,0.8-1.5,17.0942721347982,warm_plus50,8
-wind_class,1.5-3,14.7604150546664,warm_plus50,8
+wind_class,1.5-3,14.7596767663797,warm_plus50,8
 wind_class,>=3,53.4245825089985,warm_plus50,8
 stability,A-B,65.6508367969607,warm_plus50,8
 stability,C,46.5231564189249,warm_plus50,8
@@ -4215,7 +4215,7 @@ month_x_hour,Oct 06-12,17.9781356754144,warm_plus50,8
 month_x_hour,Nov 06-12,18.8730824139835,warm_plus50,8
 month_x_hour,Dec 06-12,23.0650555588004,warm_plus50,8
 month_x_hour,Jan 12-18,31.9846804067213,warm_plus50,8
-month_x_hour,Feb 12-18,23.2599265403482,warm_plus50,8
+month_x_hour,Feb 12-18,23.2193900147522,warm_plus50,8
 month_x_hour,Mar 12-18,25.6632581359931,warm_plus50,8
 month_x_hour,Apr 12-18,32.9025455167929,warm_plus50,8
 month_x_hour,May 12-18,13.1902078145607,warm_plus50,8
@@ -4245,7 +4245,7 @@ season,JJA,13.7698203675165,windy_plus50,8
 season,SON,17.2575313243369,windy_plus50,8
 hour_block,00-06,16.756542707441,windy_plus50,8
 hour_block,06-12,20.9623168770177,windy_plus50,8
-hour_block,12-18,12.7591641426292,windy_plus50,8
+hour_block,12-18,12.7467381569247,windy_plus50,8
 hour_block,18-24,14.1096910330644,windy_plus50,8
 wind_class,0.8-1.5,13.3179322885196,windy_plus50,8
 wind_class,1.5-3,15.5521427631273,windy_plus50,8
@@ -4295,7 +4295,7 @@ month_x_hour,Oct 06-12,16.7430255131199,windy_plus50,8
 month_x_hour,Nov 06-12,19.4315881225438,windy_plus50,8
 month_x_hour,Dec 06-12,21.5864682303991,windy_plus50,8
 month_x_hour,Jan 12-18,34.9192237597083,windy_plus50,8
-month_x_hour,Feb 12-18,25.6370124146389,windy_plus50,8
+month_x_hour,Feb 12-18,25.2733752067674,windy_plus50,8
 month_x_hour,Mar 12-18,26.3169055847041,windy_plus50,8
 month_x_hour,Apr 12-18,33.4012333910286,windy_plus50,8
 month_x_hour,May 12-18,12.5233283461869,windy_plus50,8
@@ -4318,7 +4318,7 @@ month_x_hour,Sep 18-24,6.83931604911794,windy_plus50,8
 month_x_hour,Oct 18-24,15.4826882738546,windy_plus50,8
 month_x_hour,Nov 18-24,14.102609825001,windy_plus50,8
 month_x_hour,Dec 18-24,14.3400542358826,windy_plus50,8
-pooled,transport,16.4180407718382,windy_plus50,8
+pooled,transport,16.4156792201009,windy_plus50,8
 season,DJF,19.7809389134356,calm_plus50,8
 season,MAM,16.766538120697,calm_plus50,8
 season,JJA,15.1343716941507,calm_plus50,8
@@ -4375,7 +4375,7 @@ month_x_hour,Oct 06-12,19.5700346361726,calm_plus50,8
 month_x_hour,Nov 06-12,20.1064446315041,calm_plus50,8
 month_x_hour,Dec 06-12,23.9130227460205,calm_plus50,8
 month_x_hour,Jan 12-18,33.5058814186566,calm_plus50,8
-month_x_hour,Feb 12-18,22.1857261178314,calm_plus50,8
+month_x_hour,Feb 12-18,22.0988333664636,calm_plus50,8
 month_x_hour,Mar 12-18,24.0343204825538,calm_plus50,8
 month_x_hour,Apr 12-18,31.4303037729344,calm_plus50,8
 month_x_hour,May 12-18,9.44090475370182,calm_plus50,8
@@ -4405,10 +4405,10 @@ season,JJA,12.1615964394431,day_plus50,8
 season,SON,15.5204410716634,day_plus50,8
 hour_block,00-06,12.0761658678711,day_plus50,8
 hour_block,06-12,21.3448912920976,day_plus50,8
-hour_block,12-18,16.2695994836369,day_plus50,8
+hour_block,12-18,16.2372654666157,day_plus50,8
 hour_block,18-24,9.76889238112062,day_plus50,8
 wind_class,0.8-1.5,12.0280793539024,day_plus50,8
-wind_class,1.5-3,12.8464149500705,day_plus50,8
+wind_class,1.5-3,12.8340917911815,day_plus50,8
 wind_class,>=3,51.650571764538,day_plus50,8
 stability,A-B,73.9273870321803,day_plus50,8
 stability,C,50.0994936679266,day_plus50,8
@@ -4455,7 +4455,7 @@ month_x_hour,Oct 06-12,16.5366727737708,day_plus50,8
 month_x_hour,Nov 06-12,19.1632705432427,day_plus50,8
 month_x_hour,Dec 06-12,22.3337914238291,day_plus50,8
 month_x_hour,Jan 12-18,37.7229215540559,day_plus50,8
-month_x_hour,Feb 12-18,28.5836553423883,day_plus50,8
+month_x_hour,Feb 12-18,27.6549180273227,day_plus50,8
 month_x_hour,Mar 12-18,26.5468336311641,day_plus50,8
 month_x_hour,Apr 12-18,33.9777483225771,day_plus50,8
 month_x_hour,May 12-18,16.6732423455634,day_plus50,8
@@ -4478,7 +4478,7 @@ month_x_hour,Sep 18-24,5.70472726280968,day_plus50,8
 month_x_hour,Oct 18-24,8.89735247658276,day_plus50,8
 month_x_hour,Nov 18-24,11.0479541262443,day_plus50,8
 month_x_hour,Dec 18-24,11.5363081137379,day_plus50,8
-pooled,transport,13.8114636499673,day_plus50,8
+pooled,transport,13.8051014909947,day_plus50,8
 season,DJF,22.0912926530209,steady,9
 season,MAM,18.8447063969673,steady,9
 season,JJA,16.5820733456117,steady,9
@@ -4502,7 +4502,7 @@ season_x_hour,DJF 06-12,26.03659441513,steady,9
 season_x_hour,MAM 06-12,24.5074073872775,steady,9
 season_x_hour,JJA 06-12,23.1829396306971,steady,9
 season_x_hour,SON 06-12,20.3307099675104,steady,9
-season_x_hour,DJF 12-18,11.2969000077915,steady,9
+season_x_hour,DJF 12-18,11.1703969447501,steady,9
 season_x_hour,MAM 12-18,20.6196422093791,steady,9
 season_x_hour,JJA 12-18,13.5042935729257,steady,9
 season_x_hour,SON 12-18,11.6270132137223,steady,9
@@ -4535,7 +4535,7 @@ month_x_hour,Oct 06-12,22.1390250883756,steady,9
 month_x_hour,Nov 06-12,19.1817908852746,steady,9
 month_x_hour,Dec 06-12,28.00247168996,steady,9
 month_x_hour,Jan 12-18,22.1989356414695,steady,9
-month_x_hour,Feb 12-18,33.8285508377499,steady,9
+month_x_hour,Feb 12-18,33.1364711011041,steady,9
 month_x_hour,Mar 12-18,20.5961382436351,steady,9
 month_x_hour,Apr 12-18,22.0831365479948,steady,9
 month_x_hour,May 12-18,12.8219693997351,steady,9
@@ -4568,7 +4568,7 @@ hour_block,06-12,29.6791416524063,stable_plus50,9
 hour_block,12-18,13.3318669307339,stable_plus50,9
 hour_block,18-24,15.889815787453,stable_plus50,9
 wind_class,0.8-1.5,20.43543683057,stable_plus50,9
-wind_class,1.5-3,17.5549022244889,stable_plus50,9
+wind_class,1.5-3,17.5508701151321,stable_plus50,9
 wind_class,>=3,59.598238917355,stable_plus50,9
 stability,A-B,47.8832860530849,stable_plus50,9
 stability,C,35.9945018189577,stable_plus50,9
@@ -4615,7 +4615,7 @@ month_x_hour,Oct 06-12,27.9676304364213,stable_plus50,9
 month_x_hour,Nov 06-12,22.6324701940666,stable_plus50,9
 month_x_hour,Dec 06-12,31.1882974562392,stable_plus50,9
 month_x_hour,Jan 12-18,22.515672799437,stable_plus50,9
-month_x_hour,Feb 12-18,33.0758692115664,stable_plus50,9
+month_x_hour,Feb 12-18,32.8061054570319,stable_plus50,9
 month_x_hour,Mar 12-18,19.7155011776989,stable_plus50,9
 month_x_hour,Apr 12-18,20.491187747109,stable_plus50,9
 month_x_hour,May 12-18,12.6398233282059,stable_plus50,9
@@ -4662,7 +4662,7 @@ season_x_hour,DJF 06-12,22.1024216685932,stable_minus50,9
 season_x_hour,MAM 06-12,16.3815677417809,stable_minus50,9
 season_x_hour,JJA 06-12,16.1957681220533,stable_minus50,9
 season_x_hour,SON 06-12,14.901017933173,stable_minus50,9
-season_x_hour,DJF 12-18,12.0850055561302,stable_minus50,9
+season_x_hour,DJF 12-18,11.8886758172617,stable_minus50,9
 season_x_hour,MAM 12-18,21.0052979225978,stable_minus50,9
 season_x_hour,JJA 12-18,14.6561012853008,stable_minus50,9
 season_x_hour,SON 12-18,13.2383028234377,stable_minus50,9
@@ -4695,7 +4695,7 @@ month_x_hour,Oct 06-12,15.1927381960501,stable_minus50,9
 month_x_hour,Nov 06-12,15.0388465590804,stable_minus50,9
 month_x_hour,Dec 06-12,24.2423192976776,stable_minus50,9
 month_x_hour,Jan 12-18,22.6974387307487,stable_minus50,9
-month_x_hour,Feb 12-18,35.5883392282776,stable_minus50,9
+month_x_hour,Feb 12-18,34.5195984596435,stable_minus50,9
 month_x_hour,Mar 12-18,22.1214969491797,stable_minus50,9
 month_x_hour,Apr 12-18,24.2893166748168,stable_minus50,9
 month_x_hour,May 12-18,13.4508515122266,stable_minus50,9
@@ -4718,7 +4718,7 @@ month_x_hour,Sep 18-24,5.673803054603,stable_minus50,9
 month_x_hour,Oct 18-24,11.1089028890546,stable_minus50,9
 month_x_hour,Nov 18-24,10.5185558588443,stable_minus50,9
 month_x_hour,Dec 18-24,12.3214345498724,stable_minus50,9
-pooled,transport,12.9214395759554,stable_minus50,9
+pooled,transport,12.914043314678,stable_minus50,9
 season,DJF,18.7408428355081,warm_plus50,9
 season,MAM,18.6833010227022,warm_plus50,9
 season,JJA,20.3963304888595,warm_plus50,9
@@ -4728,7 +4728,7 @@ hour_block,06-12,27.0386103150022,warm_plus50,9
 hour_block,12-18,13.7363142974619,warm_plus50,9
 hour_block,18-24,12.7957281042661,warm_plus50,9
 wind_class,0.8-1.5,17.9468456350155,warm_plus50,9
-wind_class,1.5-3,15.0617745899468,warm_plus50,9
+wind_class,1.5-3,15.0570564627802,warm_plus50,9
 wind_class,>=3,57.4836862899196,warm_plus50,9
 stability,A-B,55.2494539723269,warm_plus50,9
 stability,C,39.7046635003145,warm_plus50,9
@@ -4775,7 +4775,7 @@ month_x_hour,Oct 06-12,22.7423300718428,warm_plus50,9
 month_x_hour,Nov 06-12,16.99388203883,warm_plus50,9
 month_x_hour,Dec 06-12,25.2981268311327,warm_plus50,9
 month_x_hour,Jan 12-18,19.6170911753973,warm_plus50,9
-month_x_hour,Feb 12-18,32.4808861811938,warm_plus50,9
+month_x_hour,Feb 12-18,32.1448182354185,warm_plus50,9
 month_x_hour,Mar 12-18,21.4939186527967,warm_plus50,9
 month_x_hour,Apr 12-18,23.8257671599679,warm_plus50,9
 month_x_hour,May 12-18,15.5168940899968,warm_plus50,9
@@ -4808,7 +4808,7 @@ hour_block,06-12,22.3768924179822,windy_plus50,9
 hour_block,12-18,13.4878667596959,windy_plus50,9
 hour_block,18-24,13.0778236238876,windy_plus50,9
 wind_class,0.8-1.5,13.8184397595449,windy_plus50,9
-wind_class,1.5-3,15.2740905610186,windy_plus50,9
+wind_class,1.5-3,15.2641546753373,windy_plus50,9
 wind_class,>=3,65.9329689919897,windy_plus50,9
 stability,A-B,43.8499426180183,windy_plus50,9
 stability,C,42.8594073454191,windy_plus50,9
@@ -4822,7 +4822,7 @@ season_x_hour,DJF 06-12,25.8667611883786,windy_plus50,9
 season_x_hour,MAM 06-12,22.9474837986916,windy_plus50,9
 season_x_hour,JJA 06-12,19.5889951548638,windy_plus50,9
 season_x_hour,SON 06-12,17.4944985087088,windy_plus50,9
-season_x_hour,DJF 12-18,11.4530846096564,windy_plus50,9
+season_x_hour,DJF 12-18,11.3253340044535,windy_plus50,9
 season_x_hour,MAM 12-18,22.2945404204664,windy_plus50,9
 season_x_hour,JJA 12-18,13.7696706680208,windy_plus50,9
 season_x_hour,SON 12-18,12.6790292427422,windy_plus50,9
@@ -4855,7 +4855,7 @@ month_x_hour,Oct 06-12,19.9752081459747,windy_plus50,9
 month_x_hour,Nov 06-12,17.326565528219,windy_plus50,9
 month_x_hour,Dec 06-12,27.8619858486141,windy_plus50,9
 month_x_hour,Jan 12-18,23.4991720845042,windy_plus50,9
-month_x_hour,Feb 12-18,36.4656761987519,windy_plus50,9
+month_x_hour,Feb 12-18,35.7680208197278,windy_plus50,9
 month_x_hour,Mar 12-18,21.6719093184724,windy_plus50,9
 month_x_hour,Apr 12-18,28.5138227297036,windy_plus50,9
 month_x_hour,May 12-18,13.9000801278627,windy_plus50,9
@@ -4878,7 +4878,7 @@ month_x_hour,Sep 18-24,6.9538600119788,windy_plus50,9
 month_x_hour,Oct 18-24,18.0547601831661,windy_plus50,9
 month_x_hour,Nov 18-24,11.2517150249959,windy_plus50,9
 month_x_hour,Dec 18-24,15.912652317612,windy_plus50,9
-pooled,transport,16.3222751397195,windy_plus50,9
+pooled,transport,16.3175583549249,windy_plus50,9
 season,DJF,22.3726792941219,calm_plus50,9
 season,MAM,19.4221821618032,calm_plus50,9
 season,JJA,18.2089842010085,calm_plus50,9
@@ -4902,7 +4902,7 @@ season_x_hour,DJF 06-12,26.4200553240833,calm_plus50,9
 season_x_hour,MAM 06-12,24.1668945671431,calm_plus50,9
 season_x_hour,JJA 06-12,26.3907476648139,calm_plus50,9
 season_x_hour,SON 06-12,22.9096416253307,calm_plus50,9
-season_x_hour,DJF 12-18,11.3176406613866,calm_plus50,9
+season_x_hour,DJF 12-18,11.1927364769516,calm_plus50,9
 season_x_hour,MAM 12-18,19.4514941269113,calm_plus50,9
 season_x_hour,JJA 12-18,14.9653395195806,calm_plus50,9
 season_x_hour,SON 12-18,10.9408656831637,calm_plus50,9
@@ -4935,7 +4935,7 @@ month_x_hour,Oct 06-12,24.0688445110238,calm_plus50,9
 month_x_hour,Nov 06-12,20.9187882228435,calm_plus50,9
 month_x_hour,Dec 06-12,28.4217181668471,calm_plus50,9
 month_x_hour,Jan 12-18,21.4517962561337,calm_plus50,9
-month_x_hour,Feb 12-18,31.8834824640206,calm_plus50,9
+month_x_hour,Feb 12-18,31.1984488356927,calm_plus50,9
 month_x_hour,Mar 12-18,19.7775365593136,calm_plus50,9
 month_x_hour,Apr 12-18,16.5895641865054,calm_plus50,9
 month_x_hour,May 12-18,12.206122843644,calm_plus50,9
@@ -4965,10 +4965,10 @@ season,JJA,13.9338023701639,day_plus50,9
 season,SON,13.3047434524226,day_plus50,9
 hour_block,00-06,12.3430795592354,day_plus50,9
 hour_block,06-12,21.548226202035,day_plus50,9
-hour_block,12-18,16.193596507933,day_plus50,9
+hour_block,12-18,16.1581196482014,day_plus50,9
 hour_block,18-24,9.48447450966883,day_plus50,9
 wind_class,0.8-1.5,12.4734999963537,day_plus50,9
-wind_class,1.5-3,12.2850016659209,day_plus50,9
+wind_class,1.5-3,12.2711106459264,day_plus50,9
 wind_class,>=3,54.3335828990569,day_plus50,9
 stability,A-B,62.1183460532327,day_plus50,9
 stability,C,44.4666191053294,day_plus50,9
@@ -5015,7 +5015,7 @@ month_x_hour,Oct 06-12,18.9246794969027,day_plus50,9
 month_x_hour,Nov 06-12,19.190474824392,day_plus50,9
 month_x_hour,Dec 06-12,26.1020181319336,day_plus50,9
 month_x_hour,Jan 12-18,26.587729443879,day_plus50,9
-month_x_hour,Feb 12-18,41.5827818371516,day_plus50,9
+month_x_hour,Feb 12-18,40.580952044777,day_plus50,9
 month_x_hour,Mar 12-18,22.9728468334182,day_plus50,9
 month_x_hour,Apr 12-18,29.0403852166764,day_plus50,9
 month_x_hour,May 12-18,19.9176880205558,day_plus50,9
@@ -5038,7 +5038,7 @@ month_x_hour,Sep 18-24,5.66314237660965,day_plus50,9
 month_x_hour,Oct 18-24,11.3948292092513,day_plus50,9
 month_x_hour,Nov 18-24,10.4992440834786,day_plus50,9
 month_x_hour,Dec 18-24,14.3341488840941,day_plus50,9
-pooled,transport,13.8933343553189,day_plus50,9
+pooled,transport,13.8863416321875,day_plus50,9
 season,DJF,22.5021341781222,steady,10
 season,MAM,15.7231853701266,steady,10
 season,JJA,15.4893140881224,steady,10
@@ -5062,7 +5062,7 @@ season_x_hour,DJF 06-12,26.4016503281021,steady,10
 season_x_hour,MAM 06-12,17.0650853529894,steady,10
 season_x_hour,JJA 06-12,21.4209764243612,steady,10
 season_x_hour,SON 06-12,19.1323619708776,steady,10
-season_x_hour,DJF 12-18,9.44689109098063,steady,10
+season_x_hour,DJF 12-18,9.37954422355568,steady,10
 season_x_hour,MAM 12-18,21.9137461806174,steady,10
 season_x_hour,JJA 12-18,9.07545129856707,steady,10
 season_x_hour,SON 12-18,14.9466427229471,steady,10
@@ -5095,7 +5095,7 @@ month_x_hour,Oct 06-12,16.6392273242059,steady,10
 month_x_hour,Nov 06-12,12.8600399152949,steady,10
 month_x_hour,Dec 06-12,30.8151949562945,steady,10
 month_x_hour,Jan 12-18,37.7184088804698,steady,10
-month_x_hour,Feb 12-18,15.9929322032482,steady,10
+month_x_hour,Feb 12-18,15.6240616122842,steady,10
 month_x_hour,Mar 12-18,25.9866547480975,steady,10
 month_x_hour,Apr 12-18,30.2695969804135,steady,10
 month_x_hour,May 12-18,10.2854281958369,steady,10
@@ -5175,7 +5175,7 @@ month_x_hour,Oct 06-12,20.4467400482701,stable_plus50,10
 month_x_hour,Nov 06-12,14.1109047604702,stable_plus50,10
 month_x_hour,Dec 06-12,35.7750003172006,stable_plus50,10
 month_x_hour,Jan 12-18,36.712898201694,stable_plus50,10
-month_x_hour,Feb 12-18,15.0275626626276,stable_plus50,10
+month_x_hour,Feb 12-18,14.833559176908,stable_plus50,10
 month_x_hour,Mar 12-18,25.387254345017,stable_plus50,10
 month_x_hour,Apr 12-18,27.1155770130999,stable_plus50,10
 month_x_hour,May 12-18,9.3812212517496,stable_plus50,10
@@ -5205,9 +5205,9 @@ season,JJA,12.0958825200724,stable_minus50,10
 season,SON,10.9727295361208,stable_minus50,10
 hour_block,00-06,11.2724348876683,stable_minus50,10
 hour_block,06-12,17.0060813924655,stable_minus50,10
-hour_block,12-18,11.4010560037597,stable_minus50,10
+hour_block,12-18,11.3816283907934,stable_minus50,10
 hour_block,18-24,10.9048134763776,stable_minus50,10
-wind_class,0.8-1.5,10.076464061806,stable_minus50,10
+wind_class,0.8-1.5,10.0746951954924,stable_minus50,10
 wind_class,1.5-3,11.5674992363035,stable_minus50,10
 wind_class,>=3,63.6620078511483,stable_minus50,10
 stability,A-B,37.8837386398332,stable_minus50,10
@@ -5222,7 +5222,7 @@ season_x_hour,DJF 06-12,22.5412311425301,stable_minus50,10
 season_x_hour,MAM 06-12,13.015503378264,stable_minus50,10
 season_x_hour,JJA 06-12,15.6532991699025,stable_minus50,10
 season_x_hour,SON 06-12,14.5958499823991,stable_minus50,10
-season_x_hour,DJF 12-18,11.6317300456472,stable_minus50,10
+season_x_hour,DJF 12-18,11.5303138687585,stable_minus50,10
 season_x_hour,MAM 12-18,24.1358767350212,stable_minus50,10
 season_x_hour,JJA 12-18,7.73252738646217,stable_minus50,10
 season_x_hour,SON 12-18,17.7675124292354,stable_minus50,10
@@ -5255,7 +5255,7 @@ month_x_hour,Oct 06-12,12.5823436026438,stable_minus50,10
 month_x_hour,Nov 06-12,11.5284032461427,stable_minus50,10
 month_x_hour,Dec 06-12,25.1517251921221,stable_minus50,10
 month_x_hour,Jan 12-18,39.5680404241147,stable_minus50,10
-month_x_hour,Feb 12-18,17.9558276714118,stable_minus50,10
+month_x_hour,Feb 12-18,17.3982177431436,stable_minus50,10
 month_x_hour,Mar 12-18,27.2318475954967,stable_minus50,10
 month_x_hour,Apr 12-18,34.4862681494897,stable_minus50,10
 month_x_hour,May 12-18,11.7639561022423,stable_minus50,10
@@ -5278,17 +5278,17 @@ month_x_hour,Sep 18-24,7.92827868984857,stable_minus50,10
 month_x_hour,Oct 18-24,6.95905101604806,stable_minus50,10
 month_x_hour,Nov 18-24,11.4009232824607,stable_minus50,10
 month_x_hour,Dec 18-24,13.9607619004971,stable_minus50,10
-pooled,transport,13.3000575788303,stable_minus50,10
+pooled,transport,13.2962470286177,stable_minus50,10
 season,DJF,18.949330177597,warm_plus50,10
 season,MAM,15.3938121539508,warm_plus50,10
 season,JJA,19.7386128705604,warm_plus50,10
 season,SON,14.9003112013037,warm_plus50,10
 hour_block,00-06,16.9802591795425,warm_plus50,10
 hour_block,06-12,25.3932425756908,warm_plus50,10
-hour_block,12-18,11.0705235827322,warm_plus50,10
+hour_block,12-18,11.0637932315074,warm_plus50,10
 hour_block,18-24,14.8450193288755,warm_plus50,10
 wind_class,0.8-1.5,15.1281531650957,warm_plus50,10
-wind_class,1.5-3,16.2163246778044,warm_plus50,10
+wind_class,1.5-3,16.2138429335595,warm_plus50,10
 wind_class,>=3,62.7050284236481,warm_plus50,10
 stability,A-B,40.0264011521063,warm_plus50,10
 stability,C,62.871526313252,warm_plus50,10
@@ -5335,7 +5335,7 @@ month_x_hour,Oct 06-12,16.4070781352695,warm_plus50,10
 month_x_hour,Nov 06-12,12.3600212164153,warm_plus50,10
 month_x_hour,Dec 06-12,24.4823320033747,warm_plus50,10
 month_x_hour,Jan 12-18,35.8545455165188,warm_plus50,10
-month_x_hour,Feb 12-18,15.179239254016,warm_plus50,10
+month_x_hour,Feb 12-18,14.9706845973874,warm_plus50,10
 month_x_hour,Mar 12-18,25.9339524432697,warm_plus50,10
 month_x_hour,Apr 12-18,32.9481780281101,warm_plus50,10
 month_x_hour,May 12-18,12.3903705853653,warm_plus50,10
@@ -5365,7 +5365,7 @@ season,JJA,15.4084678501587,windy_plus50,10
 season,SON,13.7292016550464,windy_plus50,10
 hour_block,00-06,16.1426086839488,windy_plus50,10
 hour_block,06-12,20.9379407888515,windy_plus50,10
-hour_block,12-18,10.6079901198504,windy_plus50,10
+hour_block,12-18,10.5945840359247,windy_plus50,10
 hour_block,18-24,15.1973142396642,windy_plus50,10
 wind_class,0.8-1.5,12.1830308085842,windy_plus50,10
 wind_class,1.5-3,16.4680933745089,windy_plus50,10
@@ -5373,7 +5373,7 @@ wind_class,>=3,70.6718229347498,windy_plus50,10
 stability,A-B,33.1683282685866,windy_plus50,10
 stability,C,65.0744934982172,windy_plus50,10
 stability,D,68.1247486703925,windy_plus50,10
-stability,E-F,13.3046668961583,windy_plus50,10
+stability,E-F,13.3045511699,windy_plus50,10
 season_x_hour,DJF 00-06,27.2723891329063,windy_plus50,10
 season_x_hour,MAM 00-06,14.9781675932778,windy_plus50,10
 season_x_hour,JJA 00-06,11.0497109493796,windy_plus50,10
@@ -5382,7 +5382,7 @@ season_x_hour,DJF 06-12,27.8206146242707,windy_plus50,10
 season_x_hour,MAM 06-12,16.6539555012971,windy_plus50,10
 season_x_hour,JJA 06-12,18.7920412003284,windy_plus50,10
 season_x_hour,SON 06-12,17.8521650277804,windy_plus50,10
-season_x_hour,DJF 12-18,10.6204916605641,windy_plus50,10
+season_x_hour,DJF 12-18,10.5496280599078,windy_plus50,10
 season_x_hour,MAM 12-18,23.1061440552234,windy_plus50,10
 season_x_hour,JJA 12-18,8.74273346123496,windy_plus50,10
 season_x_hour,SON 12-18,15.7505794120985,windy_plus50,10
@@ -5415,7 +5415,7 @@ month_x_hour,Oct 06-12,17.5385271025844,windy_plus50,10
 month_x_hour,Nov 06-12,12.1559268291335,windy_plus50,10
 month_x_hour,Dec 06-12,32.1831622418582,windy_plus50,10
 month_x_hour,Jan 12-18,38.896347010746,windy_plus50,10
-month_x_hour,Feb 12-18,17.0352086635959,windy_plus50,10
+month_x_hour,Feb 12-18,16.6475769360913,windy_plus50,10
 month_x_hour,Mar 12-18,26.2544666971834,windy_plus50,10
 month_x_hour,Apr 12-18,33.713350113737,windy_plus50,10
 month_x_hour,May 12-18,11.2421732598383,windy_plus50,10
@@ -5438,7 +5438,7 @@ month_x_hour,Sep 18-24,11.054691888753,windy_plus50,10
 month_x_hour,Oct 18-24,11.4315902488521,windy_plus50,10
 month_x_hour,Nov 18-24,16.9015923366043,windy_plus50,10
 month_x_hour,Dec 18-24,19.8018795984923,windy_plus50,10
-pooled,transport,16.8273068850793,windy_plus50,10
+pooled,transport,16.8247922483865,windy_plus50,10
 season,DJF,22.0659625302244,calm_plus50,10
 season,MAM,16.1852365159982,calm_plus50,10
 season,JJA,15.7950310531675,calm_plus50,10
@@ -5495,7 +5495,7 @@ month_x_hour,Oct 06-12,15.994981045269,calm_plus50,10
 month_x_hour,Nov 06-12,12.6885552838619,calm_plus50,10
 month_x_hour,Dec 06-12,29.7944587149243,calm_plus50,10
 month_x_hour,Jan 12-18,36.946250528011,calm_plus50,10
-month_x_hour,Feb 12-18,15.262503848018,calm_plus50,10
+month_x_hour,Feb 12-18,14.9104244152435,calm_plus50,10
 month_x_hour,Mar 12-18,25.8152523588187,calm_plus50,10
 month_x_hour,Apr 12-18,29.4172080136006,calm_plus50,10
 month_x_hour,May 12-18,9.72764333066517,calm_plus50,10
@@ -5525,15 +5525,15 @@ season,JJA,13.736595459534,day_plus50,10
 season,SON,13.386094326736,day_plus50,10
 hour_block,00-06,10.8733521660681,day_plus50,10
 hour_block,06-12,19.7257330622374,day_plus50,10
-hour_block,12-18,13.8707006070108,day_plus50,10
+hour_block,12-18,13.8516120247674,day_plus50,10
 hour_block,18-24,11.3137648760523,day_plus50,10
-wind_class,0.8-1.5,11.7350952490776,day_plus50,10
-wind_class,1.5-3,12.8780263609986,day_plus50,10
+wind_class,0.8-1.5,11.7334423536121,day_plus50,10
+wind_class,1.5-3,12.8710800178591,day_plus50,10
 wind_class,>=3,60.8835528619248,day_plus50,10
 stability,A-B,47.7079116024068,day_plus50,10
 stability,C,68.3329958401478,day_plus50,10
 stability,D,55.748619531496,day_plus50,10
-stability,E-F,10.6270800586686,day_plus50,10
+stability,E-F,10.6269184250493,day_plus50,10
 season_x_hour,DJF 00-06,21.5190393347352,day_plus50,10
 season_x_hour,MAM 00-06,10.7238152460599,day_plus50,10
 season_x_hour,JJA 00-06,8.3091158179738,day_plus50,10
@@ -5542,7 +5542,7 @@ season_x_hour,DJF 06-12,23.1404391369294,day_plus50,10
 season_x_hour,MAM 06-12,13.6181238021104,day_plus50,10
 season_x_hour,JJA 06-12,19.4596184882321,day_plus50,10
 season_x_hour,SON 06-12,17.4278308343972,day_plus50,10
-season_x_hour,DJF 12-18,12.9441269334637,day_plus50,10
+season_x_hour,DJF 12-18,12.8436414062578,day_plus50,10
 season_x_hour,MAM 12-18,25.6658105048116,day_plus50,10
 season_x_hour,JJA 12-18,12.5557939301493,day_plus50,10
 season_x_hour,SON 12-18,18.8307250350769,day_plus50,10
@@ -5575,7 +5575,7 @@ month_x_hour,Oct 06-12,21.0613720732291,day_plus50,10
 month_x_hour,Nov 06-12,11.2974976378917,day_plus50,10
 month_x_hour,Dec 06-12,26.2251912306061,day_plus50,10
 month_x_hour,Jan 12-18,40.9013400989516,day_plus50,10
-month_x_hour,Feb 12-18,18.8951449420212,day_plus50,10
+month_x_hour,Feb 12-18,18.3415826282439,day_plus50,10
 month_x_hour,Mar 12-18,27.4080882682221,day_plus50,10
 month_x_hour,Apr 12-18,38.8259278897416,day_plus50,10
 month_x_hour,May 12-18,15.8816099719983,day_plus50,10
@@ -5598,4 +5598,4 @@ month_x_hour,Sep 18-24,7.92081580394824,day_plus50,10
 month_x_hour,Oct 18-24,8.85224463088778,day_plus50,10
 month_x_hour,Nov 18-24,12.3822539552334,day_plus50,10
 month_x_hour,Dec 18-24,16.5466433002278,day_plus50,10
-pooled,transport,14.3902947244224,day_plus50,10
+pooled,transport,14.3865421341459,day_plus50,10

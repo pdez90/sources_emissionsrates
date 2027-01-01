@@ -1,10 +1,11 @@
 {
   "satellite_nondetection": {
     "83_satellite_nondetection.R": {
-      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "script_blob": "87e69e29e504d4064f195fd48b865d5e45497fed",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T091319-63242",
-      "time": "2026-12-28 09:13:20 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:38:53 MST",
       "keys": [
         "n_scenes",
         "p_none_600_N1_d1",
@@ -26,10 +27,11 @@
   },
   "methane_figure": {
     "130_methane_figure.R": {
-      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "script_blob": "e727b4040573972ca9b8b19e9d84b1bfbb48822e",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T091343-63273",
-      "time": "2026-12-28 09:13:44 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:24:44 MST",
       "keys": [
         "van_all_kg_h",
         "car_median_kg_h",
@@ -48,10 +50,11 @@
   },
   "ms_fig6_benzene": {
     "152_manuscript_figures.R": {
-      "commit": "4cdf788b0289d510ec63604643464dd2388e4356",
+      "script_blob": "7fa1923b67f6d848de0dfb56065baf70da277b17",
+      "r_tree": "47dd01320cc626c4ca71a3eade6c4002c6b4b94a",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T092409-64894",
-      "time": "2026-12-28 09:24:10 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 20:52:50 MST",
       "keys": [
         "first_period_start",
         "last_period_start",
@@ -86,10 +89,11 @@
   },
   "monitor_grid_confirm": {
     "161_monitor_grid_figure.R": {
-      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "script_blob": "c0eac926b2a4dd2e0db4b43fc82aa6ea3891c51d",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T091407-63339",
-      "time": "2026-12-28 09:14:08 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 00:34:09 MST",
       "keys": [
         "selected",
         "map_existing_jf_c4",
@@ -133,10 +137,11 @@
   },
   "ms_fig3_sampling": {
     "168_fig3_sampling.R": {
-      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "script_blob": "7134b7c3764ea17bcb117c4ce805e0ffc0d46014",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T091410-63368",
-      "time": "2026-12-28 09:14:10 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:25:13 MST",
       "keys": [
         "day10_daytime_n",
         "day10_daytime_median",
@@ -158,10 +163,11 @@
   },
   "ms_fig5_attribution": {
     "169_fig5_attribution.R": {
-      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "script_blob": "b57229ce0eaacced9f706aaf8c0209f53d453a20",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T091411-63388",
-      "time": "2026-12-28 09:14:11 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 20:43:21 MST",
       "keys": [
         "step160_h21s0_years",
         "step160_h21s0_wholly_above",
@@ -186,10 +192,11 @@
   },
   "si_wind_sites": {
     "178_si_wind_sites.R": {
-      "commit": "eb2641541af2d1ea0796bce4d74246eca37ea72f",
+      "script_blob": "a5b0f90ce8d2ba8fcdcbd202eca12f338ef114c0",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
       "code_dirty": false,
-      "run_id": "adhoc-20261228T091457-63488",
-      "time": "2026-12-28 09:14:57 MST",
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:29:22 MST",
       "keys": [
         "hours_birch",
         "hours_den",
@@ -198,6 +205,2617 @@
         "speed_ratio_min",
         "speed_ratio_max",
         "cm8_speed_ratio"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "invert_q4_2025": {
+    "30_invert.R": {
+      "script_blob": "4d113e4367888e59aaea963c6fecabb0b85877e9",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:23:15 MST",
+      "keys": [
+        "hite_downwind_frac",
+        "hite_event_coverage",
+        "plumecond_Hite_n_obs",
+        "plumecond_Hite_n_events",
+        "plumecond_Hite_median",
+        "plumecond_Hite_mean",
+        "plumecond_Hite_boot_lo",
+        "plumecond_Hite_boot_hi",
+        "plumecond_Hite_mean_boot_lo",
+        "plumecond_Hite_mean_boot_hi",
+        "plumecond_Refinery_n_obs",
+        "plumecond_Refinery_n_events",
+        "plumecond_Refinery_median",
+        "plumecond_Refinery_mean",
+        "plumecond_Refinery_boot_lo",
+        "plumecond_Refinery_boot_hi",
+        "plumecond_Refinery_mean_boot_lo",
+        "plumecond_Refinery_mean_boot_hi",
+        "hite_split_transport",
+        "hite_split_transport_uniformgain",
+        "hite_split_all",
+        "spread_split",
+        "spread_north",
+        "refinery_transport"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "invert_2024_2025": {
+    "30_invert.R": {
+      "script_blob": "4d113e4367888e59aaea963c6fecabb0b85877e9",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:23:15 MST",
+      "keys": [
+        "hite_2025_transport",
+        "hite_2025_all",
+        "refinery_2025_transport",
+        "hite_2024_transport",
+        "hite_q4_cm8wind_transport",
+        "hite_2025_transport_uniformgain",
+        "refinery_2025_transport_uniformgain",
+        "hite_2025_transport_t101_sites",
+        "hite_2025_transport_orig_sensor_sites",
+        "asphalt_2025_transport",
+        "suncor_2025_transport"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "invert_native5": {
+    "30_invert.R": {
+      "script_blob": "4d113e4367888e59aaea963c6fecabb0b85877e9",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:23:16 MST",
+      "keys": [
+        "hite_2025_transport",
+        "refinery_2025_transport",
+        "hite_q4_transport"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "validation": {
+    "10_validate.R": {
+      "script_blob": "a6a1b01ef1efeee39781f73da59a939dfac231a3",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:08:00 MST",
+      "keys": [
+        "cm4_n",
+        "cm4_r",
+        "cm4_deming_slope",
+        "cm4_deming_int",
+        "cm4_ols_slope",
+        "cm4_ols_int",
+        "cm4_slope_birch_gt5",
+        "cm4_boot_lo",
+        "cm4_boot_hi",
+        "lag_median_min",
+        "lag_frac_within_30min",
+        "cm8_dir_offset_vs_birch",
+        "cm8_speed_ratio_vs_birch",
+        "cm8_dir_vs_den_range",
+        "clock_lag_raw_min",
+        "clock_lag_fixed_min",
+        "native_reproduces_published_frac",
+        "native_negatives",
+        "native_zero_share_2024_median",
+        "native_zero_share_2025_median",
+        "cm4_native5_n",
+        "cm4_native5_r",
+        "cm4_native5_deming_slope",
+        "cm4_native5_deming_int",
+        "cm4_native5_ols_slope",
+        "cm4_native5_ols_int",
+        "cm4_native5_slope_birch_gt5",
+        "cm4_native5_boot_lo",
+        "cm4_native5_boot_hi"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "detect_q4_2025": {
+    "20_detect_q4_2025.R": {
+      "script_blob": "ad61fc118257ec5d7b7b7d303d7a139c018b7368",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:08:40 MST",
+      "keys": [
+        "n_events",
+        "n_multisite",
+        "chem_agree",
+        "n_Hite",
+        "n_Refinery",
+        "n_ambiguous",
+        "n_other_local",
+        "n_stagnation"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "descriptive": {
+    "40_descriptive.R": {
+      "script_blob": "1d53721515d2ec46569a0cf8e672b9dac83566b5",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:24:42 MST",
+      "keys": [
+        "mobile_seconds_in_box",
+        "mobile_days_in_box",
+        "ccnd_h2s_2025_network_mean",
+        "ccnd_h2s_2025_network_p99"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "mobile_compare": {
+    "41_mobile_compare.R": {
+      "script_blob": "7f33585beb1f459de21c20b4f17d3e5921ccddb2",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:25:58 MST",
+      "keys": [
+        "passes",
+        "h2s_pairs",
+        "h2s_spearman",
+        "h2s_mobile_median",
+        "h2s_ccnd_median"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "multipollutant_2025": {
+    "42_multipollutant.R": {
+      "script_blob": "cf1c0b5027dfb1b47b0111b463d97ad9a67349e4",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:32:13 MST",
+      "keys": [
+        "hite_so2",
+        "refinery_so2",
+        "hite_no2",
+        "refinery_no2",
+        "refinery_benz",
+        "hite_h2s",
+        "refinery_h2s",
+        "highways_h2s",
+        "h2s_null_median",
+        "h2s_null_max",
+        "highways_co_t_per_km",
+        "hite_h2s_nnls",
+        "refinery_benz_plume",
+        "refinery_benz_tac2024",
+        "asphalt_h2s_tac2024"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "plume_chemistry_2025": {
+    "43_plume_chemistry_2025.R": {
+      "script_blob": "456909d0db3e441fdbc4dc29e164d7c4989df9d2",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:35:50 MST",
+      "keys": [
+        "n_events",
+        "n_hite_final",
+        "n_refinery_final",
+        "n_hite_geom_transport",
+        "n_refinery_geom_transport",
+        "hite_tvoc",
+        "hite_co",
+        "hite_so2",
+        "refinery_benz",
+        "refinery_tol",
+        "null_median_none",
+        "null_median_traffic",
+        "refinery_h2s_implied_by_tac_benz",
+        "hite_traffic",
+        "refinery_traffic"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "unknown_source_2025": {
+    "44_unknown_source_scan.R": {
+      "script_blob": "eef6fcab2aacf830bb6c3faa234e0ce95940ce4c",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 10:49:31 MST",
+      "keys": [
+        "peak_lat_all",
+        "peak_lon_all",
+        "peak_lat_no_cm6_cm9",
+        "peak_lon_no_cm6_cm9",
+        "peak_q_no_cm6_cm9"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "aermod_osse": {
+    "63_aermod_truth_osse.R": {
+      "script_blob": "7436c8dd5dcb0d3642173441df4bbd2aec98f6d8",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 15:19:54 MST",
+      "keys": [
+        "real_gaussian_transport",
+        "real_aermod_transport",
+        "gg15_slope",
+        "gg15_intercept",
+        "gg15_implied",
+        "ag_ratio_q20",
+        "ag_slope",
+        "ag_intercept",
+        "ag_implied_5min_step63",
+        "ag_implied_5min_step63_p05",
+        "ag_implied_5min_step63_p95",
+        "ga0_ratio_q20",
+        "ga0_slope",
+        "ga0_intercept",
+        "ga0_implied",
+        "ga15_implied",
+        "gg0_ratio_q20",
+        "aa_ratio_q20"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "placebo_map": {
+    "64_placebo_map.R": {
+      "script_blob": "62f31e3a11ce647cf91cfc4fc53ee9b62e475be4",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 15:32:36 MST",
+      "keys": [
+        "hite_q",
+        "n_clean",
+        "placebo_median",
+        "placebo_p95",
+        "placebo_p99",
+        "hite_percentile",
+        "dm_n",
+        "dm_median",
+        "dm_p95",
+        "dm_hite_percentile",
+        "dm_fp_gt5",
+        "dm_fp_gt10",
+        "fp_rate_gt5",
+        "fp_rate_gt10",
+        "share_ge_hite"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "background_methods": {
+    "65_background_methods.R": {
+      "script_blob": "8148ee864cd90688172b2030fcf1521d71db14ce",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 18:20:41 MST",
+      "keys": [
+        "real_q10_6h",
+        "real_crosswind",
+        "real_upwind",
+        "real_gam",
+        "fp_q10_6h",
+        "fp_crosswind",
+        "fp_upwind",
+        "fp_gam",
+        "slope_q10_6h",
+        "slope_crosswind",
+        "slope_gam",
+        "implied_q10_6h",
+        "implied_crosswind",
+        "implied_gam",
+        "placebo_median_q10_6h",
+        "placebo_p95_q10_6h",
+        "placebo_median_crosswind",
+        "placebo_p95_crosswind",
+        "placebo_median_gam",
+        "placebo_p95_gam"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "peak_bias": {
+    "67_peak_bias_breakdown.R": {
+      "script_blob": "b1defedc8fbca87332e67b161d456eea9ec1573e",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:37:31 MST",
+      "keys": [
+        "chain_perfect",
+        "chain_all",
+        "kernel",
+        "max_in_encounter",
+        "selection_perfect",
+        "background",
+        "rounding",
+        "wind",
+        "interaction",
+        "one_s_vs_10min_all",
+        "nrep"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "community_burden": {
+    "68_community_burden.R": {
+      "script_blob": "b5986464afce64050e145807d1c71a86b57da564",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:38:51 MST",
+      "keys": [
+        "cm8_hite_share",
+        "cm8_not_attributable",
+        "birch_hite_share",
+        "birch_not_attributable",
+        "median_hite_outside_08_18",
+        "cm8_top5_stagnation",
+        "cm8_hours_stagnation",
+        "pop_gt1ppb"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "night_mobile": {
+    "69_night_mobile.R": {
+      "script_blob": "dfcba48b29504fe49f732518a74108b542317fab",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:42:53 MST",
+      "keys": [
+        "dec8_zr_Q",
+        "dec8_zr_lo",
+        "dec8_zr_hi",
+        "dec8_meanplume_Q",
+        "dec8_peak_written_n",
+        "dec8_peak_open_n",
+        "dec8_peak_open_mean",
+        "dec8_sim_peak_ratio_M4",
+        "dec8_sim_meanplume_ratio_M4",
+        "mar9_ch4_max_ppm",
+        "methanethiol_in_workbook",
+        "nights",
+        "jun8_zr_Q",
+        "jun8_zr_Q_moving",
+        "jun8_h2s_max",
+        "aug24_h2s_max"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_detectability": {
+    "70_methane_detectability.R": {
+      "script_blob": "74ca764d361160f2cedf4c87d89bcb8c7523ca07",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:42:58 MST",
+      "keys": [
+        "n_scenes_pod",
+        "split_p_any_600_concentrated",
+        "split_p_any_600_area2",
+        "split_p_any_600_n12",
+        "point_p_any_600_n1",
+        "point_p_any_600_n12"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_car_flux": {
+    "71_methane_car_flux.R": {
+      "script_blob": "aebef524791fb22a2e8ebed842641ac2a1bb5f59",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:43:48 MST",
+      "keys": [
+        "hite_split_all_q_median_kg_hr",
+        "hite_split_all_n",
+        "hite_split_ethanefree_q_median_kg_hr",
+        "hite_split_ethanefree_q_min_kg_hr",
+        "hite_split_ethanefree_q_max_kg_hr",
+        "hite_split_ethanefree_n",
+        "hite_point_ethanefree_q_median_kg_hr"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_peak_positions": {
+    "72_methane_peak_positions.R": {
+      "script_blob": "c66dcc27e0d79d2982b32c2dec5766cdf7665f05",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:44:03 MST",
+      "keys": [
+        "n_drives",
+        "n_peaks",
+        "n_ethane_free_beside_hite",
+        "n_drives_ethane_free_beside_hite"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_bottom_up": {
+    "73_methane_bottom_up.R": {
+      "script_blob": "fa13cd95b37f67a0264dd7c946e0209af04fc3f3",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:44:06 MST",
+      "keys": [
+        "ipcc_central_kg_hr",
+        "measured_median_central_kg_hr",
+        "gas_loss_central_kg_hr",
+        "aircraft_implied_ef"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_benchmark": {
+    "74_methane_benchmark.R": {
+      "script_blob": "a2ae432aef3280783525e66cfe7257a50b13958f",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 21:44:08 MST",
+      "keys": [
+        "car_kg_per_kg_bod_oct_dmr",
+        "car_g_m3_oct_dmr",
+        "hite_flow_mgd",
+        "hite_bod_mg_l",
+        "hite_bod_t_day",
+        "car_g_per_m3",
+        "car_kg_per_kg_bod",
+        "cdphe_g_per_m3_low",
+        "cdphe_g_per_m3_high",
+        "cdphe_kg_per_kg_bod_low",
+        "cdphe_kg_per_kg_bod_high",
+        "bottomup_g_per_m3_low",
+        "bottomup_g_per_m3_high",
+        "bottomup_kg_per_kg_bod_low",
+        "bottomup_kg_per_kg_bod_high",
+        "pred_ipcc_kg_hr",
+        "pred_moore_median_kg_hr",
+        "pred_moore_p90_kg_hr",
+        "pred_ipcc_x_ratio_kg_hr",
+        "bod_acfr_low_mg_l",
+        "bod_acfr_high_mg_l",
+        "pred_ipcc_kg_hr_bod_range",
+        "pred_moore_median_kg_hr_bod_range",
+        "pred_moore_p90_kg_hr_bod_range",
+        "car_kg_per_kg_bod_bod_range",
+        "bod_hite_dmr_2024_mg_l",
+        "bod_hite_dmr_2023_2025_mg_l",
+        "eia_u_oct2025_kg_hr",
+        "eia_u_van_period_kg_hr",
+        "eia_u_2023_2025_kg_hr",
+        "loss_car_eia",
+        "loss_cdphe_eia",
+        "loss_bottomup_eia",
+        "ghgrp_hite_record",
+        "ghgrp_suncor_facility_id",
+        "n_benchmark_plants"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "virtual_campaigns": {
+    "75_virtual_campaigns.R": {
+      "script_blob": "a4ebc00405c408a77bdeb1d569dca0d1d6736e79",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 22:06:47 MST",
+      "keys": [
+        "ref",
+        "hybrid_monitor",
+        "day10_zr_median",
+        "day10_zr_p05",
+        "day10_zr_p95",
+        "day10_peak_median",
+        "day10_hybrid_within50",
+        "day10_zr_within50",
+        "daytime_burden_share",
+        "daytime_time_share"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "condition_weighted": {
+    "66_condition_weighted.R": {
+      "script_blob": "1dd0e7a8d69bb6abc499fca0a12125b990542105",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-28 23:55:27 MST",
+      "keys": [
+        "pooled",
+        "pooled_corrected",
+        "month_hour_w",
+        "month_hour_w_corr",
+        "osse_pooled_over_truth_stable_plus50",
+        "osse_pooled_over_truth_stable_minus50",
+        "season_w",
+        "hour_w",
+        "wind_w",
+        "stab_w",
+        "season_hour_w",
+        "hour_w_corr",
+        "stab_w_corr",
+        "season_hour_w_corr"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "instrument_gap": {
+    "78_instrument_gap.R": {
+      "script_blob": "a3d86757d11ac8f49523b7e19cc32d89a8f98087",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:22:58 MST",
+      "keys": [
+        "t101_q10",
+        "orig_q10",
+        "t101_cw",
+        "orig_cw",
+        "birch_q10",
+        "t101_q10_cal",
+        "t101_cw_cal",
+        "t101_gam_cal",
+        "all_q10_cal",
+        "birch_q10_cal",
+        "t101_q10_aermod",
+        "t101_q10_aermod_cal",
+        "orig_gain1_q10",
+        "t101_common_strat",
+        "orig_common_strat",
+        "nrep"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "night_episodes": {
+    "79_night_episodes.R": {
+      "script_blob": "edc2ecd87ba471b18a59cdba3bf8054469f690ab",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:23:40 MST",
+      "keys": [
+        "n_episodes",
+        "jun_max_60min",
+        "aug_max_60min",
+        "jun_min_ge100",
+        "aug_min_ge100"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "campaign_objectives": {
+    "80_campaign_objectives.R": {
+      "script_blob": "67c9d0f454701248e76ef8d973fab8194610c9a9",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:30:24 MST",
+      "keys": [
+        "ref_q10",
+        "ref_crosswind",
+        "attribution_full",
+        "day30_within50_q10",
+        "day30_within50_cw",
+        "random30_within50_q10",
+        "night30_within50_q10",
+        "hours720_daytime_within50",
+        "hours720_random_within50",
+        "ncamp"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "source_configs": {
+    "81_source_configs.R": {
+      "script_blob": "bc069843720d538feccd948728821d299f769a92",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:32:54 MST",
+      "keys": [
+        "best",
+        "ranking",
+        "pair_Q",
+        "uniform_Q",
+        "delg_share"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "mobile_audit": {
+    "82_mobile_inversion_audit.R": {
+      "script_blob": "f36b46d578a9c73f94dbebe731c5bdf7a2200f83",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:38:39 MST",
+      "keys": [
+        "n_encounters",
+        "orig_mean",
+        "zr_mean",
+        "q10min_mean",
+        "p_keep_null_mean",
+        "inflation_at_25_median",
+        "nsim"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "night_methanethiol": {
+    "84_night_methanethiol.R": {
+      "script_blob": "b0ccc1188dcabd15f7d1939f12bb6732dddaf3a1",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 00:39:59 MST",
+      "keys": [
+        "rows",
+        "clock",
+        "slopes",
+        "delgany_slope",
+        "delgany_r"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_peak": {
+    "85_suncor_peak_selection.R": {
+      "script_blob": "a2242aa39d19ab17b89d102cd895964b2863960c",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 01:41:47 MST",
+      "keys": [
+        "h2s_peak_real",
+        "h2s_zeros_real",
+        "bz_peak_real",
+        "h2s_peak_inflation",
+        "bz_peak_inflation",
+        "h2s_plumecond_inflation",
+        "nrep"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "transport_plausibility": {
+    "86_transport_plausibility.R": {
+      "script_blob": "20d71bf1405b0c54cc848b09e1b90d78c23a4937",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 01:47:33 MST",
+      "keys": [
+        "aermod_step63_config",
+        "aermod_step52_config",
+        "harm_base",
+        "harm_alt",
+        "harm_aermod",
+        "rmse_base",
+        "rmse_alt",
+        "rmse_aermod"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "aermod_osse_harmonised": {
+    "87_aermod_osse_harmonised.R": {
+      "script_blob": "4f8d8663f4f4e02342af8b1f437b0e0910402bf7",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 02:16:51 MST",
+      "keys": [
+        "real_gaussian",
+        "real_aermod",
+        "gg15_slope",
+        "gg15_implied",
+        "ag_slope",
+        "ag_ratio20",
+        "ag_implied_hourly_step87",
+        "ga0_slope",
+        "ga0_ratio20",
+        "ga0_implied",
+        "aa_slope",
+        "aa_implied",
+        "nrep"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "night_stability": {
+    "88_night_stability.R": {
+      "script_blob": "0b1841f15e3c83ffe9d724306c7768a88e5e2c38",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 02:17:00 MST",
+      "keys": [
+        "aermet_night_tr_stable",
+        "aermet_night_tr_slightly",
+        "aermet_night_tr_neutral",
+        "aermod_urban_night_zi_m",
+        "birch_night_tr_EF",
+        "birch_night_tr_EF_x12"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "mobile_averaging": {
+    "89_mobile_averaging_interval.R": {
+      "script_blob": "e2e5baff05f923952ecf2b27a6c0d9b7f4e1f5b7",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 02:21:31 MST",
+      "keys": [
+        "intervals",
+        "nsim",
+        "chain_ratio_1s",
+        "chain_ratio_60s",
+        "zr_ratio_1s",
+        "placebo_1s",
+        "placebo_60s"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "night_methanethiol_sources": {
+    "97_night_methanethiol_sources.R": {
+      "script_blob": "4a06f7bf514969612d096055cf66f323aa228aac",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 04:04:44 MST",
+      "keys": [
+        "dl"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "attributable_exposure": {
+    "99_attributable_exposure.R": {
+      "script_blob": "c7f071dad5a4b0322ab30c5774b83e5d9a1b118d",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 04:05:12 MST",
+      "keys": [
+        "pooled_pct_conc_in_transport",
+        "pooled_hite_pct_of_conc",
+        "pooled_unattributed_pct_of_conc",
+        "nowind_dropped_pct_hours",
+        "nowind_dropped_pct_conc",
+        "nowind_dropped_hite_pct_of_conc",
+        "nowind_dropped_pct_conc_in_transport"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "q1_2025_check": {
+    "104_q1_2025_wind_check.R": {
+      "script_blob": "9bfe6fb926733531c45c40e8edab2890fed0366f",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 04:44:31 MST",
+      "keys": [
+        "hite_q1_dropped",
+        "t101_q1_dropped"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "p66_h2s_sensitivity": {
+    "105_p66_h2s_sensitivity.R": {
+      "script_blob": "1b721d0bd1438daf94bb2ee55523e3a359d9d2fe",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 05:35:50 MST",
+      "keys": [
+        "joint_nnls_hite",
+        "joint_nnls_suncor",
+        "joint_nnls_asphalt"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "boundary_layer": {
+    "110_boundary_layer.R": {
+      "script_blob": "1464c6e9b56a924c1bf75a4f92a1ceea8c816661",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 05:38:20 MST",
+      "keys": [
+        "hours",
+        "night_coef_M0",
+        "night_coef_M3",
+        "night_coef_M1",
+        "night_coef_M2",
+        "night_excess_pct_M0",
+        "night_excess_pct_M2",
+        "night_excess_pct_M3",
+        "share_accounted_M2",
+        "share_accounted_M3",
+        "model_hours",
+        "hpbl_median_night_m",
+        "hpbl_median_midday_11_14_m",
+        "top1_share_hpbl_lt100",
+        "top1_share_night"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "estimator_selection": {
+    "77_estimator_selection.R": {
+      "script_blob": "cc0ef64c107cbcb771053dd77f453a1bc525ac48",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 12:46:31 MST",
+      "keys": [
+        "winner",
+        "ranking",
+        "q10_Q",
+        "q10_implied",
+        "cw_Q",
+        "cw_implied",
+        "cw_clean_Q",
+        "cw_selfsub_base15",
+        "q10_selfsub_base15",
+        "ctl_suncor_diff",
+        "nrep"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "three_facility_osse": {
+    "100_three_facility_osse.R": {
+      "script_blob": "bae4262bf4ad0633a4649f782f71a659139cdfa2",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 16:26:30 MST",
+      "keys": [
+        "nrep",
+        "suncor_grid_points",
+        "runtime_min"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_tanks": {
+    "124_tank_map_winfrequency.R": {
+      "script_blob": "c321304ea485f3708c4326f47532c163b1e2f876",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:13:38 MST",
+      "keys": [
+        "periods",
+        "periods_south_higher",
+        "south_over_others_median",
+        "van_share_days_min",
+        "van_share_days_max",
+        "van_days_min",
+        "van_days_max",
+        "t777_van_seconds_350m",
+        "t777_nearest_van_m"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "cm9_hite_geometry": {
+    "125_cm9_hite_geometry.R": {
+      "script_blob": "10a9bad87ad30f9ebfd23970089330c1139d5ff8",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:16:54 MST",
+      "keys": [
+        "nrep",
+        "real_gain_other_c",
+        "runtime_min"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "held_values": {
+    "126_held_values.R": {
+      "script_blob": "1754f0b81756b9329efec4e54bdb48eeb2d7601a",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:20:09 MST",
+      "keys": [
+        "hite_native_5min",
+        "hite_native_10min",
+        "hite_native_60min",
+        "t101_nonzero_repeat_median",
+        "ramp_nonzero_repeat_median"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "descriptive_openair": {
+    "129_descriptive_openair.R": {
+      "script_blob": "b61e6c9f918b06bf96813aa2ebbb5250d30f842c",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:24:13 MST",
+      "keys": [
+        "birch_h2s_hours",
+        "birch_h2s_p99_2025",
+        "birch_h2s_max",
+        "ccnd_share_exact_zero_ramp_2024_median",
+        "ccnd_share_exact_zero_t101_2025_median",
+        "theilsen_segments_fitted",
+        "theilsen_segments_p_lt_0.05"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "health_benchmarks": {
+    "131_health_benchmarks.R": {
+      "script_blob": "31c4d5e04b1396f753c973ea80ad0fd110f554e7",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:26:01 MST",
+      "keys": [
+        "cm8_2025_hours_gt_oehha_acute",
+        "birch_hours_gt_oehha_acute",
+        "sites_2025_mean_gt_iris_rfc",
+        "cm8_2025_hours_t101",
+        "cm8_2025_coverage_year",
+        "cm8_2025_coverage_t101_period",
+        "cm8_2025_share_30min_gt_who_odour",
+        "birch_share_30min_gt_who_odour",
+        "m325_sampler_years",
+        "m325_sampler_years_gt_colorado_cancer",
+        "m325_max_sampler_year_ug",
+        "m325_max_risk_high",
+        "m325_rolling_deltac_max_ug",
+        "methane_max_over_lel"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "car_leak_algorithms": {
+    "132_car_leak_algorithms.R": {
+      "script_blob": "7587e6b4539ac68824d1b4884c082d78ef926778",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:26:07 MST",
+      "keys": [
+        "n_transects",
+        "plumes_in_file",
+        "weller_lpm_hite_range",
+        "tettenborn_lpm_hite_range",
+        "weller_plume_median_lpm",
+        "tettenborn_plume_median_lpm"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "elevated_plumes": {
+    "135_elevated_refinery_plumes.R": {
+      "script_blob": "c773d39e86da9a74f9482fb8586d166fc32ed0d2",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:31:21 MST",
+      "keys": [
+        "reported_so2",
+        "n_stacks",
+        "so2_ratio_aermod",
+        "so2_ratio_gaussian",
+        "so2_both_stacks",
+        "so2_both_stacks_ci",
+        "so2_both_ground",
+        "so2_both_ground_ci",
+        "so2_cv_r2_ground",
+        "so2_cv_r2_both",
+        "h2s_both_stacks",
+        "h2s_both_stacks_ci",
+        "h2s_both_ground",
+        "h2s_both_ground_ci",
+        "h2s_cv_r2_ground",
+        "h2s_cv_r2_both",
+        "benz_both_stacks",
+        "benz_both_stacks_ci",
+        "benz_both_ground",
+        "benz_both_ground_ci",
+        "benz_cv_r2_ground",
+        "benz_cv_r2_both"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "si_plumes_2025": {
+    "136_si_plume_table_and_figures.R": {
+      "script_blob": "f814903ce0cc95783a5960cba6c6cc671fbe92f6",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 17:32:39 MST",
+      "keys": [
+        "n_plumes",
+        "n_without_cm3_excluded",
+        "n_multisite",
+        "n_hite",
+        "n_refinery",
+        "n_ambiguous_with_wind",
+        "n_other",
+        "n_stagnation_with_wind",
+        "n_no_wind",
+        "median_duration_min",
+        "median_peak_ppb",
+        "n_day",
+        "n_night",
+        "share_start_18_08",
+        "n_q1",
+        "n_q2",
+        "n_q3",
+        "n_q4",
+        "n_start_00_06",
+        "n_start_06_12",
+        "n_start_12_18",
+        "n_start_18_24",
+        "hite_centreline_median_kg_h",
+        "hite_centreline_n",
+        "hite_peak_5min_median_kg_h",
+        "hite_peak_5min_n",
+        "hite_zeros_retained_median_kg_h",
+        "hite_zeros_retained_n",
+        "hite_aermod_median_kg_h",
+        "hite_aermod_n",
+        "hite_joint_fit_median_kg_h",
+        "hite_joint_fit_n",
+        "refinery_centreline_median_kg_h",
+        "refinery_centreline_n",
+        "refinery_peak_5min_median_kg_h",
+        "refinery_peak_5min_n",
+        "refinery_zeros_retained_median_kg_h",
+        "refinery_zeros_retained_n",
+        "refinery_aermod_median_kg_h",
+        "refinery_aermod_n",
+        "refinery_joint_fit_median_kg_h",
+        "refinery_joint_fit_n"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_placebo": {
+    "137_suncor_placebo.R": {
+      "script_blob": "9f8927ab184c91adcfc59af45101f2e63b8dae41",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 18:43:13 MST",
+      "keys": [
+        "suncor_point_tpy",
+        "suncor_fence_tpy",
+        "point_all_n",
+        "point_all_placebo_median",
+        "point_all_placebo_p95",
+        "point_all_suncor_percentile",
+        "point_cm2cm8_n",
+        "point_nearest2_n",
+        "point_nearest2_placebo_median",
+        "point_nearest2_placebo_p95",
+        "point_nearest2_suncor_percentile",
+        "point_median_n",
+        "point_median_placebo_median",
+        "point_median_placebo_p95",
+        "point_median_suncor_percentile",
+        "fence_all_n",
+        "fence_all_placebo_median",
+        "fence_all_placebo_p95",
+        "fence_all_suncor_percentile",
+        "fence_cm2cm8_n",
+        "fence_nearest2_n",
+        "fence_nearest2_placebo_median",
+        "fence_nearest2_placebo_p95",
+        "fence_nearest2_suncor_percentile",
+        "fence_median_n",
+        "fence_median_placebo_median",
+        "fence_median_placebo_p95",
+        "fence_median_suncor_percentile"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_reconciliation": {
+    "140_suncor_reconciliation.R": {
+      "script_blob": "dd0fe9299ed1cd9a69bce1e3b66b6d6577e57b79",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 19:19:35 MST",
+      "keys": [
+        "original_suncor",
+        "original_p90",
+        "original_percentile"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "benzene_hotspot": {
+    "149_benzene_hotspot_checks.R": {
+      "script_blob": "09fecbf08fe78a64b72144bdbf55cbd964094d06",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-29 19:24:38 MST",
+      "keys": [
+        "full_periods",
+        "full_higher",
+        "test_share_pub",
+        "test_ratio_pub",
+        "train_group",
+        "test_share_train",
+        "test_ratio_train",
+        "obs_excess",
+        "fit_tpy",
+        "share_at_fit_southtanks9",
+        "rate_needed_southtanks9",
+        "fe_period_only",
+        "fe_twoway"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "aermod_weather": {
+    "139_aermod_weather_effect.R": {
+      "script_blob": "e99b11520d182379e59bea486590e44c063962e0",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-30 06:36:12 MST",
+      "keys": [
+        "all_first",
+        "all_used",
+        "common_first",
+        "common_station_only",
+        "common_used",
+        "common_riverton",
+        "sep_dec_used",
+        "valid_hours_first",
+        "valid_hours_used"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "monitor_grid": {
+    "155_monitor_location_grid.R": {
+      "script_blob": "f18580d41c74428cf0ea5a91473d41e451e4de84",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 00:33:55 MST",
+      "keys": [
+        "candidates",
+        "nrep",
+        "best1",
+        "best2",
+        "best3"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "benzene_deltac": {
+    "158_benzene_deltac.R": {
+      "script_blob": "e611c368c7732edea55c331b53ed6edd5812b466",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 00:33:56 MST",
+      "keys": [
+        "periods",
+        "rolling_windows",
+        "rolling_min",
+        "rolling_max",
+        "rolling_max_end",
+        "rolling_latest",
+        "rolling_latest_end",
+        "windows_above_9",
+        "dc_period_median",
+        "dc_period_max",
+        "share_periods_hi_in_FL6_7_8_10",
+        "facility_periods",
+        "facility_match_within_0.01",
+        "facility_annual_reported_min",
+        "facility_annual_reported_max"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "t101_aggregation": {
+    "163_t101_aggregation.R": {
+      "script_blob": "acb886e3b1c7b24b00d0e29bb89728e959a219d6",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 03:14:02 MST",
+      "keys": [
+        "hite_5min",
+        "hite_lo_5min",
+        "hite_hi_5min",
+        "refinery_5min",
+        "refinery_lo_5min",
+        "refinery_hi_5min",
+        "hite_native_5min",
+        "stag_hours_5min",
+        "stag_enh_5min",
+        "stag_top5_5min",
+        "stag_top1_5min",
+        "cm8_hours_gt_rel_9of12_5min",
+        "cm8_30min_gt_who_5min",
+        "cm8_30min_gt_who_share_5min",
+        "cm8_episodes_gt10_9of12_5min",
+        "cm8_episodes_gt10_anyvalid_5min",
+        "cm8_episodes_gt10_9of12_night_start_5min",
+        "cm8_episodes_gt10_9of12_hours_stagnation_5min",
+        "hite_10min",
+        "hite_lo_10min",
+        "hite_hi_10min",
+        "refinery_10min",
+        "refinery_lo_10min",
+        "refinery_hi_10min",
+        "hite_native_10min",
+        "stag_hours_10min",
+        "stag_enh_10min",
+        "stag_top5_10min",
+        "stag_top1_10min",
+        "cm8_hours_gt_rel_9of12_10min",
+        "cm8_30min_gt_who_10min",
+        "cm8_30min_gt_who_share_10min",
+        "cm8_episodes_gt10_9of12_10min",
+        "cm8_episodes_gt10_anyvalid_10min",
+        "cm8_episodes_gt10_9of12_night_start_10min",
+        "cm8_episodes_gt10_9of12_hours_stagnation_10min",
+        "hite_20min",
+        "hite_lo_20min",
+        "hite_hi_20min",
+        "refinery_20min",
+        "refinery_lo_20min",
+        "refinery_hi_20min",
+        "hite_native_20min",
+        "stag_hours_20min",
+        "stag_enh_20min",
+        "stag_top5_20min",
+        "stag_top1_20min",
+        "cm8_hours_gt_rel_9of12_20min",
+        "cm8_30min_gt_who_20min",
+        "cm8_30min_gt_who_share_20min",
+        "cm8_episodes_gt10_9of12_20min",
+        "cm8_episodes_gt10_anyvalid_20min",
+        "cm8_episodes_gt10_9of12_night_start_20min",
+        "cm8_episodes_gt10_9of12_hours_stagnation_20min",
+        "hite_60min",
+        "hite_lo_60min",
+        "hite_hi_60min",
+        "refinery_60min",
+        "refinery_lo_60min",
+        "refinery_hi_60min",
+        "hite_native_60min",
+        "stag_hours_60min",
+        "stag_enh_60min",
+        "stag_top5_60min",
+        "stag_top1_60min",
+        "cm8_hours_gt_rel_9of12_60min",
+        "cm8_30min_gt_who_60min",
+        "cm8_30min_gt_who_share_60min",
+        "cm8_episodes_gt10_9of12_60min",
+        "cm8_episodes_gt10_anyvalid_60min",
+        "cm8_episodes_gt10_9of12_night_start_60min",
+        "cm8_episodes_gt10_9of12_hours_stagnation_60min",
+        "CM1_rel_9of12_5min",
+        "CM1_rel_anyvalid_5min",
+        "CM2_rel_9of12_5min",
+        "CM2_rel_anyvalid_5min",
+        "CM7_rel_9of12_5min",
+        "CM7_rel_anyvalid_5min",
+        "CM8_rel_9of12_5min",
+        "CM8_rel_anyvalid_5min",
+        "CM10_rel_9of12_5min",
+        "CM10_rel_anyvalid_5min",
+        "CM1_rel_9of12_10min",
+        "CM1_rel_anyvalid_10min",
+        "CM2_rel_9of12_10min",
+        "CM2_rel_anyvalid_10min",
+        "CM7_rel_9of12_10min",
+        "CM7_rel_anyvalid_10min",
+        "CM8_rel_9of12_10min",
+        "CM8_rel_anyvalid_10min",
+        "CM10_rel_9of12_10min",
+        "CM10_rel_anyvalid_10min",
+        "CM1_rel_9of12_20min",
+        "CM1_rel_anyvalid_20min",
+        "CM2_rel_9of12_20min",
+        "CM2_rel_anyvalid_20min",
+        "CM7_rel_9of12_20min",
+        "CM7_rel_anyvalid_20min",
+        "CM8_rel_9of12_20min",
+        "CM8_rel_anyvalid_20min",
+        "CM10_rel_9of12_20min",
+        "CM10_rel_anyvalid_20min",
+        "CM1_rel_9of12_60min",
+        "CM1_rel_anyvalid_60min",
+        "CM2_rel_9of12_60min",
+        "CM2_rel_anyvalid_60min",
+        "CM7_rel_9of12_60min",
+        "CM7_rel_anyvalid_60min",
+        "CM8_rel_9of12_60min",
+        "CM8_rel_anyvalid_60min",
+        "CM10_rel_9of12_60min",
+        "CM10_rel_anyvalid_60min",
+        "CM1_share_repeat",
+        "CM2_share_repeat",
+        "CM7_share_repeat",
+        "CM8_share_repeat",
+        "CM10_share_repeat"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "event_exclusion": {
+    "164_event_exclusion.R": {
+      "script_blob": "51d0fadd875e93cc9534ca9867b365de9ecf63c4",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 05:09:00 MST",
+      "keys": [
+        "hite_primary",
+        "hite_excluded",
+        "hite_lo_primary",
+        "hite_lo_excluded",
+        "hite_hi_primary",
+        "hite_hi_excluded",
+        "refinery_primary",
+        "refinery_excluded",
+        "refinery_lo_primary",
+        "refinery_lo_excluded",
+        "refinery_hi_primary",
+        "refinery_hi_excluded",
+        "hite_2024_primary",
+        "hite_2024_excluded",
+        "placebo_hite_q_primary",
+        "placebo_hite_q_excluded",
+        "placebo_percentile_primary",
+        "placebo_percentile_excluded",
+        "placebo_dm_percentile_primary",
+        "placebo_dm_percentile_excluded",
+        "placebo_p95_primary",
+        "placebo_p95_excluded",
+        "values_removed",
+        "values_removed_2025"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "zero_emission_ladder": {
+    "165_zero_emission_ladder.R": {
+      "script_blob": "d289f9f45e7132659d98c891191511564d6bf73c",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 08:34:31 MST",
+      "keys": [
+        "nrep",
+        "R0_median_est",
+        "R0_share_positive",
+        "R0_pct_excl0",
+        "R0_pct_excl0_above",
+        "R0_basic_excl0",
+        "R0_median_pct_width",
+        "R0_median_fp_obs_cor",
+        "R1_median_est",
+        "R1_share_positive",
+        "R1_pct_excl0",
+        "R1_pct_excl0_above",
+        "R1_basic_excl0",
+        "R1_median_pct_width",
+        "R1_median_fp_obs_cor",
+        "R2_median_est",
+        "R2_share_positive",
+        "R2_pct_excl0",
+        "R2_pct_excl0_above",
+        "R2_basic_excl0",
+        "R2_median_pct_width",
+        "R2_median_fp_obs_cor",
+        "R3_median_est",
+        "R3_share_positive",
+        "R3_pct_excl0",
+        "R3_pct_excl0_above",
+        "R3_basic_excl0",
+        "R3_median_pct_width",
+        "R3_median_fp_obs_cor",
+        "R4_median_est",
+        "R4_share_positive",
+        "R4_pct_excl0",
+        "R4_pct_excl0_above",
+        "R4_basic_excl0",
+        "R4_median_pct_width",
+        "R4_median_fp_obs_cor",
+        "R5_median_est",
+        "R5_share_positive",
+        "R5_pct_excl0",
+        "R5_pct_excl0_above",
+        "R5_basic_excl0",
+        "R5_median_pct_width",
+        "R5_median_fp_obs_cor",
+        "R6_median_est",
+        "R6_share_positive",
+        "R6_pct_excl0",
+        "R6_pct_excl0_above",
+        "R6_basic_excl0",
+        "R6_median_pct_width",
+        "R6_median_fp_obs_cor",
+        "R7_median_est",
+        "R7_share_positive",
+        "R7_pct_excl0",
+        "R7_pct_excl0_above",
+        "R7_basic_excl0",
+        "R7_median_pct_width",
+        "R7_median_fp_obs_cor",
+        "R8_median_est",
+        "R8_share_positive",
+        "R8_pct_excl0",
+        "R8_pct_excl0_above",
+        "R8_basic_excl0",
+        "R8_median_pct_width",
+        "R8_median_fp_obs_cor"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "t101_aggregation_sim": {
+    "166_aggregation_detection.R": {
+      "script_blob": "f3cc66ab5bf63687f0a3d103722ebfeb8631845c",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:25:10 MST",
+      "keys": [
+        "nrep",
+        "dl_single_5min",
+        "wrongD_single_5min",
+        "dl_joint_5min",
+        "wrongD_joint_5min",
+        "dl_single_10min",
+        "wrongD_single_10min",
+        "dl_joint_10min",
+        "wrongD_joint_10min",
+        "dl_single_20min",
+        "wrongD_single_20min",
+        "dl_joint_20min",
+        "wrongD_joint_20min",
+        "dl_single_60min",
+        "wrongD_single_60min",
+        "dl_joint_60min",
+        "wrongD_joint_60min"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "fenceline_boundary_layer": {
+    "170_fenceline_benzene_boundary_layer.R": {
+      "script_blob": "e53ef4873ef30f446803c7dae5ff1e608b73e3f4",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:25:26 MST",
+      "keys": [
+        "p66_hours",
+        "p66_det_freq_night",
+        "p66_det_freq_day",
+        "p66_D_night_M0",
+        "p66_D_night_M3",
+        "p66_D_share_mixing_M3",
+        "p66_C_night_M0",
+        "p66_C_night_M3",
+        "p66_C_share_mixing_M3",
+        "suncor_hours",
+        "suncor_det_freq_night",
+        "suncor_det_freq_day",
+        "suncor_D_night_M0",
+        "suncor_D_night_M3",
+        "suncor_D_share_mixing_M3",
+        "suncor_C_night_M0",
+        "suncor_C_night_M3",
+        "suncor_C_share_mixing_M3"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "methane_boundary_layer": {
+    "171_mobile_methane_boundary_layer.R": {
+      "script_blob": "991223c38cf654d8789023bda728a0ae184743e8",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:27:43 MST",
+      "keys": [
+        "rebuilt_Q_tpy",
+        "hpbl_tercile_cut1_m",
+        "hpbl_tercile_cut2_m",
+        "Q_T1",
+        "Q_T2",
+        "Q_T3",
+        "days_T1",
+        "days_T2",
+        "days_T3",
+        "daytime_night_axis_bins",
+        "daytime_night_axis_days",
+        "dmml_transects",
+        "dmml_night_transects",
+        "evening_with_hpbl"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "ccnd_benzene_steps": {
+    "173_ccnd_benzene_steps.R": {
+      "script_blob": "243a635f0d2527e955891acf6eb753542d05385e",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:28:00 MST",
+      "keys": [
+        "sites_tested",
+        "boundaries_evaluable",
+        "boundaries_flagged",
+        "sites_flagged",
+        "sites",
+        "min_abs_step_ppb",
+        "max_abs_step_ppb",
+        "supports_four_sites_1_to_4_ppb"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "dmml_aeris": {
+    "174_dmml_aeris_methane.R": {
+      "script_blob": "6ddc270998c7d0f4f1162761daede7d1ceaa4f0e",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:28:22 MST",
+      "keys": [
+        "seconds_both",
+        "slope_all",
+        "r_all",
+        "median_diff_ppb_all",
+        "transects_licor",
+        "transects_aeris",
+        "median_ratio_Q",
+        "min_ratio_Q",
+        "max_ratio_Q"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_cm2_direction": {
+    "142_suncor_cm2_direction.R": {
+      "script_blob": "29041762796f1092b0453da13107b1e8f0d4eca6",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:52:43 MST",
+      "keys": [
+        "real_all",
+        "moved_p95_all",
+        "percentile_all",
+        "real_nohite",
+        "moved_median_nohite",
+        "moved_p95_nohite",
+        "percentile_nohite"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_cm2_vane": {
+    "142_suncor_cm2_direction.R": {
+      "script_blob": "29041762796f1092b0453da13107b1e8f0d4eca6",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 10:53:13 MST",
+      "keys": [
+        "corrected_all_real",
+        "corrected_all_percentile",
+        "corrected_all_moved_median",
+        "corrected_all_moved_p95",
+        "aprdec_recorded_real",
+        "aprdec_recorded_percentile",
+        "aprdec_corrected_real",
+        "aprdec_corrected_percentile",
+        "janmar_recorded_real",
+        "janmar_corrected_real"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "hourly_definition": {
+    "180_hourly_definition_check.R": {
+      "script_blob": "572c79214a3da313fcb28d42bb37dfdd4edebb72",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 11:23:19 MST",
+      "keys": [
+        "rel_ppb",
+        "pn_within_005",
+        "dn_within_005",
+        "hours_above_rel_N",
+        "hours_above_rel_P",
+        "hours_above_rel_D",
+        "cm8_hours_above_rel_N",
+        "cm8_hours_above_rel_P",
+        "cm8_hours_above_rel_D"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "suncor_detection": {
+    "143_suncor_detection_tables.R": {
+      "script_blob": "2125786c818461b6444d91386d1bb42ede1805a1",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 11:23:53 MST",
+      "keys": [
+        "replicates",
+        "threshold",
+        "detection_limit_80",
+        "p_real",
+        "power_7p7",
+        "detection_limit_80_realbg",
+        "threshold_realbg",
+        "p_real_realbg",
+        "naive_false_positive",
+        "hite_estimate_realbg_A_median",
+        "hite_estimate_realbg_A_p05",
+        "hite_estimate_realbg_A_p95",
+        "wrong_rank_H5S20_model_point",
+        "wrong_rank_H5S20_model_fence_assumed",
+        "wrong_rank_H5S20_real_point"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "unconstrained_joint": {
+    "160_unconstrained_joint.R": {
+      "script_blob": "97d6172bb0bbdbaaab83b06ba28097f30cf1491a",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 13:20:10 MST",
+      "keys": [
+        "real_ols_suncor",
+        "real_ols_lo",
+        "real_ols_hi",
+        "real_nnls_suncor",
+        "nrep",
+        "zero_ols_median",
+        "zero_ols_excl0",
+        "zero_ols_positive",
+        "zero_ols_fp_threshold",
+        "power7p7_ols_threshold"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "calibration": {
+    "112_calibration_placebo.R": {
+      "script_blob": "cbc8fcd82a4e5472d9dbeac6a39a8259d4246094",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 13:26:01 MST",
+      "keys": [
+        "nrep",
+        "runtime_min",
+        "resumed",
+        "resume_computed_reps",
+        "resume_check_reps",
+        "resume_check_identical"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "scenario_test": {
+    "148_scenario_tables.R": {
+      "script_blob": "efaf817950afa8a48d765085302aba3f3ecc3eb1",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 13:56:53 MST",
+      "keys": [
+        "nrep",
+        "dl_primary_h21",
+        "dl_primary_h21_fixed",
+        "A_p_all",
+        "D_p_all",
+        "acc_AD_all",
+        "llr_D_over_A_all"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "zero_interval": {
+    "150_zero_interval_mechanism.R": {
+      "script_blob": "a0ba7ce4d62ef4fb507c01ae9b03b9ccc329f28a",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 14:12:19 MST",
+      "keys": [
+        "nrep",
+        "base_excl0",
+        "dayshift_fp",
+        "dayshift_power_7p7",
+        "threshold_fp"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "monitor_configs": {
+    "151_monitor_configurations.R": {
+      "script_blob": "26f6d1584aaab29c23bce5cc1f0a3aaf966f2030",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 14:58:27 MST",
+      "keys": [
+        "dl_j_sun_accurate_wind_existing",
+        "dl_stat_accurate_wind_existing",
+        "dl_j_sun_accurate_wind_plus_both",
+        "dl_stat_accurate_wind_plus_both",
+        "dl_j_sun_accurate_wind_plus_mid",
+        "dl_stat_accurate_wind_plus_mid",
+        "dl_j_sun_accurate_wind_plus_south",
+        "dl_stat_accurate_wind_plus_south",
+        "dl_j_sun_as_now_existing",
+        "dl_stat_as_now_existing",
+        "dl_j_sun_as_now_plus_both",
+        "dl_stat_as_now_plus_both",
+        "dl_j_sun_as_now_plus_mid",
+        "dl_stat_as_now_plus_mid",
+        "dl_j_sun_as_now_plus_south",
+        "dl_stat_as_now_plus_south",
+        "wrongD_accurate_wind_existing",
+        "wrongD_accurate_wind_plus_both",
+        "wrongD_accurate_wind_plus_mid",
+        "wrongD_accurate_wind_plus_south",
+        "wrongD_as_now_existing",
+        "wrongD_as_now_plus_both",
+        "wrongD_as_now_plus_mid",
+        "wrongD_as_now_plus_south"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "split_sample": {
+    "157_split_sample_thresholds.R": {
+      "script_blob": "95d8443e1a984009fb4c524bf663ec8842be51d8",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 14:58:30 MST",
+      "keys": [
+        "primary_dl_in",
+        "primary_dl_split_median",
+        "primary_dl_split_p05",
+        "primary_dl_split_p95",
+        "primary_fp_split_median",
+        "primary_fp_split_p05",
+        "primary_fp_split_p95",
+        "s141_threshold",
+        "s141_power7.7_in",
+        "s141_power7.7_split_median",
+        "s141_dl_in",
+        "s141_dl_split_median",
+        "joint_dl_in",
+        "joint_dl_split_median",
+        "joint_dl_split_p05",
+        "joint_dl_split_p95"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "ranking": {
+    "162_ranking_both_directions.R": {
+      "script_blob": "2174bbbb5ffbed70b14bd402ffb2b20db78f52a3",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 14:58:32 MST",
+      "keys": [
+        "single_model_truepoint_fitpoint_H21_S5",
+        "single_model_truepoint_fitpoint_H21_S7.7",
+        "single_model_truepoint_fitpoint_H21_S10",
+        "single_model_truepoint_fitpoint_H5_S20",
+        "single_model_truepoint_fitfence_H21_S5",
+        "single_model_truepoint_fitfence_H21_S7.7",
+        "single_model_truepoint_fitfence_H21_S10",
+        "single_model_truepoint_fitfence_H5_S20",
+        "single_model_truefence_fitpoint_H21_S5",
+        "single_model_truefence_fitpoint_H21_S7.7",
+        "single_model_truefence_fitpoint_H21_S10",
+        "single_model_truefence_fitpoint_H5_S20",
+        "single_model_truefence_fitfence_H21_S5",
+        "single_model_truefence_fitfence_H21_S7.7",
+        "single_model_truefence_fitfence_H21_S10",
+        "single_model_truefence_fitfence_H5_S20",
+        "single_real_truepoint_fitpoint_H21_S5",
+        "single_real_truepoint_fitpoint_H21_S7.7",
+        "single_real_truepoint_fitpoint_H21_S10",
+        "single_real_truepoint_fitpoint_H5_S20",
+        "single_real_truepoint_fitfence_H21_S5",
+        "single_real_truepoint_fitfence_H21_S7.7",
+        "single_real_truepoint_fitfence_H21_S10",
+        "single_real_truepoint_fitfence_H5_S20",
+        "single_real_truefence_fitpoint_H21_S5",
+        "single_real_truefence_fitpoint_H21_S7.7",
+        "single_real_truefence_fitpoint_H21_S10",
+        "single_real_truefence_fitpoint_H5_S20",
+        "single_real_truefence_fitfence_H21_S5",
+        "single_real_truefence_fitfence_H21_S7.7",
+        "single_real_truefence_fitfence_H21_S10",
+        "single_real_truefence_fitfence_H5_S20",
+        "joint_model_truepoint_fitpoint_H21_S5",
+        "joint_model_truepoint_fitpoint_H21_S7.7",
+        "joint_model_truepoint_fitpoint_H21_S10",
+        "joint_model_truepoint_fitpoint_H5_S20",
+        "joint_model_truepoint_fitfence_H21_S5",
+        "joint_model_truepoint_fitfence_H21_S7.7",
+        "joint_model_truepoint_fitfence_H21_S10",
+        "joint_model_truepoint_fitfence_H5_S20",
+        "joint_model_truefence_fitpoint_H21_S5",
+        "joint_model_truefence_fitpoint_H21_S7.7",
+        "joint_model_truefence_fitpoint_H21_S10",
+        "joint_model_truefence_fitpoint_H5_S20",
+        "joint_model_truefence_fitfence_H21_S5",
+        "joint_model_truefence_fitfence_H21_S7.7",
+        "joint_model_truefence_fitfence_H21_S10",
+        "joint_model_truefence_fitfence_H5_S20",
+        "joint_real_truepoint_fitpoint_H21_S5",
+        "joint_real_truepoint_fitpoint_H21_S7.7",
+        "joint_real_truepoint_fitpoint_H21_S10",
+        "joint_real_truepoint_fitpoint_H5_S20",
+        "joint_real_truepoint_fitfence_H21_S5",
+        "joint_real_truepoint_fitfence_H21_S7.7",
+        "joint_real_truepoint_fitfence_H21_S10",
+        "joint_real_truepoint_fitfence_H5_S20",
+        "joint_real_truefence_fitpoint_H21_S5",
+        "joint_real_truefence_fitpoint_H21_S7.7",
+        "joint_real_truefence_fitpoint_H21_S10",
+        "joint_real_truefence_fitpoint_H5_S20",
+        "joint_real_truefence_fitfence_H21_S5",
+        "joint_real_truefence_fitfence_H21_S7.7",
+        "joint_real_truefence_fitfence_H21_S10",
+        "joint_real_truefence_fitfence_H5_S20",
+        "years_per_cell"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "background_treatments": {
+    "167_background_treatments.R": {
+      "script_blob": "77dd8c0e23c0a810cb76508c2286e45a22fe2e55",
+      "r_tree": "6aca80b97efafde26392cf632d2aa07a263b70c4",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 20:51:06 MST",
+      "keys": [
+        "nrep",
+        "model_q6_fp_interval_h21s0",
+        "model_q6_fp_interval_h0s0",
+        "model_q6_median_est_h21s0",
+        "model_q6_recovery_7.7",
+        "model_q6_detection_limit",
+        "model_q6_wrong_rank_h21s5",
+        "model_q6_wrong_rank_h5s20",
+        "model_q6_cover_sun_h21s7.7",
+        "model_q6_cover_hite_h21s7.7",
+        "model_q24_fp_interval_h21s0",
+        "model_q24_fp_interval_h0s0",
+        "model_q24_median_est_h21s0",
+        "model_q24_recovery_7.7",
+        "model_q24_detection_limit",
+        "model_q24_wrong_rank_h21s5",
+        "model_q24_wrong_rank_h5s20",
+        "model_q24_cover_sun_h21s7.7",
+        "model_q24_cover_hite_h21s7.7",
+        "model_hod_fp_interval_h21s0",
+        "model_hod_fp_interval_h0s0",
+        "model_hod_median_est_h21s0",
+        "model_hod_recovery_7.7",
+        "model_hod_detection_limit",
+        "model_hod_wrong_rank_h21s5",
+        "model_hod_wrong_rank_h5s20",
+        "model_hod_cover_sun_h21s7.7",
+        "model_hod_cover_hite_h21s7.7",
+        "model_hodm_fp_interval_h21s0",
+        "model_hodm_fp_interval_h0s0",
+        "model_hodm_median_est_h21s0",
+        "model_hodm_recovery_7.7",
+        "model_hodm_detection_limit",
+        "model_hodm_wrong_rank_h21s5",
+        "model_hodm_wrong_rank_h5s20",
+        "model_hodm_cover_sun_h21s7.7",
+        "model_hodm_cover_hite_h21s7.7",
+        "model_met_fp_interval_h21s0",
+        "model_met_fp_interval_h0s0",
+        "model_met_median_est_h21s0",
+        "model_met_recovery_7.7",
+        "model_met_detection_limit",
+        "model_met_wrong_rank_h21s5",
+        "model_met_wrong_rank_h5s20",
+        "model_met_cover_sun_h21s7.7",
+        "model_met_cover_hite_h21s7.7",
+        "model_upwind_fp_interval_h21s0",
+        "model_upwind_fp_interval_h0s0",
+        "model_upwind_median_est_h21s0",
+        "model_upwind_recovery_7.7",
+        "model_upwind_detection_limit",
+        "model_upwind_wrong_rank_h21s5",
+        "model_upwind_wrong_rank_h5s20",
+        "model_upwind_cover_sun_h21s7.7",
+        "model_upwind_cover_hite_h21s7.7",
+        "real_q6_fp_interval_h21s0",
+        "real_q6_fp_interval_h0s0",
+        "real_q6_median_est_h21s0",
+        "real_q6_recovery_7.7",
+        "real_q6_detection_limit",
+        "real_q6_wrong_rank_h21s5",
+        "real_q6_wrong_rank_h5s20",
+        "real_q6_cover_sun_h21s7.7",
+        "real_q6_cover_hite_h21s7.7",
+        "real_q24_fp_interval_h21s0",
+        "real_q24_fp_interval_h0s0",
+        "real_q24_median_est_h21s0",
+        "real_q24_recovery_7.7",
+        "real_q24_detection_limit",
+        "real_q24_wrong_rank_h21s5",
+        "real_q24_wrong_rank_h5s20",
+        "real_q24_cover_sun_h21s7.7",
+        "real_q24_cover_hite_h21s7.7",
+        "real_hod_fp_interval_h21s0",
+        "real_hod_fp_interval_h0s0",
+        "real_hod_median_est_h21s0",
+        "real_hod_recovery_7.7",
+        "real_hod_detection_limit",
+        "real_hod_wrong_rank_h21s5",
+        "real_hod_wrong_rank_h5s20",
+        "real_hod_cover_sun_h21s7.7",
+        "real_hod_cover_hite_h21s7.7",
+        "real_hodm_fp_interval_h21s0",
+        "real_hodm_fp_interval_h0s0",
+        "real_hodm_median_est_h21s0",
+        "real_hodm_recovery_7.7",
+        "real_hodm_detection_limit",
+        "real_hodm_wrong_rank_h21s5",
+        "real_hodm_wrong_rank_h5s20",
+        "real_hodm_cover_sun_h21s7.7",
+        "real_hodm_cover_hite_h21s7.7",
+        "real_met_fp_interval_h21s0",
+        "real_met_fp_interval_h0s0",
+        "real_met_median_est_h21s0",
+        "real_met_recovery_7.7",
+        "real_met_detection_limit",
+        "real_met_wrong_rank_h21s5",
+        "real_met_wrong_rank_h5s20",
+        "real_met_cover_sun_h21s7.7",
+        "real_met_cover_hite_h21s7.7",
+        "real_upwind_fp_interval_h21s0",
+        "real_upwind_fp_interval_h0s0",
+        "real_upwind_median_est_h21s0",
+        "real_upwind_recovery_7.7",
+        "real_upwind_detection_limit",
+        "real_upwind_wrong_rank_h21s5",
+        "real_upwind_wrong_rank_h5s20",
+        "real_upwind_cover_sun_h21s7.7",
+        "real_upwind_cover_hite_h21s7.7",
+        "real_q6_hite",
+        "real_q6_refinery",
+        "real_q6_refinery_lo",
+        "real_q6_refinery_hi",
+        "real_q24_hite",
+        "real_q24_refinery",
+        "real_q24_refinery_lo",
+        "real_q24_refinery_hi",
+        "real_hod_hite",
+        "real_hod_refinery",
+        "real_hod_refinery_lo",
+        "real_hod_refinery_hi",
+        "real_hodm_hite",
+        "real_hodm_refinery",
+        "real_hodm_refinery_lo",
+        "real_hodm_refinery_hi",
+        "real_met_hite",
+        "real_met_refinery",
+        "real_met_refinery_lo",
+        "real_met_refinery_hi",
+        "real_upwind_hite",
+        "real_upwind_refinery",
+        "real_upwind_refinery_lo",
+        "real_upwind_refinery_hi",
+        "fixes_q6",
+        "fixes_q24",
+        "fixes_hod",
+        "fixes_hodm",
+        "fixes_met",
+        "fixes_upwind",
+        "model_hod_bias_removed_share",
+        "real_hod_bias_removed_share"
       ],
       "inputs": {
         "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",

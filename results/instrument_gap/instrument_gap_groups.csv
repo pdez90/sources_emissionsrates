@@ -2,6 +2,6 @@ background,row,Q,Q_common_steps,Q_common_stratified,Q_gain1
 q10_6h,T101,16.55,16.47,19.26,16.55
 q10_6h,original,43.62,31.52,33.34,30.54
 q10_6h,all,21.4,23.53,23.45,18.91
-crosswind,T101,16.33,15.47,19.17,16.33
-crosswind,original,2.262,5.208,5.092,1.583
-crosswind,all,12.34,13.05,11.87,10.5
+crosswind,T101,16.17,15.32,18.82,16.17
+crosswind,original,2.303,7.282,5.045,1.612
+crosswind,all,13.34,13.04,12.77,11.2

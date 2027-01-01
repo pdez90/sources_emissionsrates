@@ -1,8 +1,8 @@
 h,s,test,rejection_rate,median_shift_estimate,n
-21,0,day-shift null inside each replicate (p < 0.05),0.234,4.08524436218833,500
-0,0,day-shift null inside each replicate (p < 0.05),0.18,2.51506150160808,500
-21,7.7,day-shift null inside each replicate (p < 0.05),0.714,4.94346892236627,500
-21,20,day-shift null inside each replicate (p < 0.05),0.998,6.29761361554362,500
+21,0,day-shift null inside each replicate (p < 0.05),0.21,4.15051902863931,500
+0,0,day-shift null inside each replicate (p < 0.05),0.158,2.48694751232079,500
+21,7.7,day-shift null inside each replicate (p < 0.05),0.734,4.90540524920109,500
+21,20,day-shift null inside each replicate (p < 0.05),1,6.33014829298625,500
 21,0,bootstrap interval excludes zero,1,,500
 0,0,bootstrap interval excludes zero,1,,500
 21,7.7,bootstrap interval excludes zero,1,,500

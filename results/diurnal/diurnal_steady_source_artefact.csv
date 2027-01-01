@@ -3,8 +3,8 @@ steady_S2,"2025 CM8 wind, transport",00-03,12.539,12.096,13.81
 steady_S2,"2025 CM8 wind, transport",03-06,16.282,14.306,17.771
 steady_S2,"2025 CM8 wind, transport",06-09,15.153,14.562,16.046
 steady_S2,"2025 CM8 wind, transport",09-12,36.859,31.396,47.51
-steady_S2,"2025 CM8 wind, transport",12-15,21.742,11.557,30.087
-steady_S2,"2025 CM8 wind, transport",15-18,8.535,7.028,9.596
+steady_S2,"2025 CM8 wind, transport",12-15,21.716,11.54,30.084
+steady_S2,"2025 CM8 wind, transport",15-18,8.535,7.028,9.595
 steady_S2,"2025 CM8 wind, transport",18-21,13.65,12.194,14.365
 steady_S2,"2025 CM8 wind, transport",21-24,13.344,11.778,14.672
 steady_S2,"Q4 2025 Birch wind+receptor, transport",00-03,,,
@@ -20,7 +20,7 @@ steady_S5,"2025 CM8 wind, transport",03-06,19.347,16.679,20.932
 steady_S5,"2025 CM8 wind, transport",06-09,21.126,16.967,22.301
 steady_S5,"2025 CM8 wind, transport",09-12,59.87,49.647,77.342
 steady_S5,"2025 CM8 wind, transport",12-15,29.865,23.172,52.11
-steady_S5,"2025 CM8 wind, transport",15-18,9.119,7.907,10.815
+steady_S5,"2025 CM8 wind, transport",15-18,9.106,7.897,10.815
 steady_S5,"2025 CM8 wind, transport",18-21,12.785,11.576,14.383
 steady_S5,"2025 CM8 wind, transport",21-24,13.257,11.586,16.688
 steady_S5,"Q4 2025 Birch wind+receptor, transport",00-03,,,

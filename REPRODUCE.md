@@ -1,6 +1,6 @@
 # Reproducing the analysis
 
-Written by `scripts/128_reproduce_md.R` on 2026-12-28 from the scripts, `data/reference/step_runtimes.csv` and `results/manuscript_numbers.md`. Do not edit by hand.
+Written by `scripts/128_reproduce_md.R` on 2026-12-31 from the scripts, `data/reference/step_runtimes.csv` and `results/manuscript_numbers.md`. Do not edit by hand.
 
 Data sources and their provenance: [DATA.md](DATA.md). AERMOD inputs, version and executable: [data/aermod/README.md](data/aermod/README.md).
 

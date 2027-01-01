@@ -1,5 +1,5 @@
 bg,truth,scen,estimator,assumed,years,refinery_named_larger,hite_tpy,suncor_tpy,refinery_truly_larger,wrong,case,share_wrong
-model,point,C,joint fit,fence,500,176,21,5,FALSE,176,21 : 5,0.352
+model,point,C,joint fit,fence,500,177,21,5,FALSE,177,21 : 5,0.354
 model,point,D,joint fit,fence,500,416,21,7.7,FALSE,416,21 : 7.7,0.832
 model,point,E,joint fit,fence,500,487,21,10,FALSE,487,21 : 10,0.974
 model,point,H,joint fit,fence,500,500,5,20,TRUE,0,5 : 20,0
@@ -7,7 +7,7 @@ model,point,C,joint fit,point,500,0,21,5,FALSE,0,21 : 5,0
 model,point,D,joint fit,point,500,0,21,7.7,FALSE,0,21 : 7.7,0
 model,point,E,joint fit,point,500,0,21,10,FALSE,0,21 : 10,0
 model,point,H,joint fit,point,500,498,5,20,TRUE,2,5 : 20,0.004
-real,point,C,joint fit,fence,500,444,21,5,FALSE,444,21 : 5,0.888
+real,point,C,joint fit,fence,500,443,21,5,FALSE,443,21 : 5,0.886
 real,point,D,joint fit,fence,500,486,21,7.7,FALSE,486,21 : 7.7,0.972
 real,point,E,joint fit,fence,500,498,21,10,FALSE,498,21 : 10,0.996
 real,point,H,joint fit,fence,500,500,5,20,TRUE,0,5 : 20,0
