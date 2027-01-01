@@ -90,7 +90,7 @@ runB <- function(rep) { t1 <- Sys.time(); rnd <- osse_draw(fr, rep); set.seed(14
   rbindlist(o)[, `:=`(rep = rep, seconds = as.numeric(Sys.time() - t1, units = "secs"))] }
 if (nzchar(Sys.getenv("BT_PROF"))) { options(width = 250); print(runB(1)); quit() }
 Z <- if (envpath("BT_REUSE", "0") == "1") fread(file.path(OUTB, "rows.csv.gz")) else rbindlist(parallel::mclapply(seq_len(NREPB), function(r) tryCatch(runB(r), error = function(e) { message("rep ", r, ": ", conditionMessage(e)); NULL }), mc.cores = CORES, mc.preschedule = FALSE))
-if (envpath("BT_REUSE", "0") != "1") fwrite(Z, file.path(OUTB, "rows.csv.gz"))
+if (envpath("BT_REUSE", "0") != "1") { fwrite(Z, file.path(OUTB, "rows.csv.gz")); Z <- fread(file.path(OUTB, "rows.csv.gz")) }   # summaries always from the rows as written, so BT_REUSE=1 gives the same summary
 # ---- summary ----
 dl_of <- function(pw, s) { k <- which(pw >= 0.8); if (!length(k)) return(Inf); k <- k[1]; if (k == 1) return(s[1]); s[k - 1] + (0.8 - pw[k - 1])/(pw[k] - pw[k - 1])*(s[k] - s[k - 1]) }
 SG <- c(2, 5, 7.7, 10, 15, 20, 30)
