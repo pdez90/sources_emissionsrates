@@ -6,9 +6,9 @@ hite_wide_lo,16.12765,0,16,from results,results/key_numbers.json: suncor_detecti
 hite_wide_hi,33.3637,0,33,from results,results/key_numbers.json: suncor_detection.hite_estimate_realbg_A_p95
 hite_headline,21,0,21,hand-entered,"hand-entered: headline rounding used in the paper for the preferred estimate (21.4 reference, 21.5 calibrated)"
 t101_q10_cal,21.515094,1,21.5,from results,results/key_numbers.json: instrument_gap.t101_q10_cal
-t101_cw_cal,25.398676,1,25.4,from results,results/key_numbers.json: instrument_gap.t101_cw_cal
+t101_cw_cal,25.241557,1,25.2,from results,results/key_numbers.json: instrument_gap.t101_cw_cal
 t101_gam_cal,20.672628,1,20.7,from results,results/key_numbers.json: instrument_gap.t101_gam_cal
-t101_aermod_cal,19.184665,1,19.2,from results,results/key_numbers.json: instrument_gap.t101_q10_aermod_cal
+t101_aermod_cal,19.185104,1,19.2,from results,results/key_numbers.json: instrument_gap.t101_q10_aermod_cal
 hite_native5,21.833467,1,21.8,from results,results/key_numbers.json: invert_native5.hite_2025_transport
 hite_traffic,20.760493,1,20.8,from results,results/key_numbers.json: plume_chemistry_2025.hite_traffic
 hite_birch,16.41948,1,16.4,from results,results/key_numbers.json: instrument_gap.birch_q10
@@ -19,19 +19,19 @@ gauss_h,20.1,1,20.1,from results,results/transport_plausibility/transport_harmon
 gauss_h_lo,17.5,1,17.5,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base lo
 gauss_h_hi,24.7,1,24.7,from results,results/transport_plausibility/transport_harmonised_estimates.csv: base hi
 neutral_night,102,0,102,from results,results/transport_plausibility/transport_harmonised_estimates.csv: alt
-aa_implied,19.047166,1,19,from results,results/key_numbers.json: aermod_osse_harmonised.aa_implied
-gg_implied,22.161303,1,22.2,from results,results/key_numbers.json: aermod_osse_harmonised.gg15_implied
+aa_implied,19.047744,1,19,from results,results/key_numbers.json: aermod_osse_harmonised.aa_implied
+gg_implied,22.161292,1,22.2,from results,results/key_numbers.json: aermod_osse_harmonised.gg15_implied
 cross5_lo,24,0,24,from results,results/key_numbers.json: aermod_osse.ag_implied_5min_step63
 cross5_hi,27,0,27,from results,results/key_numbers.json: aermod_osse.ga0_implied
-cross_lo,19.086316,0,19,from results,results/key_numbers.json: aermod_osse_harmonised.ag_implied_hourly_step87
+cross_lo,19.090566,0,19,from results,results/key_numbers.json: aermod_osse_harmonised.ag_implied_hourly_step87
 cross_hi,28.14,0,28,from results,results/osse/aermod_osse_harmonised_calibration.csv: GA15 implied
 night_stable_pct,86.1678,0,86,from results,results/key_numbers.json: night_stability.aermet_night_tr_stable + aermet_night_tr_slightly
 pl_p05,4.7214,1,4.7,from results,results/placebo/placebo_grid.csv: 5th percentile of the distance-matched clean nodes
 pl_median,8.69,1,8.7,from results,results/key_numbers.json: placebo_map.dm_median
 pl_p95,17.61,1,17.6,from results,results/key_numbers.json: placebo_map.dm_p95
 pl_hite_pct,96.9,0,97,from results,results/key_numbers.json: placebo_map.dm_hite_percentile
-pl_cw_median,1.063,1,1.1,from results,results/key_numbers.json: background_methods.placebo_median_crosswind
-pl_cw_p95,7.198,1,7.2,from results,results/key_numbers.json: background_methods.placebo_p95_crosswind
+pl_cw_median,0.783,1,0.8,from results,results/key_numbers.json: background_methods.placebo_median_crosswind
+pl_cw_p95,6.436,1,6.4,from results,results/key_numbers.json: background_methods.placebo_p95_crosswind
 pl_gam_median,0.054,2,0.05,from results,results/key_numbers.json: background_methods.placebo_median_gam
 pl_gam_p95,2.239,1,2.2,from results,results/key_numbers.json: background_methods.placebo_p95_gam
 sun_apparent,7.69745,1,7.7,from results,results/key_numbers.json: suncor_placebo.suncor_point_tpy

@@ -619,7 +619,7 @@ p66_ui <- page(
         "NuStar terminal" = "nustar", "Suncor fence and south tank farm" = "suncor", "Source-location scan" = "scan"),
         c("paths", "tanks", "rack", "nustar", "suncor")),
       radioButtons("pp_wind", "Wind for the scan", c("CM8" = "CM8", "CM10" = "CM10", "CM6" = "CM6"), "CM8", inline = TRUE),
-      note("The scan shows how much better a benzene source placed in each 70 m cell explains the fence detections than",
+      note("The scan shows how much better a benzene source placed in each cell of about 60 m explains the fence detections than",
         " background alone (log-likelihood gain).")),
     card(full_screen = TRUE, plotlyOutput("pp_map", height = "600px"),
       takeaway("which fence paths detect benzene most often, and where they sit relative to the loading rack, the tanks and the neighbors.",

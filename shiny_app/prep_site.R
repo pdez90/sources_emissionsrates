@@ -82,8 +82,9 @@ S$benz_health <- list(m325 = rd(HBR, "benzene_m325_sampler_year.csv"),
 
 # ---------------- Phillips 66 ----------------
 P <- file.path(INP, "p66")
+P66R <- file.path(REPO, "p66", "results")
 S$p66 <- list(summary = rd(P, "p66_fenceline_summary_by_path.csv"), monthly = rd(P, "p66_benzene_monthly_by_path.csv"),
-  onsite = rd(P, "p66_onsite_vs_offsite_sector_detection.csv"), scan = rd(P, "p66_source_location_scan.csv"),
+  onsite = rd(P66R, "p66_onsite_vs_offsite_sector_detection.csv"), scan = rd(P66R, "p66_source_location_scan.csv"),   # written by the p66 R steps
   permit = rd(P, "p66_permit_units.csv"), tri = rd(P, "p66_tri_air_lb.csv"), actions = rd(P, "p66_icis_air_formal_actions.csv"),
   tanks = rd(P, "p66_tanks_individual.csv"))
 
