@@ -114,4 +114,6 @@ L <- list(nrep = uniqueN(Z$rep)); for (i in which(SM$estimator == "ols")) { p <-
   for (v in c("fp_interval_h21s0", "fp_interval_h0s0", "median_est_h21s0", "recovery_7.7", "detection_limit", "wrong_rank_h21s5", "wrong_rank_h5s20", "cover_sun_h21s7.7", "cover_hite_h21s7.7")) L[[paste0(p, v)]] <- SM[[v]][i] }
 for (i in seq_len(nrow(RR))) { L[[paste0("real_", RR$treatment[i], "_hite")]] <- RR$hite[i]; L[[paste0("real_", RR$treatment[i], "_refinery")]] <- RR$refinery[i]; L[[paste0("real_", RR$treatment[i], "_refinery_lo")]] <- RR$refinery_lo[i]; L[[paste0("real_", RR$treatment[i], "_refinery_hi")]] <- RR$refinery_hi[i] }
 for (i in seq_len(nrow(VD))) L[[paste0("fixes_", VD$treatment[i])]] <- VD$fixes[i]
+for (b in c("model", "real")) { m <- SM[estimator == "ols" & bg == b]                  # share of the zero-refinery bias (median estimate at plant 21, refinery 0) removed by the hour-of-day treatment
+  L[[paste0(b, "_hod_bias_removed_share")]] <- (m[treatment == "q6"]$median_est_h21s0 - m[treatment == "hod"]$median_est_h21s0)/m[treatment == "q6"]$median_est_h21s0 }
 do.call(record, c(list("background_treatments"), L)); cat(sprintf("%d replicates; runtime %.1f min\n", uniqueN(Z$rep), as.numeric(Sys.time() - TB, units = "mins")))
