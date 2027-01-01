@@ -2826,5 +2826,141 @@
         "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
       }
     }
+  },
+  "benzene_hotspot_noblankfix": {
+    "149_benzene_hotspot_checks.R": {
+      "script_blob": "09fecbf08fe78a64b72144bdbf55cbd964094d06",
+      "r_tree": "47dd01320cc626c4ca71a3eade6c4002c6b4b94a",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 21:05:45 MST",
+      "keys": [
+        "full_periods",
+        "full_higher",
+        "test_share_pub",
+        "test_ratio_pub",
+        "train_group",
+        "test_share_train",
+        "test_ratio_train",
+        "obs_excess",
+        "fit_tpy",
+        "share_at_fit_southtanks9",
+        "rate_needed_southtanks9",
+        "fe_period_only",
+        "fe_twoway"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "benzene_deltac_noblankfix": {
+    "158_benzene_deltac.R": {
+      "script_blob": "e611c368c7732edea55c331b53ed6edd5812b466",
+      "r_tree": "47dd01320cc626c4ca71a3eade6c4002c6b4b94a",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 21:05:46 MST",
+      "keys": [
+        "periods",
+        "rolling_windows",
+        "rolling_min",
+        "rolling_max",
+        "rolling_max_end",
+        "rolling_latest",
+        "rolling_latest_end",
+        "windows_above_9",
+        "dc_period_median",
+        "dc_period_max",
+        "share_periods_hi_in_FL6_7_8_10",
+        "facility_periods",
+        "facility_match_within_0.01",
+        "facility_annual_reported_min",
+        "facility_annual_reported_max"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "fenceline_boundary_layer_full": {
+    "170_fenceline_benzene_boundary_layer.R": {
+      "script_blob": "e53ef4873ef30f446803c7dae5ff1e608b73e3f4",
+      "r_tree": "47dd01320cc626c4ca71a3eade6c4002c6b4b94a",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 21:07:17 MST",
+      "keys": [
+        "p66_hours",
+        "p66_det_freq_night",
+        "p66_det_freq_day",
+        "p66_D_night_M0",
+        "p66_D_night_M3",
+        "p66_D_share_mixing_M3",
+        "p66_C_night_M0",
+        "p66_C_night_M3",
+        "p66_C_share_mixing_M3",
+        "suncor_hours",
+        "suncor_det_freq_night",
+        "suncor_det_freq_day",
+        "suncor_D_night_M0",
+        "suncor_D_night_M3",
+        "suncor_D_share_mixing_M3",
+        "suncor_C_night_M0",
+        "suncor_C_night_M3",
+        "suncor_C_share_mixing_M3",
+        "first_hour",
+        "last_hour",
+        "p66_D_night_M0_allhours",
+        "p66_D_share_mixing_M2_allhours",
+        "p66_C_night_M0_allhours",
+        "p66_C_share_mixing_M2_allhours",
+        "suncor_D_night_M0_allhours",
+        "suncor_D_share_mixing_M2_allhours",
+        "suncor_C_night_M0_allhours",
+        "suncor_C_share_mixing_M2_allhours"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
+  },
+  "hrrr_hpbl_ext": {
+    "179_hrrr_hpbl_extend_fetch.R": {
+      "script_blob": "f5cfa991cbfd9345053d623a2922cc4432e1f376",
+      "r_tree": "47dd01320cc626c4ca71a3eade6c4002c6b4b94a",
+      "code_dirty": false,
+      "run_id": "run-calm-20261228T100344",
+      "time": "2026-12-31 21:08:17 MST",
+      "keys": [
+        "hours_requested",
+        "hours_with_hpbl",
+        "first_hour_utc",
+        "last_hour_utc"
+      ],
+      "inputs": {
+        "ccnd_5min_h2s.csv.gz": "2427afe92a920cd6676dad32631e2d76",
+        "ccnd_5min_gases.csv.gz": "18182a0f9695092c58f5d6ad990e4be0",
+        "ccnd_5min_wind.csv.gz": "08768e6f02413a254bd51d1fa0019e4b",
+        "birch_1min.csv.gz": "17709a666ec4a53e2cde30dfa01476a3",
+        "den_hourly.csv.gz": "b7a3354993f50711a3f8526b9be37a85",
+        "ccnd_native_5min.csv.gz": "e6cad318c1cd10728c1dd1c4f3142d31"
+      }
+    }
   }
 }

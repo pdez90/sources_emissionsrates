@@ -839,11 +839,11 @@
     "test_share_train": 0.993243,
     "test_ratio_train": 2.016039,
     "obs_excess": 1.495059,
-    "rate_needed_southtanks9": 3.180377,
-    "fe_period_only": 1.786236,
-    "fe_twoway": 0.3675,
+    "rate_needed_southtanks9": 2.830079,
+    "fe_period_only": 1.786183,
+    "fe_twoway": 0.367371,
     "fit_tpy": 0.567129,
-    "share_at_fit_southtanks9": 0.178321
+    "share_at_fit_southtanks9": 0.200393
   },
   "benzene_deltac_noblankfix": {
     "periods": 225,
