@@ -1,7 +1,8 @@
 # key_numbers.json: headline numbers written by each step and checked by scripts/99_vet.R
 KEYFILE <- file.path(RESULTS, "key_numbers.json")
 # Provenance of every record() call (review, 28 Dec 2026): results/key_provenance.json holds, per section and producing
-# script, the keys written, the time, the git commit (and whether R/ or scripts/ had uncommitted changes), the run id
+# script, the keys written, the time, the code that wrote them as content hashes (script_blob: git hash-object of the script
+# file; r_tree: git tree hash of R/ at HEAD; code_dirty: whether R/ or scripts/ had uncommitted changes), the run id
 # (RUN_ID, set by run_all.sh; otherwise "adhoc-<time>-<pid>") and md5 hashes of the main processed inputs. scripts/99_vet.R
 # uses it to mark keys as stale (inputs changed since, or not written in the current run).
 PROVFILE <- file.path(RESULTS, "key_provenance.json")
@@ -10,7 +11,9 @@ input_hashes <- function() { f <- file.path(PROCESSED, PROV_INPUTS); f <- f[file
 .PROV <- new.env()
 prov_now <- function() { if (is.null(.PROV$p)) { g <- function(a) tryCatch(suppressWarnings(system2("git", c("-C", REPO, a), stdout = TRUE, stderr = FALSE)), error = function(e) character())
     sc <- sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])
-    .PROV$p <- list(script = if (is.na(sc)) "interactive" else basename(sc), commit = g(c("rev-parse", "HEAD"))[1],
+    if (is.na(sc)) { of <- unlist(lapply(sys.frames(), function(f) f$ofile)); if (length(of)) sc <- of[length(of)] }   # run with source()
+    .PROV$p <- list(script = if (is.na(sc)) "interactive" else basename(sc),
+      script_blob = if (is.na(sc)) NA_character_ else g(c("hash-object", normalizePath(sc)))[1], r_tree = g(c("rev-parse", "HEAD:R"))[1],
       code_dirty = length(g(c("status", "--porcelain", "--untracked-files=no", "--", "R", "scripts"))) > 0,
       run_id = Sys.getenv("RUN_ID", sprintf("adhoc-%s-%d", format(Sys.time(), "%Y%m%dT%H%M%S"), Sys.getpid())), inputs = input_hashes()) }
   .PROV$p }
@@ -30,7 +33,7 @@ record <- function(section, ...) with_key_lock({
   write_json_atomic(d, KEYFILE, auto_unbox = TRUE, digits = 6, pretty = TRUE)
   pv <- if (file.exists(PROVFILE)) jsonlite::read_json(PROVFILE) else list(); p <- prov_now()
   old <- pv[[section]][[p$script]]; keys <- union(if (!is.null(old) && identical(old$run_id, p$run_id)) unlist(old$keys) else character(), names(kv))
-  pv[[section]][[p$script]] <- c(p[c("commit", "code_dirty", "run_id")], list(time = format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z"), keys = as.list(keys), inputs = p$inputs))
+  pv[[section]][[p$script]] <- c(p[c("script_blob", "r_tree", "code_dirty", "run_id")], list(time = format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z"), keys = as.list(keys), inputs = p$inputs))
   write_json_atomic(pv, PROVFILE, auto_unbox = TRUE, pretty = TRUE)
 })
 load_keys <- function() if (file.exists(KEYFILE)) jsonlite::read_json(KEYFILE, simplifyVector = TRUE) else list()
