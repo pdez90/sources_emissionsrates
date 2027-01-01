@@ -1,6 +1,5 @@
-# R port of 03_fenceline_by_wind_section10.py (notebook cells 57, 59, 65, 75, 77): fenceline benzene detection by wind
-# direction (README section 10). Point estimates and counts follow the Python exactly; the day-bootstrap intervals use R's
-# random stream (seed 20261218, as the Python seed) and so match the Python ones only to within bootstrap noise.
+# Fenceline benzene detection by wind direction (README section 10), with day-bootstrap intervals (R's generator,
+# seed 20261218).
 # In: data/p66_benzene_with_wind.csv.gz (script 02), data/ccnd_wind5_cm6_cm8_cm10.csv.gz, data/p66_fenceline_paths.csv,
 #     data/p66_path_source_bearings.csv, data/p66_tanks_individual.csv
 # Out: results/p66_onsite_vs_offsite_sector_detection.csv (cell 77; cell 65 wrote an earlier table to the same name, which
@@ -12,10 +11,10 @@ options(width = 200)
 m <- fread(file.path(DATA, "p66_benzene_with_wind.csv.gz"), colClasses = list(character = "datetime_local"))
 m[, det := as.logical(det)]
 w5 <- fread(file.path(DATA, "ccnd_wind5_cm6_cm8_cm10.csv.gz"), colClasses = list(character = 1)); setnames(w5, 1, "datetime_local")
-pct <- function(v, p) unname(quantile(v, p, type = 7))   # numpy percentile / pandas quantile default (linear)
+pct <- function(v, p) unname(quantile(v, p, type = 7))   # linear interpolation (type 7)
 f1 <- function(x) sprintf("%.1f", x)
 
-# ---- notebook cell 57
+# ----
 paths <- fread(file.path(DATA, "p66_fenceline_paths.csv"))
 paths[, `:=`(mlat = (analyzer_lat + reflector_lat_est)/2, mlon = (analyzer_lon + reflector_lon_est)/2)]
 SRC <- list("P66 tanks" = c(39.7964, -104.9431), "P66 rack/VCU" = c(39.797649, -104.938393), "NuStar" = c(39.799177, -104.942325),
@@ -35,7 +34,7 @@ cat("calm det%:", m[!is.na(CM8_wd) & CM8_ws < 0.5, .(d = round(100*mean(det), 1)
 cat("all-wind det% by path:", mm[, .(d = round(100*mean(det), 1)), keyby = path][, paste(path, d, sep = ": ", collapse = ", ")], "\n")
 cat("sector freq %:", mm[path == 6, .(f = round(100*.N/nrow(mm[path == 6]), 1)), keyby = sector][, paste(sector, f, sep = ": ", collapse = ", ")], "\n")
 
-# ---- notebook cell 59
+# ----
 sect_table <- function(df, site, wsmin = 0.5) {
   wd <- df[[paste0(site, "_wd")]]; ws <- df[[paste0(site, "_ws")]]; ok <- !is.na(wd) & ws >= wsmin & !is.na(ws)
   d <- data.table(path = df$path[ok], det = df$det[ok], sector = sector_of(wd[ok]))
@@ -50,7 +49,7 @@ cat("CM8 day 09-17", peaks(sect_table(m[hr >= 9 & hr < 17], "CM8")), "\n")
 cat("CM8 ws>=2", peaks(sect_table(m, "CM8", 2.0)), "\n")
 for (site in c("CM10", "CM6")) { cat(site, "\n"); print(dcast(sect_table(m, site)[, det_pct := round(det_pct, 1)], sector ~ path, value.var = "det_pct")) }
 
-# ---- notebook cell 65
+# ----
 geo <- fread(file.path(DATA, "p66_path_source_bearings.csv"))
 angdiff <- function(a, b) abs((a - b + 180) %% 360 - 180)
 gb <- function(p, s) geo[path == p & source == s, bearing_deg]
@@ -73,7 +72,7 @@ for (site in c("CM8", "CM10", "CM6")) {
       ratio = round(s[["on"]]/s[["off"]], 2), ratio_ci = sprintf("%.2f-%.2f", pct(ratio, .025), pct(ratio, .975))) } }
 print(rbindlist(res))
 
-# ---- notebook cell 75
+# ----
 lobe_mean <- function(wd, lo = 135, hi = 270) { x <- wd[wd >= lo & wd <= hi]*pi/180; (atan2(mean(sin(x)), mean(cos(x)))*180/pi + 360) %% 360 }
 for (pr in list(c("2024-10-01", "2024-12-31"), c("2025-07-01", "2025-09-30"), c("2025-10-01", "2025-12-31"))) {
   q <- w5[substr(datetime_local, 1, 10) >= pr[1] & substr(datetime_local, 1, 10) <= pr[2]]
@@ -95,7 +94,7 @@ for (rot in c(0, 15, 22.5)) {
 print(rbindlist(res))
 print(dcast(sect_table(copy(m)[, `:=`(CM6r_wd = (CM6_wd + 15) %% 360, CM6r_ws = CM6_ws)], "CM6r")[, det_pct := round(det_pct, 1)], sector ~ path, value.var = "det_pct"))
 
-# ---- notebook cell 77
+# ----
 tanks <- fread(file.path(DATA, "p66_tanks_individual.csv"))
 res <- list()
 for (sr in list(list("CM8", 0), list("CM10", 0), list("CM6", 0), list("CM6", 15))) {

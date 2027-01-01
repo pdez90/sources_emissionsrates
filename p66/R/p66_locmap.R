@@ -1,20 +1,15 @@
-# Shared code of the section 12 location-map R ports (scripts 05, 05b): R translation of 05_location_map_heldout_job.py up
-# to its run loop. A single point source is placed on each cell of a 176-cell grid; for each wind setting its held-out
+# Shared code of the section 12 location-map R ports (scripts 05, 05b): everything up to
+# the run loop. A single point source is placed on each cell of a 176-cell grid; for each wind setting its held-out
 # (5-fold, by day) censored-lognormal and Tobit log-likelihoods are computed per day.
-# Random draws (folds, non-detect subsamples, 05b's jittered starts): R's generator, or the numpy draws with
-# P66_PY_DRAWS=<dir> (tools/export_numpy_draws.py), as in R/p66_model.R.
+# Random draws (folds, non-detect subsamples, 05b's jittered starts): R's generator with fixed seeds, as in R/p66_model.R.
 suppressPackageStartupMessages(library(data.table))
 .here <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])))
 P66 <- dirname(.here); DATA <- file.path(P66, "data"); OUT <- file.path(P66, "results")
-PY_DRAWS <- Sys.getenv("P66_PY_DRAWS", "")
 unif_draws <- function(seed, n) {
-  if (nzchar(PY_DRAWS)) return(readBin(file.path(PY_DRAWS, sprintf("unif_seed%d.bin", seed)), "double", n, size = 8, endian = "little"))
   set.seed(100000 + seed); runif(n) }
 fold_draws <- function(n) {
-  if (nzchar(PY_DRAWS)) return(readBin(file.path(PY_DRAWS, "folds_seed7.bin"), "integer", n, size = 4, endian = "little"))
   set.seed(100007); sample.int(5, n, replace = TRUE) - 1L }
 normal_draws <- function(seed, n) {
-  if (nzchar(PY_DRAWS)) return(readBin(file.path(PY_DRAWS, sprintf("normal05_seed%d.bin", seed)), "double", n, size = 8, endian = "little"))
   set.seed(200000 + seed); rnorm(n, 0, 0.5) }
 
 m <- fread(file.path(DATA, "p66_benzene_with_wind.csv.gz"), colClasses = list(character = "datetime_local"))
@@ -73,7 +68,7 @@ mk <- function(M, idx, x, sub = FALSE, keep = 0.25, seed = 0) {
   X <- (if (!is.null(x)) matrix(x[idx], ncol = 1) else matrix(0, sum(idx), 0))[s_, , drop = FALSE]
   list(X = X, grp = M$grp[idx][s_], det = det[s_], ly = log(ifelse(det, M$y[idx], 1.0))[s_], lmdl = log(M$mdl[idx])[s_],
        y0 = ifelse(det, M$y[idx], 0.0)[s_], mdl = M$mdl[idx][s_], w = w[s_]) }
-optim_lbfgsb <- function(par, fn, lower, upper, maxit) {   # scipy L-BFGS-B defaults (m = 10, factr 1e7, pgtol 1e-5)
+optim_lbfgsb <- function(par, fn, lower, upper, maxit) {   # L-BFGS-B with m = 10, factr 1e7, pgtol 1e-5
   e <- new.env(); e$x <- NULL
   fg <- function(th) { if (!identical(th, e$x)) { e$x <- th; e$v <- fn(th) }; e$v }
   optim(par, function(th) fg(th)$f, function(th) fg(th)$g, method = "L-BFGS-B", lower = lower, upper = upper,
@@ -96,7 +91,7 @@ M <- do.call(met, WIND[[tag]])
 days <- sort(unique(M$day)); fold <- fold_draws(length(days))[match(M$day, days)]
 dayidx <- match(M$day, days)
 LATS <- round(seq(39.7950, 39.80001, by = 0.0005), 5); LONS <- round(seq(-104.9465, -104.93599, by = 0.0007), 5)
-cells <- expand.grid(lon = LONS, lat = LATS)[, c("lat", "lon")]   # numpy order: latitude outer, longitude inner
+cells <- expand.grid(lon = LONS, lat = LATS)[, c("lat", "lon")]   # latitude outer, longitude inner
 cell_G6 <- function(i) { p0 <- xy(cells$lat[i], cells$lon[i]); G6 <- list()
   for (p in names(recv)) for (s in 0:3) G6[[paste(p, s)]] <- foot_pt(p0[1], p0[2], recv[[p]], s)
   G6 }

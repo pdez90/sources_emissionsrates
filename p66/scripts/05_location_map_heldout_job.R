@@ -1,8 +1,8 @@
-# R port of 05_location_map_heldout_job.py (README section 12): held-out fit of a single point source placed on each of 176
+# README section 12: held-out fit of a single point source placed on each of 176
 # grid cells, censored lognormal and Tobit, 5 day folds. Usage: Rscript 05_location_map_heldout_job.R CM8 (repeat for CM10,
 # CM6, CM6+15; they can run in parallel). Shared code: R/p66_locmap.R.
-# Out: results/locmap/<WIND>.rds, a list with the keys of the Python .npz (lats, lons, done, bg_ln, bg_tb, ll_ln, ll_tb,
-# q_ln, q_tb, days); saved every 20 cells so a stopped run keeps what it has.
+# Out: results/locmap/<WIND>.rds, a list with elements lats, lons, done, bg_ln, bg_tb, ll_ln, ll_tb,
+# q_ln, q_tb, days; saved every 20 cells so a stopped run keeps what it has.
 source(file.path(dirname(dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])))), "R", "p66_locmap.R"))
 dir.create(file.path(OUT, "locmap"), showWarnings = FALSE, recursive = TRUE)
 out <- file.path(OUT, "locmap", paste0(tag, ".rds"))

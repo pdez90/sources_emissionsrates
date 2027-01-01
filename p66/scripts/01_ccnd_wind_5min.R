@@ -1,4 +1,4 @@
-# R port of 01_ccnd_wind_5min.py (notebook cells 47 and 49): CCND CM6/CM8/CM10 1-min wind from the public quarterly
+# CCND CM6/CM8/CM10 1-min wind from the public quarterly
 # workbooks, vector-averaged to 5 min (bins labelled by their start, local time, at least 3 valid minutes per bin).
 # In: the CCND quarterly workbooks (CCND Qn YYYY Data*.xlsx, sheets WS and WD) in data/ccnd_xlsx/ or in the folder given
 #     by P66_CCND_XLSX. The committed output was made from the seven workbooks Q3 2024 to Q1 2026.
@@ -12,7 +12,7 @@ SITES <- c("CM6", "CM8", "CM10")
 
 # Local clock time as seconds since 1970 in a UTC frame (no time-zone or DST conversion: the workbooks are in local time).
 # Date: the calendar day of the Date cell; Time: the time of day of the Time cell (a time or a date-time), whole seconds
-# after rounding to the microsecond (as openpyxl reads the cell and Python then drops the microseconds).
+# after rounding to the microsecond.
 day_secs <- function(x) {
   if (inherits(x, "POSIXct")) return(as.numeric(as.Date(x, tz = "UTC")) * 86400)
   d <- suppressWarnings(as.Date(as.character(x), tryFormats = c("%Y-%m-%d", "%m/%d/%Y"), optional = TRUE))
@@ -21,7 +21,7 @@ tod_secs <- function(x) {
   if (inherits(x, "POSIXct")) { s <- as.numeric(x) %% 86400; return(floor(round(s, 6))) }
   rep(NA_real_, length(x)) }
 
-files <- sort(list.files(C, pattern = "\\.xlsx$", full.names = TRUE), method = "radix")   # byte order, as Python's sorted()
+files <- sort(list.files(C, pattern = "\\.xlsx$", full.names = TRUE), method = "radix")   # byte order
 stopifnot(length(files) > 0)
 out <- list()
 for (f in files) {
@@ -44,8 +44,7 @@ for (f in files) {
       nrow(m), round(as.numeric(difftime(Sys.time(), t0, units = "secs"))), "\n") }
 w1 <- rbindlist(out, fill = TRUE)
 # A minute in two workbooks (the Q1 2025 file also holds 2024-12-31 18:00-23:59 and 2025-04-01 00:00-05:59): the workbook
-# of the minute's own quarter wins, then the first file in name order. (The Python version sorts with an unstable sort and
-# then keeps the first row, which for these minutes picked the own-quarter workbook.)
+# of the minute's own quarter wins, then the first file in name order.
 setorder(w1, t, -own, file_rank); w1 <- w1[!duplicated(t)][, c("own", "file_rank") := NULL]
 cat(nrow(w1), "rows\n"); print(round(sapply(w1[, -"t"], function(v) mean(!is.na(v))), 3))
 

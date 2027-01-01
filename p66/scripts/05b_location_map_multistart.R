@@ -6,7 +6,7 @@
 # censored-lognormal arrays are copied from results/locmap/<WIND>.rds.
 # Usage: Rscript 05b_location_map_multistart.R CM8 (repeat for CM10, CM6, CM6+15). Env P66_NCELLS: smoke test only.
 # Out: results/locmap_multistart/<WIND>.rds with the keys of 05 plus per-start Tobit arrays (ll_tb_s0..s4, bg_tb_s0..s4)
-# and the chosen start per cell and fold (start_chosen, bg_start_chosen; 0-based as in the Python).
+# and the chosen start per cell and fold (start_chosen, bg_start_chosen; 0-based).
 source(file.path(dirname(dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])))), "R", "p66_locmap.R"))
 OUT2 <- file.path(OUT, "locmap_multistart"); dir.create(OUT2, showWarnings = FALSE, recursive = TRUE)
 fit_tb <- function(P_, th0) { k <- ncol(P_$X); r <- optim_lbfgsb(th0, function(t) nll_tb(t, P_), LB_tb(k), UB_tb(k), 3000); list(par = r$par, f = r$value) }

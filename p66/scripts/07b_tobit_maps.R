@@ -1,5 +1,5 @@
 # Four-panel map of the Tobit held-out gain over background per candidate cell (wind CM8, CM10, CM6, CM6+15) on one shared
-# colour scale, with circles for cells whose bootstrap win frequency is >= 5% (07_location_win_frequency.py). Run from scripts/.
+# colour scale, with circles for cells whose bootstrap win frequency is >= 5% (07_location_win_frequency.R). Run from scripts/.
 suppressMessages({ library(data.table); library(ggplot2) }); SFX <- Sys.getenv("P66_SUFFIX")   # "_multistart" for the 05b fits
 R <- fread(paste0("../results/p66_source_location_win_frequency", SFX, ".csv"))[model == "Tobit"]; R[, wind := factor(wind, c("CM8", "CM10", "CM6", "CM6+15"))]
 lim <- max(abs(R$heldout_dLL_vs_background))

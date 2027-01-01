@@ -1,4 +1,4 @@
-# R port of 06_location_map_summary.py: summarise the four runs of 05_location_map_heldout_job.R: held-out gain per cell,
+# Summarise the four runs of 05_location_map_heldout_job.R: held-out gain per cell,
 # best cell, cells indistinguishable from the best (day bootstrap, 2000 draws, seed 20261218 in R's generator).
 # Env: P66_LOCMAP (locmap; locmap_multistart for 05b), P66_SUFFIX ("" or _multistart).
 # Out: results/p66_source_location_heldout_map<SFX>.csv, results/p66_source_location_heldout_summary<SFX>.csv, and (P66_SUFFIX "" only)

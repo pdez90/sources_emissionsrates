@@ -1,4 +1,4 @@
-# R port of 07_location_win_frequency.py: bootstrap win frequency per candidate cell. For each wind source and model, days
+# Bootstrap win frequency per candidate cell. For each wind source and model, days
 # are resampled 2000 times (seed 20261218 in R's generator) and the cell with the largest held-out gain over background is
 # recorded; a cell's win frequency is the share of draws it wins. Reads results/<P66_LOCMAP>/<wind>.rds from 05/05b.
 # Env: P66_LOCMAP, P66_SUFFIX as script 06. Out: results/p66_source_location_win_frequency<SFX>.csv (maps: 07b_tobit_maps.R)

@@ -1,5 +1,5 @@
 # Download the Suncor Commerce City fenceline (HB21-1189) open-path data from the public API behind
-# https://suncor.data.spectrumenvsoln.com/data and keep the 5-min 'Filtered' values. R port of 01_download.py.
+# https://suncor.data.spectrumenvsoln.com/data and keep the 5-min 'Filtered' values.
 # Out: <OUTDIR>/<path>/<YYYY-MM-DD>.csv.gz with columns t_unix,instrument,compound,value,flags (one row per value).
 # Usage: ALLOW_DOWNLOAD=1 Rscript 01_download.R OUTDIR START END   (dates YYYY-MM-DD, MST days). Days already on disk are skipped.
 suppressPackageStartupMessages({ library(jsonlite); library(curl) })

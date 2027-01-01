@@ -1,12 +1,12 @@
-# R port of 04b_tobit_start_stability.py: optimizer-stability check for the section 11 Tobit held-out comparison (script 04,
-# notebook cell 103). Every Tobit fit of cell 103 is repeated from five starts, with the same folds and subsamples as script
+# Optimizer-stability check for the section 11 Tobit held-out comparison (script 04).
+# Every Tobit fit of script 04 is repeated from five starts, with the same folds and subsamples as script
 # 04, so only the optimizer start differs:
 #   s0 = script 04's start (log q = log 1e-4, background 0, log sigma = log 0.3)
 #   s1, s2 = log q = log 1e-6 and log 1e-2
 #   s3, s4 = script 04's start plus N(0, 0.5) jitter on every parameter (seeds 1, 2), clipped to the bounds
 # dLL_best_of_starts: in each fold the start with the highest training likelihood is kept (for every configuration,
 # bg_only included), then held-out dLL and a day-bootstrap interval as script 04.
-# Model code: R/p66_model.R (shared with script 04). Random draws as there (P66_PY_DRAWS for the numpy draws).
+# Model code: R/p66_model.R (shared with script 04). Random draws as there.
 # Out: results/p66_tobit_start_stability.csv, results/p66_tobit_start_fits.csv
 source(file.path(dirname(dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])))), "R", "p66_model.R"))
 options(width = 250)

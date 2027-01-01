@@ -1,4 +1,4 @@
-# R port of 02_join_benzene_wind.py (notebook cell 55): benzene rows of the P66 fenceline file, joined to CCND 5-min wind.
+# Benzene rows of the P66 fenceline file, joined to CCND 5-min wind.
 # Timestamps are kept as local-time text (as in the source files), so no time-zone conversion takes place.
 # In: data/p66_fenceline_5min_valid_2024Q3_2026Q3.csv.gz, data/ccnd_wind5_cm6_cm8_cm10.csv.gz
 # Out: data/p66_benzene_with_wind.csv.gz (input to scripts 03-05)

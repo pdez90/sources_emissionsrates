@@ -1,9 +1,0 @@
-# R versions of the Suncor Python scripts (branch suncor-r-port)
-
-Checked on 28 Dec 2026 (R 4.3.3, data.table 1.17.8; Python 3 with the standard library only, as the scripts need).
-
-| Script | Checked how | Result | Python version |
-|---|---|---|---|
-| `14_parse_trigger_canisters.R` | the 23 public 2025 CCND trigger reports (ccnd-air.com, `raw/ccnd_trigger_reports/`, kept out of git), run through both versions | 229 rows from 23 reports, identical to `processed/ccnd_canister_triggered_2025.csv` in every field and in row order (the Python file has CRLF line ends, the R file LF). A value printed with a thousands comma ("1,200") is read as 1200 by R; the Python version stopped at the comma and read 1. None of the 2025 reports has such a value, so both give the same file. | can go |
-| `09_sampler_imagery.R` | the NAIP image (USGS National Map, `raw/naip/south_fence_wide.jpg`, kept out of git) | same 16 samplers, the same 5 inside the image, same positions and means (FL10 2.924, FL6 2.891, FL7 2.877, FL8 2.633, FL9 1.092 ug/m3; Python to 6 decimals, R to 3 as written). The caption now sits at the top: at the bottom (as in the Python version) it covered FL9. The Python version needs PIL, which is not installed here, so its picture was not redrawn; its numbers were recomputed with the standard library. | can go |
-| `01_download.R` | not run against the API (no download was asked for); the JSON walker and the line format were run on a made-up API response in both languages | identical lines. Two differences by design: a null value is written as an empty field (Python wrote `None`; both read as missing in `02_build_panel.R`), and requests run in 6 forked processes (`parallel::mclapply`) instead of 6 threads. Needs `ALLOW_DOWNLOAD=1`. | can go once a short real download (one day, one path) matches the Python file |

@@ -1,26 +1,20 @@
-# Shared code of the P66 R ports (scripts 04, 04b): R translation of notebook cells 83 (beam geometry, sources, Gaussian
-# footprints), 85 (design matrix), 87 (censored lognormal with analytic gradient), 101 (Tobit) and 103 (per-observation
-# Tobit log-likelihood) of 04_source_config_heldout_section11.py.
-# Random draws: by default R's generator. With env P66_PY_DRAWS=<dir> (written by tools/export_numpy_draws.py) the numpy
-# draws of the Python scripts are used instead, so the two versions can be compared on identical folds and subsamples.
+# Shared model code of P66 scripts 04 and 04b: beam geometry, sources and Gaussian footprints, design matrix, censored
+# lognormal (analytic gradient), Tobit, and the per-observation Tobit log-likelihood.
+# Random draws from R's generator with fixed seeds.
 suppressPackageStartupMessages(library(data.table))
 .here <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])))
 P66 <- dirname(.here); DATA <- file.path(P66, "data"); OUT <- file.path(P66, "results"); dir.create(OUT, showWarnings = FALSE)
-PY_DRAWS <- Sys.getenv("P66_PY_DRAWS", "")
 
 # ---- random draws
-unif_draws <- function(seed, n) {            # numpy: default_rng(seed).random(n)
-  if (nzchar(PY_DRAWS)) return(readBin(file.path(PY_DRAWS, sprintf("unif_seed%d.bin", seed)), "double", n, size = 8, endian = "little"))
+unif_draws <- function(seed, n) {
   set.seed(100000 + seed); runif(n) }
-fold_draws <- function(n) {                  # numpy: default_rng(7).integers(0, 5, n)
-  if (nzchar(PY_DRAWS)) return(readBin(file.path(PY_DRAWS, "folds_seed7.bin"), "integer", n, size = 4, endian = "little"))
+fold_draws <- function(n) {
   set.seed(100007); sample.int(5, n, replace = TRUE) - 1L }
-normal_draws <- function(seed, n) {         # numpy: default_rng(seed).normal(0, 0.5, n)
-  if (nzchar(PY_DRAWS)) return(readBin(file.path(PY_DRAWS, sprintf("normal05_seed%d.bin", seed)), "double", n, size = 8, endian = "little"))
+normal_draws <- function(seed, n) {
   set.seed(200000 + seed); rnorm(n, 0, 0.5) }
 day_folds <- function(D) { days <- sort(unique(D$day)); f <- fold_draws(length(days)); f[match(D$day, days)] }
 
-# ---- notebook cell 83: geometry, sources, footprints
+# ---- geometry, sources, footprints
 LAT0 <- 39.7966; LON0 <- -104.9420; KX <- 85400; KY <- 111000
 xy <- function(lat, lon) cbind((lon - LON0)*KX, (lat - LAT0)*KY)
 paths <- fread(file.path(DATA, "p66_fenceline_paths.csv"))
@@ -31,7 +25,7 @@ ZR <- 2.0   # assumed beam height (not published)
 tk <- fread(file.path(DATA, "p66_tanks_individual.csv"))
 grid_pts <- function(lat0, lat1, lon0, lon1, n = 6, exclude = NULL) {
   A <- seq(lat0, lat1, length.out = n); B <- seq(lon0, lon1, length.out = n)
-  la <- rep(A, times = n); lo <- rep(B, each = n)                      # numpy meshgrid(A, B) raveled
+  la <- rep(A, times = n); lo <- rep(B, each = n)                      # all (A, B) pairs, raveled
   if (!is.null(exclude)) { keep <- !exclude(la, lo); la <- la[keep]; lo <- lo[keep] }
   list(la = la, lo = lo) }
 nu <- grid_pts(39.79853, 39.79982, -104.94446, -104.94069, 6)
@@ -79,7 +73,7 @@ for (p in names(recv)) for (st in 0:3) {
     arr[iu, ] <- vapply(DIRS, function(d0) foot(vcu, recv[[p]], d0, st, H = 37.5 + dh, u = u), 0)*u }
   GV[[paste(p, st, sep = "|")]] <- arr }
 
-# ---- notebook cell 85: design matrix
+# ---- design matrix
 m <- fread(file.path(DATA, "p66_benzene_with_wind.csv.gz"), colClasses = list(character = "datetime_local"))
 m <- m[!is.na(mdl_ppb) & mdl_ppb > 0]
 UGC <- 1e6/2.79   # g/m3 -> ppb at Denver (~840 hPa, 10 C)
@@ -89,12 +83,12 @@ design <- function(site, rot = 0.0, wscale = 1.0) {
   wd <- (d[[paste0(site, "_wd")]] + rot) %% 360; ws <- pmax(d[[paste0(site, "_ws")]]*wscale, 0.5)
   hr <- as.integer(substr(d$datetime_local, 12, 13)); day <- hr >= 9 & hr < 17
   st <- ifelse(day, ifelse(ws < 2, 0L, ifelse(ws < 5, 1L, 2L)), ifelse(ws < 3, 3L, 2L))
-  di <- as.integer(round(wd)) %% 360L; P <- d$path                         # round(): half to even, as numpy rint
+  di <- as.integer(round(wd)) %% 360L; P <- d$path                         # round(): half to even
   X <- matrix(0, nrow(d), length(SOURCES), dimnames = list(NULL, SOURCES))
   for (j in seq_along(SOURCES)) { k <- SOURCES[j]
     for (p in 1:6) for (s_ in 0:3) { sel <- which(P == p & st == s_); if (!length(sel)) next
       if (k == "VCU") { A <- GV[[paste(p, s_, sep = "|")]]                  # conc*u on UGRID
-        iu <- pmin(pmax(findInterval(ws[sel], UGRID, left.open = TRUE), 1L), length(UGRID) - 1L)   # numpy searchsorted (left), clipped
+        iu <- pmin(pmax(findInterval(ws[sel], UGRID, left.open = TRUE), 1L), length(UGRID) - 1L)   # interval index (left-open), clipped
         f <- (ws[sel] - UGRID[iu])/(UGRID[iu + 1] - UGRID[iu])
         val <- (A[cbind(iu, di[sel] + 1L)]*(1 - f) + A[cbind(iu + 1L, di[sel] + 1L)]*f)/ws[sel]
       } else val <- G[[paste(k, p, s_, sep = "|")]][di[sel] + 1L]/ws[sel]
@@ -104,7 +98,7 @@ design <- function(site, rot = 0.0, wscale = 1.0) {
   list(X = X, grp = (P - 1L)*2L + period, y = y, det = det, mdl = d$mdl_ppb, day = substr(d$datetime_local, 1, 10), path = P) }
 
 bincount <- function(g, w, n = 12) { r <- numeric(n); s <- rowsum(w, g); r[as.integer(rownames(s)) + 1L] <- s; r }
-optim_lbfgsb <- function(par, fn, lower = -Inf, upper = Inf, maxit = 15000) {   # scipy L-BFGS-B defaults (m = 10, factr 1e7, pgtol 1e-5)
+optim_lbfgsb <- function(par, fn, lower = -Inf, upper = Inf, maxit = 15000) {   # L-BFGS-B with m = 10, factr 1e7, pgtol 1e-5
   e <- new.env(); e$x <- NULL
   fg <- function(th) { if (!identical(th, e$x)) { e$x <- th; e$v <- fn(th) }; e$v }
   optim(par, function(th) fg(th)$f, function(th) fg(th)$g, method = "L-BFGS-B", lower = lower, upper = upper,
@@ -112,7 +106,7 @@ optim_lbfgsb <- function(par, fn, lower = -Inf, upper = Inf, maxit = 15000) {   
 auc_of <- function(score, det) { r_ <- rank(score); n1 <- sum(det); n0 <- length(det) - n1; (sum(r_[det]) - n1*(n1 + 1)/2)/(n1*n0) }
 Xcols <- function(D, idx, cols) D$X[idx, cols, drop = FALSE]
 
-# ---- notebook cell 87: censored lognormal, background per path x period, weighted subsample of non-detects
+# ---- censored lognormal, background per path x period, weighted subsample of non-detects
 prep <- function(D, idx, cols, rng_seed = 0, keep = 0.25) {
   det <- D$det[idx]; sub <- det | (unif_draws(rng_seed, length(det)) < keep); wt <- ifelse(det, 1.0, 1/keep)[sub]
   list(X = Xcols(D, idx, cols)[sub, , drop = FALSE], grp = D$grp[idx][sub], det = det[sub],
@@ -144,7 +138,7 @@ perday_ll <- function(D, idx, cols, th) {
   mu <- log(drop(P_$X %*% q) + b[P_$grp + 1L]); z <- ifelse(P_$det, (P_$ly - mu)/s, (P_$lmdl - mu)/s)
   ifelse(P_$det, -0.5*z^2 - log(s) - 0.9189385, pnorm(z, log.p = TRUE)) }
 
-# ---- notebook cell 101: Tobit (censored normal on the ppb scale), background and log-sigma per path x period
+# ---- Tobit (censored normal on the ppb scale), background and log-sigma per path x period
 prepL <- function(D, idx, cols, rng_seed = 0, keep = 0.25) {
   det <- D$det[idx]; sub <- det | (unif_draws(rng_seed, length(det)) < keep)
   list(X = Xcols(D, idx, cols)[sub, , drop = FALSE], grp = D$grp[idx][sub], det = det[sub],

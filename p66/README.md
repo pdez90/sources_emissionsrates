@@ -2,7 +2,7 @@
 
 Scripts reproduce the Phillips 66 (P66) results in the combined paper: fenceline-by-wind attribution (section 10 below), source-configuration held-out test (section 11) and the 2-D held-out localization map (section 12). All inputs are public (P66 HB21-1189 fenceline data packets; CCND public quarterly wind workbooks; CDPHE/EPA permit and NEI/TRI values). No credentials are used.
 
-Scripts are in R (4.3.3; packages data.table, readxl, ggplot2). Shared model code is in `R/p66_model.R` (section 11) and `R/p66_locmap.R` (section 12). Every random draw (day folds, non-detect subsamples, optimizer start jitter, bootstrap resamples) comes from R's generator with the fixed seeds set in the scripts, so a rerun gives identical results. The results in `results/` are from the run of 28-29 Dec 2026. The Python versions of the scripts (`*.py`, `requirements.txt`) are kept beside the R scripts for now.
+Scripts are in R (4.3.3; packages data.table, readxl, ggplot2). Shared model code is in `R/p66_model.R` (section 11) and `R/p66_locmap.R` (section 12). Every random draw (day folds, non-detect subsamples, optimizer start jitter, bootstrap resamples) comes from R's generator with the fixed seeds set in the scripts, so a rerun gives identical results. The results in `results/` are from the run of 28-29 Dec 2026.
 
 ## Data (`data/`)
 | File | What |

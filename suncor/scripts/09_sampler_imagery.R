@@ -1,4 +1,4 @@
-# Annotated NAIP image of the south fence with the Method 325 samplers marked by mean benzene (ug/m3). R port of 09_sampler_imagery.py.
+# Annotated NAIP image of the south fence with the Method 325 samplers marked by mean benzene (ug/m3).
 # Image: USGS National Map NAIP service (public domain), kept in raw/naip/south_fence_wide.jpg; downloaded only when that file is absent and ALLOW_DOWNLOAD=1.
 suppressMessages(library(data.table)); stopifnot(requireNamespace("jpeg", quietly = TRUE))
 BASE <- Sys.getenv("SUNCOR_BASE", file.path(getwd(), "suncor")); JPG <- file.path(BASE, "raw", "naip", "south_fence_wide.jpg")

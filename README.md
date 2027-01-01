@@ -6,7 +6,7 @@ Source attribution and emission-rate estimates for hydrogen sulfide (H2S) in Com
 - the CDPHE **MT GOAT Adams County Birch Street** reference site (Teledyne T101, 1 Hz H2S);
 - **native 5-min CCND data for 2024–2025**, supplied by Onterris (the network operator) in November 2026.
 
-The code is in **R**, except the Phillips 66 fenceline scripts (`p66/`), three Suncor scripts (`suncor/scripts/`) and one weather download, which are in Python.
+The code is in **R**, except the HRRR weather downloads, which use the Python package Herbie (`scripts/py/110_hrrr_hpbl_fetch.py`, and through reticulate in steps 93 and 179).
 
 > **Status: preliminary research code.** The results below are working estimates for a manuscript in preparation. They are not peer reviewed.
 
@@ -64,7 +64,7 @@ data/reference/
   wwtp_methane_benchmarks.csv       measured CH4 at other wastewater plants, with sources (step 74)
   wwtp_methane_factors.csv          Moore et al. measured/inventory ratio and per-volume intensity range (step 74)
 suncor/               Suncor fenceline, Method 325, CEMS and event analyses: scripts, public inputs and results (see suncor/README.md)
-p66/                  Phillips 66 fenceline benzene analysis (Python; see p66/README.md)
+p66/                  Phillips 66 fenceline benzene analysis (R; see p66/README.md)
 car_methane/          rebuild of the car methane 1-Hz file (see car_methane/README.md)
 shiny_app/            the public website
 results/              outputs (CSV + key_numbers.json)
